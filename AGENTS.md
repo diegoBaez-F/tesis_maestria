@@ -21,6 +21,47 @@
   - hipótesis o líneas en discusión.
 - No copiar grandes conjuntos de datos desde proyectos experimentales. Incorporar únicamente los productos finales necesarios para la memoria (figuras, tablas o resúmenes verificados).
 
+## Criterios de redacción científica
+
+- Redactar en español académico, con un estilo natural, sobrio, preciso y directo.
+- Priorizar el contenido científico y la claridad argumental sobre la ornamentación lingüística.
+- Evitar expresiones grandilocuentes, afirmaciones genéricas, frases de relleno y fórmulas discursivas características de textos generados por IA.
+- Evitar el uso reiterado de conectores como «En este contexto», «Cabe destacar», «Resulta fundamental» o expresiones similares cuando no cumplan una función argumental concreta.
+- Cada párrafo debe desarrollar una idea identificable y contribuir a la progresión lógica del texto.
+- Evitar repeticiones conceptuales, conclusiones redundantes y reformulaciones innecesarias.
+- No sacrificar la precisión científica para obtener una redacción aparentemente más fluida.
+- Mantener la consistencia terminológica, matemática y conceptual a lo largo de toda la memoria.
+- Introducir conceptos y definiciones antes de utilizarlos en razonamientos posteriores.
+- Evitar afirmaciones categóricas cuando la evidencia disponible no permita sostenerlas.
+- Distinguir entre causalidad física, asociación estadística, hipótesis e interpretación de resultados.
+- No anticipar conclusiones experimentales dentro de los fundamentos teóricos.
+- Evitar redactar el marco teórico como un manual de las herramientas computacionales empleadas. Su contenido debe responder al problema científico de la investigación.
+
+## Rigor bibliográfico
+
+- Priorizar libros científicos consolidados y publicaciones académicas de referencia para desarrollar los fundamentos teóricos.
+- Utilizar artículos especializados para abordar antecedentes, desarrollos metodológicos y el estado del arte.
+- Utilizar documentación técnica oficial cuando corresponda describir modelos, instrumentos, conjuntos de datos o procedimientos computacionales.
+- Sustentar las afirmaciones científicas mediante fuentes efectivamente consultadas.
+- No inventar referencias, autores, títulos, DOI, páginas, capítulos ni resultados atribuidos a terceros.
+- Verificar que cada referencia respalde realmente la afirmación para la cual se utiliza.
+- No incorporar citas meramente decorativas ni acumular referencias sin una justificación científica.
+- Distinguir explícitamente las fuentes consultadas íntegramente de aquellas para las que solo se dispone del resumen o de información parcial.
+- Centralizar las referencias verificadas en `bibliografia/referencias.bib`, evitando duplicados y manteniendo claves bibliográficas consistentes.
+- No trasladar automáticamente las referencias del anteproyecto a la memoria sin verificar su pertinencia.
+
+## Procedimiento de redacción y revisión
+
+- Desarrollar la memoria progresivamente, mediante secciones o bloques de extensión controlada.
+- Antes de redactar una sección, establecer su propósito científico, alcance, estructura conceptual y fuentes bibliográficas.
+- No redactar capítulos completos de manera autónoma sin una orientación previamente acordada.
+- Someter cada bloque de texto a revisión crítica del autor, atendiendo tanto a la precisión científica como a la calidad de la expresión escrita.
+- Considerar los textos generados por los agentes como borradores hasta que hayan sido revisados y aprobados.
+- No modificar material previamente aprobado sin autorización explícita.
+- Mantener una voz académica consistente, independientemente del modelo o agente utilizado.
+- Cuando se establezcan fragmentos de referencia estilística aprobados por el autor, utilizarlos como orientación para las redacciones posteriores.
+- Registrar en `ESTADO_TESIS.md` las decisiones científicas y editoriales relevantes.
+
 ## Control de versiones (Git)
 
 - Registrar cambios completos con commits descriptivos en la rama `main`.

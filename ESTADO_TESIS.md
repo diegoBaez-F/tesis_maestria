@@ -48,6 +48,7 @@ La investigación evolucionó hacia dos líneas complementarias:
 - **2026-11-26:** Se inicializó la estructura modular en LaTeX (`main.tex`, `capitulos/`, `bibliografia/referencias.bib`) con rutas relativas, independiente de los repositorios experimentales y sin plantilla institucional por el momento.
 - **2026-11-26:** Se establecieron `AGENTS.md` y `ESTADO_TESIS.md` como documentos persistentes de trabajo y continuidad científica entre sesiones, modelos y equipos (Debian y `cluster`).
 - **2026-11-26:** Se incorporó `antecedentes/anteproyecto_v5.odt` como referencia histórica (commit `95acb40`) y se completó la verificación y sincronización inicial entre Debian y `cluster`. Se adoptó `git bundle` + `scp` para sincronizar de Debian hacia `cluster` y `git fetch` por SSH para la dirección inversa.
+- **2026-11-26:** Se establecieron en `AGENTS.md` criterios permanentes de redacción científica, rigor bibliográfico y procedimiento de redacción y revisión crítica para todas las sesiones y agentes.
 
 ## Tareas pendientes (actualizar al cerrar cada sesión)
 
