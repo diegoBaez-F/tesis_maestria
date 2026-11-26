@@ -2,6 +2,8 @@
 
 Repositorio independiente para la redacción de la memoria de tesis en LaTeX, diseñado con rutas relativas para mantenerse sincronizable entre Debian y `cluster`.
 
+> **Importante para agentes y colaboradores:** antes de realizar cambios, consultar siempre [`AGENTS.md`](AGENTS.md) (reglas de trabajo y sincronización) y [`ESTADO_TESIS.md`](ESTADO_TESIS.md) (continuidad científica y tareas pendientes).
+
 ## Estructura del proyecto
 
 - `main.tex`: documento principal (estructura modular compilable con XeLaTeX y BibLaTeX/Biber).
