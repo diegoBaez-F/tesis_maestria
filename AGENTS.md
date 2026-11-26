@@ -90,6 +90,23 @@ El autor deberá revisar y aprobar esta propuesta antes de comenzar la redacció
 - Cuando se establezcan fragmentos de referencia estilística aprobados por el autor, utilizarlos como orientación para las redacciones posteriores.
 - Registrar en `ESTADO_TESIS.md` las decisiones científicas y editoriales relevantes.
 
+## Revisión crítica y enfoque argumental
+
+- **Revisión crítica bidireccional:** cuestionar fundamentadamente las correcciones del autor o de otros agentes cuando corresponda, evitando tanto la complacencia como las controversias artificiales.
+- Rigor científico no equivale a exhaustividad descriptiva.
+- Cada afirmación debe cumplir una función argumental.
+- Las correcciones científicas deben integrarse naturalmente en la exposición, sin trasladar al texto definitivo las discusiones de su elaboración.
+- La prudencia científica debe manifestarse en la precisión de las afirmaciones y no en la acumulación de reservas lingüísticas ni en la traslación de las discusiones internas al documento.
+- Distinguir conocimientos establecidos, inferencias propias e hipótesis experimentales.
+- Mantener trazabilidad bibliográfica verificable.
+- Priorizar una redacción académica natural, directa y precisa.
+
+## Figuras y tablas científicas
+
+- Las figuras científicas originales podrán reproducirse directamente cuando su construcción posea valor conceptual propio. Su adaptación deberá estar científicamente justificada y preservar el sentido de la representación original. No se redibujarán exclusivamente por razones estéticas.
+- Las tablas de contenido factual se reconstruirán preferentemente en LaTeX, con atribución de sus fuentes.
+- Toda figura y tabla deberá cumplir una función explícita dentro del desarrollo del texto.
+
 ## Control de versiones (Git)
 
 - Registrar cambios completos con commits descriptivos en la rama `main`.
