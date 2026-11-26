@@ -24,10 +24,16 @@ La investigación evolucionó hacia dos líneas complementarias:
 
 - **No presentar** la corrección estadística de CHIMERE mediante IA como un experimento ya realizado. Actualmente es una línea en discusión con colaboradores.
 
+## Documentación histórica de referencia
+
+- `antecedentes/anteproyecto_v5.odt`: incorporado como referencia histórica del planteamiento original de la investigación.
+- **Aclaración:** este anteproyecto refleja una etapa anterior del trabajo y no describe necesariamente el estado experimental actual ni la evolución posterior hacia la línea WRF–CHIMERE.
+
 ## Estado actual de la redacción
 
 - La memoria está en **fase inicial** (estructura LaTeX modular creada, capítulos únicamente con títulos provisionales).
 - Se pueden redactar los fundamentos teóricos, los fundamentos técnicos y la descripción de fuentes de datos mientras se consolidan los experimentos.
+- Ambos repositorios (Debian y `cluster`) quedaron verificados y sincronizados en el commit `95acb40` antes de esta actualización.
 
 ## Próximos trabajos
 
@@ -41,10 +47,11 @@ La investigación evolucionó hacia dos líneas complementarias:
 
 - **2026-11-26:** Se inicializó la estructura modular en LaTeX (`main.tex`, `capitulos/`, `bibliografia/referencias.bib`) con rutas relativas, independiente de los repositorios experimentales y sin plantilla institucional por el momento.
 - **2026-11-26:** Se establecieron `AGENTS.md` y `ESTADO_TESIS.md` como documentos persistentes de trabajo y continuidad científica entre sesiones, modelos y equipos (Debian y `cluster`).
+- **2026-11-26:** Se incorporó `antecedentes/anteproyecto_v5.odt` como referencia histórica (commit `95acb40`) y se completó la verificación y sincronización inicial entre Debian y `cluster`. Se adoptó `git bundle` + `scp` para sincronizar de Debian hacia `cluster` y `git fetch` por SSH para la dirección inversa.
 
 ## Tareas pendientes (actualizar al cerrar cada sesión)
 
-- [ ] Revisar el estado de los repositorios en Debian y `cluster` antes de realizar la primera sincronización.
+- [x] Revisar el estado de los repositorios en Debian y `cluster` y completar la sincronización inicial (sincronizados en `95acb40`).
 - [ ] Verificar/instalar el entorno XeLaTeX + Biber (`texlive-xetex`, `biber`, `texlive-bibtex-extra`, `texlive-lang-spanish`) donde se compile la memoria.
 - [ ] Definir el esquema inicial del marco teórico, fundamentos técnicos y fuentes de datos.
 - [ ] Inventariar y organizar los resultados experimentales existentes de ambas líneas (ML y WRF–CHIMERE).

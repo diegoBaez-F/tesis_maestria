@@ -34,20 +34,20 @@ Existen dos copias independientes del repositorio en la rama `main`, sin remoto 
 - **Debian:** `/home/dbaez/tesis_maestria`
 - **`cluster`:** `/home/dbaez/tesis_maestria`
 
+**Conectividad actual:** Debian puede acceder a `cluster` mediante SSH/SCP, pero la conexión SSH inversa (`cluster` → Debian) no está disponible actualmente.
+
 ### Procedimiento obligatorio
 
 1. Antes de empezar, comprobar que el árbol de trabajo esté limpio (`git status`).
-2. Desde el equipo donde se trabajará, traer e integrar los commits del otro equipo mediante `git fetch` y `git merge --ff-only`.
-3. Si aparecen modificaciones locales sin confirmar, divergencias o conflictos, **detenerse e informar**. No sobrescribir ni resolver automáticamente.
-4. Al finalizar una tarea, revisar los cambios (`git status`, `git diff`), crear un commit descriptivo y sincronizarlo con el otro equipo siguiendo el mismo esquema.
+2. Incorporar los commits del otro equipo verificando integridad y usando siempre `git merge --ff-only` para garantizar ausencia de divergencias.
+3. Si aparecen modificaciones locales sin confirmar, fallos de integridad, divergencias o conflictos, **detenerse e informar**. No sobrescribir ni resolver automáticamente.
+4. Al finalizar una tarea, revisar los cambios (`git status`, `git diff`), crear un commit descriptivo y sincronizarlo con el otro equipo siguiendo el procedimiento correspondiente a la dirección.
 5. Evitar ediciones simultáneas en ambas copias.
 6. **Nunca** sincronizar la carpeta `.git` mediante `rsync`.
 
-### Comandos SSH de sincronización (sin remoto central)
+### 1. De `cluster` hacia Debian (SSH directo)
 
-Reemplazar `<debian>` o `<cluster>` por el alias SSH configurado (o `usuario@host`):
-
-**En Debian (incorporar commits desde `cluster`):**
+Reemplazar `<cluster>` por el alias SSH configurado (o `usuario@host`). En **Debian**:
 
 ```bash
 cd /home/dbaez/tesis_maestria
@@ -56,11 +56,28 @@ git fetch ssh://<cluster>/home/dbaez/tesis_maestria main
 git merge --ff-only FETCH_HEAD
 ```
 
-**En `cluster` (incorporar commits desde Debian):**
+### 2. De Debian hacia `cluster` (Git Bundle + SCP)
+
+Dado que `cluster` no puede iniciar conexión SSH hacia Debian, se transfiere un *bundle* de Git desde Debian y se integra en `cluster` verificando integridad y fast-forward.
+
+**Paso A — En Debian (crear el bundle y enviarlo por SCP):**
 
 ```bash
 cd /home/dbaez/tesis_maestria
 git status
-git fetch ssh://<debian>/home/dbaez/tesis_maestria main
+git bundle create /tmp/tesis_maestria.bundle main
+git bundle verify /tmp/tesis_maestria.bundle
+scp /tmp/tesis_maestria.bundle <cluster>:/tmp/tesis_maestria.bundle
+rm -f /tmp/tesis_maestria.bundle
+```
+
+**Paso B — En `cluster` (verificar integridad e integrar sin divergencias):**
+
+```bash
+cd /home/dbaez/tesis_maestria
+git status
+git bundle verify /tmp/tesis_maestria.bundle
+git fetch /tmp/tesis_maestria.bundle main
 git merge --ff-only FETCH_HEAD
+rm -f /tmp/tesis_maestria.bundle
 ```
