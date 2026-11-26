@@ -29,11 +29,16 @@ La investigación evolucionó hacia dos líneas complementarias:
 - `antecedentes/anteproyecto_v5.odt`: incorporado como referencia histórica del planteamiento original de la investigación.
 - **Aclaración:** este anteproyecto refleja una etapa anterior del trabajo y no describe necesariamente el estado experimental actual ni la evolución posterior hacia la línea WRF–CHIMERE.
 
+## Biblioteca científica local
+
+- Ubicada en `/home/dbaez/biblioteca_tesis/` (misma estructura en Debian y `cluster`, con libros de ciencias atmosféricas en `ciencias_atmosfericas/`), independiente del repositorio Git y sincronizada mediante `rsync` desde Debian hacia `cluster`.
+- Toda redacción debe estar precedida por el análisis directo de fuentes locales y la aprobación de una propuesta conceptual verificable según lo establecido en `AGENTS.md`.
+
 ## Estado actual de la redacción
 
 - La memoria está en **fase inicial** (estructura LaTeX modular creada, capítulos únicamente con títulos provisionales).
 - Se pueden redactar los fundamentos teóricos, los fundamentos técnicos y la descripción de fuentes de datos mientras se consolidan los experimentos.
-- Ambos repositorios (Debian y `cluster`) quedaron verificados y sincronizados en el commit `95acb40` antes de esta actualización.
+- Ambos repositorios (Debian y `cluster`) quedaron verificados y sincronizados en el commit `95acb40` antes de las actualizaciones normativas posteriores.
 
 ## Próximos trabajos
 
@@ -49,6 +54,7 @@ La investigación evolucionó hacia dos líneas complementarias:
 - **2026-11-26:** Se establecieron `AGENTS.md` y `ESTADO_TESIS.md` como documentos persistentes de trabajo y continuidad científica entre sesiones, modelos y equipos (Debian y `cluster`).
 - **2026-11-26:** Se incorporó `antecedentes/anteproyecto_v5.odt` como referencia histórica (commit `95acb40`) y se completó la verificación y sincronización inicial entre Debian y `cluster`. Se adoptó `git bundle` + `scp` para sincronizar de Debian hacia `cluster` y `git fetch` por SSH para la dirección inversa.
 - **2026-11-26:** Se establecieron en `AGENTS.md` criterios permanentes de redacción científica, rigor bibliográfico y procedimiento de redacción y revisión crítica para todas las sesiones y agentes.
+- **2026-11-26:** Se creó la biblioteca científica local en `/home/dbaez/biblioteca_tesis/` (fuera de Git, sincronizada por `rsync` de Debian a `cluster`) y se adoptó el procedimiento obligatorio de selección de fuentes y propuesta conceptual previa a la redacción.
 
 ## Tareas pendientes (actualizar al cerrar cada sesión)
 

@@ -50,6 +50,34 @@
 - Centralizar las referencias verificadas en `bibliografia/referencias.bib`, evitando duplicados y manteniendo claves bibliográficas consistentes.
 - No trasladar automáticamente las referencias del anteproyecto a la memoria sin verificar su pertinencia.
 
+## Biblioteca científica local
+
+- La biblioteca científica se encuentra en `/home/dbaez/biblioteca_tesis/`, con la misma estructura en Debian y `cluster`.
+- Los libros de ciencias atmosféricas se encuentran en `ciencias_atmosfericas/`.
+- La biblioteca es independiente del repositorio Git de la memoria. Los libros completos no deben incorporarse al historial de Git.
+- La sincronización de la biblioteca se realiza mediante `rsync` desde Debian hacia `cluster`.
+
+## Selección y análisis de fuentes bibliográficas
+
+- Priorizar la profundidad de lectura sobre la cantidad de referencias.
+- Seleccionar una fuente rectora para cada fundamento científico cuando esta sea suficiente.
+- Incorporar fuentes adicionales únicamente cuando aporten información complementaria, evidencia empírica, actualizaciones o perspectivas diferentes.
+- Evitar la acumulación ornamental de referencias.
+- Distinguir las necesidades bibliográficas del marco teórico de las correspondientes al estado del arte.
+
+## Análisis previo a la redacción
+
+Antes de redactar una sección, analizar directamente las fuentes locales y presentar una propuesta conceptual resumida que incluya:
+
+- Conceptos científicos que se propone incorporar.
+- Fundamento de cada concepto.
+- Localización verificable en el libro: edición, capítulo, sección y página.
+- Pertinencia para la investigación.
+- Justificación de fuentes complementarias, cuando sean necesarias.
+- Distinción entre contenido explícito de las fuentes e inferencias del agente.
+
+El autor deberá revisar y aprobar esta propuesta antes de comenzar la redacción.
+
 ## Procedimiento de redacción y revisión
 
 - Desarrollar la memoria progresivamente, mediante secciones o bloques de extensión controlada.
