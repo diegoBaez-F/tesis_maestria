@@ -38,9 +38,9 @@ La investigación evolucionó hacia dos líneas complementarias:
 
 - Portada provisional configurada en `main.tex` (título de trabajo del proyecto, autor, tutor, programa e indicación *Borrador de trabajo*) y soporte matemático `amsmath` incorporado. Compilación con XeLaTeX + Biber operativa y verificada sin errores ni advertencias en `cluster`.
 - **Capítulo 2 (`capitulos/02_marco_teorico.tex`) — Hito consolidado: primera versión completa y aprobada de la Sección 2.1 («Calidad del aire y contaminación atmosférica»)**, integrada en prosa continua (seis bloques conceptuales, ecs. `2.1`–`2.8`, tres figuras, una tabla y cierre editorial afirmativo) y respaldada por `seinfeld2016` y `vallero2008` en `bibliografia/referencias.bib`. Esta versión queda establecida como base consolidada, susceptible de revisión y enriquecimiento conforme avance la investigación.
-- **Verificaciones bibliográficas y editoriales pendientes de la Sección 2.1:**
-  1. *Bibliográficas (comprobación directa por el autor):* Vallero (2008), Cap. 2, Secc. II, Tabla 2.1, p. 54 impresa / p. 79 PDF (composición del aire no contaminado en base seca; Bloque 1), y Cap. 20, Secc. I–II, pp. 539–540 impresas / pp. 564–565 PDF (variación diurna y meteorológica de la altura de mezcla y estancamiento sinóptico; Bloques 1 y 4).
-  2. *Editoriales (para la versión definitiva):* comprobación de permisos de reproducción directa de la Figura 1.4 de Seinfeld y Pandis (2016, p. 15), incorporada como `Figura 2.2`.
+- **Estado de verificaciones bibliográficas y editoriales de la Sección 2.1:**
+  1. *Bibliográficas (completadas en su totalidad):* verificadas directamente por el autor todas las referencias y localizaciones empleadas en la sección, incluidas las páginas restantes de Vallero (2008): Cap. 2, Secc. II, Tabla 2.1, p. 54 impresa / p. 79 PDF (composición mayoritaria del aire en base seca) y Cap. 20, Secc. I–II, pp. 539–540 impresas / pp. 564–565 PDF (variabilidad meteorológica de la altura de mezcla y estancamiento atmosférico). *Nota de precaución para secciones futuras:* los valores históricos de gases traza recogidos en la Tabla 2.1 de Vallero (p. 54) no deben adoptarse como concentraciones atmosféricas actuales.
+  2. *Editoriales pendientes (para la versión definitiva):* comprobación de permisos de reproducción directa de la Figura 1.4 de Seinfeld y Pandis (2016, p. 15), incorporada como `Figura 2.2`.
 - **Elementos gráficos y tabulares de la Sección 2.1 (todos incorporados y verificados visualmente):**
   1. `Figura 2.1` (`figuras/fig_02_conservacion_masa.pdf`, generada mediante `scripts/generar_fig_conservacion_masa.py`): esquema propio reproducible en TikZ del balance de conservación de masa sobre el dominio $\Omega(t)$ coherente con la ecuación `(2.3)`.
   2. `Figura 2.2` (`figuras/fig_02_escalas_seinfeld.pdf`): reproducción directa recortada de la Figura 1.4 de Seinfeld y Pandis (2016, p. 15) conservando su resolución maestra original.
@@ -66,13 +66,14 @@ La investigación evolucionó hacia dos líneas complementarias:
 - **2026-11-26:** Se creó la biblioteca científica local en `/home/dbaez/biblioteca_tesis/` (fuera de Git, sincronizada por `rsync` de Debian a `cluster`) y se adoptó el procedimiento obligatorio de selección de fuentes y propuesta conceptual previa a la redacción.
 - **2026-11-26:** Se incorporaron en `AGENTS.md` los criterios permanentes de revisión crítica bidireccional, enfoque argumental y expresión de la prudencia científica mediante precisión conceptual (sin acumular reservas defensivas ni trasladar discusiones internas al texto).
 - **2026-11-26:** Se aprobó y consolidó la primera versión completa de la Sección 2.1 («Calidad del aire y contaminación atmosférica»), incluyendo sus tres figuras (`2.1` conservación de masa, `2.2` escalas espaciotemporales y `2.3` promediado temporal), la `Tabla 2.1` y su cierre editorial, respaldada por Seinfeld y Pandis (2016, 3.ª ed.) y Vallero (2008, 4.ª ed.), quedando abierta a revisión y enriquecimiento conforme avance la investigación.
+- **2026-11-26:** Completada mediante lectura directa de las fuentes originales la verificación de Vallero (2008, p. 54 y pp. 539–540), cerrando sin observaciones pendientes el respaldo bibliográfico de la Sección 2.1; se deja constancia de no adoptar como actuales los valores históricos de gases traza de la Tabla 2.1 de Vallero.
 
 ## Tareas pendientes (actualizar al cerrar cada sesión)
 
 - [x] Revisar el estado de los repositorios en Debian y `cluster` y completar la sincronización inicial (sincronizados en `95acb40`).
 - [x] Instalar y verificar el entorno XeLaTeX + Biber en `cluster` (comprobar disponibilidad equivalente en Debian al sincronizar).
 - [x] Generar e integrar las tres figuras y la tabla de la Sección 2.1 con scripts reproducibles y verificación visual.
-- [ ] Verificar directamente por el autor las páginas pendientes de Vallero (2008) empleadas en la Sección 2.1 (`p. 54` y `pp. 539–540`).
+- [x] Verificar directamente por el autor las páginas pendientes de Vallero (2008) empleadas en la Sección 2.1 (`p. 54` y `pp. 539–540`).
 - [ ] Comprobar los permisos editoriales de reproducción directa de figuras de terceros para la versión definitiva de la memoria (actualmente: Figura 1.4 de Seinfeld y Pandis, 2016, incorporada como Figura 2.2).
 - [ ] Preparar el análisis bibliográfico y la propuesta conceptual de la Sección 2.2 ($\text{PM}_{2.5}$) y definir el resto del esquema del marco teórico, fundamentos técnicos y fuentes de datos.
 - [ ] Inventariar y organizar los resultados experimentales existentes de ambas líneas (ML y WRF–CHIMERE).
