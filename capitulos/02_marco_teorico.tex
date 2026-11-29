@@ -303,3 +303,161 @@ con $\tau_{\text{rel}} = \varrho_{\text{p}} D_{\text{ve}}^2 C_{\text{c}}(D_{\tex
   \label{eq:diametro_aerodinamico}
 \end{equation}
 Conviene notar que la igualdad exacta de velocidades terminales con empuje hidrostático difiere en un término relativo de orden $\varrho_{\text{a}}/\varrho_{\text{p}} \sim 10^{-3}$ respecto de la igualdad de tiempos de relajación $\tau_{\text{rel}}$, por lo que la equivalencia simultánea entre velocidad terminal $v_{\text{t}}$, tiempo de relajación $\tau_{\text{rel}}$ y número de Stokes $\mathrm{St}$ se cumple estrictamente bajo la aproximación $\varrho_{\text{p}}, \varrho_0 \gg \varrho_{\text{a}}$. En tal aproximación, en el régimen continuo ($\mathrm{Kn} \ll 1$, $C_{\text{c}} \approx 1$) se recupera $D_{\text{ca}} \approx D_{\text{ve}}\sqrt{\varrho_{\text{p}}/(\chi\,\varrho_0)}$, mientras que si tanto $D_{\text{ve}}$ como $D_{\text{ca}}$ se encuentran en el régimen molecular libre ($\mathrm{Kn} \gg 1$, con $C_{\text{c}}(D) \approx 3{,}314\,\lambda/D$), el factor $3{,}314\,\lambda$ se cancela y resulta $D_{\text{ca}} \approx D_{\text{ve}}\,\varrho_{\text{p}}/(\chi\,\varrho_0)$ \cite{seinfeld2016}. Con $\varrho_{\text{p}}$ y $\chi$ constantes y despreciando el empuje, ninguno de los dos límites asintóticos depende explícitamente de $\lambda$. La dependencia explícita respecto de $\lambda(T, p)$ aparece en el régimen de transición, o cuando $D_{\text{ve}}$ y $D_{\text{ca}}$ no se encuentran en el mismo límite, a través del cociente $C_{\text{c}}(D_{\text{ve}})/C_{\text{c}}(D_{\text{ca}})$ de~\eqref{eq:diametro_aerodinamico}: al variar $\lambda$ con la presión o la temperatura, una partícula de $D_{\text{ve}}$ dado se desplaza entre ambos límites y la razón $D_{\text{ca}}/D_{\text{ve}}$ varía gradualmente entre $[\varrho_{\text{p}}/(\chi\,\varrho_0)]^{1/2}$ en el límite continuo y $\varrho_{\text{p}}/(\chi\,\varrho_0)$ en el molecular libre \cite{seinfeld2016}. Esta dependencia directa debe distinguirse de las indirectas: $\chi$ puede variar con el número de Knudsen y con la orientación, y el empuje introduce $\varrho_{\text{a}}(T, p)$ cuando no se desprecia. Como ilustran las intersecciones de la Figura~\ref{fig:velocidad_sedimentacion} para $D_{\text{ca}} = 2{,}5\,\mu\text{m}$ y $\chi = 1$, partículas densas ($\varrho_{\text{p}} = 2{,}65\text{ g}\,\text{cm}^{-3}$) alcanzan ese umbral aerodinámico con un diámetro geométrico menor ($D_{\text{p}} \approx 1{,}505\,\mu\text{m}$), en tanto que una esfera idealizada de baja densidad efectiva ($\varrho_{\text{p}} = 0{,}50\text{ g}\,\text{cm}^{-3}$, que al fijar $\chi = 1$ no representa necesariamente la morfología abierta de agregados reales) lo alcanza recién en $D_{\text{p}} \approx 3{,}571\,\mu\text{m}$. Así, $D_{\text{ca}}$ unifica operativamente la clasificación por sedimentación e inercia de partículas químicamente heterogéneas sin determinar de manera unívoca su tamaño geométrico ni su masa individual, y puede variar en el tiempo cuando procesos microfísicos o químicos modifican $D_{\text{ve}}$, $\varrho_{\text{p}}$ o $\chi$, cuestión que se examina a continuación.
+
+Las dimensiones, la composición y la respuesta aerodinámica de las partículas evolucionan durante su permanencia en el aire por intercambio de materia con el gas, colisiones y transformaciones químicas de la fase condensada. La condensación incorpora moléculas a partículas existentes, mientras que la evaporación las devuelve a la fase gaseosa; ambos procesos modifican la distribución granulométrica sin requerir la formación de nuevas partículas \cite[Sección~13.2, p.~538]{seinfeld2016}. Para una partícula esférica de diámetro $D_{\text{p}}$, rodeada por un vapor diluido de la especie $i$, la tasa de transferencia de masa puede expresarse como
+\begin{equation}
+  \left.\frac{\mathrm{d}m_i}{\mathrm{d}t}\right|_{\text{gas--partícula}}
+  = \frac{2\pi D_{\text{p}}\,D_{i,\text{g}}\,M_i}{R T}\,
+    f_i(\mathrm{Kn}_i,\alpha_i)\,[p_i-p_{\text{eq},i}],
+  \label{eq:transferencia_masa_gas_particula}
+\end{equation}
+donde $m_i$ es la masa de la especie contenida en una partícula ($\text{kg}$), $D_{i,\text{g}}$ su coeficiente de difusión en el aire ($\text{m}^2\,\text{s}^{-1}$), $M_i$ su masa molar ($\text{kg}\,\text{mol}^{-1}$), $R$ la constante universal de los gases y $T$ la temperatura absoluta. Las presiones $p_i$ y $p_{\text{eq},i}$ ($\text{Pa}$) representan, respectivamente, la presión parcial del vapor lejos de la superficie y la presión de equilibrio correspondiente al tamaño, composición y estado de la partícula. Su diferencia constituye la fuerza impulsora: si $p_i>p_{\text{eq},i}$ hay condensación neta; si $p_i<p_{\text{eq},i}$, evaporación. La expresión supone transporte radial cuasiestacionario hacia una esfera, vapor suficientemente diluido para despreciar el flujo convectivo generado por la propia transferencia de masa y temperatura aproximadamente común al gas y a la superficie; diferencias térmicas importantes requieren acoplar el transporte de masa con el balance de energía \cite[Secciones~12.1 y~13.2]{seinfeld2016}.
+
+El factor adimensional $f_i$ corrige la predicción difusiva continua por los efectos no continuos y por la acomodación molecular imperfecta en la interfaz, caracterizada por $0<\alpha_i\le1$. Para la especie que difunde en el aire, Seinfeld y Pandis definen el recorrido libre medio efectivo mediante $D_{i,\text{g}}=\lambda_i\bar c_i/3$, donde $\bar c_i$ es su velocidad molecular media \cite[p.~498]{seinfeld2016}:
+\begin{equation}
+  \bar c_i=\left(\frac{8RT}{\pi M_i}\right)^{1/2},\qquad
+  \lambda_i=\frac{3D_{i,\text{g}}}{\bar c_i},\qquad
+  \mathrm{Kn}_i=\frac{2\lambda_i}{D_{\text{p}}}.
+  \label{eq:recorrido_efectivo_vapor}
+\end{equation}
+El cociente conserva el criterio de escala de~\eqref{eq:recorrido_libre_knudsen}, aunque $\lambda_i$ corresponde al vapor y no tiene por qué coincidir con el recorrido efectivo empleado para el arrastre del aire. Como formulación bibliográfica representativa, la interpolación de Fuchs--Sutugin con acomodación imperfecta proporciona \cite[ecuación~12.43, p.~502]{seinfeld2016}
+\begin{equation}
+  f_i(\mathrm{Kn}_i,\alpha_i)=
+  \frac{0{,}75\,\alpha_i(1+\mathrm{Kn}_i)}
+  {\mathrm{Kn}_i^2+(1+0{,}283\,\alpha_i)\mathrm{Kn}_i+0{,}75\,\alpha_i}.
+  \label{eq:fuchs_sutugin_acomodacion}
+\end{equation}
+Para $\alpha_i$ positivo fijo, los términos dominantes del numerador y denominador dan $f_i\to1$ cuando $\mathrm{Kn}_i\to0$, recuperando la transferencia difusiva continua. En el límite molecular libre, $\mathrm{Kn}_i\to\infty$, resulta $f_i\sim3\alpha_i/(4\mathrm{Kn}_i)$; sustituyendo~\eqref{eq:recorrido_efectivo_vapor} en~\eqref{eq:transferencia_masa_gas_particula}, la tasa límite es
+\begin{equation}
+  \left.\frac{\mathrm{d}m_i}{\mathrm{d}t}\right|_{\text{molecular libre}}
+  \sim\frac{\pi D_{\text{p}}^2\alpha_i\bar c_i M_i}{4RT}
+  [p_i-p_{\text{eq},i}].
+  \label{eq:transferencia_limite_cinetico}
+\end{equation}
+Así, la tasa continua escala con $D_{\text{p}}$ y la cinética con el área $D_{\text{p}}^2$, manteniendo iguales las restantes variables. La aproximación continua no es uniforme si $\alpha_i$ tiende simultáneamente a cero: una acomodación muy pequeña puede limitar el intercambio aun con $\mathrm{Kn}_i$ pequeño. Esta interpolación conecta ambos límites bajo las hipótesis indicadas; no constituye un cierre universal para toda composición, interfaz o estado del aerosol. Tampoco se identifica con Cunningham, que corrige el transporte de cantidad de movimiento. La condensación y la evaporación conservan el número de partículas mientras estas persistan y no intervengan otros mecanismos; si una partícula enteramente volátil se evapora hasta desaparecer, disminuye también la concentración numérica. La masa que pierde se transfiere previamente al gas, de modo que la desaparición del último residuo no constituye una pérdida adicional de masa.
+
+La coagulación consiste en la unión de dos partículas tras una colisión, ya sea formando una partícula coalescida o un agregado. Cada unión reduce en uno el número de partículas y, si no intercambia materia con el gas, conserva la suma de las masas de sus dos integrantes \cite[Sección~13.3, pp.~553--554]{seinfeld2016}. En una población espacialmente homogénea y un volumen de aire fijo, sin emisiones, transporte, nucleación, deposición ni otros procesos que alteren el número, la aproximación de un núcleo de coagulación constante $K$ permite escribir
+\begin{equation}
+  \frac{\mathrm{d}N_{\text{t}}}{\mathrm{d}t}=-\frac{K}{2}N_{\text{t}}^2,
+  \qquad
+  N_{\text{t}}(t)=\frac{N_{\text{t}}(0)}{1+t/\tau_{\text{coag}}},
+  \qquad
+  \tau_{\text{coag}}=\frac{2}{K N_{\text{t}}(0)},
+  \label{eq:coagulacion_nucleo_constante}
+\end{equation}
+donde $N_{\text{t}}$ es la concentración numérica total definida en~\eqref{eq:distribucion_numero} y $K$ tiene unidades de volumen de aire por tiempo ($\text{m}^3\,\text{s}^{-1}$ en SI, o $\text{cm}^3\,\text{s}^{-1}$ si $N_{\text{t}}$ se expresa en $\text{cm}^{-3}$). El factor $1/2$ evita contar dos veces cada par. Con esta convención, $\tau_{\text{coag}}$ es el tiempo de reducción de $N_{\text{t}}(0)$ a la mitad; difiere tanto del tiempo de relajación mecánica $\tau_{\text{rel}}$ como del tiempo medio de residencia $\tau_i$. Para ilustrar la dependencia respecto de la abundancia numérica, Seinfeld y Pandis consideran partículas de aproximadamente $0{,}2\,\mu\text{m}$ y $K=10\times10^{-10}\text{ cm}^3\,\text{s}^{-1}$: las concentraciones iniciales de $10^4$ y $10^6\text{ cm}^{-3}$ producen tiempos característicos de unas $55\text{ h}$ y $33\text{ min}$, respectivamente \cite[p.~554]{seinfeld2016}. El núcleo constante ofrece una simplificación analítica; en poblaciones atmosféricas heterogéneas la tasa de colisión depende de los estados de las partículas.
+
+La conservación de masa en una colisión cerrada se refiere al conjunto de tamaños. La masa contenida en una fracción aerodinámica acotada puede variar cuando la partícula resultante pertenece a una selección distinta de la de sus componentes. En particular, un crecimiento aerodinámico monótono en cada unión constituye una condición suficiente para que la coagulación no aumente la masa de una fracción acumulada inferior; no es una condición necesaria. Sin esa hipótesis, los cambios de densidad y forma del agregado impiden fijar universalmente el signo de la transferencia entre fracciones a partir del aumento de su masa individual. Esta distinción se obtiene al ponderar el balance de colisiones por la masa seleccionada, como se desarrolla más adelante.
+
+El intercambio con el vapor de agua introduce además una dependencia del tamaño respecto de la humedad relativa. En partículas higroscópicas que contienen sales, el aumento de humedad puede mantener inicialmente una fase sólida y, al alcanzar la humedad relativa de delicuescencia, producir la captación de agua y la formación de una solución acuosa saturada. Al aumentar la humedad por encima de ese valor se incorpora más agua a la solución. Durante el secado, la cristalización puede ocurrir a una humedad inferior a la de delicuescencia, por lo que a una misma humedad relativa pueden corresponder estados de fase y tamaños distintos según la trayectoria previa \cite[Sección~10.2, pp.~409--410]{seinfeld2016}. La Figura~\ref{fig:higroscopicidad_seinfeld} muestra esta histéresis para el sulfato de amonio: la lectura aproximada de la curva original sitúa la delicuescencia cerca del 80~\% de humedad relativa y la cristalización, durante el secado, cerca del 35~\%. Estos valores son estimaciones gráficas del sistema representado, no umbrales universales. La figura contrasta su comportamiento con el crecimiento suave del ácido sulfúrico, que no presenta en el esquema una transición de delicuescencia. Las curvas corresponden a los compuestos representados y no definen una respuesta universal de las mezclas atmosféricas.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.78\textwidth]{figuras/fig_02_higroscopicidad_seinfeld.pdf}
+  \caption[Crecimiento higroscópico e histéresis de partículas inorgánicas]{Variación del diámetro geométrico relativo de partículas de $(\text{NH}_4)_2\text{SO}_4$, $\text{NH}_4\text{HSO}_4$ y $\text{H}_2\text{SO}_4$ con la humedad relativa. En la notación original, $D_{\text{p}0}$ es el diámetro de cada partícula a humedad relativa nula. Reproducida de Seinfeld y Pandis \cite[Figura~10.4, p.~410]{seinfeld2016}, conservando la imagen original sin remuestreo.}
+  \label{fig:higroscopicidad_seinfeld}
+\end{figure}
+
+El cociente geométrico de la Figura~\ref{fig:higroscopicidad_seinfeld} no representa un factor de crecimiento aerodinámico. La incorporación de agua aumenta la masa y modifica el volumen, la densidad efectiva y, en partículas inicialmente irregulares, también puede alterar la forma. La respuesta de $D_{\text{ca}}$ depende conjuntamente de esas propiedades mediante~\eqref{eq:diametro_aerodinamico}, además de las condiciones del gas. Por ello, una modificación de la concentración másica seleccionada puede combinar captación de agua con redistribución entre fracciones. Una delicuescencia idealizada como transición instantánea exige evaluar el incremento finito de masa ponderada; no puede tratarse como una derivada ordinaria de una trayectoria discontinua.
+
+El envejecimiento químico acopla estos mecanismos con cambios de volatilidad. Los componentes orgánicos emitidos en fase particulada no permanecen necesariamente en ella: la dilución puede reducir las presiones parciales de los vapores y favorecer la evaporación de parte del aerosol orgánico primario. Los vapores liberados pueden reaccionar con oxidantes atmosféricos y generar productos que vuelven a repartirse entre las fases gaseosa y particulada. La oxidación y eventual recondensación modifican así la composición del aerosol respecto de la emisión original, mientras que las especies condensadas pueden continuar reaccionando en la propia partícula \cite[pp.~573--575 y~605--607]{seinfeld2016}. Este ciclo vincula la evolución química con la temperatura, la dilución y la disponibilidad de fase condensada, sin convertir la distinción entre aerosol primario y secundario en dos reservorios de composición invariable.
+
+La volatilidad puede caracterizarse mediante la concentración de saturación efectiva $C_i^*$, expresada habitualmente en $\mu\text{g}\,\text{m}^{-3}$. En una descripción de partición absortiva en equilibrio, esta magnitud establece la escala de concentración de materia orgánica absorbente frente a la que se distribuye el compuesto: a una temperatura y medio absorbente dados, valores menores de $C_i^*$ favorecen la fase particulada, y valores mayores, la gaseosa. Cuando la concentración orgánica absorbente iguala $C_i^*$, las cantidades del compuesto en ambas fases son iguales en esa descripción. Por tanto, la partición depende de la volatilidad y de la cantidad de fase absorbente disponible; la dilución puede desplazar componentes semivolátiles hacia el gas sin cambiar previamente su identidad química. El uso de $C^*$ para interpretar la evaporación y oxidación del aerosol primario en Seinfeld y Pandis no implica que todas las emisiones compartan una misma volatilidad ni una fracción particulada fija \cite[pp.~605--607]{seinfeld2016}.
+
+La funcionalización incorpora grupos como hidroxilos, carbonilos o carboxilos y puede aumentar la polaridad y reducir la volatilidad; la fragmentación rompe el esqueleto molecular y puede generar productos más volátiles. Su competencia depende de la estructura de los compuestos y de las condiciones de reacción, por lo que una mayor oxidación no implica necesariamente una mayor masa particulada \cite[pp.~575 y~605]{seinfeld2016}. Asimismo, una reacción cerrada dentro de la fase condensada puede cambiar su composición y propiedades conservando la masa total de la partícula. El aumento o la disminución de esta masa requiere distinguir el intercambio neto con el gas de la transformación de especies ya presentes. Estos mecanismos proporcionan un fundamento para interpretar la evolución de aerosoles de combustión y quema de biomasa; no determinan por sí solos su magnitud ni su predominio en los episodios estudiados.
+
+La ecuación dinámica general de aerosoles reúne la evolución de la población por coagulación, condensación o evaporación, nucleación y otras fuentes y pérdidas. En la descripción escalar de partículas esféricas de densidad constante, sea $v=(\pi/6)D_{\text{p}}^3$ el volumen individual y $n(v,t)\,\mathrm{d}v$ la concentración numérica en el intervalo de volúmenes correspondiente. La estructura de la ecuación continua de Seinfeld y Pandis puede escribirse de forma compacta como \cite[ecuación~13.86, pp.~559--560]{seinfeld2016}
+\begin{equation}
+  \frac{\partial n(v,t)}{\partial t}
+  =\mathcal{C}_{K}[n](v,t)
+   -\frac{\partial}{\partial v}\bigl[I_v(v,t)n(v,t)\bigr]
+   +J_{\text{nuc}}(t)\,\delta(v-v_0)
+   +S_n(v,t)-R_n(v,t),
+  \label{eq:gde_aerosoles_compacta}
+\end{equation}
+donde $\mathcal{C}_{K}$ es el operador de ganancias y pérdidas por coagulación binaria, con un núcleo que puede depender de los tamaños, $I_v=\mathrm{d}v/\mathrm{d}t$ la velocidad de cambio de volumen por transferencia de materia, $J_{\text{nuc}}$ la tasa numérica de formación de núcleos de volumen $v_0$, $\delta$ la distribución delta de Dirac y $S_n$, $R_n$ las restantes fuentes y pérdidas de la población. Bajo la hipótesis de colisiones binarias cerradas, un núcleo simétrico $K(v_1,v_2)$, volúmenes aditivos y densidad constante en esta descripción escalar, el operador de Smoluchowski se explicita como \cite[ecuaciones~13.61 y~13.86, pp.~553 y~559]{seinfeld2016}
+\begin{equation}
+  \begin{aligned}
+    \mathcal C_K[n](v,t)
+    &=\frac12\int_0^v K(v-v',v')\,n(v-v',t)n(v',t)\,\mathrm{d}v'\\
+    &\quad-n(v,t)\int_0^\infty K(v,v')\,n(v',t)\,\mathrm{d}v'.
+  \end{aligned}
+  \label{eq:smoluchowski_continua}
+\end{equation}
+El primer término cuenta la formación de partículas de volumen $v$ a partir de pares cuyos volúmenes suman $v$; el segundo, su desaparición al colisionar con cualquier otra partícula. El núcleo tiene unidades de volumen de aire por tiempo. Se supone que la distribución se anula por debajo del tamaño mínimo admisible y que los momentos e integrales son finitos, sin pérdida de masa hacia tamaños infinitos no representados. La formulación integra mecanismos con efectos distintos sobre sus momentos: la coagulación cerrada reduce el momento de número pero conserva el de masa, mientras que la condensación y la evaporación modifican el momento de masa mediante intercambio con el gas. La Tabla~\ref{tab:transformaciones_aerosol} sintetiza estas diferencias y su extensión a una fracción aerodinámica.
+
+\begin{table}[H]
+  \centering
+  \caption[Efectos de las transformaciones del aerosol sobre número, volumen y masa]{Efectos de procesos aislados sobre el número, el volumen y la masa del aerosol. Síntesis propia ampliada a partir de Seinfeld y Pandis \cite[Tabla~13.4, p.~559]{seinfeld2016}. Se conserva la comparación de número y volumen, se distingue además la masa particulada total de la masa seleccionada por diámetro aerodinámico y se añaden evaporación, reestructuración y envejecimiento.}
+  \label{tab:transformaciones_aerosol}
+  \vspace{0.35em}
+  \begin{minipage}{\textwidth}
+  {\footnotesize\setstretch{1.08}%
+  \begin{tabular}{@{}p{0.17\textwidth}p{0.14\textwidth}p{0.15\textwidth}p{0.14\textwidth}p{0.26\textwidth}@{}}
+    \toprule
+    \raggedright Proceso & \raggedright Número total & \raggedright Volumen particulado & \raggedright Masa particulada total & \raggedright Masa de una fracción aerodinámica \tabularnewline
+    \midrule
+    \raggedright Nucleación & \raggedright Aumenta & \raggedright Aumenta & \raggedright Aumenta & \raggedright Aumenta si los núcleos contribuyen a la selección \tabularnewline
+    \addlinespace[0.25em]
+    \raggedright Condensación & \raggedright Se conserva & \raggedright Aumenta a densidad fija & \raggedright Aumenta & \raggedright Depende del aporte y de la redistribución granulométrica \tabularnewline
+    \addlinespace[0.25em]
+    \raggedright Evaporación & \raggedright Se conserva o disminuye por desaparición completa & \raggedright Disminuye a densidad fija & \raggedright Disminuye & \raggedright Depende de la pérdida y de la redistribución granulométrica \tabularnewline
+    \addlinespace[0.25em]
+    \raggedright Coagulación cerrada & \raggedright Disminuye & \raggedright Se conserva si es aditivo & \raggedright Se conserva & \raggedright Depende de la selección de los componentes y del producto \tabularnewline
+    \addlinespace[0.25em]
+    \raggedright Reestructuración a masa constante & \raggedright Se conserva & \raggedright Puede variar & \raggedright Se conserva & \raggedright Puede variar por cambios de volumen, densidad o forma \tabularnewline
+    \addlinespace[0.25em]
+    \raggedright Envejecimiento químico & \raggedright Depende de los mecanismos asociados & \raggedright Depende de composición, fase y densidad & \raggedright Depende del intercambio neto con el gas & \raggedright Depende además de los cambios aerodinámicos \tabularnewline
+    \bottomrule
+  \end{tabular}
+  \par\vspace{0.3em}
+  \raggedright
+  Se considera un volumen de aire fijo, sin transporte, emisiones ni deposición, con selección fija y sin activación en hidrometeoros. La captación o pérdida de agua se incluye en condensación o evaporación cuando procede por intercambio con el vapor. Las filas describen los procesos indicados aisladamente; sus efectos pueden superponerse. El volumen se integra sobre todas las partículas; su conservación en coagulación requiere $V_{\text{p},12}=V_{\text{p},1}+V_{\text{p},2}$. Esta aditividad no se extiende a reestructuraciones con densidad o cavidades internas variables.\par}
+  \end{minipage}
+\end{table}
+
+La coordenada escalar de volumen no basta por sí sola para clasificar partículas de composición, densidad y morfología diversas mediante $D_{\text{ca}}$. La extensión del balance a una fracción $f$ se obtiene ponderando cada partícula por una función de selección adimensional $w_f(D_{\text{ca}})\in[0,1]$. Si $n_M(D_{\text{ca}},\mathbf{x},t)$ denota la distribución diferencial de masa respecto del diámetro aerodinámico, definida sumando las masas de todas las partículas con esa coordenada, la concentración seleccionada y su masa en el dominio son
+\begin{equation}
+  \rho_f(\mathbf{x},t)
+  =\int_0^\infty w_f(D_{\text{ca}})\,n_M(D_{\text{ca}},\mathbf{x},t)\,\mathrm{d}D_{\text{ca}},
+  \qquad
+  Q_f(t)=\int_{\Omega(t)}\rho_f(\mathbf{x},t)\,\mathrm{d}V.
+  \label{eq:masa_fraccion_seleccionada}
+\end{equation}
+En unidades SI, $n_M$ tiene dimensiones de $\text{kg}\,\text{m}^{-4}$ y $\rho_f$ de $\text{kg}\,\text{m}^{-3}$. Su definición no exige una relación unívoca entre masa individual y $D_{\text{ca}}$. Un corte ideal inferior se representa por $w_f=H(D_{\text{c}}-D_{\text{ca}})$, con $H$ la función escalón y $D_{\text{c}}=2{,}5\,\mu\text{m}$ para el $\text{PM}_{2{,}5}$ ideal. Una selección instrumental se representa mediante una eficiencia de penetración $w_f=\eta(D_{\text{ca}})$ bajo condiciones de operación definidas del selector. Se distinguen así la concentración ideal $\rho_{\text{PM}_{2{,}5}}^{\text{id}}$ y la granulométricamente seleccionada $\rho_{\text{PM}_{2{,}5}}^{\text{sel}}$, cuya relación con el proceso completo de medición se examina más adelante.
+
+La separación entre aporte de masa y cambio de selección puede derivarse siguiendo una partícula de masa $m(t)$ y diámetro aerodinámico $D_{\text{ca}}(t)$. Durante una evolución continua, la regla del producto da
+\begin{equation}
+  \frac{\mathrm{d}}{\mathrm{d}t}\bigl[w_f(D_{\text{ca}})m\bigr]
+  =w_f(D_{\text{ca}})\frac{\mathrm{d}m}{\mathrm{d}t}
+   +m\,w_f'(D_{\text{ca}})\frac{\mathrm{d}D_{\text{ca}}}{\mathrm{d}t}.
+  \label{eq:producto_masa_seleccion}
+\end{equation}
+El primer término pondera la masa ganada o perdida por la partícula; el segundo cuantifica su redistribución entre selecciones. La derivada total de $D_{\text{ca}}$ comprende los cambios internos y los de temperatura y presión a lo largo de su trayectoria. Evaluar la clasificación a condiciones termodinámicas de referencia fijas elimina solo su dependencia ambiental explícita, sin inmovilizar el estado de la partícula. Para el corte ideal, $w_f'(D_{\text{ca}})=-\delta(D_{\text{ca}}-D_{\text c})$ en sentido distribucional: el segundo término representa un flujo por la frontera aerodinámica, interpretado débilmente o como límite de selecciones suaves. La evaluación puntual de ese flujo requiere trazas apropiadas de la distribución; una acumulación de masa exactamente en el corte exige mantener la descripción mediante medidas. Si una transición se idealiza como salto, se utiliza el incremento exacto $\Delta(w_fm)=w_f^+m^+-w_f^-m^-$, donde los superíndices indican los estados posterior y anterior: cuando cambian simultáneamente masa y selección, su reparto entre intercambio y redistribución requiere una trayectoria resuelta o una convención de reparto explícita.
+
+Integrando el momento ponderado de la población sobre $\Omega(t)$ se obtiene la siguiente extensión propia del balance~\eqref{eq:balance_masa_desagregado}, sustentada en la conservación de masa y en la estructura de~\eqref{eq:gde_aerosoles_compacta}:
+\begin{equation}
+  \frac{\mathrm{d}Q_f}{\mathrm{d}t}
+  =(F_{f,\text{ent}}-F_{f,\text{sal}})+E_f+G_f+J_f
+   -(D_{f,\text{s}}+D_{f,\text{h}}).
+  \label{eq:balance_masa_fraccion}
+\end{equation}
+Todos los términos tienen unidades de $\text{kg}\,\text{s}^{-1}$. $G_f$ es la transferencia neta gas--partícula ponderada por la selección, incluida la formación de núcleos, la condensación, la evaporación y el intercambio de agua; $J_f$ es la transferencia neta entre selecciones por migración continua, transiciones discontinuas y coagulación. Se toman positivos cuando aportan masa a $f$. Bajo clasificación dependiente del ambiente, un flujo dispersivo numérico $\mathbf j_{\mathrm{dif}}$ añade a $J_f$ una contribución $\int_{\Omega}\int_{\mathcal S}m\,\mathbf j_{\mathrm{dif}}\cdot\nabla_{\mathbf x}W_f\,\mathrm d\boldsymbol\xi\,\mathrm dV$, donde $\boldsymbol\xi$ es el estado interno, $\mathcal S$ su espacio de estados y $W_f=w_f(\mathcal D(\boldsymbol\xi;T,p))$ la selección evaluada localmente. Este término refleja transporte entre ambientes con diferente ponderación aerodinámica, no intercambio de masa con el gas; se anula para una clasificación de referencia fija. Las reacciones internas cerradas no generan masa particulada total, aunque pueden modificar la pertenencia a la fracción. Los flujos espaciales se evalúan respecto de la frontera del dominio y excluyen las emisiones y deposiciones contabilizadas aparte, conforme a la convención de la Sección~\ref{sec:calidad_aire_contaminacion}.
+
+La formulación supone momentos y tasas finitos, condiciones de frontera internas sin pérdidas de masa no contabilizadas y un tratamiento conservativo de las transiciones. No resuelve almacenamiento ni retorno mediante un reservorio de hidrometeoros: se excluyen ciclos de activación y devolución dentro del dominio, mientras que la deposición húmeda puede conservarse como sumidero terminal efectivo. Si tales ciclos se resuelven, corresponde añadir una transferencia neta aerosol--hidrometeoro distinta de $G_f$ y $J_f$. La ecuación~\eqref{eq:balance_masa_fraccion} tampoco elimina la variabilidad de la concentración por expansión o contracción del volumen, que continúa regida por~\eqref{eq:derivada_concentracion_media}.
+
+Definiendo la selección complementaria por $w_{f^{\complement}}=1-w_f$, las contribuciones de redistribución se cancelan exactamente al sumar ambas ponderaciones:
+\begin{equation}
+  Q_f+Q_{f^{\complement}}=Q_{\text{PM}},
+  \qquad J_f+J_{f^{\complement}}=0,
+  \qquad G_f+G_{f^{\complement}}=G_{\text{PM}}.
+  \label{eq:complementariedad_fracciones}
+\end{equation}
+La identidad es válida para cortes ideales y para selecciones suaves, sin exigir crecimiento aerodinámico monótono en las colisiones. Al tomar $w_f\equiv1$, desaparecen los cambios de selección y se recupera el balance de masa particulada total:
+\begin{equation}
+  \frac{\mathrm{d}Q_{\text{PM}}}{\mathrm{d}t}
+  =(F_{\text{PM,ent}}-F_{\text{PM,sal}})+E_{\text{PM}}+G_{\text{PM}}
+   -(D_{\text{PM,s}}+D_{\text{PM,h}}).
+  \label{eq:balance_masa_particulada_total}
+\end{equation}
+Así, la masa de una fracción aerodinámica no evoluciona únicamente por las emisiones, el transporte y la remoción: también responde al intercambio con el gas y a la redistribución de partículas cuya masa, volumen, densidad, forma o estado de fase cambian. La concentración que finalmente registra un instrumento depende además de cómo selecciona y acondiciona ese aerosol, cuestión necesaria para relacionar el balance físico con las observaciones.
