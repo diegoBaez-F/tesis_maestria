@@ -602,3 +602,103 @@ EPA IO-1.3 describe el control térmico de la muestra y la sensibilidad del equi
 Otros principios de cuantificación responden a propiedades distintas del aerosol. La clasificación por movilidad eléctrica proporciona información sobre la distribución numérica de partículas cargadas, mientras que la dispersión de luz depende del tamaño y de las propiedades ópticas, incluido el índice de refracción \cite[pp.~488--489]{vallero2008}. Estas respuestas no constituyen por sí solas una medida directa de masa seleccionada aerodinámicamente: su conversión a concentración másica requiere una relación de calibración o un modelo instrumental cuyas hipótesis deben documentarse. La selección en la entrada, la captación y la cuantificación son etapas diferenciadas, aunque un mismo equipo las integre en una cadena automatizada. El principio de medida tampoco determina por sí solo el tiempo de integración ni el intervalo entre registros.
 
 La comparación de series observadas y simuladas requiere, por tanto, identificar la fracción granulométrica, los componentes y el estado hídrico incluidos en la masa, la referencia del volumen de aire y la escala temporal de cada dato. También debe considerarse su representatividad espacial y la forma en que se agregan los valores simulados al intervalo de observación. Una concentración instantánea, una media temporal y una determinación integrada ponderada por caudal no son intercambiables sin establecer las condiciones de su correspondencia. En los datos observacionales, estas condiciones deben sustentarse en la documentación del instrumento, su operación y su procesamiento; en las simulaciones, en la definición de la variable y de su agregación. Así se delimita la magnitud comparada antes de interpretar su evolución en términos de emisiones, transporte, transformaciones y remoción atmosféricos.
+
+\section{Meteorología y transporte atmosférico}
+\label{sec:meteorologia_transporte}
+
+La concentración de aerosol en un receptor puede variar porque el viento desplaza una distribución espacial heterogénea o porque cambian la masa y el volumen de aire que la contiene. Para distinguir estos efectos conviene describir primero el movimiento del aire y expresar localmente los balances de las secciones anteriores.
+
+En la descripción euleriana, una variable $\phi(\mathbf{x},t)$ se evalúa en posiciones fijas y su evolución en un receptor se expresa mediante $\partial_t\phi$. En la descripción lagrangiana se sigue una parcela de aire cuya posición $\mathbf{X}(t)$ satisface $\mathrm{d}\mathbf{X}/\mathrm{d}t=\mathbf{u}(\mathbf{X}(t),t)$, donde $\mathbf u=(u,v,w)$ es la velocidad del aire. La regla de la cadena aplicada a $\phi(\mathbf{X}(t),t)$ da la derivada material \cite[Sección~2.1, pp.~29--30, ec.~(2.1)]{holton2004} \cite[Sección~3.1, pp.~63--65, ecs.~(3.5), (3.12) y (3.13)]{jacobson2005}:
+\begin{equation}
+  \frac{\mathrm{D}\phi}{\mathrm{D}t}
+  =\frac{\partial\phi}{\partial t}
+    +u\frac{\partial\phi}{\partial x}
+    +v\frac{\partial\phi}{\partial y}
+    +w\frac{\partial\phi}{\partial z}
+  =\frac{\partial\phi}{\partial t}+\mathbf u\cdot\nabla\phi .
+  \label{eq:derivada_material_aire}
+\end{equation}
+Al aplicarla a la concentración másica $\rho_f$ de~\eqref{eq:masa_fraccion_seleccionada}, se obtiene $\partial_t\rho_f=-\mathbf u\cdot\nabla\rho_f+\mathrm{D}\rho_f/\mathrm{D}t$. El primer término es la tendencia advectiva en el receptor. El segundo expresa el cambio siguiendo el aire, incluso cuando las partículas se desplazan respecto de él. Ambos tienen unidades de $\text{kg}\,\text{m}^{-3}\,\text{s}^{-1}$.
+
+Se toma inicialmente como aire portador la mezcla gaseosa húmeda, incluido el vapor de agua y excluidas las fases condensadas. Su densidad es $\varrho_{\text a}$ y $\mathbf u$ es la velocidad media másica de esa mezcla, de modo que su flujo total de masa es $\varrho_{\text a}\mathbf u$. En ausencia de fuentes netas de masa gaseosa, la variación de masa en un volumen fijo es el negativo del flujo saliente a través de su superficie. El teorema de la divergencia y la arbitrariedad del volumen dan las formas euleriana y material de la continuidad \cite[Sección~2.5, pp.~42--44, ecs.~(2.30) y (2.31)]{holton2004}:
+\begin{equation}
+  \partial_t\varrho_{\text a}+\nabla\cdot(\varrho_{\text a}\mathbf u)=0,
+  \qquad
+  \frac{\mathrm D\varrho_{\text a}}{\mathrm Dt}
+   =-\varrho_{\text a}\nabla\cdot\mathbf u .
+  \label{eq:continuidad_aire}
+\end{equation}
+Siguiendo un elemento de volumen material $\delta V$, la perspectiva lagrangiana parte de la conservación de $\delta M_{\text a}=\varrho_{\text a}\delta V$. En el límite local, las diferencias de velocidad entre caras opuestas dan la tasa relativa de cambio de volumen \cite[pp.~44--45, ec.~(2.32)]{holton2004}:
+\begin{equation}
+  \frac{1}{\delta V}\frac{\mathrm D\delta V}{\mathrm Dt}
+  =\nabla\cdot\mathbf u,\qquad
+  0=\frac{1}{\delta M_{\text a}}\frac{\mathrm D\delta M_{\text a}}{\mathrm Dt}
+   =\frac{1}{\varrho_{\text a}}\frac{\mathrm D\varrho_{\text a}}{\mathrm Dt}
+    +\nabla\cdot\mathbf u .
+  \label{eq:expansion_parcela}
+\end{equation}
+Una divergencia positiva indica expansión y, a masa constante, disminución de densidad. La divergencia negativa indica contracción. Estas relaciones son la expresión local de la separación entre variación de masa y de volumen en~\eqref{eq:masa_total_dominio} y~\eqref{eq:derivada_concentracion_media}. En el balance de dominio~\eqref{eq:balance_masa_desagregado}, una frontera que sigue al aire anula el flujo advectivo relativo a la frontera, mientras que otros intercambios pueden subsistir.
+
+La continuidad compresible admite aproximaciones según las escalas del movimiento. Holton separa la densidad en un perfil estacionario $\varrho_0(z)$ y una perturbación $\varrho_{\text a}'$ pequeña frente a ese perfil. Al sustituir esta descomposición en~\eqref{eq:continuidad_aire} y dividir por $\varrho_0$ se obtiene
+\begin{equation}
+ \frac{1}{\varrho_0}\frac{\mathrm D\varrho_{\text a}'}{\mathrm Dt}
+ +w\frac{\mathrm d\ln\varrho_0}{\mathrm dz}
+ +\left(1+\frac{\varrho_{\text a}'}{\varrho_0}\right)\nabla\cdot\mathbf u=0 .
+ \label{eq:continuidad_perfil_referencia}
+\end{equation}
+Cada término tiene unidades de $\text{s}^{-1}$. En el ejemplo sinóptico de Holton, la variación material de la perturbación dividida por $\varrho_0$ es del orden de $10^{-7}\,\text{s}^{-1}$, frente a $10^{-6}\,\text{s}^{-1}$ para el término de estratificación y la divergencia. Al despreciar el término de menor orden y la corrección relativa $\varrho_{\text a}'/\varrho_0$ en el coeficiente de la divergencia, se obtiene la condición anelástica $\nabla\cdot(\varrho_0\mathbf u)=0$ \cite[pp.~45--46, ecs.~(2.33) y (2.34)]{holton2004}. Su validez depende tanto de la amplitud de la perturbación como de la escala de su variación. En un flujo incompresible, en cambio, $\nabla\cdot\mathbf u=0$ y, sin fuentes, $\mathrm D\varrho_{\text a}/\mathrm Dt=0$. Con estratificación y movimiento vertical, la condición anelástica admite una divergencia de velocidad igual a $-w\,\mathrm d\ln\varrho_0/\mathrm dz$.
+
+Para un gas de concentración numérica $N$ que se desplaza con el aire, sin difusión ni fuentes ni pérdidas, Jacobson obtiene $\partial_t N+\nabla\cdot(N\mathbf u)=0$ y, al expandir el flujo, $\mathrm DN/\mathrm Dt=-N\nabla\cdot\mathbf u$ \cite[Sección~3.2, pp.~65--67, ecs.~(3.14)--(3.29)]{jacobson2005}. El mismo argumento se aplica a una concentración másica $\rho_f$ cuando la fracción es conservativa y se transporta exclusivamente con el aire. Una parcela puede conservar su masa de aerosol y cambiar su concentración al expandirse o contraerse. En el receptor fijo, además, la advección cambia la concentración cuando el viento tiene una componente a lo largo de su gradiente.
+
+Jacobson expresa la razón másica de un gas respecto del aire húmedo convirtiendo primero $N$ en masa por volumen mediante la masa por molécula y dividiendo luego por la densidad del aire \cite[p.~67, ecs.~(3.24)--(3.26)]{jacobson2005}. Aplicando el mismo cociente directamente a la concentración de la fracción de aerosol se define
+\begin{equation}
+  q_f=\frac{\rho_f}{\varrho_{\text a}}
+  \label{eq:razon_masica_fraccion}
+\end{equation}
+en kilogramos de aerosol seleccionado por kilogramo de aire portador. Si ambas masas se conservan siguiendo la parcela, los cambios de volumen se cancelan en el cociente y $\mathrm Dq_f/\mathrm Dt=0$. Para una fracción aerodinámica, esto exige también que la selección no cambie a lo largo del movimiento, o que los cambios de selección tengan un efecto neto nulo.
+
+En presencia de difusión molecular, fuentes y pérdidas, Jacobson amplía la continuidad del gas mediante un término $D\nabla^2N$ y una suma de tasas volumétricas de producción o pérdida \cite[Sección~3.3, p.~68, ecs.~(3.30)--(3.32)]{jacobson2005}. Para extender esta estructura a una fracción de aerosol, se separan el flujo advectivo $\rho_f\mathbf u$, el flujo másico $\mathbf j_f^{\,\text{rel}}$ respecto del aire y la tasa volumétrica neta $s_f$. La conservación local adopta la forma
+\begin{equation}
+  \partial_t\rho_f+\nabla\cdot(\rho_f\mathbf u+\mathbf j_f^{\,\text{rel}})=s_f .
+  \label{eq:transporte_fraccion_conservativo}
+\end{equation}
+Los flujos tienen unidades de $\text{kg}\,\text{m}^{-2}\,\text{s}^{-1}$ y $s_f$ de $\text{kg}\,\text{m}^{-3}\,\text{s}^{-1}$. La divergencia positiva del flujo representa pérdida neta local por transporte. En particular, la sedimentación puede incluirse en $\mathbf j_f^{\,\text{rel}}$ como un flujo descendente.
+
+La ponderación de un flujo espacial requiere considerar la variación espacial de la selección. Con el estado interno $\boldsymbol\xi$ y el peso $W_f$ definidos en la sección anterior, sea $\mathbf j_N^{\,\text{rel}}(\boldsymbol\xi,\mathbf{x},t)$ el flujo numérico relativo por unidad de estado interno. Al ponderar su divergencia por $mW_f$ e integrar en $\mathcal S$, la regla del producto da
+\begin{equation}
+ \begin{aligned}
+  \mathbf j_f^{\,\text{rel}}
+   &=\int_{\mathcal S} mW_f\,\mathbf j_N^{\,\text{rel}}\,\mathrm d\boldsymbol\xi,\\
+  -\int_{\mathcal S}mW_f\,\nabla_{\mathbf x}\cdot\mathbf j_N^{\,\text{rel}}\,
+     \mathrm d\boldsymbol\xi
+   &=-\nabla_{\mathbf x}\cdot\mathbf j_f^{\,\text{rel}}
+      +\int_{\mathcal S}m\,\mathbf j_N^{\,\text{rel}}\cdot\nabla_{\mathbf x} W_f\,
+        \mathrm d\boldsymbol\xi .
+ \end{aligned}
+ \label{eq:ponderacion_flujo_relativo}
+\end{equation}
+La derivada espacial se toma a estado interno fijo, por lo que $m=m(\boldsymbol\xi)$ no se deriva. La última integral contribuye a $s_f$ como redistribución por cambio de selección al atravesar ambientes diferentes. Generaliza la contribución dispersiva de~\eqref{eq:balance_masa_fraccion} a cualquier flujo relativo representado en el espacio de estados, incluida la sedimentación. El cambio ambiental siguiendo al aire aporta $\int_{\mathcal S}m n(\boldsymbol\xi,\mathbf x,t)(\partial_t+\mathbf u\cdot\nabla_{\mathbf x})W_f\,\mathrm d\boldsymbol\xi$, donde $n(\boldsymbol\xi,\mathbf x,t)$ es la concentración numérica diferencial en el espacio de estados. Los cambios internos y las transiciones entre estados aportan los restantes términos de redistribución, conforme a~\eqref{eq:producto_masa_seleccion} y~\eqref{eq:balance_masa_fraccion}. Si se calcula ya el cambio ambiental siguiendo la trayectoria completa de una partícula, la parte debida al movimiento relativo está incluida y se contabiliza una sola vez. Para un corte ideal, la identidad se interpreta débilmente bajo las condiciones de traza o con el tratamiento de saltos indicado en la sección anterior. La contribución espacial se anula al evaluar la selección a condiciones de referencia fijas y se cancela exactamente al sumar las selecciones complementarias de~\eqref{eq:complementariedad_fracciones}.
+
+Las tasas volumétricas incluyen los intercambios y las transformaciones que ocurren dentro del aire, además de las emisiones o pérdidas representadas efectivamente en volumen. Al integrar~\eqref{eq:transporte_fraccion_conservativo} sobre un dominio móvil de velocidad de frontera $\mathbf v_{\partial\Omega}$, el flujo neto saliente es la integral de $[\rho_f(\mathbf u-\mathbf v_{\partial\Omega})+\mathbf j_f^{\,\text{rel}}]\cdot\mathbf n$, con $\mathbf n$ normal exterior. Para recuperar~\eqref{eq:balance_masa_fraccion} se separan de ese transporte las emisiones y deposiciones tratadas como flujos de frontera. Si el flujo descendente de sedimentación ya contribuye al flujo de deposición seca en el suelo, su aporte se cuenta allí una vez. Análogamente, una remoción húmeda tratada como sumidero volumétrico efectivo conforme a la hipótesis de la sección anterior se integra en el término correspondiente de pérdida del dominio. Contabilizar además la misma masa al alcanzar el suelo duplicaría la pérdida. Con $W_f\equiv1$, la redistribución por selección desaparece y se recupera~\eqref{eq:balance_masa_particulada_total}.
+
+La expansión del término advectivo en~\eqref{eq:transporte_fraccion_conservativo} y la continuidad sin fuentes~\eqref{eq:continuidad_aire} dan
+\begin{equation}
+ \begin{aligned}
+  \frac{\mathrm D\rho_f}{\mathrm Dt}
+   &=-\rho_f\nabla\cdot\mathbf u+s_f-\nabla\cdot\mathbf j_f^{\,\text{rel}},\\
+  \varrho_{\text a}\frac{\mathrm Dq_f}{\mathrm Dt}
+   &=s_f-\nabla\cdot\mathbf j_f^{\,\text{rel}} .
+ \end{aligned}
+ \label{eq:transporte_fraccion_material}
+\end{equation}
+Si la continuidad del portador tiene una fuente neta volumétrica $s_{\text a}$, de modo que $\partial_t\varrho_{\text a}+\nabla\cdot(\varrho_{\text a}\mathbf u)=s_{\text a}$, la regla del producto aplicada a $\rho_f=\varrho_{\text a}q_f$ da la generalización
+\begin{equation}
+  \varrho_{\text a}\frac{\mathrm Dq_f}{\mathrm Dt}
+   =s_f-\nabla\cdot\mathbf j_f^{\,\text{rel}}-q_f s_{\text a}.
+  \label{eq:transporte_razon_fuente_portador}
+\end{equation}
+Esta corrección mide el cambio de la masa usada en el denominador. Por ejemplo, en la definición húmeda, la condensación de vapor hacia una fase excluida del portador representa una pérdida de masa gaseosa y la evaporación el efecto opuesto. Despreciar esas transferencias en la continuidad húmeda es una aproximación cuando son físicamente relevantes.
+
+Si se utiliza aire seco como portador, se excluye también el vapor del denominador y el cambio de fase del agua no constituye una fuente de aire seco. La continuidad sin fuentes para esa base requiere que se transporte con la velocidad que corresponde al flujo másico del aire seco o que su flujo relativo a la velocidad de la mezcla sea despreciable. Si se conserva la velocidad de la mezcla y el flujo relativo seco $\mathbf j_{\text d}$ es apreciable, en la continuidad de la densidad seca el miembro derecho es $s_{\text d}-\nabla\cdot\mathbf j_{\text d}$, con $s_{\text d}$ la fuente neta de aire seco. Es esa tasa efectiva la que entra en el término de corrección del cociente. Si se cambia la velocidad de referencia, debe redefinirse el flujo relativo de aerosol de manera que el flujo total de~\eqref{eq:transporte_fraccion_conservativo} se conserve.
+
+El laplaciano multiplicado por $D$ en Jacobson corresponde a un flujo de Fick isotrópico con coeficiente espacialmente constante. Como extensión matemática de ese término, un flujo supuesto de la forma $-D(\mathbf x,t)\nabla c$ para una concentración $c$ de una especie produce una tendencia $\nabla\cdot(D\nabla c)=D\nabla^2c+\nabla D\cdot\nabla c$ cuando los campos son suficientemente regulares. Con $[D]=\text{m}^2\,\text{s}^{-1}$, la tendencia tiene unidades de concentración por tiempo. Esta relación depende de la ley constitutiva elegida. En el balance del aerosol, el flujo relativo queda definido por los mecanismos que transportan partículas en cada estado y por su ponderación granulométrica. La forma conservativa establece cómo esos flujos afectan a la concentración y deja abierta su especificación física.
