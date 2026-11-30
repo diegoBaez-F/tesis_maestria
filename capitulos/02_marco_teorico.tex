@@ -702,3 +702,158 @@ Esta corrección mide el cambio de la masa usada en el denominador. Por ejemplo,
 Si se utiliza aire seco como portador, se excluye también el vapor del denominador y el cambio de fase del agua no constituye una fuente de aire seco. La continuidad sin fuentes para esa base requiere que se transporte con la velocidad que corresponde al flujo másico del aire seco o que su flujo relativo a la velocidad de la mezcla sea despreciable. Si se conserva la velocidad de la mezcla y el flujo relativo seco $\mathbf j_{\text d}$ es apreciable, en la continuidad de la densidad seca el miembro derecho es $s_{\text d}-\nabla\cdot\mathbf j_{\text d}$, con $s_{\text d}$ la fuente neta de aire seco. Es esa tasa efectiva la que entra en el término de corrección del cociente. Si se cambia la velocidad de referencia, debe redefinirse el flujo relativo de aerosol de manera que el flujo total de~\eqref{eq:transporte_fraccion_conservativo} se conserve.
 
 El laplaciano multiplicado por $D$ en Jacobson corresponde a un flujo de Fick isotrópico con coeficiente espacialmente constante. Como extensión matemática de ese término, un flujo supuesto de la forma $-D(\mathbf x,t)\nabla c$ para una concentración $c$ de una especie produce una tendencia $\nabla\cdot(D\nabla c)=D\nabla^2c+\nabla D\cdot\nabla c$ cuando los campos son suficientemente regulares. Con $[D]=\text{m}^2\,\text{s}^{-1}$, la tendencia tiene unidades de concentración por tiempo. Esta relación depende de la ley constitutiva elegida. En el balance del aerosol, el flujo relativo queda definido por los mecanismos que transportan partículas en cada estado y por su ponderación granulométrica. La forma conservativa establece cómo esos flujos afectan a la concentración y deja abierta su especificación física.
+
+% Bloque 2 de la sección 2.3. Versión aprobada.
+La respuesta del aire a un desplazamiento vertical depende de cómo cambia su densidad en comparación con la del entorno. Mientras que la continuidad~\eqref{eq:continuidad_aire} vincula la densidad con la expansión de la parcela, para determinar su flotabilidad se necesita además conocer el cambio de temperatura y, en aire húmedo, la composición del gas.
+
+En el modelo de aire seco ideal, la ecuación de estado es $p=\varrho_{\text d}R_dT$, donde $T$ es la temperatura absoluta, $\varrho_{\text d}$ la densidad del aire seco y $R_d$ su constante específica. En una columna atmosférica en equilibrio hidrostático, la presión ambiental $p_{\text{amb}}$ disminuye con la altura geométrica $z$ según
+\begin{equation}
+  \frac{\mathrm dp_{\text{amb}}}{\mathrm dz}
+    =-\varrho_{\text{a,amb}}g ,
+  \label{eq:hidrostatica_ambiente}
+\end{equation}
+donde $g$ es la magnitud de la aceleración gravitatoria y $\varrho_{\text{a,amb}}$ es la densidad del aire ambiente, aquí sin carga de condensado. La ecuación expresa el equilibrio vertical del ambiente \cite[Sección~1.6, pp.~19--20, ecs.~(1.17)--(1.18)]{holton2004}.
+
+Para una parcela material de masa y composición fijas, la expansión realiza trabajo sobre su entorno. En la derivación de Holton, al descontar el balance de energía mecánica del balance total se obtiene el balance de energía interna específica. Al despreciar la disipación viscosa, este queda dado por $\mathrm D e_{\text{int}}/\mathrm Dt=-p\nabla\cdot\mathbf u/\varrho_{\text a}+J$, con $J$ la tasa de calentamiento por unidad de masa. Si $\alpha=1/\varrho_{\text a}$ es el volumen específico, la continuidad~\eqref{eq:continuidad_aire} da $\mathrm D\alpha/\mathrm Dt=\alpha\nabla\cdot\mathbf u$. Para aire seco ideal, al expresar el cambio de energía interna mediante $c_{v,d}\,\mathrm DT/\mathrm Dt$ y usar la ecuación de estado se obtiene \cite[Secciones~2.6--2.7, pp.~48--50, ecs.~(2.37)--(2.42)]{holton2004}
+\begin{equation}
+  c_{v,d}\frac{\mathrm DT}{\mathrm Dt}
+    +p\frac{\mathrm D\alpha}{\mathrm Dt}
+  =c_{p,d}\frac{\mathrm DT}{\mathrm Dt}
+    -\alpha\frac{\mathrm Dp}{\mathrm Dt}
+  =J .
+  \label{eq:primera_ley_seca}
+\end{equation}
+Cada término tiene unidades de $\text{W}\,\text{kg}^{-1}$. $c_{v,d}$ y $c_{p,d}$ son los calores específicos del aire seco a volumen y presión constantes, respectivamente. La expansión adiabática enfría la parcela al disminuir su presión.
+
+En un desplazamiento seco, adiabático y reversible, con $c_{p,d}$ aproximadamente constante, se integra~\eqref{eq:primera_ley_seca} para obtener una magnitud conservada siguiendo el movimiento, la temperatura potencial:
+\begin{equation}
+  \theta=T\left(\frac{p_{\text{ref}}}{p}\right)^{\kappa_d},
+  \qquad \kappa_d=\frac{R_d}{c_{p,d}},
+  \qquad
+  \frac{\mathrm D\theta}{\mathrm Dt}=0 .
+  \label{eq:temperatura_potencial_seca}
+\end{equation}
+$\theta$ es la temperatura que alcanzaría la parcela al llevarla reversiblemente y sin intercambio de calor a la presión fija $p_{\text{ref}}$, usualmente $1000\,\text{hPa}$. En estas condiciones se conserva también la entropía específica \cite[pp.~50--51, ecs.~(2.43)--(2.46)]{holton2004}.
+
+En un ambiente seco hidrostático, la derivada vertical de $\theta_{\text{amb}}$ se obtiene sustituyendo~\eqref{eq:hidrostatica_ambiente} y la ecuación de estado en la derivada logarítmica de~\eqref{eq:temperatura_potencial_seca}:
+\begin{equation}
+  \frac{T_{\text{amb}}}{\theta_{\text{amb}}}
+  \frac{\mathrm d\theta_{\text{amb}}}{\mathrm dz}
+   =\Gamma_d-\Gamma,
+  \qquad
+  \Gamma_d=\frac{g}{c_{p,d}},\qquad
+  \Gamma=-\frac{\mathrm dT_{\text{amb}}}{\mathrm dz}.
+  \label{eq:gradiente_adiabatico_seco}
+\end{equation}
+El gradiente adiabático seco $\Gamma_d$ es de aproximadamente $9{,}8\,\text{K}\,\text{km}^{-1}$. Al comparar una parcela y un ambiente secos a la misma presión, el enfriamiento de la parcela por unidad de ascenso es $(g/c_{p,d})(T_{\text{par}}/T_{\text{amb}})$. Este factor de temperaturas vale uno en el nivel de equilibrio inicial y por ello $\Gamma_d$ da la pendiente de la parcela en ese punto \cite[pp.~51--52, ecs.~(2.47)--(2.49)]{holton2004} \cite[p.~106, ec.~(3.114)]{wallacehobbs2006}.
+
+Considérese ahora una parcela inicialmente en equilibrio en $z_0$ que se desplaza sin mezclarse con el entorno. Se supone que su presión se ajusta a la ambiental a cada altura, mientras que la diferencia de densidad permite que la parcela acelere. El gradiente de presión ambiental sostiene el peso del aire del entorno y da, al aplicarlo al volumen de la parcela, la aceleración de flotabilidad $B=g(\varrho_{\text{a,amb}}/\varrho_{\text{a,par}}-1)$. Para aire seco a presión común, el cociente de densidades equivale a $\theta_{\text{par}}/\theta_{\text{amb}}$. Con $\theta_{\text{par}}=\theta_{\text{amb}}(z_0)$, una expansión a primer orden en el desplazamiento $\delta z$ da
+\begin{equation}
+  \frac{\mathrm d^2\delta z}{\mathrm dt^2}=-N^2\delta z,
+  \qquad
+  N^2=\left.\frac{g}{\theta_{\text{amb}}}
+               \frac{\mathrm d\theta_{\text{amb}}}{\mathrm dz}\right|_{z_0}
+      =\left.\frac{g}{T_{\text{amb}}}(\Gamma_d-\Gamma)\right|_{z_0}.
+  \label{eq:estabilidad_seca_parcela}
+\end{equation}
+$N^2$ se expresa en $\text{s}^{-2}$. Si $N^2>0$, la fuerza restauradora produce oscilaciones con frecuencia angular $N$ y período $2\pi/N$. Si $N^2=0$, el desplazamiento evoluciona linealmente con el tiempo y es constante cuando la velocidad inicial es nula. Si $N^2<0$, la solución lineal admite un modo creciente y otro decreciente con tasa $\sqrt{-N^2}$. La disminución de temperatura con la altura es compatible con estabilidad si $\Gamma<\Gamma_d$. Una inversión térmica, para la cual $\Gamma<0$, es un caso particular de estratificación estable en este diagnóstico seco \cite[Sección~2.7.3, pp.~51--53, ecs.~(2.49)--(2.52)]{holton2004}.
+
+Para extender la comparación al aire húmedo no saturado, se conserva la definición del portador de~\eqref{eq:continuidad_aire}: $\varrho_{\text a}=\varrho_{\text d}+\varrho_{\text v}$ comprende aire seco y vapor. La razón de mezcla $r_v=\varrho_{\text v}/\varrho_{\text d}$ se refiere a masa de aire seco, y la humedad específica $q_v=\varrho_{\text v}/\varrho_{\text a}=r_v/(1+r_v)$, a masa de gas húmedo. Al sumar las presiones parciales de ambos gases ideales, con $R_v$ la constante específica del vapor y $\epsilon=R_d/R_v$, resulta
+\begin{equation}
+ \begin{aligned}
+  p&=\varrho_{\text a}R_aT=\varrho_{\text a}R_d T_v,\qquad
+  R_a=(1-q_v)R_d+q_vR_v,\\
+  T_v&=T\frac{1+r_v/\epsilon}{1+r_v}
+      =T[1+(1/\epsilon-1)q_v].
+ \end{aligned}
+ \label{eq:temperatura_virtual_gas}
+\end{equation}
+La temperatura virtual $T_v$ es la temperatura a la que el aire seco tendría la misma densidad que la mezcla a igual presión. Para $r_v$ pequeño, $T_v\simeq T(1+0{,}61r_v)$, con $r_v$ expresado en masa por masa \cite[pp.~65--67 y~80, ecs.~(3.15)--(3.16) y~(3.59)--(3.60)]{wallacehobbs2006}.
+
+Las ecuaciones~\eqref{eq:hidrostatica_ambiente} y~\eqref{eq:temperatura_virtual_gas} permiten integrar el espesor de una capa entre las presiones $p_1>p_2$. Si $\mathrm d\Phi=g\,\mathrm dz$ define el diferencial de geopotencial y $Z=\Phi/g_0$ es la altura geopotencial, con $g_0$ una gravedad de referencia constante, se obtiene
+\begin{equation}
+  Z_2-Z_1=\frac{R_d}{g_0}\overline{T_v}^{\,\ln p}\ln\frac{p_1}{p_2},
+  \qquad
+  \overline{T_v}^{\,\ln p}
+  =\frac{\int_{p_2}^{p_1}T_v\,\mathrm d\ln p}{\ln(p_1/p_2)}.
+  \label{eq:hipsometrica_virtual}
+\end{equation}
+A igual intervalo de presiones, una columna con mayor temperatura virtual media tiene mayor espesor geopotencial. Este se aproxima al espesor geométrico cuando $g\simeq g_0$ \cite[Sección~3.2, p.~69, ecs.~(3.23)--(3.25)]{wallacehobbs2006}.
+
+El exponente adiabático del gas húmedo es $\kappa_a=R_a/c_{p,a}$, con $c_{p,a}=(1-q_v)c_{p,d}+q_vc_{p,v}$ referido a masa de mezcla gaseosa. El cociente $\kappa_a/\kappa_d$ es aproximadamente $(1+0{,}608q_v)/(1+0{,}94q_v)$ con los valores de las propiedades usados por Seinfeld y Pandis. La diferencia respecto del exponente seco aumenta con $q_v$ y es de alrededor de $0{,}65$~\% para $20\,\text{g}\,\text{kg}^{-1}$ \cite[p.~671, ecs.~(16.43)--(16.46)]{seinfeld2016}.
+
+Una parcela no saturada, sin condensado y con $r_v$ conservado durante un desplazamiento adiabático reversible, mantiene constante $T_v/T$. Si sus calores específicos se tratan como constantes, $\mathrm d\ln T_{v,\text{par}}=\kappa_a\,\mathrm d\ln p_{\text{amb}}$. La comparación de densidades a presión común da ahora $B=g(T_{v,\text{par}}/T_{v,\text{amb}}-1)$. Al desarrollar este cociente alrededor del nivel de equilibrio, donde las temperaturas virtuales coinciden, se obtiene la siguiente extensión del argumento de~\eqref{eq:estabilidad_seca_parcela}:
+\begin{equation}
+  \frac{\mathrm d^2\delta z}{\mathrm dt^2}=-N_v^2\delta z,\qquad
+  N_v^2=g\left[
+   \frac{\mathrm d\ln T_{v,\text{amb}}}{\mathrm dz}
+     -\kappa_a(z_0)\frac{\mathrm d\ln p_{\text{amb}}}{\mathrm dz}
+  \right]_{z_0}.
+  \label{eq:estabilidad_virtual_no_saturada}
+\end{equation}
+El segundo término dentro del corchete resta la pendiente logarítmica de la parcela, evaluada con la composición inicial. Si se adopta el exponente seco, la temperatura potencial virtual $\theta_v=T_v(p_{\text{ref}}/p)^{\kappa_d}$ da la reducción habitual
+\begin{equation}
+  N_v^2\simeq
+  \left.\frac{g}{\theta_{v,\text{amb}}}
+               \frac{\mathrm d\theta_{v,\text{amb}}}{\mathrm dz}\right|_{z_0}.
+  \label{eq:estabilidad_gradiente_theta_virtual}
+\end{equation}
+La sustitución por $\kappa_d$ merece atención cerca de la neutralidad, donde una corrección pequeña puede afectar el signo del diagnóstico. Ambas expresiones corresponden a desplazamientos que permanecen no saturados.
+
+La validez de esta última condición depende de cómo evolucionen la presión parcial de vapor $e$ y la presión de saturación $e_s(T)$. Para agua pura en equilibrio líquido--vapor sobre una superficie plana, Clausius--Clapeyron relaciona $e_s$ con $T$ mediante el calor latente de vaporización $L_v$ y los volúmenes específicos de ambas fases, $\alpha_v$ y $\alpha_l$. Si $\alpha_l\ll\alpha_v$ y el vapor se trata como ideal, se obtiene
+\begin{equation}
+ \frac{\mathrm de_s}{\mathrm dT}=\frac{L_v}{T(\alpha_v-\alpha_l)},
+ \qquad
+ \frac{\mathrm d\ln e_s}{\mathrm dT}\simeq\frac{L_v}{R_vT^2},
+ \qquad
+ \ln\frac{e_s(T)}{e_s(T_\ast)}
+     \simeq\frac{L_v}{R_v}\left(\frac1{T_\ast}-\frac1T\right).
+ \label{eq:clausius_clapeyron_vapor}
+\end{equation}
+La última relación supone $L_v$ aproximadamente constante en el intervalo de temperaturas \cite[pp.~97--99, ecs.~(3.92)--(3.97)]{wallacehobbs2006}. La relación $e/e_s(T)$ que resulta es la humedad relativa respecto del agua líquida. El equilibrio de agua sobre una partícula también depende de su composición y curvatura. En particular, las transiciones higroscópicas de la Figura~\ref{fig:higroscopicidad_seinfeld} pueden ocurrir antes de que la parcela alcance la saturación.
+
+Durante un ascenso no saturado sin intercambio de agua, la disminución de presión reduce $e=p\,r_v/(\epsilon+r_v)$, mientras que el enfriamiento reduce $e_s$. El nivel de condensación por ascenso (LCL, por su sigla en inglés) es el primer punto de la trayectoria en que ambas presiones coinciden. Para una parcela de estado inicial $(T_i,p_i,r_v)$, la temperatura y la presión en el LCL satisfacen
+\begin{equation}
+  T_{\text{LCL}}=T_i\left(\frac{p_{\text{LCL}}}{p_i}\right)^{\kappa_a},
+  \qquad
+  r_v=\frac{\epsilon e_s(T_{\text{LCL}})}
+             {p_{\text{LCL}}-e_s(T_{\text{LCL}})} .
+  \label{eq:condicion_lcl}
+\end{equation}
+La primera igualdad aplica la relación adiabática a composición fija y la segunda usa la definición de la razón de mezcla de saturación. La altura correspondiente se obtiene del perfil de presión ambiental \cite[Sección~3.5.1]{wallacehobbs2006} \cite[Sección~16.3.2, pp.~671--673]{seinfeld2016}. El LCL caracteriza el inicio de la saturación de la parcela. La altura de la capa límite y el nivel de convección libre responden, respectivamente, al alcance de la influencia superficial y a la evolución de la flotabilidad.
+
+En el ascenso saturado, parte del vapor se condensa y la conversión de energía latente en sensible reduce el enfriamiento por expansión. Cuando el condensado permanece en la parcela, la razón de mezcla total $r_{vs}+r_L$ se conserva en ausencia de intercambio de agua, con $r_{vs}$ la razón de mezcla del vapor en saturación y $r_L$ la del líquido. En la idealización pseudoadiabática se retira el condensado conforme se forma, de modo que la parcela restante pierde masa de agua aun sin recibir calor externo. Si hay agua líquida suspendida que acompaña al gas, su masa contribuye a la flotabilidad. Para razones de mezcla pequeñas y volumen de líquido despreciable, Stull expresa esa corrección como
+\begin{equation}
+  \theta_{v,\text{ef}}\simeq\theta(1+0{,}61r_{vs}-r_L).
+  \label{eq:carga_liquida_theta_virtual}
+\end{equation}
+El vapor eleva la temperatura virtual efectiva y el condensado la reduce. Esta variable representa el efecto del agua sobre la densidad total efectiva de la parcela. La densidad $\varrho_{\text a}$ del portador sigue referida solo a la mezcla gaseosa \cite[p.~7, ecs.~(1.5.1a)--(1.5.1c)]{stull1988}.
+
+Para estimar el gradiente saturado se puede usar un balance sensible aproximado por unidad de masa seca, con vapor diluido, calores específicos dominados por el aire seco y efectos térmicos y mecánicos del condensado despreciables. En estas condiciones, una aproximación pseudoadiabática es
+\[
+  c_{p,d}\,\mathrm dT-R_dT\,\mathrm d\ln p\simeq-L_v\,\mathrm dr_{vs},
+  \qquad r_{vs}\simeq\epsilon e_s(T)/p.
+\]
+El término de la derecha representa la disminución del contenido de vapor y el calentamiento sensible asociado. Al diferenciar $r_{vs}$ respecto a temperatura y presión y aplicar~\eqref{eq:clausius_clapeyron_vapor}, resulta
+\begin{equation}
+  \frac{\mathrm dT}{\mathrm d\ln p}\simeq
+  \frac{R_d T+L_vr_{vs}}{c_{p,d}+L_v^2r_{vs}/(R_vT^2)},
+  \qquad
+  \Gamma_s\simeq\frac{g}{c_{p,d}}
+       \frac{1+L_vr_{vs}/(R_dT)}{1+L_v^2r_{vs}/(c_{p,d}R_vT^2)}.
+  \label{eq:gradiente_adiabatico_saturado}
+\end{equation}
+Para escribir $\Gamma_s=-\mathrm dT/\mathrm dz$ en esta forma se usa $\mathrm d\ln p_{\text{amb}}/\mathrm dz\simeq-g/(R_dT)$, una aproximación local que identifica la temperatura virtual ambiental con la temperatura de la parcela. Si se prescriben perfiles distintos, se conserva la derivada respecto a $\ln p$ y se usa el perfil de presión que corresponde al ambiente. Los dos cocientes que corrigen el gradiente seco son adimensionales. La dependencia de $r_{vs}$ con la presión produce el término adicional del numerador. $\Gamma_s$ depende del estado y se aproxima a $\Gamma_d$ en el límite de vapor despreciable a temperatura fija \cite[ejercicios~3.50--3.51, pp.~106--107, y~3.63, p.~110]{wallacehobbs2006} \cite[pp.~676--677, ecs.~(16.66)--(16.73)]{seinfeld2016}.
+
+En el diagnóstico clásico por gradientes térmicos, un ambiente con $\Gamma_s<\Gamma<\Gamma_d$ es condicionalmente inestable: el gradiente ambiental es insuficiente para sostener el ascenso espontáneo de una parcela inicialmente en equilibrio que permanece no saturada, mientras que permite que una parcela saturada se enfríe menos rápidamente que el ambiente. La flotabilidad efectiva debe evaluarse a lo largo de la trayectoria, con las diferencias de humedad y de carga de condensado que correspondan. Una parcela inicialmente no saturada puede requerir levantamiento forzado hasta el LCL o más allá, y la desigualdad por sí sola no garantiza un nivel de convección libre \cite[Sección~3.6.3, pp.~91--93]{wallacehobbs2006}.
+
+La Figura~\ref{fig:estabilidad_vertical_parcela} aplica estos criterios a dos perfiles idealizados. En el caso seco, la parcela conserva su temperatura potencial y adquiere una flotabilidad restauradora al separarse del equilibrio. En el caso húmedo, la rama saturada se obtiene de~\eqref{eq:gradiente_adiabatico_saturado} en coordenada de presión, con la presión a cada altura fijada por el ambiente. En el ejemplo, la parcela alcanza el LCL a $0{,}880\,\text{km}$. El cruce de las trayectorias térmicas, a $1{,}492\,\text{km}$, ocurre por encima del nivel de flotabilidad nula de la rama saturada, a $1{,}264\,\text{km}$. En ese ejemplo, el exceso de vapor de la parcela respecto del entorno compensa el déficit de temperatura antes de que se igualen las temperaturas ordinarias.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.97\textwidth]{figuras/fig_02_estabilidad_vertical.pdf}
+  \caption[Trayectorias de parcela en un ambiente estratificado]{Respuesta idealizada de una parcela a un desplazamiento vertical. (a) Ambiente seco con gradiente de temperatura potencial de $4\,\text{K}\,\text{km}^{-1}$ y parcela de $\theta=299\,\text{K}$ en equilibrio inicial a $1\,\text{km}$. Las flechas indican el sentido de la flotabilidad tras un desplazamiento. (b) Parcela iniciada en el ambiente superficial a $298{,}15\,\text{K}$ y $1000\,\text{hPa}$, con humedad relativa inicial del $65$~\%. El ambiente tiene un descenso térmico de $7{,}5\,\text{K}\,\text{km}^{-1}$, humedad relativa constante del $65$~\% y presión hidrostática calculada con la temperatura virtual ambiental. Tras el LCL se aproxima la trayectoria como pseudoadiabática. El diamante marca el cruce $B=0$ evaluado con temperatura virtual y el cuadrado, la igualdad térmica ordinaria. Elaboración propia.}
+  \label{fig:estabilidad_vertical_parcela}
+\end{figure}
+
+La estabilidad de parcela caracteriza la respuesta por flotabilidad ante el desplazamiento considerado. El diagnóstico local puede resultar insuficiente para interpretar la mezcla efectiva, porque una región con un gradiente de temperatura potencial casi neutro puede ser recorrida por movimientos turbulentos originados en otros niveles \cite[Sección~9.3.5, pp.~396--398]{wallacehobbs2006}. Para el $\text{PM}_{2{,}5}$, la estratificación condiciona así el intercambio vertical y el contacto con ambientes de distinta temperatura, presión y humedad. Esas variables también intervienen en el intercambio de agua y en la selección aerodinámica desarrollados en la Sección~\ref{sec:material_particulado}.
