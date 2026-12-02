@@ -1114,3 +1114,185 @@ Además de definir qué estadísticas se promedian, una representación del fluj
 Para el flujo advectivo de aerosol se usa el mismo momento central con $q_f$ y $\mathbf u$. La diferencia de productos es exacta y su uso en un balance filtrado de igual forma diferencial requiere conmutación con las derivadas, como para una convolución de anchura fija lejos de fronteras \cite[versión de autor, pp.~4--5, ecs.~(6)--(7), y p.~7, ecs.~(9)--(12)]{aluie2013}. La identificación con un producto filtrado de fluctuaciones respecto del campo local requiere que se puedan extraer factores resueltos del filtro. En general, incluso un filtro idempotente puede conservar parte del producto entre un modo resuelto y otro que el filtro elimina.
 
 La discretización determina cómo se representan y evolucionan los campos sobre una malla. Una media de celda puede servir para construir un balance conservativo mediante flujos entre celdas. Esos flujos requieren una especificación propia, distinta de aplicar las reglas del promedio de conjunto a un campo continuo. Así, una simulación que representa los remolinos grandes requiere parametrizar el efecto de los movimientos que quedan sin resolver a la escala del filtro, y la resolución efectiva depende también de la malla y del esquema numérico. El transporte calculado para el aerosol combina entonces el movimiento representado y los flujos parametrizados, con una separación que depende de la escala de descripción. Esa distinción permite examinar la mezcla vertical sin atribuir al viento medio, por sí solo, todos los intercambios que afectan a la concentración cerca de la superficie.
+
+% Bloque 5 de la sección 2.3. Capa límite atmosférica y ciclo diurno.
+% Cierra la colocación de la Figura 2.10 dentro del bloque anterior.
+\clearpage
+% Estructura y diagnóstico.
+La capa límite atmosférica es la región inferior de la troposfera que responde al intercambio de cantidad de movimiento, calor y humedad con la superficie en escalas del orden de una hora o menores. La fricción y la flotabilidad regulan la turbulencia que transmite esa influencia en la vertical. En la región más baja, denominada capa superficial, los flujos turbulentos pueden variar poco con la altura bajo condiciones apropiadas. Más arriba, los movimientos convectivos pueden homogeneizar aproximadamente la temperatura potencial y otros escalares. Durante la noche, la turbulencia vinculada a la superficie puede quedar confinada a una capa estable poco profunda y coexistir con aire remanente de la mezcla diurna \cite[Secciones~1.1 y 1.6, pp.~2--3 y 9--17]{stull1988}.
+
+El tope de la capa activamente turbulenta delimita la mezcla que sigue conectada a la superficie. En convección, la transición hacia el aire superior ocupa una zona de incorporación, o \emph{entrainment}, en la que penetran las térmicas y se produce intercambio entre ambos lados. Una inversión, definida por el aumento de la temperatura ordinaria con la altura, puede encontrarse en esa zona. El mínimo del flujo cinemático de temperatura potencial permite definir un tope convectivo efectivo, cuya posición local fluctúa con el paso de las térmicas \cite[Secciones~11.2.1 y 11.3.1, pp.~450 y 473--474, fig.~11.29]{stull1988}. La altura de mezcla para un escalar es el espesor sobre el cual puede tratarse como aproximadamente homogéneo durante el intervalo de interés. Su relación con el tope dinámico depende del tiempo de mezcla, de la distribución del escalar y de sus fuentes. El nivel de condensación por ascenso, en cambio, se determina a partir del estado inicial y de la trayectoria termodinámica de una parcela.
+
+Los diagnósticos de altura identifican propiedades diferentes del perfil. Un sondeo puede detectar una inversión o utilizar la intersección de una adiabática de parcela con el perfil ambiental. En el procedimiento de sondeo matutino descrito por Vallero, la adiabática seca se construye con una temperatura superficial posterior y se supone que la advección desde el sondeo es poco significativa \cite[p.~540]{vallero2008}. Otros procedimientos se basan en diferencias de viento y estratificación, varianzas turbulentas o contrastes de aerosol. Un contraste de aerosol puede persistir en aire residual o en una capa elevada. La altura estimada por un modelo meteorológico se interpreta según su criterio de diagnóstico. Su uso como espesor de una capa homogénea de aerosol requiere comprobar que la mezcla sostiene esa aproximación.
+
+% Energía turbulenta, estabilidad y escalas.
+La extensión vertical de la mezcla depende del presupuesto de energía cinética turbulenta. Una forma útil para la capa límite se obtiene al aplicar el promedio de Reynolds al balance mecánico bajo la aproximación de Boussinesq. Se toma una densidad de referencia constante $\varrho_{\text{ref}}$ en la inercia, un campo de velocidad solenoidal y una viscosidad cinemática $\nu_{\text a}$ constante. Se desprecia aquí el intercambio interfásico directo de cantidad de movimiento y se conserva el efecto de las anomalías de densidad en la flotabilidad $b$. La densidad común empleada en los términos inerciales hace coincidir allí los promedios de Favre y Reynolds. Al escribir $p=p_{\text{hid,ref}}(z)+p_{\text d}$, $p_{\text d}$ es la presión dinámica respecto del estado hidrostático de referencia y $p'=p_{\text d}-\overline{p_{\text d}}$. En la notación de la tesis, el presupuesto de energía por unidad de masa $k=\tfrac12\overline{u_i'u_i'}$ se escribe \cites[Sección~5.2, pp.~120--122, ecs.~(5.14)--(5.15)]{holton2004}[Sección~5.1, pp.~151--152, ecs.~(5.1a--b)]{stull1988}
+\begin{equation}
+\begin{aligned}
+  \bigl(\partial_t+\bar u_j\partial_j\bigr)k
+  &=P+B-\partial_j\mathcal F_{k,j}-\varepsilon_{\text{turb}},\\
+  P&=-\overline{u_i'u_j'}\,\partial_j\bar u_i,\qquad
+  B=\overline{w'b'} .
+\end{aligned}
+  \label{eq:presupuesto_turbulento_capa}
+\end{equation}
+Los índices repetidos se suman. El flujo de energía $\mathcal F_{k,j}$ contiene el momento triple $\tfrac12\overline{u_i'u_i'u_j'}$, el transporte por presión $\overline{p'u_j'}/\varrho_{\text{ref}}$ y el flujo viscoso $-2\nu_{\text a}\overline{u_i'S_{ij}'}$, con $S_{ij}'=\tfrac12(\partial_i u_j'+\partial_j u_i')$. La disipación $\varepsilon_{\text{turb}}=2\nu_{\text a}\overline{S_{ij}'S_{ij}'}\geq0$ transfiere energía cinética a energía interna. Los términos del presupuesto tienen unidades de $\text{m}^2\,\text{s}^{-3}$. Coriolis no aporta energía porque su aceleración es perpendicular al movimiento. En homogeneidad horizontal, $P=-\boldsymbol\tau\cdot\partial_z\bar{\mathbf u}_h/\varrho_{\text{ref}}$ con el signo de flujo adoptado en~\eqref{eq:movimiento_favre}.
+
+Para aire no saturado sin condensado, a presión común y tras linealizar respecto de un estado local, $b'\simeq g\theta_v'/\theta_{v,\text{ref}}$, donde $\theta_{v,\text{ref}}$ es la temperatura potencial virtual de referencia. Así, $B\simeq(g/\theta_{v,\text{ref}})\overline{w'\theta_v'}$. Un flujo de flotabilidad positivo alimenta la turbulencia. Si es negativo, la cizalladura o el transporte de energía desde otros niveles pueden sostenerla. El signo de un gradiente local por sí solo deja indeterminado el flujo, como ilustra la Figura~\ref{fig:flujo_turbulento_gradiente}.
+
+Tres números de Richardson expresan comparaciones distintas. El de flujo, $R_f=-B/P$ para $P>0$, compara los términos efectivos del presupuesto. El de gradiente se define mediante la frecuencia de flotabilidad $N$ y la cizalladura media $S=|\partial_z\bar{\mathbf u}_h|$. Para aire no saturado y con la aproximación composicional de~\eqref{eq:estabilidad_gradiente_theta_virtual}, $N^2\simeq(g/\bar\theta_v)\partial_z\bar\theta_v$. Al estimar la razón de gradientes mediante incrementos entre los mismos dos niveles, separados por $\Delta z>0$, resulta la forma global $\mathrm{Ri}_b$:
+\begin{equation}
+  \mathrm{Ri}_g=\frac{N^2}{S^2},
+  \qquad
+  \mathrm{Ri}_b=
+  \frac{g}{\theta_{v,\text{ref}}}
+  \frac{\Delta\bar\theta_v\,\Delta z}{|\Delta\bar{\mathbf u}_h|^2}.
+  \label{eq:richardson_capa}
+\end{equation}
+Los denominadores mecánicos deben ser no nulos. Si los niveles de referencia térmico y mecánico difieren, cada cociente incremental debe conservar su propio espesor \cite[p.~243, ec.~(8.39)]{jacobson2005}. El valor de $R_f$ cercano a $0{,}25$ citado por Holton resume observaciones sobre el mantenimiento de la turbulencia en condiciones estables. Los criterios de estabilidad lineal formulados en términos de $\mathrm{Ri}_g$ corresponden a otro problema. El transporte, la advección y la disipación de~\eqref{eq:presupuesto_turbulento_capa} también intervienen en la persistencia de la turbulencia \cites[p.~122]{holton2004}[Sección~5.6, pp.~175--177]{stull1988}.
+
+El número de Prandtl turbulento referido a la flotabilidad es $\mathrm{Pr}_t=K_m/K_b$, donde $K_m$ y $K_b$ son las difusividades de momento y de flotabilidad. El Prandtl turbulento térmico convencional es $K_m/K_h$, con $K_h$ definido para la temperatura potencial en~\eqref{eq:cierre_local_gradiente}. Si se adoptan cierres locales con $K_m,K_b>0$, en homogeneidad horizontal se obtiene $P=K_m S^2$ y $B\simeq-K_b N^2$ con la aproximación anterior para la estratificación y una referencia local coherente. De ahí se obtiene $R_f\simeq\mathrm{Ri}_g/\mathrm{Pr}_t$. La igualdad vale dentro de ese modelo cuando se usa para $N^2$ el mismo gradiente de flotabilidad que en el cierre. La humedad también contribuye a la flotabilidad. En una linealización con cierres separados de temperatura potencial y humedad, igual difusividad para ambos campos o un gradiente medio de humedad nulo puede permitir identificar $K_b$ con $K_h$.
+
+En la capa superficial, la semejanza de Monin--Obukhov organiza los perfiles mediante escalas definidas a partir de los flujos superficiales. Para $u_*>0$ y con el subíndice $s$ referido al flujo superficial, se usan
+\begin{equation}
+\begin{aligned}
+  u_*&=\left(\frac{|\boldsymbol\tau_s|}{\varrho_{\text{ref}}}\right)^{1/2},
+  &\theta_{v*}&=-\frac{\overline{w'\theta_v'}_s}{u_*},\\
+  B_0&\simeq\frac{g}{\theta_{v,\text{ref}}}\overline{w'\theta_v'}_s,
+  & L&=-\frac{u_*^3}{\kappa_{\text{vK}}B_0},
+\end{aligned}
+  \label{eq:escalas_monin_obukhov}
+\end{equation}
+donde $u_*$ es la velocidad de fricción, $\theta_{v*}$ la escala térmica virtual y $\kappa_{\text{vK}}$ la constante de von Kármán. En la semejanza superficial, la longitud de Obukhov $L$ es negativa con flujo de flotabilidad superficial ascendente y positiva con flujo descendente. El gradiente térmico local por sí solo deja indeterminado el signo del flujo. Cuando $B_0$ tiende a cero con esfuerzo no nulo, $z/L$ tiende a cero a altura fija \cite[pp.~241--242, ecs.~(8.32)--(8.34)]{jacobson2005}. La semejanza supone flujos aproximadamente constantes y representativos, y un régimen aproximadamente homogéneo y estacionario. Las estelas en la subcapa de rugosidad urbana, los cambios de superficie y las transiciones no estacionarias limitan esas hipótesis.
+
+Si $B\simeq B_0$ y el flujo de momento se opone a la cizalladura, $P\simeq u_*^2S$. Al escribir $\phi_m(\zeta)=\kappa_{\text{vK}}z S/u_*$, con $\zeta=z/L$ y $z$ medido desde la referencia superficial pertinente, se obtiene $R_f\simeq\zeta/\phi_m(\zeta)$. Es la razón energética que resulta al emplear el perfil corregido por estabilidad. $z/L$ por sí solo compara la flotabilidad con la escala mecánica del perfil neutro, $u_*^3/(\kappa_{\text{vK}}z)$ \cite[pp.~695--696, ecs.~(16.124) y (16.127)]{seinfeld2016}. Por otra parte, en una capa convectiva de espesor $h$ con $B_0>0$, la escala de Deardorff $w_*=(B_0h)^{1/3}$ caracteriza la velocidad de los grandes remolinos de toda la capa, cuyo tiempo de giro es del orden de $h/w_*$ \cites[pp.~180--181, ecs.~(5.7a--c)]{stull1988}[pp.~383--384, ecs.~(9.14) y (9.16)]{wallacehobbs2006}.
+
+% Evolución diurna y cinemática del tope.
+La Figura~\ref{fig:ciclo_capa_limite} representa el ciclo idealizado continental descrito por Stull y por Wallace y Hobbs \cites[pp.~9--17, fig.~1.7]{stull1988}[pp.~398--399, fig.~9.21]{wallacehobbs2006}. El calentamiento superficial genera térmicas que transportan calor hacia arriba aun donde el gradiente medio de temperatura potencial es débil. Al penetrar en el aire más estable del tope, incorporan parte de ese aire a la región mezclada. Por la tarde, al reducirse el aporte de flotabilidad, la convección se debilita. Sobre la capa estable nocturna puede quedar una capa residual con propiedades heredadas de la mezcla diurna. La cizalladura puede sostener turbulencia intermitente. Al día siguiente, el calentamiento desde el suelo puede erosionar la estratificación baja y reincorporar aire residual. La nubosidad, la advección, el viento y las propiedades de la superficie pueden cambiar el curso del ciclo.
+
+\begin{figure}[!htb]
+  \centering
+  \includegraphics[width=0.97\textwidth]{figuras/fig_02_ciclo_capa_limite.pdf}
+  \caption[Ciclo diurno idealizado de la capa límite sobre tierra]{Ciclo diurno continental idealizado. Los horarios y las alturas se prescriben con fines ilustrativos, sin datos observacionales ni de simulación. Las áreas cálidas representan la capa convectiva y su zona de \emph{entrainment}. El azul indica la capa estable nocturna y el rayado identifica la capa residual, cuyo tope fijo es una simplificación. Las transiciones vespertina y matutina esquematizan cambios graduales del régimen turbulento. La franja inferior, de espesor ilustrativo, es la región superficial de la propia capa límite. Al debilitarse el acoplamiento con la superficie, parte del aire previamente mezclado permanece en altura en la capa residual. Elaboración propia.}
+  \label{fig:ciclo_capa_limite}
+\end{figure}
+
+El desplazamiento del tope y el movimiento del aire pueden diferir. Sobre suelo plano, se representa el tope efectivo por $z=h(x,y,t)$ y se designan con $-$ y $+$ las trazas desde el interior y el exterior, respectivamente. Sea $\nabla_h$ el gradiente horizontal a altura fija cuando actúa sobre un campo atmosférico. La tasa de avance de la frontera respecto del aire resulta de seguir $h(x,y,t)-z$ con las velocidades de Favre del portador evaluadas en cada traza:
+\begin{equation}
+  e_h^\pm=\partial_t h+\widetilde{\mathbf u}_h^\pm\cdot\nabla_h h-\tilde w^\pm .
+  \label{eq:incorporacion_relativa_tope}
+\end{equation}
+La proyección emplea la normal no unitaria $(-\nabla_h h,1)$ al expresar los flujos por unidad de área horizontal. Si $e_h^\pm>0$, el aire se mueve hacia el interior respecto de la frontera. Para un tope horizontal, la expresión se reduce en la traza interior a $\mathrm dh/\mathrm dt=e_h^-+w_i$, con $w_i=\tilde w^-$. Así se distingue el crecimiento geométrico de la incorporación y de la corriente vertical en el tope, como en el modelo convectivo de Stull \cite[p.~457, ecs.~(11.2.3a--c)]{stull1988}.
+
+Si la convección mantiene una capa casi homogénea, la zona de intercambio puede aproximarse por un salto de temperatura potencial media $\Delta\bar\theta=\bar\theta^+-\bar\theta^-$. Para densidad constante, tope horizontal y flujo no advectivo exterior despreciable, el flujo cinemático interior en el tope es $F_{\theta,i}^-=-e_h\Delta\bar\theta$, con velocidad de incorporación $e_h>0$ común a ambas trazas. En ausencia de fuentes internas y con advección horizontal de temperatura potencial despreciable, el balance de la capa es
+\begin{equation}
+  h\frac{\mathrm d\theta_m}{\mathrm dt}=F_{\theta,s}-F_{\theta,i}^-,
+  \qquad F_{\theta,i}^-=-e_h\Delta\bar\theta ,
+  \label{eq:balance_termico_capa_mezclada}
+\end{equation}
+donde $\theta_m$ es la temperatura potencial mezclada y $F_{\theta,s}$ el flujo cinemático superficial. Un salto positivo da un flujo de tope negativo. Su convergencia contribuye a calentar la capa al incorporar aire de mayor temperatura potencial \cites[p.~457, ecs.~(11.2.3a--c)]{stull1988}[pp.~399--401, ecs.~(9.27) y (9.29)--(9.32)]{wallacehobbs2006}.
+
+En convección libre se puede aproximar el intercambio mediante el cociente empírico $A_R=-F_{\theta_v,i}^-/F_{\theta_v,s}$. Con flujo superficial virtual positivo y un salto virtual $\Delta\bar\theta_v>0$, la misma idealización de capa mezclada y salto abrupto da $e_h\simeq A_R F_{\theta_v,s}/\Delta\bar\theta_v$. El valor de $A_R$ depende de las condiciones de mezcla y de la definición del tope. La aproximación pierde sustento cuando la supresión por estratificación y el aporte de cizalladura difieren del régimen para el que se ajustó el cociente, o cuando un salto muy débil deja de representar la zona de incorporación \cite[Sección~11.4.2, p.~478, ecs.~(11.4.2a--b)]{stull1988}.
+
+% Desacoplamiento nocturno y máximos de viento.
+El cambio de acoplamiento nocturno también afecta al viento. Durante el día, la divergencia del esfuerzo turbulento puede mantener una componente ageostrófica, como en el balance estacionario~\eqref{eq:balance_capa_arrastre}. Si el esfuerzo que conecta un nivel con la superficie se reduce rápidamente, el viento de ese nivel comienza a ajustarse a un balance distinto. En la idealización de Blackadar, se mantienen constantes $f$ y $\mathbf u_g$ y se desprecian la advección y el arrastre posterior a la transición. Con $\mathbf u_{\text{ag}}=\mathbf u_h-\mathbf u_g$ y $\Delta t=t-t_0$, la integración del balance horizontal da \cite[Sección~12.5.3, pp.~523--526]{stull1988}
+\begin{equation}
+\begin{aligned}
+  \frac{\mathrm d\mathbf u_{\text{ag}}}{\mathrm dt}
+  &=-f\,\mathbf k\times\mathbf u_{\text{ag}},\\
+  \mathbf u_{\text{ag}}(t)
+  &=\mathbf u_{\text{ag}}(t_0)\cos(f\Delta t)
+  -\bigl[\mathbf k\times\mathbf u_{\text{ag}}(t_0)\bigr]\sin(f\Delta t).
+\end{aligned}
+  \label{eq:oscilacion_inercial_capa}
+\end{equation}
+En el hemisferio sur, donde $f<0$, la componente ageostrófica gira en sentido antihorario. El vector de viento describe en el espacio de velocidades un círculo centrado en $\mathbf u_g$. El período $2\pi/|f|$, de unas 28,3~h a $25^\circ$~S, caracteriza la oscilación ideal. La rapidez puede superar la geostrófica según la fase y la desviación iniciales. Para que ese aumento produzca un máximo vertical de viento se necesitan diferencias de acoplamiento, forzamiento o estado inicial entre niveles.
+
+El calentamiento y enfriamiento diferenciales sobre una pendiente también pueden modificar el gradiente horizontal de presión y favorecer máximos en un perfil \cite[Sección~12.5.2, pp.~522--523]{stull1988}. En el caso del corredor sudamericano, la modulación local puede coexistir con la influencia del relieve y del forzamiento sinóptico descrita antes en esta sección. Un máximo elevado puede transportar aerosol dentro de la capa residual, y la cizalladura asociada puede favorecer el intercambio vertical si produce suficiente energía turbulenta. Para relacionar ese intercambio con un cambio de concentración cerca del suelo se requiere conocer la distribución vertical de aerosol y los flujos que atraviesan la capa.
+
+% Balance integrado del aerosol seleccionado.
+El balance medio de la fracción de aerosol~\eqref{eq:balance_conservativo_fraccion_favre} permite separar los cambios que ocurren dentro de la capa de los intercambios con la superficie y con el aire superior. Se define el flujo no advectivo $\mathbf j_f^{\,\text{na}}=\overline{\mathbf j_f^{\,\text{rel}}}+\mathbf J_f^{\,\text{turb}}$. El primer término es el flujo relativo al aire instantáneo, que incluye mecanismos como la sedimentación y la difusión browniana. El segundo es la covarianza advectiva de~\eqref{eq:flujo_turbulento_fraccion}. El flujo total es $\mathbf F_f=\bar\rho_f\widetilde{\mathbf u}+\mathbf j_f^{\,\text{na}}$. La advección media, el flujo turbulento y la deriva relativa conservan así el significado establecido antes del promedio.
+
+Sobre un suelo fijo y plano en $z=0$, se integra hasta un tope continuo y diferenciable $h(x,y,t)>0$, definido para los campos medios. Sean $I_f$ el contenido de aerosol de esa capa por unidad de área horizontal, $\mathbf G_f$ el flujo horizontal integrado y $\mathcal S_f$ la fuente volumétrica neta integrada:
+\begin{equation}
+  I_f=\int_0^h\bar\rho_f\,\mathrm dz,\qquad
+  \mathbf G_f=\int_0^h\mathbf F_{f,h}\,\mathrm dz,\qquad
+  \mathcal S_f=\int_0^h\bar s_f\,\mathrm dz .
+  \label{eq:contenido_flujo_aerosol_capa}
+\end{equation}
+Para campos regulares en el interior con trazas unilaterales en la frontera, la regla de Leibniz añade $\bar\rho_f^-\partial_t h$ a la derivada de la integral y $\mathbf F_{f,h}^-\cdot\nabla_h h$ a la divergencia del flujo integrado. La divergencia vertical aporta la diferencia entre los flujos en el suelo y en el tope. De~\eqref{eq:balance_conservativo_fraccion_favre} se deduce entonces
+\begin{equation}
+\begin{aligned}
+  \partial_t I_f+\nabla_h\cdot\mathbf G_f
+  &=\mathcal S_f+F_{f,z}(0^+)-\Phi_{f,h}^-,\\
+  \Phi_{f,h}^\pm
+  &=F_{f,z}^\pm-\mathbf F_{f,h}^\pm\cdot\nabla_h h-\bar\rho_f^\pm\partial_t h
+    =-e_h^\pm\bar\rho_f^\pm+j_{f,\perp}^\pm,\\
+  j_{f,\perp}^\pm
+  &=j_{f,z}^{\,\text{na},\pm}
+    -\mathbf j_{f,h}^{\,\text{na},\pm}\cdot\nabla_h h .
+\end{aligned}
+  \label{eq:balance_integrado_aerosol_capa}
+\end{equation}
+$I_f$ se expresa en $\text{kg}\,\text{m}^{-2}$, y $\Phi_{f,h}^\pm$ en $\text{kg}\,\text{m}^{-2}\,\text{s}^{-1}$, con signo positivo hacia afuera de la capa. Una fuente en el suelo y una pérdida por deposición pueden escribirse como $F_{f,z}(0^+)=E_f-D_f$. Si un proceso se representa mediante ese flujo, su contribución ya está contabilizada fuera de $\mathcal S_f$. La sedimentación interviene en el flujo relativo y puede contribuir así tanto al transporte dentro del volumen como al flujo de deposición en la frontera. La misma pérdida superficial aparece una sola vez en la ecuación integrada.
+
+La derivación se aplica a una frontera prescrita para los campos medios. Si el tope varía entre realizaciones, el promedio de una integral hasta su altura instantánea incluye la correlación del campo con el indicador de pertenencia a la capa. En general, $\overline{\int_0^{h^{\text{inst}}}\rho_f\,\mathrm dz}$ difiere de $\int_0^h\bar\rho_f\,\mathrm dz$ aun si $h=\overline{h^{\text{inst}}}$. El promedio de flujos evaluados en el tope instantáneo presenta la misma dificultad. Su identificación con los términos de~\eqref{eq:balance_integrado_aerosol_capa} requiere hipótesis adicionales sobre la variación del tope y los campos en sus inmediaciones.
+
+Si la zona de intercambio se idealiza mediante una discontinuidad sin almacenamiento interfacial ni fuentes singulares, los flujos relativos a la frontera deben coincidir entre las dos trazas. La continuidad media del portador~\eqref{eq:continuidad_aire_favre} da el flujo másico $m_e$ de aire gaseoso hacia el interior. Usando $\bar\rho_f=\bar\varrho_{\text a}\widetilde q_f$ en~\eqref{eq:balance_integrado_aerosol_capa}, se obtiene la condición de salto:
+\begin{equation}
+\begin{aligned}
+  m_e&=\bar\varrho_{\text a}^- e_h^-=\bar\varrho_{\text a}^+ e_h^+,\\
+  j_{f,\perp}^-&=j_{f,\perp}^+ -m_e(\widetilde q_f^+-\widetilde q_f^-).
+\end{aligned}
+  \label{eq:salto_flujo_aerosol_capa}
+\end{equation}
+Esta extensión a densidad variable conserva el flujo de masa del portador aunque las velocidades relativas difieran. Si las presiones medias son iguales, la ecuación de estado promediada $\bar p=R_d\bar\varrho_{\text a}\widetilde T_v$ relaciona las densidades con las temperaturas virtuales ponderadas por masa. Para densidad y velocidad normal comunes, el salto de razón másica multiplicado por $m_e$ se reduce a $e_h(\bar\rho_f^+-\bar\rho_f^-)$. Si se desprecia $j_{f,\perp}^+$ tras compararlo con los términos conservados, el flujo total relativo al tope viene dado, en ese límite, por $-e_h\bar\rho_f^+$. El signo del flujo diferencial interior depende del contraste entre ambos lados y puede diferir del signo del flujo neto.
+
+La masa de aire gaseoso por unidad de área horizontal es $M_{\text a}=\int_0^h\bar\varrho_{\text a}\,\mathrm dz$. La razón másica integrada $Q=I_f/M_{\text a}$ es la media de $\widetilde q_f$ ponderada por masa de aire. La concentración volumétrica media es $I_f/h$. Si $\widetilde q_f$ es uniforme pero la densidad del aire varía con la altura, la concentración local es $\bar\varrho_{\text a}(z)Q$. Estas cantidades describen solo el volumen delimitado por el tope $h$.
+
+Para obtener la tendencia de $Q$, se integra la continuidad media del portador sobre la misma capa y se multiplica su balance por $Q$. Sea $\mathbf F_{\text a}=\bar\varrho_{\text a}\widetilde{\mathbf u}$ el flujo másico del aire, $\mathbf G_{\text a}$ su componente horizontal integrada y $\mathcal S_{\text a}=\int_0^h\bar s_{\text a}\,\mathrm dz$. El flujo del portador relativo al tope es $\Phi_{\text a,h}^-=-m_e$ cuando vale~\eqref{eq:salto_flujo_aerosol_capa}. Por la regla del cociente se obtiene
+\begin{equation}
+\begin{aligned}
+  M_{\text a}\partial_t Q
+  &=\mathcal S_f-Q\mathcal S_{\text a}
+    +F_{f,z}(0^+)-QF_{\text a,z}(0^+)\\
+  &\quad-\Phi_{f,h}^-+Q\Phi_{\text a,h}^-
+    -\nabla_h\cdot\mathbf G_f+Q\nabla_h\cdot\mathbf G_{\text a}.
+\end{aligned}
+  \label{eq:razon_masica_integrada_capa}
+\end{equation}
+El término $-Q\mathcal S_{\text a}$ es el efecto de la fuente de masa del portador sobre la razón de la capa, en continuidad con~\eqref{eq:transporte_razon_fuente_portador} y~\eqref{eq:balance_razon_masica_favre}. Si entra aire con razón másica $q_e$ y el flujo diferencial exterior es despreciable, el término neto del tope en esta ecuación es $m_e(q_e-Q)$.
+
+% Reducción de capa mezclada y significado para el aerosol.
+La reducción a una caja permite aislar el efecto de la incorporación cuando el tiempo de mezcla es corto frente a la evolución del espesor y de las fuentes. Se supone densidad constante, concentración uniforme $C_m=I_f/h$ dentro de la capa, gradientes horizontales de $C_m$ despreciables, suelo impermeable al aire y tope horizontal. También se supone continuidad del aire sin fuentes de masa y se desprecian los flujos diferenciales horizontales. Aun con $C_m$ uniforme, la divergencia horizontal del flujo integrado es $-w_i C_m$, pues la continuidad exige compensar el movimiento vertical en el tope. La velocidad relativa es $e_h=\mathrm dh/\mathrm dt-w_i$.
+
+Si $e_h>0$, entra aire con concentración exterior $C_e$. Para usar ese valor como única contribución se desprecia el flujo no advectivo de la traza exterior. Si $e_h<0$, abandona la capa aire de concentración interior $C_m$, suponiendo despreciable el flujo no advectivo de la traza interior. Cuando $e_h=0$ se desprecia todo flujo diferencial en el tope. Al combinar el transporte lateral compensatorio, el intercambio del tope y la derivada de $hC_m$ en~\eqref{eq:balance_integrado_aerosol_capa}, se obtiene
+\begin{equation}
+\begin{aligned}
+  \frac{\mathrm d(hC_m)}{\mathrm dt}
+  &=E_f-D_f+\mathcal S_f+w_iC_m+\max(e_h,0)C_e+\min(e_h,0)C_m,\\
+  h\frac{\mathrm d C_m}{\mathrm dt}
+  &=E_f-D_f+\mathcal S_f+\max(e_h,0)(C_e-C_m).
+\end{aligned}
+  \label{eq:caja_aerosol_incorporacion_relativa}
+\end{equation}
+Al desarrollar la primera derivada se cancela el término de salida del aire que lleva la concentración interior. Cuando $w_i=0$, $\max(e_h,0)=\max(\mathrm dh/\mathrm dt,0)$ y se recupera el término de incorporación de Seinfeld y Pandis \cite[pp.~1016--1017, ecs.~(25.10)--(25.14)]{seinfeld2016}.
+
+El movimiento del tope por sí solo deja indeterminado el signo de la tendencia. Por ejemplo, para $h=500\,\text{m}$, $w_i=-150\,\text{m}\,\text{h}^{-1}$ y $e_h=100\,\text{m}\,\text{h}^{-1}$, la capa pierde $50\,\text{m}$ de espesor por hora mientras incorpora aire. Si $C_m=80$ y $C_e=30\,\mu\text{g}\,\text{m}^{-3}$, con fuentes y pérdidas nulas, la concentración disminuye a razón de $10\,\mu\text{g}\,\text{m}^{-3}\,\text{h}^{-1}$. En la transición vespertina, el espesor que sigue vinculado a la superficie puede disminuir mientras parte del aerosol diurno queda en la capa residual. Las emisiones posteriores en una capa menos profunda pueden aumentar la concentración cerca del suelo, según los demás términos del balance.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.97\textwidth]{figuras/fig_02_caja_mezcla_aerosol.pdf}
+  \caption[Concentración y contenido de aerosol en una capa de mezcla creciente]{Solución analítica para una caja homogénea de densidad constante que crece de $h_0=200\,\text{m}$ a $800\,\text{m}$ sin subsidencia ni transporte horizontal. La concentración inicial es $C_0=30\,\mu\text{g}\,\text{m}^{-3}$ y la exterior $C_e$ vale 10, 30 o $50\,\mu\text{g}\,\text{m}^{-3}$, constante en cada curva y sin fuentes ni pérdidas. (a) Concentración volumétrica. (b) Contenido de aerosol por unidad de área dentro de la capa de mezcla. Con $C_e=10\,\mu\text{g}\,\text{m}^{-3}$, crecimiento de $100\,\text{m}\,\text{h}^{-1}$ y emisión superficial de $2000\,\mu\text{g}\,\text{m}^{-2}\,\text{h}^{-1}$, ambas soluciones coinciden con las del caso $C_e=30\,\mu\text{g}\,\text{m}^{-3}$ sin emisiones. Elaboración propia.}
+  \label{fig:caja_crecimiento_aerosol}
+\end{figure}
+
+La Figura~\ref{fig:caja_crecimiento_aerosol} aísla el crecimiento sin subsidencia. Con $C_e$ constante y sin fuentes ni pérdidas, la integración de~\eqref{eq:caja_aerosol_incorporacion_relativa} para $h$ creciente da
+\begin{equation}
+  C_m(h)=C_e+(C_0-C_e)\frac{h_0}{h},
+  \qquad I_f(h)=h_0C_0+(h-h_0)C_e .
+  \label{eq:solucion_caja_creciente_aerosol}
+\end{equation}
+Si $C_e$ es menor, igual o mayor que $C_0$, la concentración disminuye, se mantiene o aumenta, respectivamente. En el primer caso de la figura, disminuye de 30 a $15\,\mu\text{g}\,\text{m}^{-3}$, mientras el contenido aumenta de 6 a $12\,\text{mg}\,\text{m}^{-2}$. La incorporación agrega masa a la capa y aumenta su volumen en mayor proporción. Con crecimiento uniforme y emisión constante $E_f$, la solución resulta de sustituir $C_e$ por $C_e+E_f/(\mathrm dh/\mathrm dt)$ en~\eqref{eq:solucion_caja_creciente_aerosol}. Esto explica la coincidencia de curvas indicada en el pie.
+
+La altura de mezcla ayuda a interpretar la concentración cerca del suelo cuando el aerosol está distribuido de forma aproximadamente uniforme en la capa conectada a la superficie. Si persisten capas elevadas o estratificación nocturna, el contenido de la capa, su concentración media y la del receptor pueden evolucionar de forma diferente. El balance integrado permite identificar qué información falta para interpretar esos cambios: la distribución vertical del aerosol, su intercambio con el aire superior, la divergencia horizontal y los aportes y pérdidas de la fracción seleccionada.
