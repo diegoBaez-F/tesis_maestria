@@ -988,3 +988,129 @@ Al este de los Andes, el chorro de niveles bajos sudamericano organiza un corred
 La circulación de niveles bajos responde también al entorno sinóptico y orográfico. En los compuestos de julio de Wang y Fu, el gradiente zonal de geopotencial asociado a la vaguada de sotavento sostiene una contribución geostrófica que representa cerca del 80~\% de la componente meridional en la región analizada. Las regresiones con desfase relacionan los cambios del flujo con las perturbaciones de niveles altos que se aproximan desde el Pacífico. La rejilla del reanálisis, de $2{,}5^\circ$, limita el detalle de los procesos sobre la pendiente andina \cite[Secciones~2--4, figs.~4, 5 y~9]{wangfu2004sallj}. Los experimentos de sensibilidad de Insel y colaboradores muestran que la formación del máximo de viento junto a la ladera cambia al modificar la elevación andina prescrita en el modelo \cite[Sección~4.2, fig.~7]{insel2010andes}. El forzamiento sinóptico y la influencia del relieve pueden coexistir con la modulación térmica e inercial local, cuya evolución depende de la capa límite \cite[Sección~12.5, pp.~520--526]{stull1988}.
 
 La cizalladura vertical y la reorganización sinóptica permiten que el viento de una capa que contiene aerosol difiera del medido en superficie. En~\eqref{eq:transporte_fraccion_conservativo}, la tendencia de la concentración depende de la divergencia del flujo y de los intercambios y transformaciones de la fracción. Por ello, el viento de distintas capas y la evolución de los sistemas sinópticos aportan información física para formular hipótesis de transporte y evaluar su valor predictivo adicional. Para relacionar ese transporte con el $\text{PM}_{2{,}5}$ en un receptor también importa el intercambio turbulento entre niveles y la evolución de la capa límite.
+
+% Bloque 4 de la sección 2.3. Turbulencia, transporte y cierres.
+% Origen y escalas.
+Los movimientos turbulentos pueden intercambiar masa y cantidad de movimiento entre niveles aun cuando el viento vertical medio sea nulo. La contribución de esos movimientos al esfuerzo cortante introducido antes de~\eqref{eq:balance_capa_arrastre} depende de cómo varían juntas las componentes instantáneas del viento. La cizalladura puede transferir energía cinética del flujo medio a las fluctuaciones. La flotabilidad puede aportar energía a esos movimientos o consumirla, según la correlación entre la aceleración de flotabilidad y la velocidad vertical \cite[Sección~9.1.3, pp.~379--380]{wallacehobbs2006}.
+
+Para una longitud $\ell$ y una rapidez característica $U_\ell$, el número de Reynolds $U_\ell\ell/\nu_{\text a}$ compara la advección con la difusión viscosa de cantidad de movimiento, donde $\nu_{\text a}$ es la viscosidad cinemática del aire. A Reynolds elevado, los movimientos grandes pueden alimentar una transferencia neta de energía hacia escalas menores, donde la viscosidad acaba disipándola. La turbulencia abarca así un intervalo de escalas. En algunos registros de viento, un mínimo del espectro de frecuencias ayuda a separar la variación lenta de las fluctuaciones turbulentas. Su presencia y su posición dependen del flujo y del registro \cite[Secciones~2.1 y 2.2, pp.~29--33, fig.~2.2]{stull1988}.
+
+% Promedio de conjunto y ponderación por densidad.
+Para derivar los balances medios, se toma $\bar A$ como el promedio de conjunto del campo $A$ a posición y tiempo fijos. La barra representa un operador lineal que conserva las constantes y permite extraer factores medios del promedio. De esta última propiedad se deducen la idempotencia y la anulación de los productos cruzados entre un campo medio y una fluctuación. Así, para $A'=A-\bar A$ y $B'=B-\bar B$,
+\begin{equation}
+  \overline{\bar A B}=\bar A\bar B,\qquad
+  \overline{A'}=0,\qquad
+  \overline{AB}=\bar A\bar B+\overline{A'B'} .
+  \label{eq:promedio_reynolds}
+\end{equation}
+Las primas simples designan aquí fluctuaciones respecto de este promedio. Para conmutar la barra con $\partial_t$ y $\nabla$ se requiere que la medida de conjunto se mantenga fija y que la regularidad e integrabilidad de los campos permitan derivar bajo el promedio. Estas condiciones son independientes de la idempotencia \cite[Secciones~2.4.2 y 2.4.3, pp.~37--42]{stull1988}.
+
+Un promedio temporal a posición fija y un promedio espacial a tiempo fijo muestrean de forma distinta el flujo \cite[Sección~2.4.1, pp.~35--37]{stull1988}. Para estimar con ellos estadísticas de conjunto a partir de una sola realización se requiere justificar la representatividad de la ventana y la hipótesis ergódica pertinente. Estacionariedad y homogeneidad, por sí solas, son insuficientes para establecer esa equivalencia.
+
+Se conserva como portador la mezcla gaseosa de aire seco y vapor de agua definida en~\eqref{eq:continuidad_aire}. Su flujo másico medio es $\overline{\varrho_{\text a}\mathbf u}$. Para expresarlo mediante una sola velocidad de transporte se usa el promedio de Favre, que pondera por la densidad del gas. Si $\bar\varrho_{\text a}>0$,
+\begin{equation}
+  \widetilde A=\frac{\overline{\varrho_{\text a} A}}{\bar\varrho_{\text a}},
+  \qquad
+  A''=A-\widetilde A,\qquad
+  \overline{\varrho_{\text a} A''}=0 .
+  \label{eq:promedio_favre}
+\end{equation}
+La diferencia $\widetilde A-\bar A=\overline{\varrho_{\text a}'A'}/\bar\varrho_{\text a}$ expresa el efecto de las fluctuaciones de densidad. Esta diferencia se anula si la densidad carece de fluctuaciones en cada punto, incluso con un perfil medio estratificado. La ponderación de Favre puede variar en el espacio y el tiempo y en general no conmuta con la derivación. Por ello se aplica primero el promedio de conjunto a las ecuaciones conservativas y luego se reescriben sus productos con la tilde \cite[versión de autor, p.~7, ec.~(9), y p.~8, ec.~(20)]{aluie2013}.
+
+% Continuidad y flujos turbulentos de aerosol.
+Con las propiedades del promedio de conjunto y la fuente gaseosa de~\eqref{eq:transporte_razon_fuente_portador}, la continuidad media del portador es
+\begin{equation}
+  \partial_t\bar\varrho_{\text a}
+  +\nabla\cdot(\bar\varrho_{\text a}\widetilde{\mathbf u})
+  =\bar s_{\text a}.
+  \label{eq:continuidad_aire_favre}
+\end{equation}
+Para el aerosol, la definición~\eqref{eq:razon_masica_fraccion} da $\bar\rho_f=\bar\varrho_{\text a}\widetilde q_f$. Al desarrollar $q_f\mathbf u$ en medias y fluctuaciones de Favre y promediar con el peso $\varrho_{\text a}$, los productos con una sola fluctuación desaparecen. Resulta la descomposición exacta
+\begin{equation}
+  \overline{\rho_f\mathbf u}
+  =\bar\rho_f\widetilde{\mathbf u}+\mathbf J_f^{\,\text{turb}},
+  \qquad
+  \mathbf J_f^{\,\text{turb}}
+  =\bar\varrho_{\text a}\widetilde{q_f''\mathbf u''}.
+  \label{eq:flujo_turbulento_fraccion}
+\end{equation}
+El primer término es el transporte por la velocidad media ponderada del portador. El segundo representa el transporte adicional debido a la covarianza de la razón másica y la velocidad. En términos de Reynolds, $\mathbf J_f^{\,\text{turb}}=\overline{\rho_f'\mathbf u'}-\widetilde q_f\,\overline{\varrho_{\text a}'\mathbf u'}$. Si $q_f$ tiene el mismo valor en todas las realizaciones en un punto, este flujo se anula allí, aunque la concentración másica fluctúe con la densidad. La uniformidad espacial de $\widetilde q_f$ deja abierta la posibilidad de una covarianza distinta de cero.
+
+Al introducir~\eqref{eq:flujo_turbulento_fraccion} en el promedio de~\eqref{eq:transporte_fraccion_conservativo} se obtiene el balance conservativo de la fracción. Al desarrollar la derivada y la divergencia de la advección media y aplicar~\eqref{eq:continuidad_aire_favre}, se obtiene el balance para la razón másica ponderada:
+\begin{align}
+  \partial_t\bar\rho_f
+  +\nabla\cdot\bigl(\bar\rho_f\widetilde{\mathbf u}
+             +\overline{\mathbf j_f^{\,\text{rel}}}+\mathbf J_f^{\,\text{turb}}\bigr)
+  &=\bar s_f ,
+  \label{eq:balance_conservativo_fraccion_favre}\\
+  \bar\varrho_{\text a}
+  \bigl(\partial_t+\widetilde{\mathbf u}\cdot\nabla\bigr)\widetilde q_f
+  &=\bar s_f-\widetilde q_f\bar s_{\text a}
+    -\nabla\cdot\bigl(\overline{\mathbf j_f^{\,\text{rel}}}+\mathbf J_f^{\,\text{turb}}\bigr) .
+  \label{eq:balance_razon_masica_favre}
+\end{align}
+El término $-\widetilde q_f\bar s_{\text a}$ resulta de la continuidad media. La derivación conserva la fuente sin factorizar el promedio del producto $q_f s_{\text a}$ de la ecuación instantánea. Estas expresiones extienden el balance seleccionado de la tesis a un promedio con densidad variable. En su desarrollo para un constituyente gaseoso, Jacobson desprecia las fluctuaciones de densidad al deducir la ecuación de la razón másica media \cite[pp.~71--72, ecs.~(3.43)--(3.49)]{jacobson2005}.
+
+Los tres flujos de~\eqref{eq:balance_conservativo_fraccion_favre} tienen unidades de $\text{kg}\,\text{m}^{-2}\,\text{s}^{-1}$. El flujo relativo se forma respecto de la velocidad instantánea del aire y conserva el aporte de mecanismos como la sedimentación y la difusión browniana. Su promedio puede contener correlaciones propias. La contribución turbulenta de~\eqref{eq:flujo_turbulento_fraccion} proviene solamente del término advectivo original. Cuando un flujo dispersivo ya representa ese transporte a la escala del promedio, ha de contabilizarse una sola vez. Las variaciones de selección granulométrica descritas a partir de~\eqref{eq:ponderacion_flujo_relativo} permanecen en $\bar s_f$. Promediar el balance de la fracción seleccionada conserva las correlaciones con el peso $W_f$. Aplicar la selección después del promedio exige una aproximación adicional.
+
+% Cantidad de movimiento y transporte térmico.
+El mismo procedimiento aplicado a la cantidad de movimiento introduce un tensor de flujos en la ecuación del viento medio. Para el balance mecánico se toma $s_{\text a}=0$ y se desprecian la carga de condensado y el intercambio directo de cantidad de movimiento entre fases, como en el caso de referencia del balance de capa. Con gravitación y rotación independientes de la realización, el promedio de la forma conservativa de~\eqref{eq:movimiento_aire_rotatorio} da
+\begin{equation}
+\begin{aligned}
+  \partial_t(\bar\varrho_{\text a}\tilde u_i)
+  +\partial_j(\bar\varrho_{\text a}\tilde u_i\tilde u_j)
+  &=-\partial_i\bar p
+    +\bar\varrho_{\text a}
+      [\mathbf g_{\text{ef}}-2\boldsymbol\Omega_\oplus\times\widetilde{\mathbf u}]_i \\
+  &\quad+\partial_j\bigl(\overline{\sigma^{\text{mol}}_{ij}}-\mathcal R_{ij}\bigr),
+  \qquad
+  \mathcal R_{ij}=\overline{\varrho_{\text a}u_i''u_j''}.
+\end{aligned}
+  \label{eq:movimiento_favre}
+\end{equation}
+Aquí se suma sobre el índice repetido $j$ y $\sigma^{\text{mol}}_{ij}$ es la tensión molecular. El tensor $\mathcal R_{ij}$ es el flujo en la dirección $j$ de la componente $i$ de la cantidad de movimiento, en $\text{N}\,\text{m}^{-2}$. Con normal positiva hacia arriba, el flujo vertical de momento horizontal es $\boldsymbol\tau=(\mathcal R_{xz},\mathcal R_{yz})$. Cuando domina su divergencia vertical, su aceleración es $-\bar\varrho_{\text a}^{-1}\partial_z\boldsymbol\tau$, con el signo de~\eqref{eq:balance_capa_arrastre}. Esta convención coincide con la de flujo en Holton. Al definir una tensión de Reynolds como $-\mathcal R_{ij}$, su divergencia entra con signo positivo \cites[p.~123, ec.~(5.19) y nota~3]{holton2004}[p.~90, ec.~(3.4.3c)]{stull1988}.
+
+El transporte térmico también involucra productos de fluctuaciones. El flujo cinemático vertical de temperatura potencial es $\widetilde{w''\theta''}$, en $\text{K}\,\text{m}\,\text{s}^{-1}$. Para compararlo con el flujo de calor sensible se debe convertir la fluctuación de $\theta$ en una de temperatura ordinaria. Si la presión es común entre realizaciones en el punto del promedio, se cumple $\widetilde{w''T''}=(p/p_{\text{ref}})^{\kappa_d}\widetilde{w''\theta''}$, con $\kappa_d=R_d/c_{p,d}$, por~\eqref{eq:temperatura_potencial_seca}. El flujo advectivo turbulento de entalpía gaseosa es $\bar\varrho_{\text a}\widetilde{w''h_{\text a}''}$, en $\text{W}\,\text{m}^{-2}$. Para composición fija y calor específico $c_p$ constante, se reduce al flujo sensible $\bar\varrho_{\text a}c_p\widetilde{w''T''}$. Si la composición fluctúa, la entalpía incorpora también el transporte de vapor y correlaciones entre humedad y temperatura \cite[Sección~10.7.1, p.~428, ecs.~(10.7.1a)--(10.7.1c)]{stull1988}. En cambio, el flujo de flotabilidad es una covarianza con la aceleración de flotabilidad. En la aproximación de Boussinesq para aire no saturado sin condensado, la linealización a presión común la vincula con $\overline{w'\theta_v'}$ mediante $g/\theta_{v,\text{ref}}$, donde $\theta_{v,\text{ref}}$ es la temperatura potencial virtual de referencia local \cite[p.~120, nota~2]{holton2004}.
+
+% Cierre local y alcance del transporte por gradiente.
+Los balances anteriores expresan el efecto de las fluctuaciones mediante covarianzas cuya evolución queda indeterminada a partir de los campos medios. Una ecuación para esas covarianzas introduce, a su vez, momentos de orden superior. Por ejemplo, el balance del flujo de temperatura potencial incluye el transporte vertical representado por $\overline{w'w'\theta'}$ \cite[Sección~9.1.5, pp.~382--383, ecs.~(9.10)--(9.12)]{wallacehobbs2006}. Un cierre de primer orden prescribe directamente el flujo en función de los campos medios. Bajo un cierre vertical local por gradiente, se puede escribir
+\begin{equation}
+\begin{aligned}
+  \boldsymbol\tau
+  &\simeq-\bar\varrho_{\text a}K_m\,\partial_z\widetilde{\mathbf u}_h,\\
+  \widetilde{w''\theta''}
+  &\simeq-K_h\,\partial_z\widetilde\theta,\\
+  J_{f,z}^{\,\text{turb}}
+  &\simeq-\bar\varrho_{\text a}K_f\,\partial_z\widetilde q_f .
+\end{aligned}
+  \label{eq:cierre_local_gradiente}
+\end{equation}
+Los coeficientes $K_m$, $K_h$ y $K_f$ tienen unidades de $\text{m}^2\,\text{s}^{-1}$ y pueden diferir entre momento, temperatura potencial y aerosol. Si son positivos, el cierre impone transporte en sentido opuesto al gradiente de la variable media. La aproximación resulta más plausible si los desplazamientos de mezcla son pequeños respecto de la escala de variación del gradiente y el flujo se ajusta con suficiente rapidez \cites[Sección~6.4.1, pp.~203--204, ec.~(6.4.1b)]{stull1988}[Sección~16.4.3, pp.~690--692, ecs.~(16.110) y (16.111)]{seinfeld2016}. Si el coeficiente varía en el espacio, su efecto en el balance se calcula manteniendo la divergencia del flujo.
+
+Para un aerosol que sigue al aire en las escalas de mezcla consideradas, el cierre de~\eqref{eq:cierre_local_gradiente} se formula sobre $\widetilde q_f$. En aire estratificado, $\partial_z\bar\rho_f=\bar\varrho_{\text a}\partial_z\widetilde q_f+\widetilde q_f\partial_z\bar\varrho_{\text a}$. Para el mismo valor constante de $q_f$ en todas las realizaciones y a todas las alturas consideradas, la covarianza de~\eqref{eq:flujo_turbulento_fraccion} es cero. Si la densidad decrece con la altura, un cierre positivo sobre el gradiente de concentración predeciría en ese caso un flujo ascendente. La razón másica evita ese efecto de la estratificación en el ejemplo. Para una fracción de aerosol real, la deriva relativa y los cambios de selección o de composición pueden alterar el balance. Las fuentes no lineales promediadas también pueden depender de correlaciones que se pierden al evaluar las tasas con los campos medios \cite[pp.~765 y 768--769, ecs.~(18.4) y (18.12)]{seinfeld2016}.
+
+\begin{samepage}
+Un gradiente medio pequeño puede coexistir con un flujo apreciable si las estructuras turbulentas transportan aire que adquirió sus propiedades a cierta distancia. Holton señala que el flujo de calor puede ser positivo en buena parte de una capa mezclada cuya estratificación media es casi neutra \cite[Sección~5.3.2, p.~125]{holton2004}. En la Figura~\ref{fig:flujo_turbulento_gradiente}, la densidad común a ambas realizaciones hace que coincidan los promedios de Reynolds y Favre y sus fluctuaciones. La covarianza de Reynolds es así el flujo cinemático que aproxima~\eqref{eq:cierre_local_gradiente}. Los productos de las fluctuaciones tienen el mismo signo y dan un flujo no nulo con temperatura potencial media uniforme.
+\par
+\end{samepage}
+
+\begin{figure}[!htb]
+  \centering
+  \includegraphics[width=0.97\textwidth]{figuras/fig_02_flujo_turbulento.pdf}
+  \caption[Flujo turbulento de temperatura potencial con gradiente medio nulo]{Contraejemplo cinemático idealizado del cierre local por gradiente, con densidad de referencia común. (a) Dos estados equiprobables a una misma altura, con $w'=\pm1\,\text{m}\,\text{s}^{-1}$ y $\theta'=\pm0{,}5\,\text{K}$ emparejados por signo. La velocidad vertical media es nula y el perfil de temperatura potencial media es uniforme, $\bar\theta=300\,\text{K}$. (b) La covarianza vale $+0{,}5\,\text{K}\,\text{m}\,\text{s}^{-1}$ y el cierre local da cero, con $K_h=1\,\text{m}^2\,\text{s}^{-1}$ en el ejemplo. Elaboración propia.}
+  \label{fig:flujo_turbulento_gradiente}
+\end{figure}
+
+El transporte desde otros niveles y el sentido del flujo respecto del gradiente local son propiedades distintas. El transporte contragradiente ocurre a favor de un gradiente local no nulo, en sentido opuesto al predicho por el cierre difusivo \cite[pp.~209--210 y Sección~6.8, p.~225]{stull1988}. Para el aerosol, la dirección y la magnitud del flujo dependen de cómo se correlacionan sus fluctuaciones con el viento.
+
+% Filtrado, discretización y escalas parametrizadas.
+Además de definir qué estadísticas se promedian, una representación del flujo puede distinguir escalas espaciales mediante un filtro. Sea $[A]_\Delta$ el campo filtrado a escala $\Delta$ y $\widehat A_\Delta=[\varrho_{\text a}A]_\Delta/[\varrho_{\text a}]_\Delta$ su versión ponderada por densidad en los puntos donde $[\varrho_{\text a}]_\Delta>0$. El flujo de momento residual se obtiene por diferencia entre el producto filtrado y el producto de los campos ponderados:
+\begin{equation}
+  \mathcal R_{ij,\Delta}
+  =[\varrho_{\text a}]_\Delta
+    \bigl(\widehat{u_i u_j}_\Delta-\widehat u_{i,\Delta}\widehat u_{j,\Delta}\bigr).
+  \label{eq:flujo_momento_subfiltro}
+\end{equation}
+Para el flujo advectivo de aerosol se usa el mismo momento central con $q_f$ y $\mathbf u$. La diferencia de productos es exacta y su uso en un balance filtrado de igual forma diferencial requiere conmutación con las derivadas, como para una convolución de anchura fija lejos de fronteras \cite[versión de autor, pp.~4--5, ecs.~(6)--(7), y p.~7, ecs.~(9)--(12)]{aluie2013}. La identificación con un producto filtrado de fluctuaciones respecto del campo local requiere que se puedan extraer factores resueltos del filtro. En general, incluso un filtro idempotente puede conservar parte del producto entre un modo resuelto y otro que el filtro elimina.
+
+La discretización determina cómo se representan y evolucionan los campos sobre una malla. Una media de celda puede servir para construir un balance conservativo mediante flujos entre celdas. Esos flujos requieren una especificación propia, distinta de aplicar las reglas del promedio de conjunto a un campo continuo. Así, una simulación que representa los remolinos grandes requiere parametrizar el efecto de los movimientos que quedan sin resolver a la escala del filtro, y la resolución efectiva depende también de la malla y del esquema numérico. El transporte calculado para el aerosol combina entonces el movimiento representado y los flujos parametrizados, con una separación que depende de la escala de descripción. Esa distinción permite examinar la mezcla vertical sin atribuir al viento medio, por sí solo, todos los intercambios que afectan a la concentración cerca de la superficie.
