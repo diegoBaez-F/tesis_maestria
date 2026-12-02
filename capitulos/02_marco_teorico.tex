@@ -857,3 +857,134 @@ La Figura~\ref{fig:estabilidad_vertical_parcela} aplica estos criterios a dos pe
 \end{figure}
 
 La estabilidad de parcela caracteriza la respuesta por flotabilidad ante el desplazamiento considerado. El diagnóstico local puede resultar insuficiente para interpretar la mezcla efectiva, porque una región con un gradiente de temperatura potencial casi neutro puede ser recorrida por movimientos turbulentos originados en otros niveles \cite[Sección~9.3.5, pp.~396--398]{wallacehobbs2006}. Para el $\text{PM}_{2{,}5}$, la estratificación condiciona así el intercambio vertical y el contacto con ambientes de distinta temperatura, presión y humedad. Esas variables también intervienen en el intercambio de agua y en la selección aerodinámica desarrollados en la Sección~\ref{sec:material_particulado}.
+
+% Bloque 3 de la sección 2.3.
+% Dar salida a la Figura 2.8 antes de iniciar los balances del viento.
+\clearpage
+% Ecuación de movimiento y escalamiento.
+El balance~\eqref{eq:transporte_fraccion_conservativo} contiene el viento que advecta el aerosol. Para explicar cómo se organiza ese campo se aplica la derivada material~\eqref{eq:derivada_material_aire} a la velocidad del aire en un marco unido a la Tierra. Con velocidad angular terrestre constante $\boldsymbol\Omega_\oplus$, la ecuación de movimiento es \cite[Sección~2.2, pp.~33--34, ecs.~(2.5)--(2.8)]{holton2004}
+\begin{equation}
+  \frac{\mathrm D\mathbf u}{\mathrm Dt}
+  =-\frac{1}{\varrho_{\text a}}\nabla p
+    -2\boldsymbol\Omega_\oplus\times\mathbf u
+    +\mathbf g_{\text{ef}}+\mathbf a_\tau .
+  \label{eq:movimiento_aire_rotatorio}
+\end{equation}
+El gradiente de presión acelera el aire hacia presiones menores. La aceleración de Coriolis es perpendicular a $\mathbf u$ y su producto escalar con esta velocidad es nulo. La gravedad efectiva $\mathbf g_{\text{ef}}$ incorpora la aceleración centrífuga terrestre y $\mathbf a_\tau$ representa las aceleraciones debidas a esfuerzos. Se mantiene la densidad $\varrho_{\text a}$ de la mezcla gaseosa definida en~\eqref{eq:continuidad_aire}. En los balances que siguen, la carga de condensado y la transferencia directa de cantidad de movimiento entre fases se consideran despreciables.
+
+En un plano tangente local se toman $x$ hacia el este, $y$ hacia el norte y $z$ hacia arriba, con $\mathbf k$ vertical y $\mathbf u_h=(u,v)$ horizontal. En la aproximación tradicional, la componente horizontal de Coriolis se reduce a $-f\mathbf k\times\mathbf u_h$, con $f=2\Omega_\oplus\sin\varphi$ y $\varphi$ la latitud. Se desprecia así el aporte horizontal asociado a $w$, junto con la componente vertical de Coriolis ligada al viento zonal. Para decidir si el viento admite un balance aproximado entre presión y Coriolis se comparan las aceleraciones advectiva y local con $\lvert f\rvert U$. Con una rapidez $U$, una longitud horizontal $L$ y un tiempo $\mathcal T$, los cocientes correspondientes son $\mathrm{Ro}=U/(\lvert f\rvert L)$ y $\mathrm{Ro}_t=1/(\lvert f\rvert\mathcal T)$. Los esfuerzos se evalúan por separado. Si las escalas longitudinal y transversal son distintas, como en un chorro, la comparación debe hacerse en cada componente, atendiendo a la curvatura y a la advección vertical cuando sean apreciables \cite[Secciones~2.3--2.4, pp.~37--41]{holton2004}.
+
+% Geostrofía y curvatura.
+Cuando la aceleración material y los esfuerzos son pequeños frente al gradiente horizontal de presión y a Coriolis, el viento se acerca al viento geostrófico $\mathbf u_g$. Para $f\ne0$ se define el mismo viento diagnóstico en coordenadas de altura y de presión \cite[Ec.~(2.23), p.~40, y Sección~3.1.1, pp.~57--58]{holton2004}
+\begin{equation}
+  \mathbf u_g
+  =\frac{1}{f\varrho_{\text a}}\mathbf k\times\nabla_z p
+  =\frac{1}{f}\mathbf k\times\nabla_p\Phi .
+  \label{eq:viento_geostrofico_altura_presion}
+\end{equation}
+Los subíndices $z$ y $p$ indican la coordenada mantenida fija al calcular el gradiente horizontal. Para obtener la segunda forma, se diferencia la presión sobre una superficie isobárica. Resulta $\nabla_z p+(\partial_z p)\nabla_p z=\mathbf 0$. Con hidrostática y $\nabla_z\Phi=\mathbf 0$ en la geometría local adoptada, $\nabla_p\Phi=g\nabla_p z=\nabla_z p/\varrho_{\text a}$. El viento geostrófico es tangente a las isobaras a altura fija o a los contornos de geopotencial sobre una superficie isobárica. En el hemisferio sur deja las presiones menores a la derecha de su dirección de movimiento.
+
+Aunque las dos expresiones de~\eqref{eq:viento_geostrofico_altura_presion} coinciden en un mismo punto, sus divergencias se calculan sobre superficies distintas. En el plano local, la cancelación de las derivadas cruzadas de $\Phi$ y $p$ para campos suficientemente regulares y $f$ de signo fijo da
+\begin{equation}
+  \nabla_p\cdot\mathbf u_g=-\mathbf u_g\cdot\nabla_p\ln\lvert f\rvert,
+  \qquad
+  \nabla_z\cdot\mathbf u_g
+  =-\mathbf u_g\cdot\nabla_z\ln(\lvert f\rvert\varrho_{\text a}).
+  \label{eq:divergencia_viento_geostrofico}
+\end{equation}
+A $f$ constante, la primera divergencia se anula. La segunda puede ser distinta de cero si el viento cruza los contornos de densidad a altura fija. Si los gradientes horizontales de densidad y presión son colineales, también se anula.
+
+En un flujo curvo, la presión y Coriolis pueden dejar una aceleración normal apreciable aun cuando la rapidez varíe poco. Sea $\mathbf t=\mathbf u_h/V$ la tangente al viento horizontal de rapidez $V>0$ y $\mathbf n=\mathbf k\times\mathbf t$ la normal hacia la izquierda. El radio con signo $R_{\text{tray}}$ corresponde a la curvatura de la trayectoria proyectada horizontalmente, con signo positivo cuando esta gira hacia $\mathbf n$. En coordenadas de presión, al despreciar los esfuerzos, la proyección normal de la ecuación horizontal da \cite[Secciones~3.2.1 y~3.2.5, pp.~60--68, ecs.~(3.8)--(3.10) y~(3.15)--(3.17)]{holton2004}
+\begin{equation}
+  \frac{V^2}{R_{\text{tray}}}+fV=-\partial_n\Phi=fV_{g,t},
+  \qquad V_{g,t}=\mathbf u_g\cdot\mathbf t .
+  \label{eq:balance_normal_viento_gradiente}
+\end{equation}
+La igualdad $V_{g,t}=\lvert\mathbf u_g\rvert$ requiere que ambos vientos tengan la misma orientación y sentido, como en el balance con gradiente de geopotencial puramente normal y $V_{g,t}>0$. Al racionalizar la raíz que converge al viento geostrófico en el límite de trayectoria recta, se obtiene para esa rama regular
+\begin{equation}
+  V=\frac{2V_{g,t}}
+  {1+\sqrt{1+4V_{g,t}/(fR_{\text{tray}})}},
+  \qquad V_{g,t}>0 .
+  \label{eq:rama_regular_viento_gradiente}
+\end{equation}
+Se requiere un radicando no negativo. Cuando este se anula se alcanza el límite algebraico de la rama anticiclónica. Para curvatura ciclónica, $fR_{\text{tray}}>0$ y $V<V_{g,t}$. Para curvatura anticiclónica, $fR_{\text{tray}}<0$ y $V>V_{g,t}$. En el hemisferio sur la primera corresponde a giro horario y la segunda a giro antihorario. La curvatura de una línea de corriente, tangente al campo instantáneo, puede diferir de la que sigue una parcela si cambia la dirección local del flujo. El desplazamiento de una vaguada o de un centro de baja presión describe a su vez la propagación del patrón \cite[Sección~3.3, pp.~68--71]{holton2004}.
+
+% Baroclinicidad y viento térmico húmedo.
+La variación del viento geostrófico con la altura se relaciona con la estructura térmica de la columna. Un estado es localmente baroclínico si $\nabla\varrho_{\text a}\times\nabla p\ne\mathbf 0$. En una región con $\partial_zp\ne0$, esto equivale a que haya un gradiente de densidad sobre la superficie isobárica. Para la mezcla gaseosa de~\eqref{eq:temperatura_virtual_gas}, el gradiente a presión fija se expresa en términos de $T_v$. Si $c=1/\epsilon-1$, se obtiene $\nabla_p T_v=(1+cq_v)\nabla_p T+cT\nabla_p q_v$. Así, tanto la temperatura como la humedad específica contribuyen al gradiente relevante, incluso cuando una de ellas es horizontalmente uniforme.
+
+De la hidrostática y la ecuación de estado resulta $\partial_{\ln p}\Phi=-R_dT_v$. Al derivar~\eqref{eq:viento_geostrofico_altura_presion} a posición horizontal fija, con $f$ independiente de $p$, y conmutar la derivada vertical con el gradiente horizontal, se obtiene la relación diferencial de viento térmico formulada con temperatura virtual \cite[Secciones~3.4--3.4.1, pp.~70--75, ecs.~(3.25)--(3.34)]{holton2004}
+\begin{equation}
+  \frac{\partial\mathbf u_g}{\partial\ln p}
+  =-\frac{R_d}{f}\mathbf k\times\nabla_pT_v .
+  \label{eq:viento_termico_virtual_diferencial}
+\end{equation}
+Para dos niveles isobáricos fijos $p_1>p_2$, la integración da una diferencia de vectores. Con la media y el espesor definidos en~\eqref{eq:hipsometrica_virtual}, resulta
+\begin{equation}
+  \begin{aligned}
+    \mathbf u_g(p_2)-\mathbf u_g(p_1)
+    &=\frac{g_0}{f}\mathbf k\times\nabla_h(Z_2-Z_1)\\
+    &=\frac{R_d}{f}\ln\!\frac{p_1}{p_2}\,
+       \mathbf k\times\nabla_h\overline{T_v}^{\,\ln p},
+  \end{aligned}
+  \label{eq:viento_termico_virtual_integrado}
+\end{equation}
+donde $\nabla_h$ actúa sobre campos horizontales de la capa. El viento térmico discurre a lo largo de los contornos de espesor y, en el hemisferio sur, deja el mayor espesor a su izquierda. A $25^\circ$~S, un aumento hacia el norte de $4\,\text{K}$ en $500\,\text{km}$ de la temperatura virtual media entre 850 y 700~hPa da una diferencia geostrófica de $7{,}23\,\text{m}\,\text{s}^{-1}$ hacia el este. Para obtener el viento superior se necesita además el viento inferior, que se prescribe en el ejemplo de la Figura~\ref{fig:balances_viento_austral}b. En un perfil local de viento geostrófico no nulo, el giro horario al ascender en el hemisferio sur se asocia a advección geostrófica fría de $T_v$ y el giro antihorario a advección cálida. El sentido de ascenso corresponde a $\ln p$ decreciente \cite[Sección~3.4, pp.~73--74]{holton2004}.
+
+% Esfuerzo cortante, arrastre y movimiento vertical.
+Cerca de la superficie, el intercambio vertical de cantidad de movimiento modifica el balance horizontal. Sea $\boldsymbol\tau$ el flujo vertical de cantidad de movimiento horizontal, en $\text{N}\,\text{m}^{-2}$, con la normal positiva orientada hacia arriba. Cuando domina su divergencia vertical, la aceleración correspondiente es $\mathbf a_{\tau,h}=-\varrho_{\text a}^{-1}\partial_z\boldsymbol\tau$. En una capa bien mezclada de espesor $h$, se aproxima la densidad por un valor constante $\varrho_{\text{ref}}$ y se representa el viento por un vector $\mathbf V$ común a la capa. En la base se adopta un flujo $\boldsymbol\tau_s=-\varrho_{\text{ref}}C_d\lvert\mathbf V\rvert\mathbf V$, con $C_d>0$ adimensional, y en el tope se toma $\boldsymbol\tau(h)=\mathbf 0$. El promedio vertical del término de esfuerzo es entonces $\boldsymbol\tau_s/(\varrho_{\text{ref}}h)$. Si $\nabla_z\bar p$ es el gradiente de presión representativo de la capa, el balance estacionario con advección despreciable se escribe \cite[Sección~5.3.1, pp.~123--125, ecs.~(5.20)--(5.23)]{holton2004}
+\begin{equation}
+  \mathbf 0=-\frac{1}{\varrho_{\text{ref}}}\nabla_z\bar p
+              -f\mathbf k\times\mathbf V
+              -\frac{C_d}{h}\lvert\mathbf V\rvert\mathbf V .
+  \label{eq:balance_capa_arrastre}
+\end{equation}
+El producto escalar con $\mathbf V$ elimina Coriolis. La proyección normal al viento elimina el arrastre y permite comparar $\mathbf V$ con el viento geostrófico $\mathbf u_g$ asociado al mismo gradiente. Si $\psi$ es el ángulo entre ellos,
+\begin{equation}
+  \mathbf V\cdot\nabla_z\bar p
+  =-\varrho_{\text{ref}}\frac{C_d}{h}\lvert\mathbf V\rvert^3,
+  \qquad
+  \lvert\mathbf V\rvert=\lvert\mathbf u_g\rvert\cos\psi .
+  \label{eq:cruce_isobaras_arrastre}
+\end{equation}
+\begin{figure}[!tb]
+  \centering
+  \includegraphics[width=0.97\textwidth]{figuras/fig_02_balances_viento.pdf}
+  \caption[Geostrofía, arrastre y viento térmico en el hemisferio sur]{Dos ejemplos idealizados a $25^\circ$~S. (a) Un viento geostrófico de $10\,\text{m}\,\text{s}^{-1}$ hacia el este fija el gradiente de presión común a ambos balances. Para un giro de $25^\circ$, una capa de $h=600\,\text{m}$ y $\varrho_{\text{ref}}=1{,}20\,\text{kg}\,\text{m}^{-3}$, el modelo da $C_d\simeq0{,}001903$. Los diagramas inferiores muestran las fuerzas por unidad de masa, incluida la de presión $-\nabla_z\bar p/\varrho_{\text{ref}}$, con una escala común. (b) A 850~hPa se prescribe un viento geostrófico de $10\,\text{m}\,\text{s}^{-1}$ hacia el sur. La temperatura virtual media logarítmica de la capa entre 850 y 700~hPa aumenta 4~K hacia el norte en 500~km. La diferencia geostrófica hacia el este se suma al viento prescrito para obtener el de 700~hPa. Elaboración propia.}
+  \label{fig:balances_viento_austral}
+\end{figure}
+
+\begin{samepage}
+El signo del producto escalar en~\eqref{eq:cruce_isobaras_arrastre} implica que un viento no nulo cruza hacia presiones menores. En el hemisferio sur, el viento de la capa se desvía a la derecha de $\mathbf u_g$ (Figura~\ref{fig:balances_viento_austral}a). La reducción de rapidez y el ángulo de cruce corresponden al balance integrado de este modelo.
+\par
+\end{samepage}
+
+Para relacionar la convergencia horizontal con el movimiento vertical conviene distinguir la velocidad geométrica de la velocidad en coordenadas de presión. En coordenadas isobáricas, $\omega=\mathrm Dp/\mathrm Dt$ mide la razón de cambio de presión siguiendo al aire, en $\text{Pa}\,\text{s}^{-1}$. La regla de la cadena y la hidrostática dan \cite[Sección~3.5, pp.~75--76, ecs.~(3.36)--(3.41)]{holton2004}
+\begin{equation}
+  \omega=(\partial_t p)_z+\mathbf u_h\cdot\nabla_z p-\varrho_{\text a}g w .
+  \label{eq:conversion_omega_w}
+\end{equation}
+La aproximación $\omega\simeq-\varrho_{\text a}g w$ permite interpretar $\omega<0$ como ascenso cuando la tendencia local y la advección horizontal de presión son pequeñas frente al término vertical. Cerca del suelo, y en particular sobre terreno inclinado, esas contribuciones pueden ser comparables al término en $w$ \cite[p.~291, ecs.~(7.32)--(7.34)]{wallacehobbs2006}.
+
+Con $g$ constante y $s_{\text a}=0$, el jacobiano hidrostático $\lvert\partial_p z\rvert=1/(\varrho_{\text a}g)$ da una masa de $1/g$ por unidad de área y de intervalo de presión. La continuidad del portador~\eqref{eq:continuidad_aire} se expresa entonces con el viento horizontal efectivo \cite[p.~59, ec.~(3.5)]{holton2004}
+\begin{equation}
+  \nabla_p\cdot\mathbf u_h+\partial_p\omega=0,
+  \qquad
+  \omega(p)=\omega_s+\int_p^{p_s}\nabla_{p'}\cdot\mathbf u_h\,\mathrm dp',
+  \qquad p\le p_s .
+  \label{eq:continuidad_integrada_presion}
+\end{equation}
+Aquí $p_s=p(x,y,z_s(x,y),t)$ es la presión en el terreno y $\omega_s$ su derivada siguiendo al aire en la frontera. Si se incluye la fuente de masa gaseosa de~\eqref{eq:transporte_razon_fuente_portador}, la ecuación diferencial tiene $s_{\text a}/\varrho_{\text a}$ en su miembro derecho y el integrando se convierte en divergencia menos ese cociente. Para terreno fijo e impermeable, $w_s=\mathbf u_{h,s}\cdot\nabla_h z_s$. Por la regla de la cadena, la condición inferior es
+\begin{equation}
+  \omega_s=\partial_t p_s+\mathbf u_{h,s}\cdot\nabla_h p_s .
+  \label{eq:omega_frontera_inferior}
+\end{equation}
+Incluso en terreno plano puede haber una tendencia no nula de presión en la frontera. Convergencia horizontal en una capa isobárica reduce $\omega$ hacia arriba respecto de su valor inferior cuando la fuente es despreciable. Su estimación por integración requiere un campo de divergencia y una condición de frontera consistentes con la resolución y la topografía del dominio.
+
+% Organización sinóptica, frentes y chorro de niveles bajos sudamericano.
+Los balances anteriores caracterizan estructuras que cambian a escala sinóptica. Las vaguadas y dorsales organizan la curvatura del flujo, y su posición relativa en distintos niveles permite examinar la estructura vertical del sistema. En una zona frontal, la deformación horizontal puede intensificar el gradiente térmico al orientar la contracción hacia la dirección de mayor variación de temperatura. La circulación transversal puede reforzar esa intensificación y redistribuir aire en la vertical \cite[Sección~9.2.1, pp.~269--273]{holton2004}. En superficie, el paso frontal se reconoce mejor por la evolución conjunta de presión, viento, temperatura y punto de rocío. La sucesión de dos direcciones del viento por sí sola deja indeterminado el sentido del giro temporal \cite[Sección~8.1.2, pp.~319--322]{wallacehobbs2006}.
+
+Al este de los Andes, el chorro de niveles bajos sudamericano organiza un corredor de flujo de componente norte hacia latitudes subtropicales. El corredor horizontal y el máximo de rapidez en un perfil describen aspectos distintos de la circulación. Durante el experimento SALLJEX se observó un núcleo diurno de unos $25\,\text{m}\,\text{s}^{-1}$ entre 750 y 800~hPa en la región de Bolivia y Paraguay occidental. En los perfiles medios de la componente meridional para eventos seleccionados en Mariscal Estigarribia, el máximo matutino fue de unos 11 a $12\,\text{m}\,\text{s}^{-1}$ cerca de 1~km sobre el terreno y el perfil vespertino rondó los $7\,\text{m}\,\text{s}^{-1}$ en buena parte de los primeros 1,5~km \cite[pp.~70--71, figs.~8--9]{vera2006salljex}. Los dos horarios ilustran una variación vertical y diurna. El vuelo diurno muestra que el corredor puede contener un núcleo intenso durante el día.
+
+La circulación de niveles bajos responde también al entorno sinóptico y orográfico. En los compuestos de julio de Wang y Fu, el gradiente zonal de geopotencial asociado a la vaguada de sotavento sostiene una contribución geostrófica que representa cerca del 80~\% de la componente meridional en la región analizada. Las regresiones con desfase relacionan los cambios del flujo con las perturbaciones de niveles altos que se aproximan desde el Pacífico. La rejilla del reanálisis, de $2{,}5^\circ$, limita el detalle de los procesos sobre la pendiente andina \cite[Secciones~2--4, figs.~4, 5 y~9]{wangfu2004sallj}. Los experimentos de sensibilidad de Insel y colaboradores muestran que la formación del máximo de viento junto a la ladera cambia al modificar la elevación andina prescrita en el modelo \cite[Sección~4.2, fig.~7]{insel2010andes}. El forzamiento sinóptico y la influencia del relieve pueden coexistir con la modulación térmica e inercial local, cuya evolución depende de la capa límite \cite[Sección~12.5, pp.~520--526]{stull1988}.
+
+La cizalladura vertical y la reorganización sinóptica permiten que el viento de una capa que contiene aerosol difiera del medido en superficie. En~\eqref{eq:transporte_fraccion_conservativo}, la tendencia de la concentración depende de la divergencia del flujo y de los intercambios y transformaciones de la fracción. Por ello, el viento de distintas capas y la evolución de los sistemas sinópticos aportan información física para formular hipótesis de transporte y evaluar su valor predictivo adicional. Para relacionar ese transporte con el $\text{PM}_{2{,}5}$ en un receptor también importa el intercambio turbulento entre niveles y la evolución de la capa límite.
