@@ -1296,3 +1296,191 @@ La Figura~\ref{fig:caja_crecimiento_aerosol} aísla el crecimiento sin subsidenc
 Si $C_e$ es menor, igual o mayor que $C_0$, la concentración disminuye, se mantiene o aumenta, respectivamente. En el primer caso de la figura, disminuye de 30 a $15\,\mu\text{g}\,\text{m}^{-3}$, mientras el contenido aumenta de 6 a $12\,\text{mg}\,\text{m}^{-2}$. La incorporación agrega masa a la capa y aumenta su volumen en mayor proporción. Con crecimiento uniforme y emisión constante $E_f$, la solución resulta de sustituir $C_e$ por $C_e+E_f/(\mathrm dh/\mathrm dt)$ en~\eqref{eq:solucion_caja_creciente_aerosol}. Esto explica la coincidencia de curvas indicada en el pie.
 
 La altura de mezcla ayuda a interpretar la concentración cerca del suelo cuando el aerosol está distribuido de forma aproximadamente uniforme en la capa conectada a la superficie. Si persisten capas elevadas o estratificación nocturna, el contenido de la capa, su concentración media y la del receptor pueden evolucionar de forma diferente. El balance integrado permite identificar qué información falta para interpretar esos cambios: la distribución vertical del aerosol, su intercambio con el aire superior, la divergencia horizontal y los aportes y pérdidas de la fracción seleccionada.
+
+% Bloque 6 de la sección 2.3. Dispersión euleriana y lagrangiana, trayectorias y escalas características.
+\clearpage
+% Cinemática de las curvas del flujo.
+La distribución vertical del aerosol influye en el transporte porque el viento cambia con la altura y con el tiempo. El mapa de flujo $\mathcal X_{t,t_0}(\mathbf a)$ asigna a la posición inicial $\mathbf a$ en $t_0$ la posición $\mathbf X(t)$ obtenida al integrar $\mathrm d\mathbf X/\mathrm dt=\mathbf u(\mathbf X,t)$. Con velocidad continua en el tiempo y localmente Lipschitz en el espacio con cota uniforme en el intervalo, el mapa es invertible mediante $\mathcal X_{t_0,t}$ para las soluciones que permanecen en el dominio. Un campo euleriano $A(\mathbf x,t)$ se expresa en coordenadas de parcela como $A(\mathcal X_{t,t_0}(\mathbf a),t)$. Derivar respecto al tiempo a etiqueta $\mathbf a$ fija recupera la derivada material de~\eqref{eq:derivada_material_aire}.
+
+Para una velocidad con derivadas espaciales continuas, el jacobiano de volumen $J_{\mathcal X}=\det(\partial\mathcal X_{t,t_0}/\partial\mathbf a)$ satisface la identidad de Liouville. Al combinarla con~\eqref{eq:transporte_fraccion_conservativo} en ausencia de fuentes y flujo relativo, se obtiene
+\begin{equation}
+  \frac{\mathrm d J_{\mathcal X}}{\mathrm dt}
+  =J_{\mathcal X}\nabla\cdot\mathbf u(\mathbf X(t),t),
+  \qquad
+  J_{\mathcal X}\rho_f(\mathbf X(t),t)=\rho_f(\mathbf a,t_0),
+  \qquad J_{\mathcal X}(t_0)=1 .
+  \label{eq:liouville_aerosol}
+\end{equation}
+El producto compensa la dilución o la concentración asociadas a un cambio de volumen. Si también se conserva la masa de aire portador con el mismo movimiento, $\varrho_{\text a}J_{\mathcal X}$ permanece constante. Al dividir ambos productos se conserva la razón másica $q_f=\rho_f/\varrho_{\text a}$ de~\eqref{eq:razon_masica_fraccion}. Si hay fuentes gaseosas, rige~\eqref{eq:transporte_razon_fuente_portador}.
+
+Una línea de corriente a un instante $t_*$ es tangente en cada punto al campo instantáneo $\mathbf u(\mathbf x,t_*)$. La trayectoria reúne las posiciones sucesivas $\mathcal X_{t,t_0}(\mathbf a)$ de una parcela. La línea de emisión de una fuente fija en $\mathbf a$ reúne en $t_*$ las posiciones $\mathcal X_{t_*,s}(\mathbf a)$ de parcelas que pasaron por la fuente en diferentes instantes $s$. Esta última curva describe una liberación ideal de marcadores que siguen al aire \cites[Sección~3.3, pp.~68--71, ecs.~(3.18)--(3.24)]{holton2004}[Secciones~18.6.1 y 18.7.1, pp.~772 y 778--780]{seinfeld2016}.
+
+Las tres curvas que se construyen a partir de un punto común pertenecen a la misma curva integral en un flujo estacionario regular y sin puntos de estancamiento en el tramo considerado. Basta, más generalmente, que $\mathbf u(\mathbf x,t)=a(\mathbf x,t)\mathbf e(\mathbf x)$, con $a>0$ y un campo de direcciones $\mathbf e$ fijo en la región y durante todo el intervalo explorado. En ese caso la rapidez cambia la parametrización del recorrido. La longitud de cada segmento depende de los tiempos y de los extremos elegidos.
+
+El ejemplo cinemático de la Figura~\ref{fig:curvas_flujo} utiliza el viento horizontal uniforme en espacio $\mathbf u_h=(U,a_y t)$ y una fuente fija en el origen. Al integrar cada liberación y mantener fijo el tiempo para la línea de corriente se obtienen
+\begin{equation}
+\begin{aligned}
+  (x_{\text{tray}},y_{\text{tray}})(t)
+    &=\bigl(Ut,a_y t^2/2\bigr), &&0\leq t\leq t_*,\\
+  (x_{\text{emis}},y_{\text{emis}})(s)
+    &=\bigl(U(t_*-s),a_y(t_*^2-s^2)/2\bigr), &&0\leq s\leq t_*,\\
+  y_{\text{corr}}(x;t_*)&=(a_y t_*/U)x, &&0\leq x\leq Ut_* .
+\end{aligned}
+  \label{eq:curvas_flujo_idealizadas}
+\end{equation}
+
+\begin{figure}[!tb]
+  \centering
+  \includegraphics[width=0.97\textwidth]{figuras/fig_02_curvas_flujo.pdf}
+  \caption[Trayectoria, línea de corriente y línea de emisión]{Ejemplo cinemático con viento horizontal $\mathbf u_h=(U,a_y t)$ uniforme en el espacio y variable en el tiempo, $U=5\,\text{m}\,\text{s}^{-1}$, $a_y=1/1800\,\text{m}\,\text{s}^{-2}$ y $t_*=3600\,\text{s}$. La fuente es fija en el origen. Los círculos marcan el tiempo transcurrido a lo largo de la trayectoria de la parcela liberada en $t=0$. Los rombos indican las edades de parcelas liberadas en instantes distintos que forman la línea de emisión al observarlas simultáneamente en $t_*$. La línea de corriente corresponde al instante final. La parcela más antigua ocupa el extremo común de trayectoria y línea de emisión. Elaboración propia a partir de un campo idealizado.}
+  \label{fig:curvas_flujo}
+\end{figure}
+
+\begin{samepage}
+A $x=18\,\text{km}$, la trayectoria y la línea de emisión coinciden en $y=3{,}6\,\text{km}$, donde se encuentra la parcela liberada en $t=0$. La línea de corriente final alcanza $y=7{,}2\,\text{km}$ en la misma abscisa.
+\par
+\end{samepage}
+
+En un flujo atmosférico, las partículas de aerosol pueden seguir trayectorias diferentes de las de las parcelas gaseosas. Un tiempo de relajación pequeño respecto de la escala de variación del viento favorece el seguimiento del aire, aunque puede subsistir una deriva por sedimentación. Para un intervalo $t$, cabe comparar $v_{\text{t}}t$ con la escala vertical de interés y, para difusividad browniana constante, $\sqrt{2D_{\text B}t}$ con la escala espacial de una componente, usando las propiedades de las partículas de la Sección~\ref{sec:material_particulado}. Incluso en el límite de trazador pasivo, una trayectoria calculada con viento medio deja sin representar los desplazamientos debidos a fluctuaciones no resueltas.
+
+% Balance de advección-difusión y transporte conservativo.
+La advección uniforme traslada una distribución sin cambiar su anchura. Si la velocidad difiere entre sus partes, la advección también puede deformarla. Los balances~\eqref{eq:transporte_fraccion_conservativo} y~\eqref{eq:balance_conservativo_fraccion_favre} separan el flujo advectivo del flujo relativo al aire. En el promedio, además, la covarianza de~\eqref{eq:flujo_turbulento_fraccion} expresa el transporte adicional debido a las fluctuaciones. Su aproximación mediante un gradiente local requiere que las escalas del transporte turbulento sean pequeñas frente a las de variación del campo medio \cite[Secciones~18.4.1 y 18.8, pp.~767--769 y 783--784]{seinfeld2016}.
+
+Como extensión tensorial de~\eqref{eq:cierre_local_gradiente}, se adopta $\mathbf J_f^{\,\text{turb}}\simeq-\bar\varrho_{\text a}\mathbf K_f\nabla\widetilde q_f$. $\mathbf K_f$ es un tensor de difusividad simétrico semidefinido positivo, de unidades $\text{m}^2\,\text{s}^{-1}$. Estas son hipótesis constitutivas. La simetría permite diagonalizar el tensor en cada punto y los ejes principales pueden variar a través del dominio. Incluso en ejes principales hay anisotropía si los valores diagonales difieren. Al sustituir el cierre en~\eqref{eq:balance_razon_masica_favre} se obtiene la forma de advección-difusión para la razón másica de Favre,
+\begin{equation}
+\begin{aligned}
+  \bar\varrho_{\text a}(\partial_t+\widetilde{\mathbf u}\cdot\nabla)\widetilde q_f
+  &\simeq\nabla\cdot(\bar\varrho_{\text a}\mathbf K_f\nabla\widetilde q_f)
+    -\nabla\cdot\overline{\mathbf j_f^{\,\text{rel}}}
+    +\bar s_f-\widetilde q_f\bar s_{\text a}.
+\end{aligned}
+  \label{eq:adveccion_difusion_favre}
+\end{equation}
+El término que contiene $\bar s_{\text a}$ conserva el efecto de la variación de masa del portador gaseoso húmedo. La difusión browniana y la sedimentación siguen en el flujo relativo. Si cambian la masa de las partículas o su pertenencia a la fracción granulométrica, $\bar s_f$ incluye los términos del balance seleccionado.
+
+En una extensión con parte antisimétrica $A_{ij}$, su contracción con el hessiano de $\widetilde q_f$ se anula. El término $\partial_i(\bar\varrho_{\text a}A_{ij}\partial_j\widetilde q_f)$ equivale a $-\bar\varrho_{\text a}u_{A,j}\partial_j\widetilde q_f$, con $\bar\varrho_{\text a}u_{A,j}=-\partial_i(\bar\varrho_{\text a}A_{ij})$. Para campos suaves, $\partial_j(\bar\varrho_{\text a}u_{A,j})=0$. Esta advección puede redistribuir aerosol, aunque su contribución interior a la disipación difusiva cuadrática se anula. El flujo normal debe tratarse según las condiciones de frontera.
+
+Para densidad constante, sin fuentes de masa del portador y con difusión browniana homogénea como único flujo relativo, la continuidad hace solenoidal la advección. Si $c=\bar\rho_f$, se recupera
+\begin{equation}
+  (\partial_t+\widetilde{\mathbf u}\cdot\nabla)c
+  =\nabla\cdot\bigl[(\mathbf K_f+D_{\text B}\mathbf I)\nabla c\bigr]+\bar s_f
+  \label{eq:adveccion_difusion_concentracion}
+\end{equation}
+en el modelo cerrado. La suma corresponde a mecanismos distintos, resueltos a la escala elegida. Para una única difusividad escalar y espacialmente uniforme, la divergencia se reduce a un laplaciano multiplicado por esa difusividad. Seinfeld y Pandis obtienen una ecuación en concentración con difusión turbulenta para aire incompresible y difusión molecular despreciable, y tratan por separado el cierre en razón de mezcla cuando la densidad varía \cite[pp.~767--769, ecs.~(18.9)--(18.12), y pp.~1026--1029, ecs.~(25.48)--(25.73)]{seinfeld2016}. La forma~\eqref{eq:adveccion_difusion_favre} conserva el balance de Favre y las fuentes de la fracción de aerosol.
+
+A escala $\ell$, con rapidez $U$ y difusividad $K$, los tiempos característicos de advección y difusión son del orden de $\ell/U$ y $\ell^2/K$. El número de Péclet $\mathrm{Pe}=U\ell/K$ es el cociente del tiempo difusivo entre el advectivo. Su interpretación depende de si $K$ representa la difusión browniana o un modelo de mezcla turbulenta. Si se compara el tránsito longitudinal sobre $L_x$ con la dispersión transversal sobre $L_y$, el cociente correspondiente es $UL_y^2/(K_yL_x)$, donde $K_y$ es la difusividad en esa dirección.
+
+En el caso conservativo lineal se puede representar el transporte por un núcleo directo $G(\mathbf x,t\mid\mathbf a,s)$ que da la densidad de llegada a $\mathbf x$ para una liberación unitaria en $\mathbf a$ a tiempo $s$. Si la masa permanece en el dominio, $\int G\,\mathrm d\mathbf x=1$ para cada origen fijado. La concentración resulta al integrar el núcleo contra la distribución inicial de masa. Una trayectoria determinista concentra este núcleo en una delta en la posición de llegada. La dispersión distribuye esa masa entre posiciones posibles. La representación por superposición exige un propagador pertinente al constituyente y pierde su forma conservativa si intervienen pérdidas o cambios de selección \cite[Secciones~18.2--18.3, pp.~766--767, ecs.~(18.5)--(18.8)]{seinfeld2016}.
+
+% Memoria lagrangiana y dispersión de Taylor.
+Para caracterizar la dispersión se considera un conjunto de parcelas liberadas bajo las mismas condiciones iniciales y se toma $t=0$ como instante de liberación. La velocidad de la parcela en la componente $i$ es $V_i(t)=u_i(\mathbf X(t),t)$. Se define su fluctuación lagrangiana $v_i'(t)=V_i(t)-\mathbb E[V_i(t)]$, donde $\mathbb E$ representa la media sobre las realizaciones de la liberación. Esta media sigue al conjunto en movimiento. El desplazamiento centrado $Y_i(t)=X_i(t)-X_i(0)-\mathbb E[X_i(t)-X_i(0)]$ se obtiene integrando la fluctuación. Si los segundos momentos son finitos y $\int_0^t(\mathbb E|v_i'(s)|^2)^{1/2}\mathrm ds<\infty$ para las componentes usadas, se puede intercambiar la media con las integrales y escribir
+\begin{equation}
+\begin{aligned}
+  Y_i(t)&=\int_0^t v_i'(s)\,\mathrm ds,\\
+  P_{ij}(t)&=\mathbb E[Y_i(t)Y_j(t)]
+       =\int_0^t\int_0^t\mathbb E[v_i'(s)v_j'(r)]\,\mathrm dr\,\mathrm ds .
+\end{aligned}
+  \label{eq:covarianza_desplazamiento_general}
+\end{equation}
+En esta forma, la covarianza de velocidad puede depender de ambos tiempos por separado. En una capa límite que cambia durante el recorrido o cuando se sigue una liberación condicionada a un ambiente particular, las estadísticas muestreadas pueden cambiar con la edad de la parcela. La derivación clásica de Taylor para turbulencia homogénea y estacionaria permite reducir~\eqref{eq:covarianza_desplazamiento_general} a una sola integral \cites[Sección~18.7.2, pp.~780--783, ecs.~(18.66)--(18.81)]{seinfeld2016}[Sección~5-2, pp.~36--38, ecs.~(5.2)--(5.8)]{hanna1982dispersion}.
+
+Si la velocidad lagrangiana es estacionaria en segundo orden, $C_{ij}(\tau)=\mathbb E[v_i'(s+\tau)v_j'(s)]$ depende solo del desfase y satisface $C_{ij}(-\tau)=C_{ji}(\tau)$. Al dividir el cuadrado de integración de~\eqref{eq:covarianza_desplazamiento_general} en dos triángulos, cada desfase positivo $\tau$ aparece con un intervalo de longitud $t-\tau$. El triángulo $s\geq r$ aporta $C_{ij}(\tau)$ y el de $s<r$ aporta $C_{ji}(\tau)$. Se obtiene
+\begin{equation}
+\begin{aligned}
+  P_{ij}(t)&=\int_0^t(t-\tau)\,[C_{ij}(\tau)+C_{ji}(\tau)]\,\mathrm d\tau,\\
+  \sigma_i^2(t)=P_{ii}(t)&=2\int_0^t(t-\tau)C_{ii}(\tau)\,\mathrm d\tau .
+\end{aligned}
+  \label{eq:covarianza_dispersion_taylor}
+\end{equation}
+La covarianza $C_{ij}$ tiene unidades de $\text{m}^2\,\text{s}^{-2}$ y $P_{ij}$ de $\text{m}^2$. Para $C_{ii}(0)>0$, la autocorrelación normalizada es $R_{L,i}(\tau)=C_{ii}(\tau)/C_{ii}(0)$ y la escala integral direccional es $T_{L,i}=\int_0^\infty R_{L,i}(\tau)\,\mathrm d\tau$ cuando la integral converge. De~\eqref{eq:covarianza_dispersion_taylor} se obtienen dos medidas de la tasa de dispersión,
+\begin{equation}
+  K_{L,i}(t)=\frac{1}{2}\frac{\mathrm d\sigma_i^2}{\mathrm dt}
+      =\int_0^t C_{ii}(\tau)\,\mathrm d\tau,
+  \qquad
+  \frac{\sigma_i^2(t)}{2t}=\frac{1}{t}\int_0^t K_{L,i}(s)\,\mathrm ds .
+  \label{eq:tasas_dispersion_taylor}
+\end{equation}
+La primera usa la pendiente instantánea y la segunda promedia esa pendiente, dividida por dos, desde una liberación con varianza inicial nula. Ambas tienen unidades de difusividad. La interpretación como coeficiente constitutivo de un cierre local requiere hipótesis adicionales sobre el transporte.
+
+Si $C_{ii}$ es continua en cero, $\sigma_i^2(t)\sim C_{ii}(0)t^2$ para tiempos cortos. La dispersión es balística porque la velocidad se mantiene correlacionada con la inicial durante el desplazamiento. A tiempos largos, si converge la integral impropia de $C_{ii}$, la pendiente dividida por dos tiende a $K_{\infty,i}=\int_0^\infty C_{ii}(\tau)\,\mathrm d\tau=C_{ii}(0)T_{L,i}$. Su promedio acumulado tiende al mismo valor. Para $K_{\infty,i}>0$, $\sigma_i^2(t)\sim2K_{\infty,i}t$ y la desviación típica crece como $\sqrt{t}$. Obtener además un intercepto finito de la asíntota exige un control adicional de la cola. Por ejemplo, si $\int_0^\infty \tau|C_{ii}(\tau)|\,\mathrm d\tau<\infty$, el intercepto es $-2\int_0^\infty\tau C_{ii}(\tau)\,\mathrm d\tau$.
+
+Una autocovarianza que decae a cero puede tener integral divergente. Una cola positiva proporcional a $\tau^{-\alpha}$, con $0<\alpha<1$, da una varianza de orden $t^{2-\alpha}$ por~\eqref{eq:covarianza_dispersion_taylor} \cite[Sección~5-2, pp.~37--38, ec.~(5.10)]{hanna1982dispersion}. Si la integral converge a cero, el crecimiento es sublineal. El desplazamiento también puede quedar acotado. El comportamiento a tiempos largos depende de la memoria muestreada y de si se mantienen las hipótesis sobre el flujo y las fronteras.
+
+El confinamiento vertical permite precisar esta diferencia. Si la altura $Z(t)$ permanece en $[0,H]$, la varianza de posición tiene cota $H^2/4$. Para una altura inicial fija, esa cota se aplica también a la varianza de $Z(t)-Z(0)$. Si la altura inicial es aleatoria, el desplazamiento pertenece a $[-H,H]$ y su varianza se acota por $H^2$. En ambos casos, la varianza del desplazamiento dividida por $2t$ tiende a cero. Cuando se cumplen las hipótesis estacionarias de Taylor, la varianza de la velocidad es positiva y finita y la integral lagrangiana converge, su valor debe entonces ser nulo. En el confinamiento ideal, un movimiento sinusoidal de fase inicial uniforme tiene desplazamientos acotados y una autocorrelación de velocidad cosenoidal con integral impropia no convergente. La integral truncada oscila sin alcanzar un límite. Con la cola algebraica positiva, tiende a infinito. El tope de la capa límite atmosférica puede permitir intercambio de aire.
+
+Para ilustrar la transición entre ambos límites se prescribe en una componente $C_L(\tau)=\sigma_V^2\exp(-|\tau|/T_L)$, con $\sigma_V^2=C_L(0)>0$ y $T_L>0$. Integrar~\eqref{eq:covarianza_dispersion_taylor} da, con $\xi=t/T_L$ y $K_\infty=\sigma_V^2T_L$ \cites[p.~783, ecs.~(18.80)--(18.81)]{seinfeld2016}[p.~37, ecs.~(5.7)--(5.8)]{hanna1982dispersion}
+\begin{equation}
+\begin{aligned}
+  \sigma_X^2(t)&=2\sigma_V^2T_L^2(\xi-1+e^{-\xi}),\\
+  \frac{K_L(t)}{K_\infty}&=1-e^{-\xi},\qquad
+  \frac{\sigma_X^2(t)}{2tK_\infty}=\frac{\xi-1+e^{-\xi}}{\xi}.
+\end{aligned}
+  \label{eq:taylor_autocovarianza_exponencial}
+\end{equation}
+En la Figura~\ref{fig:dispersion_taylor}, las tendencias se cruzan en $\xi=2$. La varianza exacta vale el $56{,}77$~\% del valor común y su pendiente logarítmica es aproximadamente $1{,}52$. El cruce corresponde a las aproximaciones y el cambio de pendiente de la solución es gradual.
+
+\begin{figure}[!tb]
+  \centering
+  \includegraphics[width=0.97\textwidth]{figuras/fig_02_dispersion_taylor.pdf}
+  \caption[Transición balística--difusiva con memoria lagrangiana exponencial]{Solución idealizada para la autocovarianza prescrita $C_L(\tau)=\sigma_V^2e^{-|\tau|/T_L}$, con tiempo normalizado $\xi=t/T_L$. (a) Varianza en unidades de $\sigma_V^2T_L^2$, solución exacta y tendencias asintóticas $\xi^2$ y $2\xi$. El círculo en $\xi=2$ marca el cruce de las tendencias. (b) La mitad de la pendiente instantánea, $K_L(t)$, y su promedio desde la liberación, $\sigma_X^2/(2t)$, ambos normalizados por $K_\infty=\sigma_V^2T_L$. La medida acumulada parte de varianza inicial nula y no presupone un coeficiente constitutivo de difusión local. Elaboración propia a partir de la solución analítica. El panel (a) toma como antecedente la Fig.~5.3 de Hanna, Briggs y Hosker \cite[p.~37]{hanna1982dispersion}. El panel (b) compara la convergencia de las dos medidas.}
+  \label{fig:dispersion_taylor}
+\end{figure}
+
+\begin{samepage}
+A $\xi=10$, la pendiente normalizada vale $0{,}99995$ y la medida acumulada $0{,}90000$. El crecimiento más lento al comienzo deja la varianza cerca del 10~\% por debajo de la tendencia $2K_\infty t$, tomando esta última como referencia.
+\par
+\end{samepage}
+
+Bajo las hipótesis de~\eqref{eq:covarianza_dispersion_taylor}, la autocovarianza fija los segundos momentos del desplazamiento centrado. Su distribución requiere información adicional. Un proceso de velocidad conjuntamente gaussiano con la autocovarianza prescrita da un desplazamiento gaussiano. Como contraste, en un proceso telegráfico estacionario la velocidad toma los valores $\pm\sigma_V$ con probabilidades iguales y cambia de signo a intervalos exponenciales de tasa $1/(2T_L)$. La paridad del número de cambios da la misma autocovarianza exponencial. El desplazamiento queda acotado por $\sigma_V t$ y tiene una probabilidad $e^{-t/(2T_L)}/2$ en cada extremo, debida a las realizaciones sin cambio de signo. Los dos procesos producen la misma varianza de desplazamiento y distribuciones distintas.
+
+La velocidad registrada en un punto fijo proporciona estadísticas eulerianas. La autocovarianza anterior se construye siguiendo parcelas y puede tener una escala temporal diferente. Las relaciones entre tiempos eulerianos y lagrangianos dependen del flujo y del procedimiento de observación \cite[Sección~5-4, p.~39, ecs.~(5.16)--(5.17)]{hanna1982dispersion}. La hipótesis de turbulencia congelada, también asociada a Taylor, permite relacionar separaciones espaciales y temporales de un campo advectado bajo condiciones específicas \cite[Sección~1.4, pp.~5--7]{stull1988}. Esa relación corresponde a un problema de muestreo distinto del crecimiento de la varianza de una trayectoria.
+
+La dispersión absoluta de una parcela se mide respecto del desplazamiento medio del conjunto. La expansión interna de una nube depende además de los desplazamientos relativos. Sean $\mathbf X_1$ y $\mathbf X_2$ las posiciones de dos partículas, $\mathbf r=\mathbf X_1-\mathbf X_2$ su separación y $\boldsymbol\Sigma_{ij}=\operatorname{Cov}(\mathbf X_i,\mathbf X_j)$ las covarianzas de posición, distintas de las de desplazamiento de~\eqref{eq:covarianza_desplazamiento_general}. Entonces
+\begin{equation}
+\begin{aligned}
+  \operatorname{Cov}(\mathbf r)
+    &=\boldsymbol\Sigma_{11}+\boldsymbol\Sigma_{22}
+      -\boldsymbol\Sigma_{12}-\boldsymbol\Sigma_{21},\\
+  \mathbb E\|\mathbf r\|^2
+    &=\|\mathbb E\mathbf r\|^2+\operatorname{tr}\operatorname{Cov}(\mathbf r).
+\end{aligned}
+  \label{eq:covarianza_separacion_particulas}
+\end{equation}
+Así se separa la variación sistemática de la separación media de la dispersión estadística. Una fluctuación compartida puede desplazar toda la nube y dejar intacta su extensión interna. La anchura de una pluma medida respecto de un eje fijo incorpora además el meandro de la nube y depende de la historia de emisión, el centro elegido y el período de muestreo \cites[Sección~18.7.1, pp.~778--780, figs.~18.1--18.2]{seinfeld2016}[Secciones~6-1--6-2, pp.~41--42, fig.~6.1 y tabla~6.1]{hanna1982dispersion}.
+
+% Anisotropía y cizalladura.
+El movimiento vertical puede modificar la dispersión horizontal si las parcelas pasan entre niveles con vientos diferentes. Para explicitar ese efecto en el balance de capa se toma el flujo horizontal integrado $\mathbf G_f$ de~\eqref{eq:contenido_flujo_aerosol_capa}. La media ponderada por masa de aire en la capa es $\langle A\rangle_M=M_{\text a}^{-1}\int_0^h\bar\varrho_{\text a}A\,\mathrm dz$, y $A^*=A-\langle A\rangle_M$ denota la desviación respecto de ella. Con $Q=\langle\widetilde q_f\rangle_M$ y el flujo no advectivo $\mathbf j_f^{\,\text{na}}$ del balance integrado, la descomposición del producto da
+\begin{equation}
+  \mathbf G_f
+  =M_{\text a}Q\langle\widetilde{\mathbf u}_h\rangle_M
+   +M_{\text a}\langle\widetilde q_f^*\widetilde{\mathbf u}_h^*\rangle_M
+   +\int_0^h\mathbf j_{f,h}^{\,\text{na}}\,\mathrm dz .
+  \label{eq:flujo_capa_cizalladura}
+\end{equation}
+El segundo término es una covarianza entre perfiles verticales en una posición horizontal e instante dados. La covarianza turbulenta local de~\eqref{eq:flujo_turbulento_fraccion} ya está incluida en $\mathbf j_f^{\,\text{na}}$. Para representar el término de perfiles mediante una difusividad horizontal se necesita una relación entre las anomalías verticales de concentración y el gradiente horizontal de $Q$.
+
+Una reconstrucción cinemática permite aislar la cizalladura. En un medio ideal de densidad constante y sin fronteras se prescribe un viento $U_0+S(z-z_0)$ a lo largo de $x$, con cizalladura constante $S$ de unidades $\text{s}^{-1}$ y sin viento vertical medio. La liberación es puntual en $(x_0,z_0)$, sin fuentes posteriores ni pérdidas. Se modelan los desplazamientos difusivos en $x$ y $z$ con coeficientes constantes $K_x\geq0$ y $K_z>0$ y movimientos brownianos estándar independientes $W_x$ y $W_z$ como representaciones de la mezcla prescrita. Entonces $Z-z_0=\sqrt{2K_z}W_z(t)$ y
+$X-x_0-U_0t=\sqrt{2K_x}W_x(t)+S\sqrt{2K_z}\int_0^t W_z(s)\,\mathrm ds$.
+La covarianza de $W_z$ en dos tiempos es $\min(s,r)$. La integral de esa covarianza sobre $[0,t]^2$ vale $t^3/3$ y su integral con un tiempo fijo en $t$ vale $t^2/2$. De ello resultan los segundos momentos
+\begin{equation}
+\begin{aligned}
+  \operatorname{Var}(X)&=2K_x t+\tfrac23 S^2K_z t^3,\\
+  \operatorname{Var}(Z)&=2K_z t,\qquad
+  \operatorname{Cov}(X,Z)=SK_z t^2 .
+\end{aligned}
+  \label{eq:dispersion_cizalladura_libre}
+\end{equation}
+Incluso con $K_x=K_z$, la mezcla vertical y la cizalladura generan dispersión anisótropa. Cuando $S\ne0$, la correlación tiende formalmente a $\operatorname{sgn}(S)\sqrt{3}/2$ en el modelo libre. Su crecimiento cúbico proviene de acumular diferencias de rapidez horizontal que dependen de $Z$. En el régimen de Richardson, el crecimiento cúbico corresponde a la dispersión relativa y está vinculado a la dependencia con la escala de separación \cite[Secciones~6-2--6-3, pp.~41--42, ecs.~(6.5)--(6.8)]{hanna1982dispersion}.
+
+Como contraste, para una capa fija de espesor $H$ con bordes reflectantes y mezcla transversal constante, un perfil lineal centrado en la mitad de la capa da la contribución horizontal asintótica $K_{\text{cis}}=S^2H^4/(120K_z)$. El modelo ideal exige que la concentración horizontal evolucione lentamente frente al ajuste vertical y varíe en longitudes grandes frente al desplazamiento diferencial durante ese ajuste. La escala de relajación del primer modo es $H^2/(\pi^2K_z)$. Así, disminuir $K_z$ aumenta el coeficiente asintótico y a la vez prolonga el ajuste que permite usarlo. Si se toma $K_z\to0$ primero, a tiempo finito desaparece la mezcla transversal. La pertinencia de una difusión efectiva en un intervalo atmosférico requiere comprobar esa separación de escalas.
+
+% Integración e interpretación de trayectorias atmosféricas.
+En la integración directa del mapa de flujo se parte de una posición prescrita en $t_0$. En la retrospectiva se prescribe la posición de llegada en $t_f$ y se integra hacia tiempos anteriores. Si se usa el tiempo de retroceso $s=t_f-t$, la curva $\mathbf Y(s)=\mathbf X(t_f-s)$ satisface $\mathrm d\mathbf Y/\mathrm ds=-\mathbf u(\mathbf Y,t_f-s)$. El viento se evalúa en la posición de la parcela y en el tiempo físico correspondiente \cite[Sección~8.1.4, pp.~334--335, figs.~8.29--8.30]{wallacehobbs2006}. La inversión del mapa de flujo describe el movimiento del aire en el campo prescrito. Para reconstruir la evolución del aerosol se requieren también los flujos y procesos que modifican su distribución.
+
+En coordenadas geométricas locales, las componentes que se integran son $(u,v,w)$. En coordenadas isobáricas son $(u,v,\omega)$, evaluadas a la presión y posición instantáneas. El cambio de coordenadas usa $\omega=\mathrm Dp/\mathrm Dt$. Según~\eqref{eq:conversion_omega_w}, la conversión hidrostática $\omega\simeq-\varrho_{\text a}gw$ requiere que la tendencia local y la advección horizontal de presión sean pequeñas frente al término vertical. Fijar la presión durante todo el recorrido impone una restricción y puede cambiar la interpretación del contacto con una fuente cerca del suelo.
+
+La incertidumbre de la posición y la altura iniciales o finales se combina con la incertidumbre del viento meteorológico. La resolución espacial y temporal limita la representación de estructuras pequeñas y la interpolación afecta el viento que se asigna a la parcela entre puntos y tiempos de la rejilla. La integración numérica introduce un error adicional. Refinar su paso permite comprobar la convergencia para un mismo campo interpolado. La exactitud meteorológica requiere examinar también la calidad del campo, en particular el efecto de movimientos convectivos o turbulentos que queden sin resolver \cite[Sección~8.1.4, p.~334]{wallacehobbs2006}. Un conjunto de trayectorias con tiempos, alturas o campos de viento perturbados permite evaluar la sensibilidad geométrica. La frecuencia de paso por un lugar depende del diseño del conjunto y no da por sí sola una contribución de masa de aerosol.
+
+Una trayectoria especifica un camino cinemático. Un modelo de caja además calcula un balance de masa para un volumen y describe la concentración mediante una media representativa, como en~\eqref{eq:caja_aerosol_incorporacion_relativa}. Una columna lagrangiana unidimensional se desplaza horizontalmente y conserva un perfil vertical en el que pueden actuar mezcla, emisiones y transformaciones. Para cancelar la advección horizontal mediante el marco que acompaña a la columna se supone un viento horizontal aproximadamente común a sus niveles. La cizalladura puede separar esos niveles y la deformación horizontal también puede cambiar la geometría de una columna material \cites[Sección~25.4, pp.~1024--1026, ecs.~(25.39)--(25.47)]{seinfeld2016}[Capítulo~22, Sección~II.D, p.~587]{vallero2008}. Un modelo tridimensional representa la evolución espacial de concentraciones y flujos, con las aproximaciones de mezcla y fuentes que correspondan a su resolución.
+
+Para interpretar el transporte regional, una trayectoria retrospectiva acota los caminos compatibles con el viento y con las condiciones elegidas en el receptor. La contribución de una fuente depende además de la coincidencia en tiempo y altura con las emisiones, de la dispersión durante el tránsito y de la fracción de la masa que llega al receptor. La información necesaria incluye la distribución vertical de aerosol respecto del viento, el intercambio entre capas y las transformaciones y pérdidas que actúan durante el recorrido.
