@@ -28,9 +28,9 @@ La distinción CJE/NCJE de Vera et al. tiene interés para contextualizar el alc
 
 \[
  I_{f,\mathcal Z}=\int_{z_1}^{z_2}\bar\rho_f\,\mathrm dz,\qquad
- M_{{\rm a},\mathcal Z}=\int_{z_1}^{z_2}\bar\varrho_{\rm a}\,\mathrm dz,\qquad
- Q_{\mathcal Z}=\frac{I_{f,\mathcal Z}}{M_{{\rm a},\mathcal Z}}
- \quad (M_{{\rm a},\mathcal Z}>0).
+ \mathcal M_{\rm a,\mathcal Z}=\int_{z_1}^{z_2}\bar\varrho_{\rm a}\,\mathrm dz,\qquad
+ Q_{\mathcal Z}=\frac{I_{f,\mathcal Z}}{\mathcal M_{\rm a,\mathcal Z}}
+ \quad (\mathcal M_{\rm a,\mathcal Z}>0).
 \]
 \[
  \mathbf G_{f,\mathcal Z}^{\,\mathrm{adv}}
@@ -39,7 +39,7 @@ La distinción CJE/NCJE de Vera et al. tiene interés para contextualizar el alc
  +\int_{z_1}^{z_2}\mathbf j_{f,h}^{\,\mathrm{na}}\,\mathrm dz .
 \]
 
-\(I_{f,\mathcal Z}\) y \(M_{{\rm a},\mathcal Z}\) son contenidos por unidad de área horizontal (\(\mathrm{kg\,m^{-2}}\)), \(Q_{\mathcal Z}\) es una razón másica (\(\mathrm{kg\,kg^{-1}}\)) y \(\mathbf G_{f,\mathcal Z}\) se expresa por unidad de anchura (\(\mathrm{kg\,m^{-1}\,s^{-1}}\)). Para \(\mathcal Z=[0,h]\) se recupera la notación consolidada. Una sección fija sobre una curva horizontal \(\Gamma\) tiene normal unitaria orientada \(\mathbf n_\Gamma(s)\). Para \(a_n=\bar\rho_f\widetilde{\mathbf u}_h\cdot\mathbf n_\Gamma\), separar los signos antes de integrar. Con \([a]_+=\max(a,0)\),
+\(I_{f,\mathcal Z}\) y \(\mathcal M_{\rm a,\mathcal Z}\) son contenidos por unidad de área horizontal (\(\mathrm{kg\,m^{-2}}\)), \(Q_{\mathcal Z}\) es una razón másica (\(\mathrm{kg\,kg^{-1}}\)) y \(\mathbf G_{f,\mathcal Z}\) se expresa por unidad de anchura (\(\mathrm{kg\,m^{-1}\,s^{-1}}\)). Para \(\mathcal Z=[0,h]\) se recupera la notación consolidada. Una sección fija sobre una curva horizontal \(\Gamma\) tiene normal unitaria orientada \(\mathbf n_\Gamma(s)\). Para \(a_n=\bar\rho_f\widetilde{\mathbf u}_h\cdot\mathbf n_\Gamma\), separar los signos antes de integrar. Con \([a]_+=\max(a,0)\),
 
 \[
  G_\pm=\int_{z_1}^{z_2}[\pm a_n]_+\,\mathrm dz,\qquad
@@ -58,11 +58,11 @@ Para \(I_{f,\mathcal Z}>0\) y flujo advectivo absolutamente integrable, la veloc
 
 \[
  \mathbf U_{f,\mathrm{ef}}=\frac{\mathbf G_{f,\mathcal Z}^{\,\mathrm{adv}}}{I_{f,\mathcal Z}}
- =\langle\widetilde{\mathbf u}_h\rangle_{M,\mathcal Z}+
- \frac{\langle\widetilde q_f^*\,\widetilde{\mathbf u}_h^*\rangle_{M,\mathcal Z}}{Q_{\mathcal Z}}.
+ =\langle\widetilde{\mathbf u}_h\rangle_{\mathcal M,\mathcal Z}+
+ \frac{\langle\widetilde q_f^*\,\widetilde{\mathbf u}_h^*\rangle_{\mathcal M,\mathcal Z}}{Q_{\mathcal Z}}.
 \]
 
-La segunda igualdad recupera la parte advectiva de (2.106) sin aproximación. La media \(\langle\cdot\rangle_{M,\mathcal Z}\) pondera por \(\bar\varrho_{\rm a}\) en el mismo intervalo y \(^*\) designa anomalías de esa media. Su segundo término es una covarianza **entre perfiles verticales**. La covarianza turbulenta local de (2.79) pertenece a \(\mathbf j_f^{\,\mathrm{na}}\), que se excluye de \(\mathbf U_{f,\mathrm{ef}}\). Con contenido nulo la advección se anula y el cociente queda indefinido. Con contenido positivo, \(\bar\rho_f\,\mathrm dz/I_{f,\mathcal Z}\) es una medida de probabilidad. La media vectorial pertenece a la envoltura convexa cerrada de los valores esenciales del viento respecto de esa medida. Cada proyección queda entre los extremos esenciales correspondientes sobre el soporte de masa. Este diagnóstico euleriano local puede cambiar cuando varían los perfiles, las fuentes, la mezcla o los límites de integración. Una trayectoria material exige información cinemática propia. La evolución del centro de masa de una pluma depende también de la distribución espacial de los flujos, de los intercambios de frontera y de las fuentes y pérdidas diferenciales.
+La segunda igualdad recupera la parte advectiva de (2.106) sin aproximación. La media \(\langle\cdot\rangle_{\mathcal M,\mathcal Z}\) pondera por \(\bar\varrho_{\rm a}\) en el mismo intervalo y \(^*\) designa anomalías de esa media. Su segundo término es una covarianza **entre perfiles verticales**. La covarianza turbulenta local de (2.79) pertenece a \(\mathbf j_f^{\,\mathrm{na}}\), que se excluye de \(\mathbf U_{f,\mathrm{ef}}\). Con contenido nulo la advección se anula y el cociente queda indefinido. Con contenido positivo, \(\bar\rho_f\,\mathrm dz/I_{f,\mathcal Z}\) es una medida de probabilidad. La media vectorial pertenece a la envoltura convexa cerrada de los valores esenciales del viento respecto de esa medida. Cada proyección queda entre los extremos esenciales correspondientes sobre el soporte de masa. Este diagnóstico euleriano local puede cambiar cuando varían los perfiles, las fuentes, la mezcla o los límites de integración. Una trayectoria material exige información cinemática propia. La evolución del centro de masa de una pluma depende también de la distribución espacial de los flujos, de los intercambios de frontera y de las fuentes y pérdidas diferenciales.
 
 Con viento fijo y masa distribuida en niveles rápidos o con dirección favorable se puede obtener mayor flujo en esa dirección. El efecto sobre \(I_f\) depende de la **divergencia** del flujo y de los demás términos de (2.92). Un flujo intenso y horizontalmente uniforme tiene divergencia horizontal nula. Tampoco una salida de chorro o una confluencia geométrica determina por sí sola la tendencia de la concentración superficial. El solapamiento admite, entre otros orígenes, advección previa en una capa elevada, inyección local en altura o intercambio vertical durante el tránsito.
 
@@ -95,7 +95,7 @@ Los valores se comprobaron por suma de productos espesor × concentración × ve
  g_f\ge0,\quad \int_{J_{\rm iny}}g_f\,\mathrm dz=1 .
 \]
 
-El perfil tiene unidades de \(\mathrm m^{-1}\) y vale cero fuera de \(J_{\rm iny}\). La fuente volumétrica tiene unidades de \(\mathrm{kg\,m^{-3}\,s^{-1}}\). La fuente superficial se cuenta en la frontera y la integral completa de \(s_{\rm iny,f}\) recupera \(E_{f,\rm vol}\). Si el balance se limita a \([0,h]\), la entrada directa es \(E_{f,\rm sup}+E_{f,\rm vol}\int_{[0,h]\cap J_{\rm iny}}g_f\,\mathrm dz\), para una capa con base en el suelo. La masa inyectada por encima puede ingresar posteriormente mediante intercambio. Las pérdidas, transformaciones y cambios de clasificación durante el ascenso exigen un balance adicional para pasar de la emisión física a la efectiva. El máximo geométrico de la pluma solo acota su alcance. Por ejemplo, una inyección uniforme en 300–800 m, con tope de mezcla a 500 m, aporta \(0{,}4E_{f,\rm vol}\) directamente a la capa.
+El perfil tiene unidades de \(\mathrm m^{-1}\) y vale cero fuera de \(J_{\rm iny}\). La fuente volumétrica tiene unidades de \(\mathrm{kg\,m^{-3}\,s^{-1}}\). La fuente superficial se cuenta en la frontera y corresponde a \(E_f\) bajo las hipótesis del modelo de caja de (2.95). La integral completa de \(s_{\rm iny,f}\) recupera \(E_{f,\rm vol}\). Si el balance se limita a \([0,h]\), la entrada directa es \(E_{f,\rm sup}+E_{f,\rm vol}\int_{[0,h]\cap J_{\rm iny}}g_f\,\mathrm dz\), para una capa con base en el suelo. La masa inyectada por encima puede ingresar posteriormente mediante intercambio. Las pérdidas, transformaciones y cambios de clasificación durante el ascenso exigen un balance adicional para pasar de la emisión física a la efectiva. El máximo geométrico de la pluma solo acota su alcance. Por ejemplo, una inyección uniforme en 300–800 m, con tope de mezcla a 500 m, aporta \(0{,}4E_{f,\rm vol}\) directamente a la capa.
 
 **Intercambio posterior.** Estabilidad y cizalladura controlan el acceso turbulento a niveles adyacentes. La convección puede elevar y redistribuir aerosol con el aire que sale de las corrientes ascendentes. La subsidencia puede cambiar la altura material de una capa y el movimiento relativo respecto de su tope. La convección ambiental posterior tiene un papel distinto de la flotabilidad inicial de una pluma. Una capa residual o elevada puede conservar y transportar aerosol y suministrarlo a la capa activa cuando hay incorporación, mezcla o movimiento descendente favorables. La incorporación cambia la razón másica de la capa según \(m_e(q_e-Q)\) bajo las hipótesis de (2.94). Como muestra (2.95), su signo depende del contraste de concentración en el caso homogéneo, y del avance del tope respecto del aire. Puede existir una contribución de flujo no advectivo aun cuando la parte advectiva relativa al tope se anule. También es posible el paso de una pluma sobre el receptor sin mezcla apreciable hacia la superficie.
 

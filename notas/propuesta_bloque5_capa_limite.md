@@ -156,7 +156,7 @@ $$
 
 En las integrales, $h^-$ significa que las tasas de volumen se toman en el interior. $I_f$ es contenido por unidad de área horizontal, en $\mathrm{kg\,m^{-2}}$. $\mathbf G_f$ tiene unidades $\mathrm{kg\,m^{-1}\,s^{-1}}$. $\Phi_{f,h}^\pm$, $\mathcal S_f$ y el aporte de suelo tienen unidades $\mathrm{kg\,m^{-2}\,s^{-1}}$ y $\Phi_{f,h}^-$ se cuenta positivo al salir. Se usa la normal no unitaria $(-\nabla_H h,1)$ porque el flujo está expresado por unidad de área horizontal. La demostración aplica Leibniz a $\partial_t I_f$ y a $\nabla_H\cdot\mathbf G_f$. Los términos de las trazas aparecen con $c^-\partial_t h$ y $\mathbf F_{f,H}^-\cdot\nabla_H h$, y la divergencia vertical aporta $F_{f,z}(0^+)-F_{f,z}(h^-)$. El término de pendiente es necesario cuando se admite un tope inclinado. Si el suelo se representa con una frontera fija inclinada, su aporte también se proyecta sobre la normal pertinente. Su uso regional y la integración lateral detallada pertenecen al Bloque 7.
 
-El aporte de la superficie se puede expresar como $F_{f,z}(0^+)=E_f-D_f$ cuando emisiones y deposición se contabilizan allí como flujos, con $E_f,D_f\ge0$. Si una fuente o remoción se parametriza dentro del volumen, se incluye en $\mathcal S_f$ y se evita contarla dos veces. La sedimentación ya figura en el flujo relativo de (2.47) y (2.80). Su contribución al flujo de suelo se cuenta una vez. Se mantienen en $s$ las transferencias y transformaciones de la fracción seleccionada, incluidos cambios de selección que procedan de (2.48). Las hipótesis tienen que aclarar si la emisión se expresa como masa de PM seleccionado, incluida la condición ambiental o de referencia con que se selecciona.
+En el flujo no advectivo, $\overline{\mathbf j_f^{\,\text{rel}}}$ es el promedio del flujo relativo al aire instantáneo. El aporte de la superficie se puede expresar como $F_{f,z}(0^+)=E_f-D_f$ cuando emisiones y deposición se contabilizan allí como flujos, con $E_f,D_f\ge0$. Si una fuente o remoción se parametriza dentro del volumen, se incluye en $\mathcal S_f$ y se evita contarla dos veces. La sedimentación ya figura en el flujo relativo de (2.47) y (2.80). Su contribución al flujo de suelo se cuenta una vez. Se mantienen en $s$ las transferencias y transformaciones de la fracción seleccionada, incluidos cambios de selección que procedan de (2.48). Las hipótesis tienen que aclarar si la emisión se expresa como masa de PM seleccionado, incluida la condición ambiental o de referencia con que se selecciona.
 
 ### Salto, trazas y entrainment del escalar
 
@@ -179,13 +179,13 @@ Para densidad y velocidad normales comunes, $e_h^-=e_h^+=e_h$ y la expresión se
 
 ### Contenido, razón másica y aproximación mezclada
 
-Con $M_{\rm a}=\int_0^h\bar\varrho_{\rm a}\,dz$, definir la razón másica de columna $Q=I_f/M_{\rm a}$, en $\mathrm{kg}$ de aerosol por $\mathrm{kg}$ de aire gaseoso húmedo. Es la media en altura de $\widetilde q_f$ ponderada por masa de aire. La concentración media por volumen es $\langle c\rangle_h=I_f/h$ y coincide con la concentración superficial solo en la aproximación de mezcla vertical suficientemente uniforme para ese escalar. Si $\widetilde q_f$ es uniforme pero la densidad varía, la concentración local sigue siendo $\bar\varrho_{\rm a}(z)Q$.
+Con $\mathcal M_{\rm a}=\int_0^h\bar\varrho_{\rm a}\,dz$, definir la razón másica de columna $Q=I_f/\mathcal M_{\rm a}$, en $\mathrm{kg}$ de aerosol por $\mathrm{kg}$ de aire gaseoso húmedo. Es la media en altura de $\widetilde q_f$ ponderada por masa de aire. La concentración media por volumen es $\langle c\rangle_h=I_f/h$ y coincide con la concentración superficial solo en la aproximación de mezcla vertical suficientemente uniforme para ese escalar. Si $\widetilde q_f$ es uniforme pero la densidad varía, la concentración local sigue siendo $\bar\varrho_{\rm a}(z)Q$.
 
-Integrar (2.78) con exactamente la misma frontera da el análogo del balance para $M_{\rm a}$ con flujo $\bar\varrho_{\rm a}\widetilde{\mathbf u}$. Sea $\mathcal S_{\rm a}=\int_0^{h^-}\bar s_{\rm a}\,dz$. Restar $Q$ por ese balance de aire al de aerosol entrega
+Integrar (2.78) con exactamente la misma frontera da el análogo del balance para $\mathcal M_{\rm a}$ con flujo $\bar\varrho_{\rm a}\widetilde{\mathbf u}$. Sea $\mathcal S_{\rm a}=\int_0^{h^-}\bar s_{\rm a}\,dz$. Restar $Q$ por ese balance de aire al de aerosol entrega
 
 $$
 \begin{aligned}
-M_{\rm a}\partial_t Q={}&\mathcal S_f-Q\mathcal S_{\rm a}
+\mathcal M_{\rm a}\partial_t Q={}&\mathcal S_f-Q\mathcal S_{\rm a}
 +F_{f,z}(0^+)-QF_{{\rm a},z}(0^+)\\
 &-\Phi_{f,h}^-+Q\Phi_{{\rm a},h}^-
 -\nabla_H\cdot\mathbf G_f+Q\nabla_H\cdot\mathbf G_{\rm a}.
@@ -194,14 +194,14 @@ $$
 
 Este término de fuente y su signo son la extensión integrada de (2.50) y (2.81). En particular, $\mathcal S_f-Q\mathcal S_{\rm a}$ surge de la regla del cociente. Sustituir el producto local $\widetilde q_f\bar s_{\rm a}$ por el producto de medias verticales requiere hipótesis adicionales si se parte de (2.81). Si el gas se incorpora con flujo de masa $m_e>0$ y el aerosol entra con razón másica $q_e$ y sin transferencias adicionales en el tope, entonces $-\Phi_{f,h}^-+Q\Phi_{{\rm a},h}^-=m_e(q_e-Q)$. En general, intercambio neto de aire y flujo escalar adicional pueden coexistir y deben representarse sin doble contabilización.
 
-**Descomposición horizontal de Carbon.** Definir $\langle a\rangle_M=M_{\rm a}^{-1}\int_0^h\bar\varrho_{\rm a}a\,dz$ y $\widehat{\mathbf u}_H=\langle\widetilde{\mathbf u}_H\rangle_M$. Aquí $a^*=a-\langle a\rangle_M$ es una desviación respecto de la media vertical de masa. Se obtiene
+**Descomposición horizontal de Carbon.** Definir $\langle a\rangle_{\mathcal M}=\mathcal M_{\rm a}^{-1}\int_0^h\bar\varrho_{\rm a}a\,dz$ y $\widehat{\mathbf u}_H=\langle\widetilde{\mathbf u}_H\rangle_{\mathcal M}$. Aquí $a^*=a-\langle a\rangle_{\mathcal M}$ es una desviación respecto de la media vertical de masa. Se obtiene
 
 $$
 \begin{aligned}
-\mathbf G_f &= M_{\rm a}Q\widehat{\mathbf u}_H
+\mathbf G_f &= \mathcal M_{\rm a}Q\widehat{\mathbf u}_H
 +\int_0^h\bigl(\bar\varrho_{\rm a}\widetilde q_f^*\widetilde{\mathbf u}_H^*+\mathbf j_H\bigr)\,dz,\\
 -\nabla_H\cdot\mathbf G_f+Q\nabla_H\cdot\mathbf G_{\rm a}
-&=-M_{\rm a}\widehat{\mathbf u}_H\cdot\nabla_H Q
+&=-\mathcal M_{\rm a}\widehat{\mathbf u}_H\cdot\nabla_H Q
 -\nabla_H\cdot\int_0^h\bigl(\bar\varrho_{\rm a}\widetilde q_f^*\widetilde{\mathbf u}_H^*+\mathbf j_H\bigr)\,dz .
 \end{aligned}
 $$

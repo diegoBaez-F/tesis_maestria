@@ -72,9 +72,22 @@ $$
 +\bar s_f-\widetilde q_f\bar s_{\text a}.
 $$
 
-El flujo relativo puede incluir sedimentación, que es una deriva y no un coeficiente de difusión. En tamaño o estado fijo, la difusión browniana puede representarse mediante la movilidad y $D_{\text B}$ de la sección 2.2. El cierre de su promedio para toda la fracción necesita hipótesis propias. Por ejemplo, en un medio homogéneo y con $D_{\text B}$ constante aplicable a la población, el flujo de Fick es $-D_{\text B}\nabla \rho_f$. Si cada estado tiene diferente $D_{\text B}$ o cambia $W_f$, el promedio sobre estados puede conservar flujos y términos de selección de (2.48). Los flujos físicos y los correspondientes a movimientos no resueltos han de contabilizarse una sola vez.
+El flujo relativo puede incluir sedimentación como deriva. Los flujos físicos y los correspondientes a movimientos no resueltos han de contabilizarse una sola vez. En cada estado interno se puede representar la difusión browniana mediante un flujo de Fick. Con difusividad común y constante $D_{\text B}$, se escribe $\mathbf j_{N,\text B}=-D_{\text B}\nabla_{\mathbf x}n$, con el gradiente a estado interno fijo. Para simplificar el flujo de toda la fracción se requieren tanto una masa individual determinada por el estado interno como una selección espacialmente fija.
 
-Si la densidad del portador es constante y $\bar s_{\text a}=0$, la continuidad da advección solenoidal. Si el único flujo relativo conservado es browniano con $D_{\text B}$ homogéneo para la población, el cierre anterior da para $c=\bar\rho_f$
+**Reconstrucción independiente del investigador.** Con $\rho_f=\int_{\mathcal S}mW_f n\,\mathrm d\boldsymbol\xi$ y $m=m(\boldsymbol\xi)$, la regla del producto separa el gradiente de la densidad numérica del gradiente de la selección. A difusividad browniana común y constante,
+
+$$
+\mathbf j_{\text B,f}
+=-D_{\text B}\int_{\mathcal S}mW_f\,\nabla_{\mathbf x}n\,\mathrm d\boldsymbol\xi
+=-D_{\text B}\nabla_{\mathbf x}\rho_f
++D_{\text B}\int_{\mathcal S}m n\,\nabla_{\mathbf x}W_f\,\mathrm d\boldsymbol\xi .
+$$
+
+Ambos términos de la última expresión tienen unidades de $\mathrm{kg\,m^{-2}\,s^{-1}}$. El segundo corrige la expresión del flujo que se obtendría usando solo el gradiente de la concentración seleccionada. El término fuente de (2.48) asociado a $\mathbf j_N^{\,\text{rel}}\cdot\nabla_{\mathbf x}W_f$ procede, en cambio, de ponderar la divergencia del flujo numérico.
+
+**Contraejemplo del investigador.** En una dimensión, se prescribe la función de selección suave e idealizada $W_f(x)=1/2+(1/4)\cos(kx)$, común a la población, con $k>0$ de unidades $\mathrm{m^{-1}}$. Para una población espacialmente uniforme en cada estado y de concentración másica total $c_0>0$ se obtiene $\rho_f(x)=c_0W_f(x)$. El flujo browniano real es nulo, puesto que $\partial_x n=0$. Usar solo $-D_{\text B}\partial_x\rho_f$ daría el flujo ficticio $(D_{\text B}c_0k/4)\sin(kx)$. La contribución $D_{\text B}c_0\partial_xW_f$ tiene exactamente el signo opuesto y anula ese flujo. En este ejemplo también se anula el término fuente de (2.48) porque $\mathbf j_N^{\,\text{rel}}=0$.
+
+Si la densidad del portador es constante y $\bar s_{\text a}=0$, la continuidad da advección solenoidal. Si la difusión browniana es el único flujo relativo, $D_{\text B}$ es común y constante, $\nabla_{\mathbf x}W_f=0$ a cada instante y $m=m(\boldsymbol\xi)$, se recupera (2.100) para $c=\bar\rho_f$. La selección espacialmente fija admite dependencia temporal y su contribución, si existe, sigue incluida en $\bar s_f$. Para selección espacialmente variable o difusividad dependiente del estado interno se usa (2.99) con el flujo seleccionado de (2.48).
 
 $$
 (\partial_t+\widetilde{\mathbf u}\cdot\nabla)c
@@ -193,15 +206,15 @@ La curtosis (momento cuarto dividido por la varianza al cuadrado) de $I_\xi$ es 
 
 ### Recuperación del transporte de capa
 
-Con la notación del Bloque 5, $\langle a\rangle_M=M_{\text a}^{-1}\int_0^h\bar\varrho_{\text a}a\,dz$, $Q=\langle\widetilde q_f\rangle_M$, y un asterisco denota la desviación respecto de $\langle\cdot\rangle_M$. El flujo horizontal integrado de (2.91) admite la identidad
+Con la notación del Bloque 5, $\langle a\rangle_{\mathcal M}=\mathcal M_{\text a}^{-1}\int_0^h\bar\varrho_{\text a}a\,dz$, $Q=\langle\widetilde q_f\rangle_{\mathcal M}$, y un asterisco denota la desviación respecto de $\langle\cdot\rangle_{\mathcal M}$. El flujo horizontal integrado de (2.91) admite la identidad
 
 $$
-\mathbf G_f=M_{\text a}Q\,\langle\widetilde{\mathbf u}_h\rangle_M
-+M_{\text a}\langle\widetilde q_f^*\,\widetilde{\mathbf u}_h^*\rangle_M
+\mathbf G_f=\mathcal M_{\text a}Q\,\langle\widetilde{\mathbf u}_h\rangle_{\mathcal M}
++\mathcal M_{\text a}\langle\widetilde q_f^*\,\widetilde{\mathbf u}_h^*\rangle_{\mathcal M}
 +\int_0^h\mathbf j_{f,h}^{\text{na}}\,dz .
 $$
 
-El segundo término recoge covariación a lo largo del perfil vertical a una posición y tiempo dados. Es distinto de la covarianza turbulenta de Favre en cada punto, incluida en $\mathbf j_f^{\text{na}}$. Tiene unidades de flujo integrado $\mathrm{kg\,m^{-1}\,s^{-1}}$ al multiplicarlo por $M_{\text a}$. Su signo y magnitud dependen del perfil de concentración y del viento. Para interpretarlo como difusión horizontal efectiva se necesita una relación dinámica que ligue las anomalías de concentración con el gradiente horizontal de $Q$.
+El segundo término recoge covariación a lo largo del perfil vertical a una posición y tiempo dados. Es distinto de la covarianza turbulenta de Favre en cada punto, incluida en $\mathbf j_f^{\text{na}}$. Tiene unidades de flujo integrado $\mathrm{kg\,m^{-1}\,s^{-1}}$ al multiplicarlo por $\mathcal M_{\text a}$. Su signo y magnitud dependen del perfil de concentración y del viento. Para interpretarlo como difusión horizontal efectiva se necesita una relación dinámica que ligue las anomalías de concentración con el gradiente horizontal de $Q$.
 
 ### Ejemplo controlado de cizalladura lineal
 
@@ -224,10 +237,10 @@ $$
 \int_0^H\chi(z)\,dz=0 .
 $$
 
-Aquí $\chi$ tiene unidades de longitud. Se obtiene $\chi'(z)=Sz(H-z)/(2K_z)$, y el término vertical de covarianza se convierte en $-M_{\text a}\langle U'\chi\rangle_M\partial_x Q$. Integrando por partes y usando densidad constante se llega a
+Aquí $\chi$ tiene unidades de longitud. Se obtiene $\chi'(z)=Sz(H-z)/(2K_z)$, y el término vertical de covarianza se convierte en $-\mathcal M_{\text a}\langle U'\chi\rangle_{\mathcal M}\partial_x Q$. Integrando por partes y usando densidad constante se llega a
 
 $$
-K_{\text{cis}}=\langle U'\chi\rangle_M
+K_{\text{cis}}=\langle U'\chi\rangle_{\mathcal M}
 =\frac{K_z}{H}\int_0^H[\chi'(z)]^2\,dz
 =\frac{S^2H^4}{120K_z},\qquad
 K_{\text{ef},x}=K_x+K_{\text{cis}} .
