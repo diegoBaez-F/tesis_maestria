@@ -1484,3 +1484,169 @@ La incertidumbre de la posición y la altura iniciales o finales se combina con 
 Una trayectoria especifica un camino cinemático. Un modelo de caja además calcula un balance de masa para un volumen y describe la concentración mediante una media representativa, como en~\eqref{eq:caja_aerosol_incorporacion_relativa}. Una columna lagrangiana unidimensional se desplaza horizontalmente y conserva un perfil vertical en el que pueden actuar mezcla, emisiones y transformaciones. Para cancelar la advección horizontal mediante el marco que acompaña a la columna se supone un viento horizontal aproximadamente común a sus niveles. La cizalladura puede separar esos niveles y la deformación horizontal también puede cambiar la geometría de una columna material \cites[Sección~25.4, pp.~1024--1026, ecs.~(25.39)--(25.47)]{seinfeld2016}[Capítulo~22, Sección~II.D, p.~587]{vallero2008}. Un modelo tridimensional representa la evolución espacial de concentraciones y flujos, con las aproximaciones de mezcla y fuentes que correspondan a su resolución.
 
 Para interpretar el transporte regional, una trayectoria retrospectiva acota los caminos compatibles con el viento y con las condiciones elegidas en el receptor. La contribución de una fuente depende además de la coincidencia en tiempo y altura con las emisiones, de la dispersión durante el tránsito y de la fracción de la masa que llega al receptor. La información necesaria incluye la distribución vertical de aerosol respecto del viento, el intercambio entre capas y las transformaciones y pérdidas que actúan durante el recorrido.
+
+% Bloque 7. Transporte regional, intercambio vertical y remoción.
+Una emisión distante puede contribuir a la concentración superficial si la circulación conecta la fuente con la región receptora en los niveles ocupados por el aerosol, queda masa disponible después del tránsito y parte de ella alcanza el aire próximo al suelo. La dirección y persistencia del viento importan tanto como su intensidad. Una corriente rápida de corta duración, o situada por debajo de la pluma, puede transportar poca masa hacia el receptor. Además, la propagación de un sistema meteorológico, el movimiento de sus parcelas y el desplazamiento de una pluma dispersiva describen fenómenos distintos. El transporte de masa exige conocer el aerosol que acompaña al flujo.
+
+Al este de los Andes, los perfiles observados durante SALLJEX ilustran la estructura vertical del corredor de niveles bajos. Su organización a escala regional también responde a cambios del campo de presión asociados a la vaguada de sotavento y al efecto del relieve, documentado en experimentos de sensibilidad \cites[pp.~70--71, figs.~8--9]{vera2006salljex}[Sección~4, pp.~1252--1255, figs.~5 y~9]{wangfu2004sallj}[Secciones~4.1--4.2, fig.~7]{insel2010andes}. Estas evidencias describen la circulación. Para establecer una conexión con una fuente de aerosol se requiere determinar durante cuánto tiempo, en qué dirección y a qué alturas coinciden el viento y la masa particulada.
+
+% Solapamiento vertical y transporte seccional.
+Sea $\mathcal Z=[z_1,z_2]$ un estrato con $z_1<z_2$. Al generalizar~\eqref{eq:contenido_flujo_aerosol_capa}, el contenido de aerosol seleccionado por unidad de área horizontal y los flujos horizontales integrados por unidad de anchura son
+\begin{equation}
+\begin{aligned}
+  I_{f,\mathcal Z}&=\int_{z_1}^{z_2}\bar\rho_f\,\mathrm dz, &
+  \mathbf G_{f,\mathcal Z}^{\,\text{adv}}
+    &=\int_{z_1}^{z_2}\bar\rho_f\widetilde{\mathbf u}_h\,\mathrm dz,\\
+  \mathbf G_{f,\mathcal Z}
+    &=\mathbf G_{f,\mathcal Z}^{\,\text{adv}}
+      +\int_{z_1}^{z_2}\mathbf j_{f,h}^{\,\text{na}}\,\mathrm dz .
+\end{aligned}
+  \label{eq:contenido_flujo_aerosol_estrato}
+\end{equation}
+El contenido $I_{f,\mathcal Z}$ se expresa en $\text{kg}\,\text{m}^{-2}$ y los flujos $\mathbf G$ en $\text{kg}\,\text{m}^{-1}\,\text{s}^{-1}$. El término $\mathbf j_{f,h}^{\,\text{na}}$ reúne el promedio del flujo relativo y la contribución turbulenta de~\eqref{eq:flujo_turbulento_fraccion}. La masa del aire por unidad de área es $M_{\text a,\mathcal Z}=\int_{z_1}^{z_2}\bar\varrho_{\text a}\,\mathrm dz$, y la razón másica del estrato es $Q_{\mathcal Z}=I_{f,\mathcal Z}/M_{\text a,\mathcal Z}$ si $M_{\text a,\mathcal Z}>0$. Para $\mathcal Z=[0,h]$ se recuperan las magnitudes de la capa.
+
+Si $I_{f,\mathcal Z}>0$ es finito y el flujo advectivo es absolutamente integrable, se define una velocidad efectiva horizontal ponderada por masa de aerosol. Dividiendo la parte advectiva de~\eqref{eq:flujo_capa_cizalladura} por el contenido en el mismo estrato se obtiene
+\begin{equation}
+  \mathbf U_{f,\text{ef}}
+  =\frac{\mathbf G_{f,\mathcal Z}^{\,\text{adv}}}{I_{f,\mathcal Z}}
+  =\langle\widetilde{\mathbf u}_h\rangle_{M,\mathcal Z}
+    +\frac{\langle\widetilde q_f^*\widetilde{\mathbf u}_h^*\rangle_{M,\mathcal Z}}
+           {Q_{\mathcal Z}},
+  \label{eq:velocidad_efectiva_aerosol}
+\end{equation}
+donde $\langle\cdot\rangle_{M,\mathcal Z}$ pondera por masa de aire y $^*$ indica desviaciones respecto de esa media. La covarianza es entre perfiles verticales. El numerador se restringe a la advección y el cociente queda indefinido si el contenido es nulo. Como $\bar\rho_f\,\mathrm dz/I_{f,\mathcal Z}$ es una medida de probabilidad, $\mathbf U_{f,\text{ef}}$ pertenece a la envoltura convexa cerrada de los valores esenciales del viento respecto de esa medida. Cada proyección queda comprendida entre los extremos esenciales correspondientes sobre el soporte de masa. El cociente resume un flujo en una columna y un instante. Su integración en el tiempo requeriría hipótesis adicionales para representar una trayectoria. El centro de masa de una pluma depende además de la distribución de los flujos, de los intercambios de frontera y de las fuentes y pérdidas.
+
+En una sección vertical fija construida sobre una curva horizontal $\Gamma$ con normal unitaria $\mathbf n_\Gamma$, sea $a_n=\bar\rho_f\widetilde{\mathbf u}_h\cdot\mathbf n_\Gamma$ la densidad de flujo advectivo normal. Con $[a]_+=\max(a,0)$, se separan los sentidos del flujo antes de integrar:
+\begin{equation}
+\begin{aligned}
+  G_\pm &=\int_{z_1}^{z_2}[\pm a_n]_+\,\mathrm dz, &
+  \mathcal T_\pm &=\int_{\Gamma}G_\pm\,\mathrm ds,\\
+  G_{\text{net}}&=G_+-G_-, &
+  \mathcal T_{\text{net}}&=\mathcal T_+-\mathcal T_-,\\
+  G_{\text{bruto}}&=G_++G_-, &
+  \mathcal T_{\text{bruto}}&=\mathcal T_++\mathcal T_- .
+\end{aligned}
+  \label{eq:transporte_seccional_aerosol}
+\end{equation}
+Así, $G_{\text{net}}=\mathbf G_{f,\mathcal Z}^{\,\text{adv}}\cdot\mathbf n_\Gamma$. Las tasas $\mathcal T$ se expresan en $\text{kg}\,\text{s}^{-1}$ para la sección completa, y su integral en el tiempo da una masa en $\text{kg}$. Para evaluar el intercambio total se proyecta el flujo que incluye $\mathbf j_{f,h}^{\,\text{na}}$. Si la sección se mueve, se usa el flujo relativo a ella. Como separar signos es una operación no lineal, el bruto calculado a partir de campos medios puede diferir del promedio del bruto instantáneo.
+
+En la Figura~\ref{fig:solapamiento_vertical_aerosol}, el viento y el contenido de aerosol son comunes a los tres casos. Al concentrar la masa en el estrato inferior, el flujo neto es $-48\,\text{mg}\,\text{m}^{-1}\,\text{s}^{-1}$. Al concentrarla en el superior, el flujo pasa a $+208$ en las mismas unidades. En el caso intermedio, las contribuciones de $-60$ y $+60$ se compensan, aunque el flujo bruto es $120$. La compensación es una propiedad del corte considerado y es compatible con transporte simultáneo en sentidos opuestos y con evolución del campo.
+
+\begin{figure}[!tbp]
+  \centering
+  \includegraphics[width=0.97\textwidth]{figuras/fig_02_solapamiento_vertical.pdf}
+  \caption[Solapamiento vertical entre viento y aerosol]{Solapamiento vertical entre viento y aerosol en un corte diagnóstico instantáneo por unidad de anchura transversal. (a) Dos estratos de 0--500 m y 500--1000 m con densidad del aire de $1{,}15\,\mathrm{kg\,m^{-3}}$ y vientos normales de $-4$ y $+12\,\mathrm{m\,s^{-1}}$, respectivamente. El signo positivo apunta hacia un receptor hipotético. La media del viento ponderada por masa de aire es $+4\,\mathrm{m\,s^{-1}}$. Los pares de concentraciones inferior/superior son $36/4$, $30/10$ y $4/36\,\mathrm{\mu g\,m^{-3}}$, con $I_f=20\,\mathrm{mg\,m^{-2}}$ en cada caso. (b) Las barras sólidas muestran las contribuciones advectivas firmadas. El rombo marca el flujo neto, suma algebraica de ambas contribuciones, y la barra tramada, el flujo bruto, suma de sus magnitudes. Las velocidades efectivas del aerosol son $-2{,}4$, $0$ y $+10{,}4\,\mathrm{m\,s^{-1}}$, respectivamente. En la compensación exacta, dos flujos de sentidos opuestos dan un neto nulo y un bruto positivo. Ejemplo cinemático idealizado que considera únicamente la advección.}
+  \label{fig:solapamiento_vertical_aerosol}
+\end{figure}
+
+El efecto de esos flujos sobre la acumulación local depende de la divergencia de $\mathbf G_{f,\mathcal Z}$ y de los demás términos del balance. Incluso un flujo intenso puede tener divergencia horizontal nula. A su vez, la concentración próxima al suelo tiene unidades de masa por volumen y depende del perfil allí donde se toma la muestra. El contenido integrado depende del intervalo en altura y de la fracción seleccionada. La profundidad óptica del aerosol es adimensional e integra el coeficiente de extinción a lo largo de la columna. Su relación con la masa depende, entre otras propiedades, de la longitud de onda, el tamaño, la composición y la humedad, como ilustra el caso del sulfato \cite[Sección~24.5, p.~981, ecs.~(24.24)--(24.25)]{seinfeld2016}. Un máximo de profundidad óptica puede corresponder a una capa elevada, sin contacto inmediato con la superficie.
+
+% Inyección e intercambio entre estratos.
+El solapamiento comienza a establecerse durante el ascenso de la pluma y evoluciona con la mezcla y el transporte. La altura física de emisión localiza la liberación inicial, y la elevación de la pluma mide el ascenso respecto de ella. Los límites de inyección delimitan los niveles en que la emisión efectiva entra al flujo regional. La distribución vertical especifica qué fracción de esa emisión ocupa cada nivel. La altura máxima por sí sola deja indeterminado ese reparto.
+
+En una pluma de incendio, el aporte térmico y el tamaño del área activa influyen en la flotabilidad y en la incorporación lateral de aire ambiental. Esta incorporación puede diluir la pluma y debilitar su ascenso. La estratificación condiciona la penetración en capas superiores. Si se alcanza la condensación, la liberación de calor latente puede reforzar la flotabilidad, mientras que la carga de condensado contribuye a reducirla. Los experimentos de Freitas y colaboradores ilustran estas dependencias bajo condiciones prescritas \cite[Secciones~2--3, pp.~3387--3390, ecs.~(1)--(5) y figs.~2--4]{freitas2007plumerise}. El umbral de ascenso y el reparto uniforme entre límites que emplea el artículo son decisiones del modelo. Las fracciones de biomasa consumida en fase de llama de su Tabla~1 se pueden convertir en fracciones de masa de un contaminante si se conocen los factores de emisión de cada fase. El artículo separa el reparto vertical de la fuente de CO de la concentración posterior. Su evaluación observacional usa CO \cite[pp.~3388 y~3392--3395, tabla~1, figs.~7--8 y secciones~5.1--5.2]{freitas2007plumerise}. Para una evaluación específica de $\text{PM}_{2{,}5}$ también se necesitan los procesos de transformación y deposición de partículas.
+
+Para representar la inyección sin duplicar la masa, se separan las tasas efectivas superficial y volumétrica de una misma fracción, ambas expresadas por unidad de área horizontal en $\text{kg}\,\text{m}^{-2}\,\text{s}^{-1}$. Sobre el intervalo completo de inyección $J_{\text{iny}}$,
+\begin{equation}
+\begin{aligned}
+  E_{f,\text{tot}} &= E_{f,\text{sup}}+E_{f,\text{vol}},\\
+  s_{\text{iny},f}(z)&=E_{f,\text{vol}}g_f(z), \qquad
+  g_f\geq0,\qquad \int_{J_{\text{iny}}}g_f(z)\,\mathrm dz=1 .
+\end{aligned}
+  \label{eq:particion_emision_aerosol}
+\end{equation}
+El perfil $g_f$ tiene unidades de $\text{m}^{-1}$ y es nulo fuera de $J_{\text{iny}}$. La integral completa de la fuente $s_{\text{iny},f}$, en $\text{kg}\,\text{m}^{-3}\,\text{s}^{-1}$, recupera $E_{f,\text{vol}}$. La contribución $E_{f,\text{sup}}$ se aplica en la frontera. Para una capa $[0,h]$, la fuente volumétrica directa se obtiene integrando solo donde esta capa intersecta $J_{\text{iny}}$. Si el ascenso inicial incluye pérdidas, transformaciones o cambios de selección, se necesita un balance adicional entre la liberación física y la emisión efectiva que entra al transporte regional.
+
+Para seguir el intercambio posterior, se extiende~\eqref{eq:balance_integrado_aerosol_capa} a dos fronteras móviles $z_1$ y $z_2$, diferenciables en la horizontal y en el tiempo y definidas para los campos medios. Con la convención ascendente, la aplicación de la regla de Leibniz a~\eqref{eq:balance_conservativo_fraccion_favre} da
+\begin{equation}
+\begin{aligned}
+  \partial_t I_{f,\mathcal Z}+\nabla_h\cdot\mathbf G_{f,\mathcal Z}
+    &=\int_{z_1}^{z_2}\bar s_f\,\mathrm dz+B_1-B_2,\\
+  B_i &= \bigl(F_{f,z}-\mathbf F_{f,h}\cdot\nabla_h z_i
+                          -\bar\rho_f\partial_t z_i\bigr)\big|_{z_i^{\text{int}}},
+       \qquad i=1,2 .
+\end{aligned}
+  \label{eq:intercambio_estratos_moviles}
+\end{equation}
+Se usan las trazas interiores $z_1^+$ y $z_2^-$, y los $B_i$ se expresan por unidad de área horizontal. Al sumar dos estratos contiguos, el intercambio por la interfaz común se cancela si se satisface la condición de salto de~\eqref{eq:salto_flujo_aerosol_capa}, sin almacenamiento ni fuentes singulares en ella. El término de movimiento de la frontera separa su desplazamiento geométrico del movimiento del aire y del flujo efectivo de masa. Si la frontera sigue la velocidad media de Favre del aire portador en la dirección normal, solo puede subsistir flujo no advectivo.
+
+Una pluma en la capa residual o en la troposfera libre puede pasar sobre el receptor mientras su acoplamiento con la capa mezclada es débil. La evolución de la estratificación, la mezcla turbulenta y los movimientos verticales pueden modificar ese acoplamiento durante las horas siguientes. Cuando se incorpora aire de una capa elevada, el efecto sobre la concentración depende del contraste entre las trazas, como muestra~\eqref{eq:caja_aerosol_incorporacion_relativa}. Por tanto, identificar la llegada en altura y establecer su contribución cerca del suelo requieren información sobre el intercambio, además del transporte horizontal.
+
+% Deposición seca y remoción húmeda.
+Parte de la masa transportada se deposita antes de llegar al receptor. En la deposición seca, el transporte aerodinámico acerca las partículas a la superficie. La difusión browniana, la intercepción y la impactación contribuyen a su transferencia próxima al suelo, y la captura depende de la retención al contacto. La sedimentación también contribuye al flujo descendente. La velocidad terminal describe la caída relativa al aire, mientras que la velocidad de deposición relaciona el flujo total de depósito con una concentración de referencia \cite[Secciones~19.1--19.2 y~19.4.2, pp.~829--832 y~836--837]{seinfeld2016}.
+
+Para suelo plano fijo y con $z$ positivo hacia arriba, la condición de frontera para la fracción es
+\begin{equation}
+  F_{f,z}(0^+)=E_{f,\text{sup}}-D_f,\qquad
+  D_f=v_{d,f}C_{f,\text{ref}}\geq0,
+  \label{eq:frontera_deposicion_seca}
+\end{equation}
+donde $D_f$ es la magnitud del flujo descendente, en $\text{kg}\,\text{m}^{-2}\,\text{s}^{-1}$, y $C_{f,\text{ref}}$ se evalúa a una altura especificada sobre la superficie. Para $C_{f,\text{ref}}>0$, el cociente $D_f/C_{f,\text{ref}}$ define $v_{d,f}$. Usarlo como cierre requiere estimar $v_{d,f}$ para la distribución de tamaños, la superficie y las condiciones de transferencia pertinentes. Identificar el flujo a la altura de referencia con el depósito superficial supone que el flujo entre ambos niveles es aproximadamente constante \cite[Secciones~19.1 y~19.7, pp.~829--830 y~851--852]{seinfeld2016}. Cuando $v_{d,f}$ ya incluye la sedimentación, esta se contabiliza una sola vez en la frontera, y su contribución dentro del dominio permanece en el flujo relativo de~\eqref{eq:transporte_fraccion_conservativo}.
+
+Para una columna cuyo único término neto de pérdida es la deposición seca y que carece de aportes e intercambios por el tope y los lados, el contenido por unidad de área obedece
+\begin{equation}
+  H_{\text{ef}}=\frac{I_f}{C_{f,\text{ref}}},\qquad
+  \frac{\mathrm dI_f}{\mathrm dt}=-D_f=-\frac{v_{d,f}}{H_{\text{ef}}}I_f,
+  \qquad I_f>0,\quad C_{f,\text{ref}}>0.
+  \label{eq:espesor_efectivo_deposicion}
+\end{equation}
+El espesor efectivo $H_{\text{ef}}$ tiene dimensión de longitud. Depende del perfil vertical y de la concentración a la altura de referencia. Coincide con el espesor geométrico $H$ cuando $C_{f,\text{ref}}=I_f/H$. Si $C_{f,\text{ref}}=0$ con contenido positivo, el balance se formula directamente mediante $D_f$. Con tasa variable, la solución depende de la integral temporal de $v_{d,f}/H_{\text{ef}}$. El decaimiento tiene una tasa exponencial constante cuando ese cociente es constante casi en todo tiempo. Una situación particular es una columna homogénea con $H$ y $v_{d,f}$ constantes, para la que la escala de decaimiento es $H/v_{d,f}$. El ejemplo de Seinfeld y Pandis con $H=1000\,\text{m}$ y $v_d=0{,}003\,\text{m}\,\text{s}^{-1}$ da una escala de $3{,}858$ días y una semivida de $2{,}674$ días \cite[Sección~25.4, p.~1026]{seinfeld2016}. Si $H$ cambia, la concentración media $I_f/H$ incorpora también el efecto de esa variación.
+
+En la remoción húmeda, la captura dentro de nubes ocurre por activación de partículas y por recolección de aerosol intersticial. Bajo las nubes, los hidrometeoros en caída pueden capturar partículas por colisión. El material capturado puede permanecer en los hidrometeoros, ser transportado, volver al aerosol libre o depositarse en la superficie \cite[Secciones~20.1 y~20.3--20.4, pp.~856--858 y~868--874, fig.~20.1]{seinfeld2016}. Para aislar estas transferencias, sean $m_A$ y $m_H$ las masas de un mismo constituyente en aerosol suspendido y en hidrometeoros de un dominio, respectivamente. Para tasas positivas de captura $A$, devolución $R$ y deposición terminal $P$ en hidrometeoros, sin fuentes adicionales, transformaciones netas ni intercambios externos distintos de $P$, resulta
+\begin{equation}
+  \frac{\mathrm dm_A}{\mathrm dt}=-A+R,\qquad
+  \frac{\mathrm dm_H}{\mathrm dt}=A-R-P,\qquad
+  \frac{\mathrm d(m_A+m_H)}{\mathrm dt}=-P .
+  \label{eq:balance_captura_devolucion_aerosol}
+\end{equation}
+Las transferencias internas se cancelan al sumar los reservorios. La masa de agua que adquiere el hidrometeoro forma parte del balance de agua. Al pasar al reservorio de hidrometeoros, el material sale del aerosol libre que se clasifica con $W_f$. Si vuelve como residuo tras la evaporación, se evalúa $W_f$ en su nuevo estado. La coalescencia y la química acuosa pueden modificar su tamaño y composición. Así, la conservación del constituyente durante el intercambio es compatible con cambios en la masa de la fracción granulométrica.
+
+Para un operador de captura lineal en cada estado interno $\boldsymbol\xi$, sea $\Lambda(\boldsymbol\xi)$ la tasa de captura, $m(\boldsymbol\xi)$ la masa por partícula y $n(\boldsymbol\xi)$ su concentración numérica diferencial, a posición e instante dados. La extensión a una fracción seleccionada de la ponderación másica de Seinfeld y Pandis \cite[Sección~20.3, pp.~872--873, ecs.~(20.58)--(20.61)]{seinfeld2016} da
+\begin{equation}
+  s_{f,\text{capt}}=-\Lambda_f\rho_f,\qquad
+  \Lambda_f
+    =\frac{\int_{\mathcal S}W_f m n\,\Lambda(\boldsymbol\xi)\,\mathrm d\boldsymbol\xi}
+           {\rho_f},\qquad \rho_f>0 .
+  \label{eq:captura_ponderada_aerosol}
+\end{equation}
+Aquí $\mathcal S$ es el espacio de estados y $\Lambda_f$ se expresa en $\text{s}^{-1}$. Si falta aerosol seleccionado, la captura correspondiente se anula. El término $s_{f,\text{capt}}$ describe la salida del aerosol libre, y la devolución puede aparecer como fuente por separado. Su uso como pérdida terminal efectiva exige que el retorno y el almacenamiento sean despreciables a la escala del balance y que el material capturado se entregue a la superficie, o que el cierre represente efectivamente esa pérdida. Si se contabiliza así, la misma salida por precipitación se cuenta una sola vez.
+
+En el balance medio, $\rho_f=\varrho_{\text a}q_f$ y la identidad de Favre da
+\begin{equation}
+  \overline{\Lambda_f\rho_f}
+  =\bar\varrho_{\text a}\bigl(
+       \widetilde{\Lambda_f}\,\widetilde q_f
+       +\widetilde{\Lambda_f''q_f''}\bigr).
+  \label{eq:captura_promedio_favre}
+\end{equation}
+Puede tomarse $\Lambda_f=0$ en las realizaciones sin aerosol seleccionado para efectuar esta descomposición. La covarianza puede tener cualquiera de los dos signos o anularse. Sustituir el producto promediado por el producto de los promedios ponderados es un cierre que requiere justificar el término omitido. Al expresar el balance en razón másica se conserva, cuando corresponde, el aporte $-\widetilde q_f\bar s_{\text a}$ de la fuente de masa del portador gaseoso húmedo de~\eqref{eq:balance_razon_masica_favre}.
+
+La tasa efectiva de captura cambia con los espectros de gotas y aerosol y con la eficiencia de colección. La intensidad de precipitación depende de un promedio del espectro de gotas con pesos diferentes de los que determinan las colisiones \cite[Sección~20.3, pp.~869--873, ecs.~(20.50)--(20.52) y fig.~20.7]{seinfeld2016}. Por ello, una misma intensidad puede corresponder a tasas de captura distintas. El acumulado en superficie tampoco especifica dónde ni durante cuánto tiempo el aerosol coincidió con los hidrometeoros.
+
+% Supervivencia, escalas temporales y llegada al receptor.
+Para aislar las pérdidas durante el tránsito, se sigue una masa etiquetada $m_f^{\text{seg}}$ de la fracción. Se supone que carece de aportes posteriores y que su criterio de selección se mantiene o que su evolución ya se ha contabilizado en el balance. Las pérdidas terminales se idealizan como lineales, con tasa $\lambda_f(t)\geq0$ localmente integrable. Las tasas pueden sumarse para una misma historia de exposición, incluso si están correlacionadas, cuando representan salidas distintas de la misma masa disponible y sus cierres son compatibles. La captura y el posterior depósito del mismo material corresponden a etapas de una misma vía. Definiendo la exposición acumulada adimensional $\mathcal E_f$,
+\begin{equation}
+\begin{aligned}
+  \frac{\mathrm dm_f^{\text{seg}}}{\mathrm dt}&=-\lambda_f(t)m_f^{\text{seg}},\\
+  \mathcal E_f(t_0,t)&=\int_{t_0}^{t}\lambda_f(r)\,\mathrm dr,\qquad
+  \frac{m_f^{\text{seg}}(t)}{m_f^{\text{seg}}(t_0)}
+    =\exp[-\mathcal E_f(t_0,t)],\quad m_f^{\text{seg}}(t_0)>0 .
+\end{aligned}
+  \label{eq:supervivencia_masa_aerosol}
+\end{equation}
+El balance seco de~\eqref{eq:espesor_efectivo_deposicion} tiene esta forma con $\lambda_f=v_{d,f}/H_{\text{ef}}$. Como ejemplo idealizado, un recorrido de $432\,\text{km}$ a $8\,\text{m}\,\text{s}^{-1}$ dura $15$ horas. Una tasa seca efectiva de $3\times10^{-6}\,\text{s}^{-1}$ durante todo el tránsito y una tasa húmeda terminal de $6\times10^{-5}\,\text{s}^{-1}$ durante $3$ horas dan exposiciones de $0{,}162$ y $0{,}648$. La fracción remanente es $0{,}444858$, y con solo la pérdida húmeda sería $0{,}523091$. Si el volumen material que contiene la masa seguida se duplica, el cociente entre las concentraciones medias final e inicial es $0{,}222429$ en el primer caso. El factor adicional de un medio corresponde a la expansión del volumen. La masa remanente viene dada por el factor de supervivencia.
+
+Las porciones de una pluma pueden experimentar exposiciones distintas. Si $\mathbb E_w$ denota el promedio ponderado por sus fracciones iniciales de masa, la supervivencia de la pluma es $\mathbb E_w[\exp(-\mathcal E)]$. Por la convexidad estricta de la exponencial aplicada a $-\mathcal E$,
+\begin{equation}
+  \mathbb E_w[\exp(-\mathcal E)]\geq \exp[-\mathbb E_w(\mathcal E)] .
+  \label{eq:jensen_supervivencia_aerosol}
+\end{equation}
+Para una media de exposición finita hay igualdad cuando las exposiciones son iguales casi seguramente respecto de los pesos. Dos ramas de igual masa inicial y exposiciones de $0{,}162$ y $1{,}458$ dejan una fracción remanente conjunta de $0{,}541571$. Calcularla con la exposición media ponderada de $0{,}810$ da $0{,}444858$. Una trayectoria individual puede dejar una fracción por encima o por debajo del valor conjunto, según su exposición. Interpretar la concentración superficial requiere además conocer la distribución de la masa que llega y el intercambio con la capa receptora.
+
+El tiempo de transporte es la duración del recorrido entre la fuente y el receptor. La edad se cuenta desde la emisión o desde el origen definido para la masa seguida, como su formación en la atmósfera. La residencia media corresponde a la permanencia en un reservorio con sus salidas definidas y se relaciona con~\eqref{eq:tiempo_residencia} bajo renovación estacionaria. Para una tasa constante positiva, la escala de decaimiento es $1/\lambda_f$ y la semivida es $\ln 2/\lambda_f$. Para tasa variable, los intervalos correspondientes satisfacen $\mathcal E_f=1$ o $\mathcal E_f=\ln 2$ a partir del instante inicial, si se alcanzan esos valores. La fracción remanente es adimensional y resume el efecto acumulado de las pérdidas.
+
+\begin{samepage}
+La contribución de una emisión distante a la calidad del aire superficial resulta de ese conjunto de procesos. La conservación de masa permite distinguir emisiones, transformaciones y remoción de los flujos que redistribuyen el aerosol. La estructura termodinámica y la estabilidad condicionan su acceso a distintas alturas. La organización del viento determina los recorridos posibles, y la turbulencia, la evolución de la capa límite y la dispersión modifican la distribución que alcanza al receptor. Una pluma detectada en la columna solo puede contribuir a la concentración cerca de la superficie en la medida en que su masa llegue a la capa muestreada. La relación con el registro de $\text{PM}_{2{,}5}$ depende además de la selección granulométrica y de las condiciones de medición descritas en la Sección~\ref{sec:material_particulado}.
+
+Para la predicción de $\text{PM}_{2{,}5}$, estos mecanismos motivan examinar información sobre el viento y su persistencia en distintos niveles, la estratificación y la mezcla, la humedad y la precipitación durante el tránsito, y la ubicación y altura de emisiones o de aerosol aguas arriba. Su pertinencia física orienta la formulación de hipótesis. Establecer si esa información mejora una predicción exige evaluarla frente a los datos del receptor y a la información ya disponible.
+\end{samepage}
