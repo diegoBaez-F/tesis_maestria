@@ -1,0 +1,312 @@
+\section[Procesos estocásticos, series temporales y formulación matemática del pronóstico]{Procesos estocásticos, series temporales y\\formulación matemática del pronóstico}
+\label{sec:fundamentos_pronostico}
+
+% Representación probabilística del registro atmosférico.
+La dispersión, las transformaciones y la remoción descritas en la Sección~\ref{sec:meteorologia_transporte} contribuyen a determinar la concentración que alcanza un receptor. El dato con el que se construye una predicción es un registro de esa concentración bajo un procedimiento de medida y para un intervalo definido. La selección granulométrica y la respuesta instrumental de la Sección~\ref{sec:material_particulado} determinan qué parte del estado atmosférico interviene en el registro. Conviene distinguir la magnitud a la que responde el instrumento, el valor adquirido de esa respuesta y el dato que resulta de la conversión, el control de calidad y la agregación.
+
+Sea $I_k=[a_k,b_k)$ el intervalo asignado al registro de índice $k$ en el receptor fijo $\mathbf x_0$. Se denota por $\mathcal X$ el estado físico pertinente sobre el soporte de la medida y por $\mathcal U$ los insumos instrumentales y de procesamiento, con sus configuraciones y metadatos. La toma de lecturas y la obtención de un valor en la versión $v$ se representan mediante dos aplicaciones,
+\begin{equation}
+  \mathbf R_k=\mathsf H_k(\mathcal X,\mathcal U),\qquad
+  Y_{k,v}=\mathsf P_{k,v}(\mathbf R_k,\mathcal U).
+  \label{eq:operador_registro_temporal}
+\end{equation}
+Cuando las entradas se representan como elementos aleatorios, $\mathsf H_k$ y $\mathsf P_{k,v}$ se suponen medibles respecto de las $\sigma$-álgebras producto de sus entradas y las $\sigma$-álgebras de sus espacios de salida. El bloque $\mathbf R_k$ contiene las lecturas que utiliza el procesamiento, incluidas las de otros intervalos si intervienen en él. El soporte efectivo de $\mathsf H_k$ depende de la respuesta instrumental y puede exceder la ventana nominal. La cadencia de adquisición y la duración $b_k-a_k$ se distinguen de la separación entre registros. La marca temporal $t_k$ puede designar, por ejemplo, el final de la ventana. El momento en que una versión se vuelve accesible depende además del procesamiento y la publicación.
+
+La gravimetría ofrece un caso concreto de la aplicación~\eqref{eq:operador_registro_temporal}. Las hipótesis de captación y conservación de masa que sustentan el desarrollo de~\eqref{eq:masa_captada_ideal} a~\eqref{eq:gravimetria_caudal_constante} permiten expresar el cociente definido en~\eqref{eq:concentracion_gravimetrica} como un promedio ponderado. Sea $c(s)$ la concentración seleccionada en el receptor, expresada en la referencia de volumen del caudal $q_a(s)$. Para $q_a\ge 0$, un volumen $V_{a,k}$ positivo y finito y $\int_{I_k}q_a(s)|c(s)|\,\mathrm ds<\infty$, se obtiene
+\begin{equation}
+\begin{aligned}
+  V_{a,k}&=\int_{I_k}q_a(s)\,\mathrm ds,\qquad
+  \nu_{q,k}(\mathrm ds)=\frac{q_a(s)}{V_{a,k}}\,\mathrm ds,\\
+  \widehat\rho_{\text{grav},k}&=\int_{I_k} c(s)\,\nu_{q,k}(\mathrm ds).
+\end{aligned}
+  \label{eq:promedio_caudal_normalizado}
+\end{equation}
+La medida $\nu_{q,k}$ tiene masa unitaria, por lo que el cociente tiene unidades de concentración y queda entre los extremos esenciales de $c$ respecto de esa medida. El caudal constante recupera el promedio temporal uniforme. En dos tramos de igual duración con concentraciones de $10$ y $30\,\mu\text{g}\,\text{m}^{-3}$ y caudales en proporción $1:3$, el promedio por volumen es $25\,\mu\text{g}\,\text{m}^{-3}$, frente a $20\,\mu\text{g}\,\text{m}^{-3}$ por duración. Este cálculo ilustra el efecto de la ponderación. Los operadores y las ponderaciones efectivas se determinarán con los datos instrumentales. En una representación aleatoria se requieren integrandos conjuntamente medibles y las condiciones del cociente en el evento de validez. La integrabilidad en el tiempo en cada trayectoria es distinta de la existencia de momentos respecto de la ley de las trayectorias.
+
+Fijada una versión del dato, el registro procesado se representa por la variable aleatoria $Y_k$, una aplicación medible de $(\Omega_{\text{prob}},\mathcal F)$ al espacio medible de valores $(E,\mathcal E)$. Para un registro escalar real se toma $E=\mathbb R$ y $\mathcal E$ su $\sigma$-álgebra boreliana. Su realización es el valor $y_k=Y_k(\omega)$ para un resultado $\omega$ del espacio de probabilidad $(\Omega_{\text{prob}},\mathcal F,\mathbb P)$. La familia $(Y_k)$ definida sobre ese espacio es un proceso estocástico. Para una colección finita ordenada de índices $F$, su ley $\mu_F$ es la del vector $(Y_i)_{i\in F}$. Las distribuciones de subcolecciones $J\subseteq F$ satisfacen
+\begin{equation}
+  \mu_J(B)=\mu_F\bigl(\pi_{F\to J}^{-1}(B)\bigr),
+  \label{eq:compatibilidad_leyes_finitas}
+\end{equation}
+donde $\pi_{F\to J}$ selecciona las coordenadas en el orden de $J$ y $B$ es un conjunto medible en el producto correspondiente. Reordenar los índices equivale a permutar las coordenadas de la ley. Las marginales de un tiempo son insuficientes para especificar la dependencia: dos registros binarios equiprobables pueden ser independientes o coincidir siempre. La probabilidad de igualdad en esos casos es $1/2$ o $1$, respectivamente. Para índices numerables y registros reales o vectoriales euclídeos, las leyes finito-dimensionales compatibles determinan una ley única en la $\sigma$-álgebra producto generada por los cilindros. Si el proceso ya está definido, esa ley se obtiene como imagen de $\mathbb P$ por la aplicación que lleva cada resultado a su trayectoria \cites[Secciones~1.2--1.3]{shumway2011}[Sección~1.3]{brockwell2016}[Sección~2.1 y teorema A.3.1]{durrett2019}.
+
+Para incorporar covariables se agrupan en el vector columna $\mathbf Z_k=(Y_k,X_{k,1},\ldots,X_{k,p})^{\mathsf T}$ los canales alineados al índice $k$. Cada canal conserva el soporte temporal y la procedencia de su dato. Las reglas de selección, alineación e imputación que dependen de las observaciones deben ser medibles respecto de las entradas que utilizan. Por ejemplo, la selección entre un conjunto numerable de registros es medible si lo son las variables candidatas y el índice que las selecciona. La historia acumulada por validez y un mensaje de acceso en el instante físico $u$ pueden representarse por
+\begin{equation}
+\begin{aligned}
+  \mathcal H_k&=\sigma(\mathbf Z_0,\ldots,\mathbf Z_k)
+  \subseteq\mathcal H_{k+1},\\
+  M_{k,v}(u)&=\mathbf1_{\{A_{k,v}\le u\}},\qquad
+  \bigl(M_{k,v}(u),\,M_{k,v}(u)Y_{k,v}\bigr),
+\end{aligned}
+  \label{eq:historia_acceso_registro}
+\end{equation}
+donde $A_{k,v}$ es el momento de acceso a la versión $v$. La primera línea es la filtración natural de los canales alineados, es decir, una familia creciente de $\sigma$-álgebras \cite[Secciones~10.1--10.2, p.~93]{williams1991}. La segunda corresponde a un registro de valor real y distingue un valor cero de un dato aún no recibido. El indicador $M_{k,v}(u)$ señala disponibilidad temporal. La calidad y la validez instrumental se establecen mediante sus propios controles. Una $\sigma$-álgebra $\mathcal G_u^{\text{disp}}$ puede formarse con los mensajes y metadatos accesibles hasta $u$, incluidos los de las demás fuentes pertinentes. Si un registro para el intervalo $[0,2)$ lleva la marca $2$ y llega en $4$, su valor pertenece al archivo alineado retrospectivamente y sigue inaccesible al emitir en $2$. Imputarlo con un valor ulterior puede ser una operación medible en el archivo completo sin ser medible respecto de $\mathcal G_2^{\text{disp}}$.
+
+% Estructura de segundo orden y dependencia temporal.
+La ley de las trayectorias permite caracterizar la dependencia que presentan esos registros. Una primera descripción utiliza los momentos de uno y dos tiempos. Si $Y_n$ es integrable bajo $\mathbb P$, se define $\mu_n=\mathbb E Y_n$. Si cada registro tiene segundo momento finito, se define además el núcleo de covarianza $K_Y(m,n)$ \cite[Sección~1.4, pp.~17--21]{shumway2011},
+\begin{equation}
+\begin{aligned}
+  K_Y(m,n)&=\mathbb E[(Y_m-\mu_m)(Y_n-\mu_n)],
+  &K_Y(n,n)&=\operatorname{Var}(Y_n),\\
+  \sum_{i,j=1}^r b_i b_j K_Y(n_i,n_j)
+  &=\operatorname{Var}\left(\sum_{i=1}^r b_iY_{n_i}\right)\ge 0 .
+\end{aligned}
+  \label{eq:nucleo_covarianza_registros}
+\end{equation}
+Cauchy--Schwarz garantiza que cada producto centrado es integrable. La segunda línea, obtenida por expansión de la varianza para cualesquiera índices $n_i$ y coeficientes reales $b_i$, establece la semidefinición positiva del núcleo. Una entrada individual puede tener cualquiera de los dos signos. La covarianza entre dos concentraciones tiene unidades de concentración al cuadrado.
+
+En ocasiones se modela el registro mediante una ley invariante al desplazamiento temporal. La estacionariedad estricta exige la primera igualdad de~\eqref{eq:estacionariedades_registro} para toda colección finita y todo desplazamiento $r$ admitido por el conjunto de índices. La estacionariedad de segundo orden exige segundos momentos finitos y las condiciones de la segunda línea \cite[Sección~1.5, pp.~22--24 y 27--28]{shumway2011}.
+\begin{equation}
+\begin{gathered}
+  \mathcal L(Y_{n_1+r},\ldots,Y_{n_m+r})
+  =\mathcal L(Y_{n_1},\ldots,Y_{n_m}),\\
+  \mu_n=\mu,\qquad K_Y(m+r,n+r)=K_Y(m,n).
+\end{gathered}
+  \label{eq:estacionariedades_registro}
+\end{equation}
+La estacionariedad estricta implica la de segundo orden si existe segundo momento en un tiempo, pues se conservan la marginal y la ley de los pares. El recíproco vale para procesos conjuntamente gaussianos: las medias y covarianzas determinan cada ley gaussiana finita, incluso con matriz singular. La normalidad marginal es insuficiente. Por ejemplo, sean $(G_j,S_j)$ pares independientes e idénticamente distribuidos, con $G_j$ normal estándar independiente de un signo simétrico $S_j$. La secuencia formada por los pares $(G_j,S_jG_j)$ tiene marginales normales, media cero y covarianza cero a todo desfase no nulo. Los módulos de dos valores sucesivos coinciden con probabilidad uno dentro de un par y con probabilidad cero al cruzar a otro. La ley conjunta cambia al desplazar un solo índice y los dos miembros de cada par son dependientes. Para variables con segundos momentos, la independencia implica incorrelación. Su recíproco requiere hipótesis adicionales, como gaussianidad conjunta del par.
+
+Bajo estacionariedad de segundo orden, el núcleo~\eqref{eq:nucleo_covarianza_registros} se reduce a la autocovarianza $\gamma_Y(\ell)=K_Y(n+\ell,n)$, con $\ell$ el desfase entero. Para un vector de canales $\mathbf Z_n$ conjuntamente estacionario de segundo orden, se emplea la convención de colocar el canal de la fila en el tiempo $n+\ell$ \cites[Sección~1.7, pp.~33--35]{shumway2011}[Sección~8.2, pp.~232--234]{brockwell2016}.
+\begin{equation}
+\begin{aligned}
+  r_Y(\ell)&=\frac{\gamma_Y(\ell)}{\gamma_Y(0)},\qquad
+  [\Gamma_{\mathbf Z}(\ell)]_{ij}=\operatorname{Cov}(Z_{n+\ell,i},Z_{n,j}),\\
+  \Gamma_{\mathbf Z}(-\ell)&=\Gamma_{\mathbf Z}(\ell)^{\mathsf T},\qquad
+  r_{ij}(\ell)=\frac{[\Gamma_{\mathbf Z}(\ell)]_{ij}}
+    {\sqrt{[\Gamma_{\mathbf Z}(0)]_{ii}\,[\Gamma_{\mathbf Z}(0)]_{jj}}}.
+\end{aligned}
+  \label{eq:covarianza_correlacion_desfase}
+\end{equation}
+Las normalizaciones requieren varianzas positivas en los canales correspondientes. La trasposición se deduce de intercambiar los argumentos de la covarianza y desplazar ambos tiempos. La matriz de covarianza del vector que reúne múltiples tiempos, cuyos bloques son $\Gamma_{\mathbf Z}(n_i-n_j)$, es semidefinida positiva. Una matriz de desfase no nulo aislada puede ser asimétrica. Con entrada blanca $X_n$ de varianza positiva y $Y_n=X_{n-\ell_0}$, la covarianza de $Y_{n+\ell}$ con $X_n$ alcanza su máximo en $+\ell_0$. Una correlación cruzada en un desfase señala asociación de segundo orden. Por sí sola es insuficiente para identificar causalidad, transporte atmosférico o ganancia predictiva.
+
+La simetría y la semidefinición positiva del núcleo delimitan las funciones de desfase admisibles. Para una función real $\kappa$ sobre los enteros, la caracterización es \cite[Sección~2.1, teorema~2.1.1, pp.~41--42]{brockwell2016}
+\begin{equation}
+\begin{gathered}
+  \kappa\ \text{es una autocovarianza estacionaria}\\[-2pt]
+  \Longleftrightarrow\quad
+  \kappa(-\ell)=\kappa(\ell)\quad\text{y}\quad
+  \sum_{i,j=1}^r b_i b_j\kappa(n_i-n_j)\ge 0
+  \quad\text{para todos }r,n_i,b_i .
+\end{gathered}
+  \label{eq:autocovarianza_admisible}
+\end{equation}
+La necesidad se sigue de~\eqref{eq:nucleo_covarianza_registros}. El criterio se aplica a todas las colecciones finitas, de modo que la cota $|\kappa(\ell)|\le \kappa(0)$ que se obtiene con dos tiempos es solo una consecuencia necesaria. Con $\kappa(0)=1$ se caracteriza una autocorrelación. La validez del núcleo es una propiedad poblacional. Más adelante se examinan los estimadores muestrales.
+
+La medición y el procesamiento pueden dar origen a una parte de la dependencia observada. Considérese una entrada $(U_j)$ de media cero y varianza constante $\sigma_U^2>0$, incorrelacionada a tiempos distintos, es decir, ruido blanco de segundo orden. Un promedio uniforme de $M$ muestras base que avanza $d$ muestras en cada registro tiene la forma
+\begin{equation}
+\begin{aligned}
+  W_n &=\frac{1}{M}\sum_{j=0}^{M-1}U_{nd+j},\\
+  \gamma_W(\ell)&=\frac{\sigma_U^2}{M^2}(M-d|\ell|)_+,\qquad
+  r_W(\ell)=\frac{(M-d|\ell|)_+}{M},
+\end{aligned}
+  \label{eq:autocovarianza_ventanas_solapadas}
+\end{equation}
+con $M,d$ enteros positivos y $(x)_+=\max(x,0)$. La covarianza entre medias se obtiene sumando las covarianzas de todos los pares de muestras base. Solo contribuyen las $\mbox{$(M-d|\ell|)_+$}$ coincidencias de índices, cada una con covarianza $\sigma_U^2$. El cálculo generaliza el caso de avance unitario de los promedios móviles \cites[Secciones~1.4--1.5, pp.~20 y 24--25]{shumway2011}[Sección~11.6.1, pp.~402--403]{hsieh2023}. Para ventanas disjuntas de entrada blanca, los promedios son incorrelacionados. La independencia de los bloques sería suficiente para la de los promedios, aunque pueden existir bloques dependientes cuyas medias sean independientes. El submuestreo simple toma una muestra $U_{nd}$ por registro y, para una entrada estacionaria de segundo orden, su covarianza a desfase $\ell$ es $\gamma_U(d\ell)$. Por tanto, submuestrear y agregar con avance $d$ producen en general estructuras distintas.
+
+Los ciclos físicos motivan examinar la invariancia de los momentos por fase. Una trayectoria puede exhibir un patrón periódico aunque su fase sea aleatoria. A nivel poblacional, la periodicidad de la media es compatible con covarianzas sin ese período. Para que ambos momentos se repitan cada $P$ registros, y para analizar un posible ajuste por fase, se consideran
+\begin{equation}
+\begin{gathered}
+  \mu_{n+P}=\mu_n,\qquad K_Y(m+P,n+P)=K_Y(m,n),\\
+  Y_n^{\text{est}}=\frac{Y_n-\mu_n}{\sigma_n},\qquad
+  K_{Y^{\text{est}}}(m,n)=\frac{K_Y(m,n)}{\sigma_m\sigma_n},
+  \qquad \sigma_n^2=K_Y(n,n)>0 .
+\end{gathered}
+  \label{eq:periodicidad_estandarizacion}
+\end{equation}
+Las dos primeras identidades definen la cicloestacionariedad de segundo orden de período entero $P$. Si la invariancia por ese período se cumple para todas las leyes finito-dimensionales y hay segundos momentos, se obtienen ambas identidades \cite[Sección~15.4, pp.~346--347]{vonstorch1999}. El reescalamiento por momentos poblacionales exactos deja media cero y varianza uno. Para obtener estacionariedad de segundo orden se requiere además que el núcleo reescalado dependa solo del desfase. Por ejemplo, si un registro estandarizado se forma repitiendo cada signo independiente en dos observaciones sucesivas, su covarianza adyacente alterna entre uno dentro de cada par y cero entre pares. La Figura~\ref{fig:dependencia_temporal} reúne este efecto de fase y el del solapamiento. Ambos ayudan a interpretar diagnósticos de series de concentración sin anticipar qué dependencia poseen los registros de la investigación.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figuras/fig_02_dependencia_temporal.pdf}
+  \caption[Solapamiento de ventanas y dependencia por fase]{Dos efectos del procesamiento y la estructura temporal en ejemplos analíticos. (a) Autocorrelación $\rho_W(k)=r_W(k)$ de promedios de $M=5$ muestras de ruido blanco de segundo orden con varianza positiva y avances $d=1,2,5$. El desfase $k$ cuenta registros de salida. Si la cadencia base es $\delta t$, el desfase físico firmado es $kd\delta t$ y su separación es $|k|d\delta t$. (b) Covarianza de ocho registros tras centrar y reescalar por sus momentos poblacionales de fase. El residuo estandarizado repite un signo simétrico independiente en cada par. Las celdas destacadas tienen igual desfase y covarianzas distintas. Elaboración propia.}
+  \label{fig:dependencia_temporal}
+\end{figure}
+
+% Condicionamiento y fundamentos de la predicción.
+Para formalizar cómo el historial de observaciones modifica lo que se sabe de un valor posterior, sea $Y$ una variable real integrable y sea $\mathcal G\subseteq\mathcal F$ una sub-$\sigma$-álgebra que representa la información considerada. La esperanza condicional es la variable $\mathcal G$-medible e integrable $m_{\mathcal G}$ que satisface
+\begin{equation}
+  m_{\mathcal G}=\mathbb E[Y\mid\mathcal G],
+  \qquad
+  \int_H m_{\mathcal G}\,\mathrm d\mathbb P
+  =\int_HY\,\mathrm d\mathbb P\quad\text{para todo }H\in\mathcal G .
+  \label{eq:esperanza_condicional}
+\end{equation}
+El teorema de Radon--Nikodym, aplicado en $\mathcal G$ a las medidas definidas por las partes positiva y negativa de $Y$, asegura la existencia. La variable resultante es única casi seguramente \cites[Sección~4.1, pp.~205--207]{durrett2019}[Sección~9.2, p.~84]{williams1991}. Si $\mathcal G=\sigma(\mathbf X)$ para un vector observado $\mathbf X$, la factorización medible permite escribir $m_{\mathcal G}=g(\mathbf X)$ con $g$ boreliana. Esta representación corresponde a una versión si se completa la información por conjuntos nulos \cite[Secciones~10.1--10.2, p.~93]{williams1991}.
+
+La conservación de las integrales sobre los sucesos de $\mathcal G$ da linealidad, monotonía y conservación de la esperanza total. Condicionar fija una variable ya medible respecto de $\mathcal G$. Si $Y$ es independiente de $\mathcal G$, su esperanza condicional es constante e igual a $\mathbb E Y$. Las propiedades de torre, extracción y Jensen dan
+\begin{equation}
+\begin{aligned}
+  \mathbb E[\mathbb E[Y\mid\mathcal G_1]\mid\mathcal G_0]
+    &=\mathbb E[Y\mid\mathcal G_0],\qquad \mathcal G_0\subseteq\mathcal G_1,\\
+  \mathbb E[HY\mid\mathcal G]&=H\,\mathbb E[Y\mid\mathcal G],\\
+  |\mathbb E[Y\mid\mathcal G]|^2&\le \mathbb E[Y^2\mid\mathcal G].
+\end{aligned}
+  \label{eq:propiedades_condicionamiento}
+\end{equation}
+La primera identidad es la propiedad de torre. Se obtiene al integrar sobre sucesos de $\mathcal G_0$, que también pertenecen a $\mathcal G_1$. La segunda requiere $H$ finito casi seguramente y medible respecto de $\mathcal G$, con $Y$ y $HY$ integrables. Para indicadores de sucesos de $\mathcal G$, la identidad sigue de~\eqref{eq:esperanza_condicional}. Su extensión a factores medibles se obtiene por aproximación de sus partes positiva y negativa bajo las condiciones de integrabilidad del producto. La tercera es la desigualdad de Jensen condicional para $Y$ cuadrado-integrable \cite[Sección~4.1.2, pp.~210--213]{durrett2019}.
+
+La media condicional resume una distribución que puede interesar en su conjunto. Para cada $B\in\mathcal E$, el indicador de $\{Y\in B\}$ tiene esperanza condicional. Para tratar todas esas probabilidades mediante una misma ley se utiliza un núcleo regular $\mathsf K_{\mathcal G}$. Para cada $\omega$, $\mathsf K_{\mathcal G}(\omega,\cdot)$ es una medida de probabilidad en el espacio de valores $(E,\mathcal E)$ de $Y$. Para cada $B$, $\mathsf K_{\mathcal G}(\cdot,B)$ es $\mathcal G$-medible y coincide casi seguramente con la esperanza condicional del indicador. Esta formulación exige que las versiones de las probabilidades puedan elegirse juntas como una medida. Es suficiente que $E$ sea un espacio boreliano estándar, como $\mathbb R$ o un espacio euclídeo finito. La existencia de la esperanza condicional en~\eqref{eq:esperanza_condicional} tampoco requiere construir un núcleo regular \cite[Sección~4.1.3, teoremas~4.1.16--4.1.18, pp.~214--215]{durrett2019}.
+
+Con un núcleo existente, una función medible $f$ tal que $\mathbb E|f(Y)|<\infty$ tiene la versión
+\begin{equation}
+\begin{aligned}
+  \mathbb E[f(Y)\mid\mathcal G](\omega)
+  &=
+  \begin{cases}
+    \displaystyle\int_E f(y)\,\mathsf K_{\mathcal G}(\omega,\mathrm dy),
+       &\omega\in D_f,\\
+    0, &\omega\notin D_f,
+  \end{cases}\\
+  D_f&=\left\{\omega\colon
+    \int_E |f(y)|\,\mathsf K_{\mathcal G}(\omega,\mathrm dy)<\infty\right\}.
+\end{aligned}
+  \label{eq:integracion_nucleo_condicional}
+\end{equation}
+El conjunto $D_f$ es $\mathcal G$-medible y tiene probabilidad uno. La definición por casos deja especificada la versión aun donde la integral no está definida. La construcción admite distribuciones discretas, continuas o mixtas, algo pertinente cuando el dato procesado puede concentrar probabilidad en algunos valores.
+
+Con $Y$ cuadrado-integrable, la media condicional adquiere una interpretación geométrica. El espacio $L^2(\mathbb P)$ identifica variables iguales casi seguramente y es un espacio de Hilbert con producto interno $\langle U,V\rangle_2=\mathbb E[UV]$. Los elementos que admiten un representante $\mathcal G$-medible forman un subespacio lineal cerrado $L^2(\mathcal G)$. Para ver la cerradura, de una sucesión convergente en $L^2$ se puede extraer una subsucesión de representantes $\mathcal G$-medibles que converge casi seguramente. Su límite sobre el suceso $\mathcal G$-medible de convergencia finita, extendido por cero fuera de él, representa al límite en $L^2$ \cite[Apéndice~B.1, pp.~527--528]{shumway2011}. Esta justificación no presupone que $\mathcal G$ esté completada.
+
+La desigualdad de Jensen en~\eqref{eq:propiedades_condicionamiento} da $m_{\mathcal G}\in L^2(\mathcal G)$. Para $V\in L^2(\mathcal G)$, los productos con $Y$ y $m_{\mathcal G}$ son integrables por Cauchy--Schwarz. Por extracción de $V$ y conservación de la esperanza, el residuo $Y-m_{\mathcal G}$ es ortogonal a $V$. En consecuencia, $m_{\mathcal G}$ es la proyección ortogonal $\Pi_{L^2(\mathcal G)}Y$ \cite[Teorema~4.1.15, p.~213]{durrett2019} y, al expandir el cuadrado, se obtiene
+\begin{equation}
+\begin{aligned}
+  \mathbb E[(Y-V)^2]
+    &=\mathbb E[(Y-m_{\mathcal G})^2]
+      +\mathbb E[(m_{\mathcal G}-V)^2],
+      \qquad V\in L^2(\mathcal G).
+\end{aligned}
+  \label{eq:descomposicion_error_condicional}
+\end{equation}
+Por tanto, el predictor con error cuadrático esperado mínimo entre todas las variables admisibles es único casi seguramente. Con $V=\mathbb E Y$, la misma identidad descompone la varianza total en la esperanza de la varianza condicional y la varianza de la media condicional. Si $\mathcal G_0\subseteq\mathcal G_1$, la composición de ambas proyecciones, en cualquier orden, es la proyección sobre $L^2(\mathcal G_0)$. Una de las composiciones es la propiedad de torre y la otra fija las variables ya medibles respecto de $\mathcal G_0$.
+
+En la práctica interesa comparar predictores con distinta capacidad de representación bajo una misma información. Si $\mathbf X=(X_1,\ldots,X_p)^{\mathsf T}$ contiene regresores cuadrado-integrables, la familia afín $a+b^{\mathsf T}\mathbf X$ define el subespacio $\mathcal A_X=\operatorname{span}\{1,X_1,\ldots,X_p\}$ de $L^2(\sigma(\mathbf X))$. Es cerrado por ser de dimensión finita. El atributo afín se refiere a la función de entrada y el conjunto de variables resultante es un subespacio lineal. Denotando el predictor afín genérico por $p_{a,b}(\mathbf X)$, la proyección sobre $\mathcal A_X$ se determina por las ecuaciones normales \cite[Sección~2.7, pp.~63--64, ecs.~(2.7.13)--(2.7.15)]{brockwell1987}.
+\begin{equation}
+\begin{aligned}
+  p_{a,b}(\mathbf X)&=a+b^{\mathsf T}\mathbf X,\qquad
+  a=\mu_Y-b^{\mathsf T}\boldsymbol\mu_X,\qquad \Sigma_X b=c_{XY},\\
+  \Sigma_X&=\mathbb E[(\mathbf X-\boldsymbol\mu_X)
+                         (\mathbf X-\boldsymbol\mu_X)^{\mathsf T}],\\
+  c_{XY}&=\mathbb E[(\mathbf X-\boldsymbol\mu_X)(Y-\mu_Y)],\qquad
+  b^\dagger=\Sigma_X^+c_{XY}.
+\end{aligned}
+  \label{eq:normales_predictor_afin}
+\end{equation}
+Aquí $\mu_Y=\mathbb E Y$ y $\boldsymbol\mu_X=\mathbb E\mathbf X$. Las ecuaciones se obtienen exigiendo ortogonalidad del residuo a $1$ y a cada coordenada de $\mathbf X-\boldsymbol\mu_X$. Si $v\in\ker\Sigma_X$, entonces $\operatorname{Var}(v^{\mathsf T}\mathbf X)=0$, por lo que $v^{\mathsf T}(\mathbf X-\boldsymbol\mu_X)=0$ casi seguramente y $v^{\mathsf T}c_{XY}=0$. Así, $c_{XY}$ pertenece a la imagen de $\Sigma_X$ y el sistema admite solución aun si la matriz es singular. Al ajustar el intercepto por la media, dos pendientes que difieren en el núcleo producen el mismo predictor casi seguramente. Por ejemplo, con $\mathbf X=(V,2V+1)^{\mathsf T}$ y $Y=3V+E$ para signos simétricos independientes $V,E$, los coeficientes que cumplen $a=-b_2$ y $b_1+2b_2=3$ dan el mismo predictor $3V$.
+
+La pseudoinversa de Moore--Penrose $\Sigma_X^+$ coincide con la inversa cuando $\Sigma_X$ es invertible. En el caso singular conserva la inversión en las direcciones de autovalores positivos y anula el núcleo. Por la descomposición ortogonal entre la imagen y el núcleo, $b^\dagger$ tiene norma euclidiana mínima entre las pendientes que resuelven el sistema \cite[Apéndice~A.5.4, p.~649]{boydvandenberghe2004}. Esta elección corresponde al problema centrado. El predictor óptimo $p_{\mathrm{af}}^\star=\Pi_{\mathcal A_X}Y$ es único como elemento de $L^2$ aunque sus coeficientes admitan varias representaciones.
+
+Sea $m_{\mathbf X}=\mathbb E[Y\mid\sigma(\mathbf X)]$ y sea $R(p)=\mathbb E[(Y-p)^2]$ el error cuadrático esperado bajo la misma ley para ambos predictores. Al sustituir $p_{\mathrm{af}}^\star$ en~\eqref{eq:descomposicion_error_condicional}, se obtiene
+\begin{equation}
+  R(p_{\mathrm{af}}^\star)-R(m_{\mathbf X})
+      =\mathbb E[(m_{\mathbf X}-p_{\mathrm{af}}^\star)^2]\ge 0 .
+  \label{eq:brecha_predictor_afin}
+\end{equation}
+Hay igualdad si y solo si $m_{\mathbf X}$ pertenece a $\mathcal A_X$ como variable de $L^2$. Una condición suficiente es la gaussianidad conjunta de $(Y,\mathbf X)$. El residuo afín y el vector son conjuntamente gaussianos y su covarianza cruzada es nula, por lo que la función característica conjunta factoriza, incluso en el caso singular. El residuo es entonces independiente de $\mathbf X$ y tiene media cero, de donde el predictor afín coincide con la esperanza condicional. También puede existir una media condicional afín para leyes no gaussianas \cite[Sección~2.7, pp.~64--65]{brockwell1987}.
+
+Un ejemplo de la brecha de~\eqref{eq:brecha_predictor_afin} toma $Y=X^2+Z$, con $X$ y $Z$ normales estándar independientes \cite[Sección~2.7, ejemplo~2.7.1, pp.~64--65]{brockwell1987}. La covarianza de $Y$ con $X$ es cero por simetría. El mejor predictor afín es la constante $\mathbb E Y=1$ y la media condicional es $X^2$. Sus errores cuadráticos esperados son $3$ y $1$, respectivamente, pues $\operatorname{Var}(X^2)=\mathbb E[X^4]-(\mathbb E[X^2])^2=3-1=2$ y el ruido independiente aporta una unidad. La Figura~\ref{fig:prediccion_afin_condicional} muestra la pérdida debida a restringir la forma del predictor con el mismo regresor. Los resultados corresponden a proyecciones poblacionales. Con datos finitos se añade el problema de estimar esas funciones.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figuras/fig_02_prediccion_afin_condicional.pdf}
+  \caption[Predicción afín y media condicional]{Predicción cuadrática de $Y=X^2+Z$ en el ejemplo de Brockwell y Davis \cite[Ejemplo~2.7.1, pp.~64--65]{brockwell1987}, con $X$ y $Z$ normales estándar independientes. (a) Media condicional $x^2$ y predictor afín óptimo $p_{\mathrm{af}}^\star(x)=1$ en el intervalo representado. El gráfico identifica este predictor como $\ell(x)$ (trazo discontinuo). (b) Errores cuadráticos medios poblacionales integrados sobre toda la distribución normal estándar de $X$. La diferencia de dos unidades mide la restricción afín con el mismo regresor y la misma pérdida. Elaboración propia.}
+  \label{fig:prediccion_afin_condicional}
+\end{figure}
+
+La información también puede cambiar la ley condicional y dejar intacta su media. Sean $\varepsilon_j$ signos independientes e idénticamente distribuidos, con probabilidades iguales para $-1$ y $1$, y sea $A$ una amplitud equiprobable en $\{1,2\}$, independiente de toda la secuencia. Se considera $U_n=A\varepsilon_n$ y se define su historia natural $\mathcal H_n^U=\sigma(U_0,\ldots,U_n)$. Esta historia contiene $A=|U_n|$ y está incluida en $\sigma(A,\varepsilon_0,\ldots,\varepsilon_n)$. Por tanto, $\varepsilon_{n+1}$ es independiente de $\mathcal H_n^U$. Para esa información,
+\begin{equation}
+  \mathcal L(U_{n+1}\mid\mathcal H_n^U)
+    =\tfrac12\delta_{-A}+\tfrac12\delta_A,\qquad
+  \mathbb E[U_{n+1}\mid\mathcal H_n^U]=0=\mathbb E U_{n+1},
+  \label{eq:amplitud_ley_condicional}
+\end{equation}
+donde $\delta_a$ es la masa puntual en $a$. La ley sin condicionamiento da masa $1/4$ a cada uno de los cuatro valores posibles. La historia revela el módulo del próximo valor, de modo que cambia su varianza condicional a $A^2$. Su media sigue siendo cero y es el mejor predictor cuadrático. El residuo es el propio $U_{n+1}$, que comparte su módulo con el pasado aunque sea ortogonal a todas las variables cuadrado-integrables de ese pasado. La ley de~\eqref{eq:amplitud_ley_condicional} utiliza la independencia del signo futuro respecto de la historia especificada. Una información ampliada que revele ese signo daría otra ley.
+
+% Inferencia estadística desde una realización temporal.
+Las medias y distribuciones anteriores son propiedades de la ley. Para estimarlas a partir de una realización temporal se necesita relacionar el promedio sobre recorridos posibles con el promedio a lo largo de un recorrido. La representación canónica permite hacer esta distinción. Sea $\mathbf y=(y_n)_{n\in J}$ un camino, con $J=\mathbb N_0$ o $\mathbb Z$, y sea $\mathbb P_Y$ la ley del camino en la $\sigma$-álgebra producto. Denótense por $S$ el desplazamiento de un registro, por $\pi_n$ la proyección a la coordenada $n$ y por $\mathcal I$ la $\sigma$-álgebra de sucesos invariantes salvo conjuntos nulos,
+\begin{equation}
+\begin{aligned}
+  (S\mathbf y)_n&=y_{n+1},\qquad \pi_n=\pi_0\circ S^n,\qquad n\ge 0,\\
+  \mathcal I&=\{B\colon \mathbb P_Y(S^{-1}B\triangle B)=0\}.
+\end{aligned}
+  \label{eq:desplazamiento_ley_trayectorias}
+\end{equation}
+Aquí $S^{-1}B$ es la preimagen de $B$ y $\triangle$ es la diferencia simétrica. El desplazamiento preserva la ley si $\mathbb P_Y(S^{-1}B)=\mathbb P_Y(B)$ para todo suceso medible $B$. Esto equivale a estacionariedad estricta, pues en los cilindros la igualdad expresa invariancia de las distribuciones finito-dimensionales y la ley queda determinada por esos cilindros. En índices bilaterales también se admiten desplazamientos negativos. La formulación mediante preimágenes funciona en el caso unilateral sin exigir un desplazamiento invertible. Se dice que el proceso es ergódico si todo suceso de $\mathcal I$ tiene probabilidad cero o uno. Así, cualquier variable medible respecto de $\mathcal I$ es constante casi seguramente, como se comprueba considerando sus conjuntos de nivel \cite[Sección~6.1, pp.~331--334]{durrett2019}.
+
+Para un observable $g$ del espacio de caminos con $\mathbb E_{\mathbb P_Y}|g|<\infty$, el teorema ergódico de Birkhoff bajo preservación de la medida identifica el límite
+\begin{equation}
+  \frac{1}{N}\sum_{n=0}^{N-1}g\circ S^n
+      \ \longrightarrow\ \mathbb E_{\mathbb P_Y}[g\mid\mathcal I]
+      \qquad\text{casi seguramente y en }L^1 .
+  \label{eq:limite_ergodico_observable}
+\end{equation}
+Si el proceso es ergódico, el límite es la esperanza poblacional de $g$. Para $g\in L^p$, con $1\le p<\infty$, hay además convergencia en $L^p$. Este último resultado puede obtenerse truncando $g$. Para el observable acotado se aplica convergencia dominada y la contribución restante se controla porque los promedios y la esperanza condicional son contracciones en $L^p$ \cite[Sección~6.2, teorema~6.2.1 y ejercicio~6.2.1, pp.~335--339]{durrett2019}.
+
+Para un proceso estrictamente estacionario integrable, aplicar~\eqref{eq:limite_ergodico_observable} a la coordenada $g(\mathbf y)=y_0$ da, escribiendo $Y_n$ para el proceso canónico y usando su ley,
+\begin{equation}
+\begin{aligned}
+  \bar Y_N&=\frac{1}{N}\sum_{n=0}^{N-1}Y_n
+    \ \longrightarrow\ m_{\mathcal I}=\mathbb E[Y_0\mid\mathcal I],\\
+  \mathbb E\bar Y_N&=\mu,\qquad
+  \operatorname{Var}(\bar Y_N)
+    =\frac{1}{N}\left[\gamma_Y(0)+
+      2\sum_{\ell=1}^{N-1}(1-\ell/N)\gamma_Y(\ell)\right].
+\end{aligned}
+  \label{eq:media_temporal_varianza}
+\end{equation}
+La convergencia de la primera línea es casi segura y en $L^1$, también en $L^2$ si $Y_0$ tiene segundo momento finito. En este marco, la consistencia de la media temporal para $\mu=\mathbb E Y_0$ equivale a $m_{\mathcal I}=\mu$ casi seguramente. La equivalencia vale incluso para consistencia en probabilidad, pues el límite en ese modo es único. La ergodicidad del proceso es suficiente, mientras que la igualdad para este observable no exige trivialidad de toda $\mathcal I$. Si $Y_n=A+\varepsilon_n$, donde $A$ es un nivel aleatorio integrable no degenerado e independiente de las innovaciones $\varepsilon_n$, que son integrables, centradas e independientes e idénticamente distribuidas, el promedio temporal converge a $A$, aunque la media poblacional es $\mathbb E A$. Con segundos momentos finitos, la covarianza a desfase no nulo es $\operatorname{Var}(A)$ \cite[Sección~3.1, pp.~46--47]{hamilton1994}.
+
+La segunda línea de~\eqref{eq:media_temporal_varianza} vale bajo estacionariedad de segundo orden, con independencia de la hipótesis de ergodicidad. Al expandir la varianza de la suma se cuentan $N$ pares de desfase cero y $N-\ell$ pares para cada signo de $\ell>0$ \cite[Sección~1.6, ec.~(1.33), p.~28]{shumway2011}. Como $\mathbb E\bar Y_N=\mu$, la consistencia en media cuadrática equivale a que esa varianza tienda a cero. La sumabilidad absoluta de las autocovarianzas lo garantiza y da una cota de orden $N^{-1}$. Una condición suficiente más débil es que tiendan a cero sus promedios $N^{-1}\sum_{\ell=1}^N\gamma_Y(\ell)$. En efecto, la suma ponderada de~\eqref{eq:media_temporal_varianza} equivale a promediar sumas parciales, que bajo esa condición son $o(N)$. El decaimiento de la autocovarianza es un caso suficiente y no es un requisito de la estacionariedad ni de la consistencia de la media.
+
+El mismo teorema ergódico se aplica a productos de observaciones separados por un desfase fijo. Para el registro escalar se escribe $z_n=Y_n-\mu$ y $\bar z_N=\bar Y_N-\mu$. Para $0\le\ell<N$, se compara el centro poblacional con el muestral y se distingue ese cambio del cambio de divisor \cite[Sección~1.6, pp.~28--30, ecs.~(1.34)--(1.35)]{shumway2011}. En particular,
+\begin{equation}
+\begin{aligned}
+  C_{N,\ell}&=\frac{1}{N-\ell}\sum_{n=0}^{N-\ell-1}z_{n+\ell}z_n,\\
+  \widehat C_{N,\ell}
+     &=C_{N,\ell}-\bar z_N(L_{N,\ell}+R_{N,\ell})+\bar z_N^2,\\
+  \widehat\gamma_N(\ell)&=(1-\ell/N)\widehat C_{N,\ell},
+\end{aligned}
+  \label{eq:estimadores_covarianza_desfase}
+\end{equation}
+donde $L_{N,\ell}$ y $R_{N,\ell}$ son las medias de $z_n$ sobre los segmentos con índices $0,\ldots,N-\ell-1$ y $\ell,\ldots,N-1$, respectivamente. La segunda línea resulta de expandir $(z_{n+\ell}-\bar z_N)(z_n-\bar z_N)$ con divisor $N-\ell$. La tercera usa los mismos productos y divisor $N$. Al estimador con media conocida se le puede aplicar el mismo cambio de divisor.
+
+Bajo estacionariedad estricta y $Y_0\in L^2$, el observable $z_\ell z_0$ es integrable por Cauchy--Schwarz. Para cada $\ell$ fijo, aplicar~\eqref{eq:limite_ergodico_observable} a ese producto da el límite de $C_{N,\ell}$. Los dos promedios truncados y $\bar z_N$ convergen a $m_{\mathcal I}-\mu$, pues al incorporar o excluir un número fijo de términos se obtiene el mismo límite. Para el segmento que empieza en $\ell$ basta restar los primeros $\ell$ términos de la suma. Por tanto, con $q_\ell=\mathbb E[z_\ell z_0\mid\mathcal I]$,
+\begin{equation}
+\begin{aligned}
+  C_{N,\ell}&\ \longrightarrow\ q_\ell,\\
+  \widehat C_{N,\ell},\ \widehat\gamma_N(\ell)
+    &\ \longrightarrow\ q_\ell-(m_{\mathcal I}-\mu)^2 .
+\end{aligned}
+  \label{eq:limite_covarianza_muestral}
+\end{equation}
+Ambos límites se cumplen casi seguramente y en $L^1$. Para el centrado muestral, la convergencia de las medias en $L^2$ garantiza la convergencia de sus productos en $L^1$. Cuando hay ergodicidad, $m_{\mathcal I}=\mu$ y $q_\ell=\gamma_Y(\ell)$. Se obtiene consistencia a desfase fijo, con centro conocido o muestral y ambos divisores. Para convergencia en $L^2$ con centro conocido basta que $z_\ell z_0$ tenga segundo momento finito. Con centro muestral, un cuarto momento marginal finito basta para controlar en $L^2$ tanto el producto a desfase fijo como los productos de promedios. En un vector de canales, el mismo argumento se aplica a cada coordenada y a cada producto de pares. Con segundos momentos por canal y ergodicidad conjunta, se estiman consistentemente casi seguramente el vector de medias y las matrices de covarianzas de~\eqref{eq:covarianza_correlacion_desfase} a desfase fijo.
+
+Para estimar la autocorrelación con divisor común $N$ y desfase no negativo, se puede usar la convención
+\begin{equation}
+  \widehat r_N(\ell)=
+  \begin{cases}
+    \widehat\gamma_N(\ell)/\widehat\gamma_N(0),
+        &\widehat\gamma_N(0)>0,\\
+    0,  &\widehat\gamma_N(0)=0 .
+  \end{cases}
+  \label{eq:estimador_autocorrelacion_desfase}
+\end{equation}
+Para desfases negativos se aplica la simetría. Si el proceso es ergódico bajo las hipótesis anteriores y $\gamma_Y(0)>0$, el denominador es positivo eventualmente casi seguramente y $\widehat r_N(\ell)\to r_Y(\ell)$. Con divisor $N$, Cauchy--Schwarz aplicado a los segmentos centrados da $|\widehat r_N(\ell)|\le 1$. Con divisor $N-|\ell|$ la cota pasa a $N/(N-|\ell|)$, acotada para $N$ suficientemente grande a desfase fijo. Ambas cotas permiten deducir convergencia en $L^2$ de la autocorrelación por convergencia dominada. La extensión por cero se usa solo donde el cociente carece de definición. La consistencia a desfase fijo no asegura convergencia uniforme sobre desfases crecientes.
+
+Fuera del caso ergódico, el cociente puede ser consistente aun cuando sus componentes no lo sean. Con los signos y la amplitud $A$ de~\eqref{eq:amplitud_ley_condicional}, se considera $W_n=A(\varepsilon_n+\varepsilon_{n-1})$, con la secuencia de signos extendida a los índices necesarios. Para cada $A$ fijo, la secuencia es una transformación que conmuta con el desplazamiento de los signos independientes y es ergódica \cite[Secciones~6.1--6.2, pp.~333--335]{durrett2019}. Su media es cero y sus covarianzas a desfases cero y uno son $2A^2$ y $A^2$. Ponderar las dos leyes por la distribución de $A$ da covarianzas poblacionales $5$ y $5/2$. Los estimadores convergen a $2A^2$ y $A^2$, de modo que ninguno de esos dos estimadores es consistente. El cociente converge a $1/2$, la autocorrelación poblacional a uno, porque el factor común se cancela. A desfases de módulo mayor que uno, la autocovarianza es cero para cada $A$. El mismo argumento da consistencia de la autocorrelación para todo desfase fijo, con las cotas anteriores para la convergencia en $L^2$.
+
+La consistencia de la media y de la varianza tampoco garantiza la de la autocorrelación. Sean ahora $\Theta$ equiprobable en $\{-1/2,1/2\}$ e independiente de los signos, y $V_n=\varepsilon_n+\Theta\varepsilon_{n-1}$. Para $\Theta$ fija, el proceso es nuevamente una transformación ergódica de la secuencia de signos. Expandiendo los productos se obtiene media cero, varianza $1+\Theta^2=5/4$ y covarianza a uno $\Theta$. Las dos leyes condicionales son estrictamente estacionarias y su mezcla también lo es. En la mezcla, la covarianza a uno se anula y las de desfases de módulo mayor que uno son cero. Si se calculan los estimadores de $V_n$ en una realización, se obtiene
+\begin{equation}
+\begin{aligned}
+  \gamma_V(0)&=5/4,\qquad \gamma_V(1)=0,\\
+  \bigl(\bar V_N,\widehat\gamma_N(0),\widehat\gamma_N(1),\widehat r_N(1)\bigr)
+     &\ \longrightarrow\ (0,5/4,\Theta,4\Theta/5)
+     \qquad\text{casi seguramente}.
+\end{aligned}
+  \label{eq:ejemplo_autocorrelacion_inconsistente}
+\end{equation}
+A diferencia de una escala común, el signo del coeficiente afecta la correlación en la trayectoria. Así, un proceso blanco en segundo orden con media y varianza estimables consistentemente puede producir una autocorrelación muestral a uno que converge a $2/5$ o $-2/5$ frente al valor poblacional cero.
+
+También es necesario distinguir entre ergodicidad de cada canal y ergodicidad del proceso vectorial. Sea $B$ un signo simétrico independiente de la secuencia de signos $\varepsilon_n$ y sean los canales $\varepsilon_n$ y $B\varepsilon_n$. Cada canal, por separado, es una secuencia de signos independientes e idénticamente distribuidos. En el proceso conjunto, el producto contemporáneo es $B$ para todo $n$ y la media temporal de productos converge a $B$, mientras que la covarianza poblacional contemporánea es cero. Como la media temporal de cada canal converge a cero, el centrado muestral no corrige esa discrepancia. La información invariante del vector puede así afectar la estimación de una covarianza cruzada aunque cada canal por separado sea ergódico.
+
+Una pauta no constante de período fundamental $P$ observada con fase uniforme da un contraste distinto. El desplazamiento unitario recorre toda la órbita finita y es ergódico. La autocovarianza a los múltiplos de $P$ se mantiene igual a la varianza, de modo que la ergodicidad no obliga al decaimiento de la autocovarianza. El submuestreo de paso $P$ fija la fase y el proceso resultante pierde ergodicidad si el valor conservado depende de la fase. En general, para una misma regla medible de agregación aplicada con avance $d$, la ergodicidad de $S^d$ basta para que la secuencia agregada sea ergódica. La preimagen de un suceso invariante de esa secuencia es un suceso invariante bajo $S^d$ \cite[Sección~6.1, pp.~331--333]{durrett2019}.
+
+Estas distinciones delimitan qué puede aprenderse de una realización. La longitud del registro, la estructura temporal de la ley y las condiciones de acceso a los datos afectan preguntas diferentes. Los mecanismos atmosféricos motivan examinar dependencia, ciclos y covariables, pero la adecuación de las hipótesis estadísticas debe evaluarse para los registros utilizados. La distribución y la media condicionales describen cómo se relaciona el objetivo con la información elegida. La comparación de pronósticos requiere todavía especificar cuándo se emiten, qué registro se quiere predecir y cómo se evaluará su error.
