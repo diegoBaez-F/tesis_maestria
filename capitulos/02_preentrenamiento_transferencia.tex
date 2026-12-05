@@ -1,0 +1,149 @@
+\subsection{Preentrenamiento, transferencia de aprendizaje y modelos fundacionales para series temporales}
+\label{subsec:c6_transferencia}
+
+Las arquitecturas de la subsección~\ref{subsec:c5_aprendizaje_secuencial} permiten aprender representaciones temporales de las entradas. El preentrenamiento añade una decisión sobre el origen de ese aprendizaje. Una parte de los parámetros se estima con datos anteriores al ajuste o a la aplicación en la tarea objetivo. Al pronosticar un registro de PM$_{2,5}$, interesa determinar qué regularidades pueden reutilizarse, qué datos sustentan esa reutilización y qué significado estadístico tiene la salida resultante. El operador de observación, las restricciones de disponibilidad y el funcional que se desea pronosticar siguen siendo los de la tarea objetivo.
+
+\textcite[seccs.~2.2--2.3]{PanYang2010} describen un dominio mediante un espacio de características \(\mathcal X\) y una distribución marginal \(P_X\). La tarea especifica un espacio de resultados \(\mathcal Y\) y una función predictiva, que puede representarse mediante la ley condicional de \(Y\) dado \(X\). Para conectar esta descripción con la subsección~\ref{subsec:formulacion_matematica_pronostico}, se especifican también el espacio de acciones y la pérdida \(\ell(a,y)\). Una misma ley condicional puede producir una media, una mediana o una probabilidad de excedencia, según la decisión de interés. Fuente y objetivo pueden diferir en las características, su distribución o la relación con el resultado. La terminología de Pan y Yang distingue transferencia inductiva, con tarea distinta y etiquetas objetivo, transductiva, con la misma tarea, dominio distinto y sin etiquetas objetivo de ajuste, y no supervisada, para tareas no supervisadas relacionadas. El pronóstico de segmentos retenidos de una serie proporciona blancos a partir del propio registro. Esta forma de construir etiquetas puede coexistir con varios regímenes de transferencia.
+
+El corpus de preentrenamiento reúne series con longitudes, variables, frecuencias y reglas de observación distintas. Sean \(D\) el dominio, \(S\) una serie de ese dominio, \(I\) una ventana y \(J\) un índice de objetivo activo dentro de ella. En una colección finita, un esquema que sortea esos cuatro índices optimiza, en esperanza, un objetivo de la forma
+\begin{equation}
+ \mathcal R_{\mathrm{pre}}(\theta)
+  = \sum_{d,s,i,j}
+  \pi(d)\pi(s\mid d)\pi(i\mid s,d)\pi(j\mid i,s,d)
+  \,\ell\!\left(f_\theta(X_{dsi})_j,Y_{dsij}\right).
+ \label{eq:c6_objetivo_pre}
+\end{equation}
+Aquí \(X_{dsi}\) representa la entrada de la ventana, \(Y_{dsij}\) su objetivo activo y las probabilidades corresponden al muestreo efectivo. Con pérdidas de signo variable se requiere que el promedio esté bien definido. Dar igual peso a cada dominio distribuye la masa de cada uno entre sus series y ventanas. Dar igual peso a cada ventana puede favorecer los conjuntos con series más largas o densamente muestreadas. Un dominio con una ventana de pérdida cero y otro con tres ventanas de pérdida cuatro dan un riesgo de dos por promedio de dominios y de tres por promedio de ventanas. Si el algoritmo promedia todos los blancos activos de un lote, las máscaras y longitudes afectan también los pesos. El riesgo empírico así construido, su contraparte poblacional en las fuentes y el riesgo del pronóstico en el receptor son objetos distintos en el sentido de \eqref{eq:c3_riesgos}.
+
+Incluso con la misma distribución de \(X\), una regla óptima en la fuente puede fallar en el objetivo. Considérese \(X\) equiprobable en \(\{-1,1\}\), con \(Y=X\) en la fuente y \(Y=-X\) en el objetivo. La regla \(f(x)=x\) tiene error cuadrático esperado cero en la fuente y cuatro en el objetivo, donde la acción constante cero tiene riesgo uno. Una representación también puede perder información necesaria para el nuevo funcional. Si \(X=(U,V)\) consta de dos signos independientes equiprobables, retener \(U\) basta en la fuente cuando \(Y=U\). Si el objetivo es \(Y=V\), la media condicional dado \(U\) vale cero y su riesgo mínimo es uno. Con acceso a \(V\) existe una regla de riesgo cero. Una representación puede ser suficiente para un funcional y omitir información sobre otros aspectos de la distribución. La utilidad de una regularidad estadística tampoco establece la identificación de un mecanismo físico.
+
+En la inferencia con parámetros congelados, el modelo puede usar historia y covariables admisibles al emitir. También puede recibir ejemplos en contexto si el protocolo lo permite. Conviene indicar si esos ejemplos incluyen etiquetas objetivo, aunque su incorporación deje intactos los pesos. El término \textit{few-shot} requiere una convención explícita sobre el número de ejemplos, ventanas o etiquetas y sobre el mecanismo de adaptación. La longitud de la historia presentada al emitir es una característica de la entrada. El número de ejemplos usados para estimar parámetros caracteriza el ajuste.
+
+Sea \(\theta_{\mathrm{pre}}\) el estado obtenido del preentrenamiento. La adaptación puede expresarse, cuando se alcanza un mínimo, mediante
+\begin{equation}
+ \widehat\theta\in\arg\min_{\theta\in\mathcal A}
+ \left\{\widehat{\mathcal R}_{\mathrm{obj}}(\theta)
+             +\lambda\,\Omega(\theta,\theta_{\mathrm{pre}})\right\},
+ \qquad \lambda\geq 0.
+ \label{eq:c6_adaptacion}
+\end{equation}
+El sondeo lineal estima una regla lineal o afín a partir de características congeladas. El ajuste del cabezal puede admitir funciones más generales. La congelación parcial fija coordenadas de \(\theta\), mientras los adaptadores añaden componentes entrenables a los pesos conservados. El ajuste fino completo admite actualización en todo el conjunto de parámetros. El entrenamiento desde inicialización aleatoria cambia el estado de partida. La inicialización en \(\theta_{\mathrm{pre}}\) puede afectar la trayectoria del optimizador, incluso con \(\lambda=0\). Una penalización \(\|\theta-\theta_{\mathrm{pre}}\|^2\) favorece soluciones cercanas a los pesos preentrenados, mientras \(\|\theta\|^2\) favorece magnitudes pequeñas respecto del origen. Con pocos blancos o con una tarea objetivo muy distinta, una adaptación puede empeorar el desempeño objetivo o degradar el desempeño en tareas fuente. Evaluar cada efecto exige definir la tarea y la regla de comparación.
+
+Una forma de adaptar matrices seleccionadas mediante correcciones de bajo rango es LoRA \parencite[secc.~4.1]{Hu2022LoRA}. En una transformación que recibe vectores de dimensión \(d_{\mathrm e}\) y devuelve vectores de dimensión \(d_{\mathrm s}\), se escribe
+\begin{equation}
+ W=W_0+\frac{\alpha}{r}BA,\qquad
+ W_0\in\mathbb R^{d_{\mathrm s}\times d_{\mathrm e}},\quad
+ B\in\mathbb R^{d_{\mathrm s}\times r},\quad
+ A\in\mathbb R^{r\times d_{\mathrm e}},
+ \label{eq:c6_lora}
+\end{equation}
+con \(W_0\) fijo, \(r\geq 1\) y escalamiento \(\alpha/r\) prescrito. La corrección tiene rango a lo sumo \(r\). Al entrenar sólo los dos factores de esta matriz se reduce el número de parámetros respecto del ajuste completo exactamente cuando
+\begin{equation}
+ r(d_{\mathrm e}+d_{\mathrm s})<d_{\mathrm e}d_{\mathrm s},
+ \qquad\text{es decir,}\qquad
+ r<\frac{d_{\mathrm e}d_{\mathrm s}}{d_{\mathrm e}+d_{\mathrm s}}.
+ \label{eq:c6_umbral_lora}
+\end{equation}
+En una matriz de \(3\times3\), elegir \(r=2\) da hasta rango dos con doce entradas entrenables frente a nueve. Para escala no nula y una corrección de rango exactamente \(r\), los factores tienen rango completo y el cambio de base interno \(B\mapsto BS\), \(A\mapsto S^{-1}A\), con \(S\) invertible, preserva el producto. El conjunto de matrices de ese rango tiene dimensión \(r(d_{\mathrm e}+d_{\mathrm s}-r)\). La restricción a rango \emph{a lo sumo} \(r\) incluye estratos de dimensión menor, entre ellos la corrección nula. Penalizar los factores puede distinguir parametrizaciones de la misma matriz. Si \(G=\partial\ell/\partial W\) es el gradiente de Frobenius y la pérdida depende de los factores a través de \(W\), se obtiene
+\begin{equation}
+ \nabla_B\ell=\frac{\alpha}{r}GA^\mathsf{T},
+ \qquad
+ \nabla_A\ell=\frac{\alpha}{r}B^\mathsf{T}G .
+ \label{eq:c6_gradiente_lora}
+\end{equation}
+Con la inicialización gaussiana de \(A\) y nula de \(B\) del artículo, la transformación inicial coincide con \(W_0\). El gradiente inicial en \(A\) se anula y el de \(B\) puede anularse también si \(GA^\mathsf T=0\). Inicializar ambos factores a cero anula los dos gradientes que pasan por \(W\). Una vez fijados los factores, es posible fusionar la corrección en una única matriz para aplicar la transformación lineal en inferencia. La restricción de rango actúa sobre la corrección de cada matriz y sus efectos se componen con las operaciones no lineales de toda la red. El almacenamiento de los pesos ajustados depende de cuántos se entrenan. El costo total depende también de las activaciones, del optimizador y de las operaciones ejecutadas.
+
+La transferencia entre series exige una representación que la arquitectura pueda procesar. Un escalamiento por contexto con escala positiva conserva la posibilidad de recuperar los valores si se guardan sus parámetros y no se descarta otra información. Las estadísticas de esa transformación deben construirse con los registros admisibles de cada ventana. Si faltan datos o la escala estimada es nula, se requiere una regla definida para los valores observados y el caso degenerado. La subsección~\ref{subsec:c5_aprendizaje_secuencial} distingue la inversión algebraica de una transformación y la conservación de los niveles cuantílicos. Los parches agrupan observaciones y pueden proyectarse mediante una función aprendida. El agrupamiento y una proyección que descarta información son operaciones diferentes. Una máscara puede conservar la distinción entre observación ausente y valor cero. La frecuencia efectiva y las separaciones físicas entre observaciones siguen siendo relevantes al agrupar por igual número de muestras.
+
+En Chronos original, el valor se divide por una escala de la historia y se asigna a un token discreto de un vocabulario fijo \parencite[secc.~3.1]{Ansari2024Chronos}. Para centros uniformes \(c_1,\ldots,c_M\) separados por \(\Delta\), la reconstrucción por centro más cercano tiene error absoluto a lo sumo \(\Delta/2\) en \([c_1,c_M]\). En la escala física, si el valor es \(m+sz\) con \(s>0\), esa cota se multiplica por \(s\). Fuera del intervalo, la reconstrucción permanece en el centro extremo y el error crece con la distancia a éste, como muestra la Figura~\ref{fig:c6_cuantizacion}. Esta diferencia separa dos efectos de la discretización en un problema con valores extremos. El error calculado compara una entrada con su propia representación y sólo constituye una parte posible del error al pronosticar un valor futuro.
+
+\begin{figure}[htbp]
+ \centering
+ \includegraphics[width=0.95\textwidth]{figuras/fig_c6_cuantizacion.pdf}
+ \caption[Cuantización uniforme y saturación]{Cuantización uniforme idealizada con centros \(-2,-1,0,1,2\) y bordes en sus puntos medios. En (a), la línea escalonada representa el centro asignado a la entrada \(z\). La recta discontinua indica reconstrucción exacta. En (b) se muestra el error absoluto de reconstrucción. El sombreado delimita el intervalo entre centros extremos, dentro del cual el error no supera \(\Delta/2=0{,}5\). Fuera de ese intervalo, la reconstrucción se satura en el centro extremo. Los valores son adimensionales y sintéticos.}
+ \label{fig:c6_cuantizacion}
+\end{figure}
+
+\begingroup
+\clubpenalty=10000
+La cabeza predictiva y la pérdida de entrenamiento determinan qué objeto estadístico cabe interpretar. Con un objetivo de verosimilitud autorregresiva, pueden especificarse núcleos \(K_j\) medibles y normalizados sobre el valor o token del paso \(j\), dados el contexto \(x\) y los valores anteriores. Para un horizonte finito \(H\), su composición define
+\begin{equation}
+  Q_\theta(\mathrm dz_{1:H}\mid x)
+   =K_1(\mathrm dz_1\mid x)
+       K_2(\mathrm dz_2\mid x,z_1)
+       \cdots K_H(\mathrm dz_H\mid x,z_{1:H-1}).
+  \label{eq:c6_ley_autorregresiva}
+\end{equation}
+La expresión se interpreta mediante integración iterada. En el caso discreto de Chronos \parencite[seccs.~3.2--3.3]{Ansari2024Chronos}, la pérdida logarítmica negativa de una trayectoria observada, indexada por \(i\), es
+\begin{equation}
+ L_i(\theta)=-\sum_{j=1}^{H_i}
+    \log k_{\theta,j}\!\left(z_{ij}\mid x_i,z_{i,<j}\right).
+ \label{eq:c6_nll_autorregresiva}
+\end{equation}
+Aquí \(k_{\theta,j}\) es la probabilidad del token observado. Un token de probabilidad cero produce pérdida infinita. Para valores continuos con densidades se requiere especificar la medida de referencia y que la puntuación esté bien definida. En la verosimilitud de una secuencia se suman los términos activos. Promediar \(L_i/H_i\) entre secuencias no vacías da igual peso a cada secuencia, mientras dividir la suma de pérdidas por la cantidad total de tokens activos da igual peso a cada token. La alineación de C5 permite evaluar cada término usando el prefijo verdadero de entrenamiento sin incluir el blanco actual entre sus entradas. En inferencia se muestrea cada paso con el prefijo generado. Si se cambia la temperatura, se renormalizan candidatos truncados o se introduce una parada, las trayectorias siguen el procedimiento de generación modificado. Con acciones puntuales realimentadas se obtiene una regla recursiva. La extracción de funcionales multihorizonte exige especificar la propagación de la ley, como en \eqref{eq:c2_propagacion_nucleos}.\par
+\endgroup
+
+La reconstrucción enmascarada comienza con una ventana \(W\sim P_W\) y una máscara \(M\) tomada de una distribución \(\pi(\,\cdot\mid W)\). Si \(O(W)\) son las posiciones observadas, el operador \(C_M\) conserva los valores visibles \(O(W)\setminus M\), y sustituye los ocultos por marcas o los excluye. Se reconstruyen las posiciones activas \(\mathcal A(W,M)\subseteq M\cap O(W)\). Con \(N=|\mathcal A(W,M)|\) y \(L=\sum_{j\in\mathcal A(W,M)}\ell(g_{\theta,j}(C_M(W),M),W_j)\), dos posibles objetivos son
+\begin{equation}
+ \mathcal R_{\mathrm{vent}}(\theta)
+  =\mathbb E[L/N\mid N>0],
+ \qquad
+ \mathcal R_{\mathrm{pos}}(\theta)
+  =\frac{\mathbb E[L]}{\mathbb E[N]} .
+ \label{eq:c6_objetivo_reconstructivo}
+\end{equation}
+Se toma \(L=0\) en máscaras vacías, el primer cociente sólo se evalúa si \(N>0\) y el segundo requiere \(0<\mathbb E[N]<\infty\) y una esperanza de pérdida bien definida. Con realizaciones equiprobables \((N,L)=(1,0)\) y \((3,12)\), los dos objetivos valen dos y tres, respectivamente. MOMENT ofrece un ejemplo de reconstrucción cuadrática de parches enmascarados \parencite[secc.~3]{Goswami2024MOMENT}. La formulación admite que la información visible quede a ambos lados de un bloque oculto. Si dos registros consecutivos toman el mismo valor Bernoulli equiprobable, reconstruir el primero a partir del segundo da error cero. Pronosticar el primero antes de observar el segundo, con historia trivial, tiene riesgo cuadrático mínimo \(1/4\). Para plantear predicción causal, tanto el operador de corrupción como el contexto deben respetar la disponibilidad al corte. Para interpretar cabezales de varias máscaras como condicionales de una ley conjunta, se requiere una ley que reproduzca simultáneamente esos condicionales en los eventos con masa positiva, teniendo en cuenta el mecanismo de máscara si es informativo.
+
+Un modelo puede también entrenarse para predecir directamente un conjunto de valores o parches, emitir parámetros de una distribución o estimar cuantiles mediante pérdidas pinball. Sea \(x\) el contexto con el artefacto y la configuración de inferencia fijados. Una mezcla escalar \(Q_j=\sum_b\pi_b Q_{jb}\) para cada coordenada \(j\), con pesos no negativos de suma uno, admite distintos acoplamientos. Si se sortea un componente común para toda la trayectoria o un componente nuevo para cada coordenada, y se muestrea de forma independiente dentro del componente correspondiente, se obtienen respectivamente
+\begin{equation}
+ Q_{\mathrm{común}}=\sum_b\pi_b\bigotimes_{j=1}^H Q_{jb},
+ \qquad
+ Q_{\mathrm{prod}}=\bigotimes_{j=1}^H\left(\sum_b\pi_b Q_{jb}\right).
+ \label{eq:c6_acoplamiento_mezclas}
+\end{equation}
+En la primera construcción se pueden usar también componentes que sean leyes conjuntas con su propia dependencia. Para dos coordenadas y componentes puntuales en cero y en uno, ponderados por igual, ambas leyes tienen marginales Bernoulli de parámetro \(1/2\). La varianza de la suma es uno si el selector es común y \(1/2\) si es independiente. Compartir representaciones o usar atención entre variables permite que los parámetros marginales dependan de información común. El acoplamiento de las realizaciones requiere otra especificación. Aun bajo un producto condicional, la covariación de las medias al cambiar el contexto o el artefacto puede inducir dependencia al integrar sobre esas condiciones.
+
+Una rejilla finita de cuantiles requiere decisiones de orden, interpolación y colas para completar cada marginal en su soporte. Incluso las marginales completas dejan abierto el acoplamiento multihorizonte. Una trayectoria generada describe la ley del procedimiento de muestreo, cuya calibración debe evaluarse aparte. Si se mantiene fijo el artefacto, esa trayectoria tampoco incorpora por sí sola la incertidumbre de la estimación de sus parámetros.
+
+Los modelos temporales preentrenados combinan estos mecanismos de distintas maneras. El Chronos original convierte valores en tokens, estima probabilidades categóricas y muestrea trayectorias univariadas que recuperan los centros de cuantización en las unidades del contexto \parencite[seccs.~3.1--3.3]{Ansari2024Chronos}. Chronos-2 emplea parches continuos y usa atención de grupo para incorporar otras variables, covariables históricas y valores futuros conocidos. Entrena con pérdida cuantílica y devuelve cuantiles marginales por paso y variable. La transformación inversa descrita en su informe es creciente cuando el factor de escala es positivo \parencite[seccs.~3.1--3.4]{Ansari2025Chronos2}. Estas posibilidades de condicionamiento se refieren a esa versión. El procesamiento de varias variables mejora la flexibilidad del conjunto de entradas, mientras el objeto que se evalúa depende de la salida definida.
+
+El TimesFM descrito por \textcite[seccs.~4--5]{Das2024TimesFM} aplica atención causal a parches de entrada y emite bloques futuros que pueden tener mayor longitud. En la configuración de 32 observaciones por parche de entrada y 128 por bloque de salida, cada aplicación puede cubrir 128 pasos. Para horizontes más largos el modelo puede realimentar bloques de salidas puntuales. Esto reduce la cantidad de aplicaciones recursivas respecto de una salida por observación. La formulación principal usa error cuadrático. La tarjeta de la versión 1.0 distingue las salidas puntuales de los cabezales cuantílicos experimentales \parencite{GoogleTimesFM10Card}. Un procedimiento que introduce covariables mediante una regresión externa y pronostica residuos añade una etapa a la regla predictiva. Su ajuste también queda sujeto a los cortes de C2 y C4.
+
+Moirai emplea un codificador enmascarado con proyecciones de diferente longitud de parche y opera con tokens de varias variables, incluidas covariables conocidas en el horizonte cuando la tarea las admite. Su salida parametriza mezclas escalares que incluyen componentes Student \(t\), lognormal, binomial negativa y normal de varianza baja \parencite[secc.~3.1]{Woo2024Moirai}. En la ruta de tamaño de parche fijo cotejada para Moirai 1.0 R, las coordenadas son entradas de lote de distribuciones escalares. El selector categórico se sortea por coordenada y réplica, y la reorganización posterior conserva un producto de marginales condicionado al contexto y al artefacto bajo el muestreo independiente de esas entradas. La descripción corresponde a la revisión inspeccionada y a esa ruta de inferencia. Tiny Time Mixers ofrece un contraste arquitectónico. Su tronco se preentrena con pronóstico directo y canales independientes mediante bloques de perceptrones multicapa. En el ajuste descrito por \textcite[seccs.~2--3]{Ekambaram2024TTM} se congela ese tronco, se puede activar mezcla de canales en el decodificador y se adapta un componente exógeno cuando se conocen los valores futuros correspondientes. El criterio de \textit{few-shot} del artículo usa entre el 5 y el 10\% de la parte de entrenamiento objetivo para adaptar el cabezal. La reutilización de una arquitectura preentrenada sobre series diversas se consigue aquí sin atención.
+
+El soporte de la salida debe examinarse respecto del registro que se pronostica. Una mezcla con peso positivo sobre una familia de soporte en toda la recta puede asignar masa a concentraciones negativas. Si la variable objetivo debe ser no negativa, se puede restringir su soporte o formular una transformación apropiada. Truncar una ley y renormalizar requiere masa positiva en el soporte retenido. Reemplazar valores negativos por cero desplaza esa masa a un átomo en el origen y modifica funcionales y puntuaciones. Estas decisiones deben considerar el operador de observación, los ceros y el tratamiento de registros procesados.
+
+Una diferencia entre corpus y receptor puede reflejar cambios de marginal, de ley condicional o de ambos. Considérese un espacio común de predictores, dos medidas marginales \(P_{\mathrm S,X}\), \(P_{\mathrm T,X}\) y sus respectivos núcleos de resultados. Si \(P_{\mathrm T,X}\ll P_{\mathrm S,X}\) y las leyes condicionales coinciden \(P_{\mathrm T,X}\)-casi seguramente, se puede expresar el riesgo objetivo mediante
+\begin{equation}
+ \mathcal R_{\mathrm T}(f)
+ =\mathbb E_{\mathrm S}\bigl[w(X)\ell(f(X),Y)\bigr],
+ \qquad w=\frac{\mathrm dP_{\mathrm T,X}}{\mathrm dP_{\mathrm S,X}} .
+ \label{eq:c6_ponderacion}
+\end{equation}
+La identidad se obtiene integrando primero según el núcleo condicional común en el soporte objetivo y luego cambiando la medida marginal. Vale para pérdidas no negativas o absolutamente integrables bajo la medida ponderada. Cuando \(w=0\), se toma contribución nula. Si alguna región con masa objetivo carece de masa fuente, el cambio de medida deja de estar disponible. En el ejemplo con \(Y=X\) en fuente y \(Y=-X\) en objetivo los pesos valen uno y cambia la ley condicional.
+
+Para una regla fija \(f\) y pesos exactos, sean \(Z_i=w(X_i)\ell(f(X_i),Y_i)\), \(\overline Z_n=n^{-1}\sum_i Z_i\) y \(\overline w_n=n^{-1}\sum_i w(X_i)\). Para una muestra con marginal fuente y pérdida ponderada integrable, \(\overline Z_n\) tiene esperanza \(\mathcal R_{\mathrm T}(f)\). Con segundos momentos finitos se obtiene
+\begin{equation}
+ \operatorname{Var}(\overline Z_n)
+  =\frac{1}{n^2}\sum_{i,j=1}^n\operatorname{Cov}(Z_i,Z_j)
+  =\frac{\operatorname{Var}_{\mathrm S}(Z_1)}{n}
+   \qquad\text{en el caso iid}.
+ \label{eq:c6_varianza_ponderada}
+\end{equation}
+La primera igualdad vale también con dependencia. Bajo estacionariedad de segundo orden de \(Z_i\), se pueden agrupar las covarianzas por desfases como en la derivación de \eqref{eq:c3_tamano_efectivo}. La esperanza unitaria de \(w\) no garantiza segundo momento del peso ni de la pérdida ponderada. Para una regla ajustada se puede condicionar al ajuste si la muestra de evaluación conserva la ley y las hipótesis correspondientes tras ese condicionamiento. Si los pesos se estiman, sustituirlos en el promedio cambia en general su esperanza condicional al ajuste. Reutilizar observaciones del ajuste para evaluar la regla también requiere otra justificación.
+
+El promedio autonormalizado \(\overline Z_n/\overline w_n\) se define cuando la suma de pesos es positiva. Si los dos promedios convergen a sus esperanzas, el denominador converge a uno y el cociente al riesgo. Con una observación, dos puntos fuente equiprobables, pesos \(1/2\) y \(3/2\), y pérdidas cero y uno, la esperanza del promedio con pesos exactos es \(3/4\). La del cociente es \(1/2\). Así, estabilizar o cambiar la normalización de los pesos introduce decisiones estadísticas distintas del cambio de medida poblacional. En PM$_{2,5}$, los episodios de quema, diferencias meteorológicas, ventanas incompletas o covariables con otra disponibilidad motivan examinar soporte y cambio condicional antes de extrapolar un riesgo de la fuente.
+
+La procedencia del artefacto forma parte de la definición de la regla. Para un corte de ajuste \(a\le u_n\), sea \(J_a\) la elección de arquitectura, hiperparámetros y revisión, y sea \(P_{J_a}\) el checkpoint obtenido mediante \(\operatorname{Pre}_{J_a}(C_{J_a},U^{\mathrm{pre}}_{J_a})\) a partir de su corpus y aleatorización. Sea \(D_a\) el conjunto de adaptación, \(A_a\) el artefacto ajustado con sus transformaciones globales y \(H_n\) la historia y las covariables recibidas al corte de pronóstico \(u_n\). La emisión se puede escribir
+\begin{equation}
+ \begin{aligned}
+ A_a&=\operatorname{Fit}(P_{J_a},D_a,J_a,U^{\mathrm{fit}}_a),\\
+ \widehat Y_{n,h}&=F_h\bigl(A_a,\Phi(A_a,H_n),R_n\bigr),
+ \end{aligned}
+ \label{eq:c6_regla_procedencia}
+\end{equation}
+donde \(\Phi\) prepara la ventana y \(R_n\) representa la aleatorización interna autorizada. Si la selección, el artefacto recibido y los datos y aleatoriedad de ajuste son admisibles al corte \(a\), las entradas lo son en \(u_n\), y las aplicaciones son conjuntamente medibles, la regla compuesta es medible respecto de la información ampliada de \eqref{eq:c2_prediccion_medible}. El acceso al checkpoint y el acceso a sus entradas tienen marcas propias. La procedencia del checkpoint se audita aunque se evalúe como constante fijada por el protocolo.
+
+Una evaluación retrospectiva puede usar un modelo publicado después del período estudiado. La simulación histórica exige que el artefacto, la política y las versiones necesarias pudieran usarse en los cortes declarados. La adaptación supervisada admite etiquetas objetivo disponibles al ajustar. Seleccionar mediante el resultado de prueba convierte ese conjunto en insumo de ajuste. Con un blanco equiprobable en \(\{-1,1\}\), elegir por pérdida cuadrática entre las constantes \(-1\) y \(1\) reproduce el valor observado, pero da riesgo dos para un blanco independiente. La exposición durante el preentrenamiento se audita aparte. Se registran los solapamientos comprobados, las ausencias verificadas en un conjunto delimitado y los casos con información documental parcial o sin posibilidad de auditar todo el corpus.
+
+Para repetir una inferencia se identifican la arquitectura y configuración, la revisión de pesos, el código, las transformaciones, el ajuste y las reglas de generación. Reproducir el preentrenamiento o los resultados publicados requiere además documentar corpus y procedimientos. Las condiciones de acceso y licencia pueden diferir entre pesos, código y datos. Estas distinciones delimitan las comparaciones al incorporar información atmosférica. La integración físico-computacional, los protocolos temporales y la evidencia de aporte predictivo corresponden al bloque siguiente.
