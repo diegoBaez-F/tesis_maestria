@@ -79,6 +79,7 @@ La investigación evolucionó hacia dos líneas complementarias:
 
 ## Próximos trabajos
 
+- Acordar el inicio de C4, aprendizaje supervisado y ensambles de árboles, tras el cierre científico y editorial de C3.
 - Sincronizar Debian y el clúster tras la consolidación del Bloque 7, según el procedimiento de AGENTS.md.
 - Sincronizar la consolidación de la revisión integral atmosférica una vez completada la verificación final.
 - Evaluar la propuesta independiente de Carbon para los fundamentos de inteligencia artificial, realizar el cotejo matemático, conceptual y bibliográfico independiente de Codex y someter la arquitectura de los fundamentos matemáticos y computacionales a aprobación antes de redactar.
@@ -318,6 +319,12 @@ La investigación evolucionó hacia dos líneas complementarias:
   - **PDF aprobado y alcance.** Se comprobó que el PDF vigente tiene 129 páginas y coincide con la huella SHA-256 ad756051ef97e06e652605a4bd00ab85d98231f544290d8d54a6f6cadb0c24db. La revisión del árbol y del diff confirmó que los cambios corresponden a C2. La incorporación al capítulo 2 se limita a su inclusión después de C1. El código, la numeración y el texto compilado de C1 y de los fundamentos atmosféricos se preservaron. Los cuatro PDF y sus generadores conservan sus huellas.
   - **Trazabilidad y continuidad.** Los 74 marcadores LaTeX y las 74 filas del [informe de incorporación](notas/informe_incorporacion_c2.md) coinciden con los identificadores y destinos aprobados. Se verificaron los localizadores y la resolución de las ecuaciones, figuras y referencias. La validación independiente permanece diferida, complementaria y no bloqueante. La sincronización con Debian queda pendiente. C3 queda reservado para una autorización posterior.
 
+- **2026-12-05, aprobación definitiva e incorporación de C3 al manuscrito.** El investigador aprobó la composición científica y editorial de «Generalización y modelos estadísticos de referencia» y autorizó incorporarla como subsección **2.4.2**, inmediatamente después de C2. El [archivo independiente de C3](capitulos/02_generalizacion_modelos_referencia.tex) coincide byte a byte con la versión aprobada en el repositorio de investigación, commit 62a5868dac046b3cf36208e7405b2c06c258d9b2.
+  - **Procedencia.** Investigación y composición original de Codex en 1fc548e954c5b55ea2bbb264f254df4de1341d90, validación independiente parcial de Antigravity en 525ce2dcf849cecacd56bc22237f1f5610d68286 y validación independiente complementaria de DeepSeek/OpenCode en ba07935300dba0bbc44c2406e29b94d1e0039c3a. La consolidación aprobada resolvió nueve hallazgos y tres precisiones adicionales. Los expedientes originales se preservaron.
+  - **Compilación y cotejo.** XeLaTeX y Biber mediante latexmk produjeron 135 páginas PDF. C3 ocupa las pp. impresas 121–127 / PDF 122–128, con (2.172)–(2.180), Figuras 2.22 y 2.23 y Hastie et al. [31]. Se comprobó identidad del texto y de la presentación con la prueba aprobada, además de las huellas de los PDF vectoriales. Las secciones anteriores conservan su contenido, numeración y composición. Se resolvieron las citas y referencias cruzadas. Persisten solo los tres avisos técnicos preexistentes.
+  - **PDF y continuidad.** El SHA-256 de main.pdf es 546ffac4e1b9effa056da80f77803144855c50d168691fe9d55dbe6cd276c010. El [informe de incorporación](notas/informe_incorporacion_c3.md) recoge la paginación, las verificaciones y los archivos. C3 queda cerrado en lo científico y editorial, con el commit de incorporación pendiente de autorización. C4, aprendizaje supervisado y ensambles de árboles, es el punto de continuación sujeto a una nueva instrucción.
+
+
 ## Tareas pendientes (actualizar al cerrar cada sesión)
 
 - [x] Revisar el estado de los repositorios en Debian y `cluster` y completar la sincronización inicial (sincronizados en `95acb40`).
@@ -378,3 +385,7 @@ La investigación evolucionó hacia dos líneas complementarias:
 - [x] Aprobar la inclusión de las cuatro figuras de C2.
 - [x] Comprobar las rectificaciones localizadas y aprobar la consolidación de C2.
 - [x] Consolidar C2 mediante un commit específico en el clúster.
+
+- [x] Aprobar la composición, incorporar y verificar C3 en la sección 2.4.2.
+- [ ] Autorizar el commit de incorporación de C3.
+- [ ] Autorizar el inicio de C4.

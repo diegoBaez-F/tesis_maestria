@@ -1,0 +1,140 @@
+% C3 · Composición consolidada para decisión de incorporación. Jerarquía provisional.
+% Los identificadores remiten al registro original y a RESOLUCION_HALLAZGOS_C3.tsv.
+\subsection{Generalización y modelos estadísticos de referencia}
+\label{subsec:c3_generalizacion_referencias}
+
+% C3-U1-01 · F-06
+La pérdida y la información disponible al emitir definen la tarea predictiva. Una regla estimada con registros finitos añade una fuente de variación. Su desempeño depende de los datos usados para ajustarla y de las condiciones en que se aplica. Para la predicción de \(\mathrm{PM}_{2{,}5}\), interesa precisar cómo evaluar un origen nuevo y con qué referencia comparar.
+
+Sea \(P\) una ley de referencia para el par \((X,Y)\) de entradas y objetivo, con la información, versión del registro y pérdida de la tarea fijadas. Para una regla medible \(f\) se escribe \(R_P(f)=\int L(f(x),y)\,P(\mathrm dx,\mathrm dy)\). Sea \(\mathcal T=((X_i,Y_i))_{i=1}^N\) la historia ordenada de ajuste y \(U\) la aleatoriedad adicional usada por el algoritmo, constante si el ajuste es determinista. El artefacto \(\widehat f=\widehat f_{\mathcal T,U}\) queda determinado por la información \(\sigma(\mathcal T,U)\). Para una copia \((X',Y')\) de ley \(P\) independiente de esa información,
+\begin{equation}
+ \widehat R_N(f)=\frac{1}{N}\sum_{i=1}^N L(f(X_i),Y_i),\qquad
+ R_P(\widehat f)
+   =\mathbb E[L(\widehat f(X'),Y')\mid \sigma(\mathcal T,U)].
+ \label{eq:c3_riesgos}
+\end{equation}
+La segunda igualdad presupone una regla conjuntamente medible y un riesgo definido. Condicionar solo a los datos da \(\mathbb E[R_P(\widehat f)\mid\sigma(\mathcal T)]\), que promedia sobre la ley de \(U\) dada \(\mathcal T\). La esperanza no condicionada promedia también sobre las historias de ajuste. La evaluación con respuestas nuevas en los mismos regresores del ajuste es otro diseño \cite[Secciones~7.2 y 7.4, pp.~219--222 y 228--229]{hastie2009c3}. Para una continuación temporal, el par de evaluación puede depender de la historia de ajuste. Entonces el riesgo de la regla se obtiene con esa ley conjunta y el condicionamiento de~\eqref{eq:c2_riesgos_decision}. La identidad~\eqref{eq:c3_riesgos} corresponde al caso de copia independiente.
+
+% C3-U1-02 C3-U1-03
+Denótense por \(R^*\) el ínfimo de riesgo sobre todas las reglas de la información fijada y por \(R_{\mathcal F}^*\) el ínfimo sobre una familia admisible \(\mathcal F\). Se tiene \(R^*\le R_{\mathcal F}^*\le R_P(\widehat f)\) para \(\widehat f\in\mathcal F\). La primera brecha mide la restricción de clase. La segunda depende del ajuste y puede persistir aunque la clase contenga una regla óptima. Si \(\widetilde f_N\) es un mínimo empírico exacto y medible y las marginales de los pares de ajuste tienen promedio \(P\), entonces \(\mathbb E\widehat R_N(\widetilde f_N)\le R_{\mathcal F}^*\). En efecto, su pérdida de ajuste es menor o igual que la de cualquier competidor fijo, cuyo riesgo empírico tiene esperanza \(R_P(f)\). El argumento permite pares dependientes y una desigualdad inversa para algunas muestras. La conclusión corresponde a un mínimo sin penalización. Una brecha de optimización en el criterio empírico tampoco es por sí sola una brecha poblacional. Para trasladarla a \(R_P\) se requiere controlar la discrepancia entre ambos criterios sobre la familia.
+
+La diferencia aparece en el predictor constante \(\widehat c=\bar Z_N\). Para una serie de media común \(\mu\), varianza marginal \(\sigma_Z^2\) y \(V_N=\operatorname{Var}(\bar Z_N)\), se obtiene por expansión
+\begin{equation}
+\begin{aligned}
+ \mathbb E\,\widehat R_N(\widehat c)&=\sigma_Z^2-V_N,\\
+ \mathbb E\, R_P(\widehat c)&=\sigma_Z^2+V_N,\\
+ \mathbb E[(Z_{N+1}-\widehat c)^2]&=\sigma_Z^2+V_N
+    -2\operatorname{Cov}(Z_{N+1},\bar Z_N).
+\end{aligned}
+ \label{eq:c3_constante_riesgos}
+\end{equation}
+En la segunda línea se usa una copia independiente. La última evalúa el siguiente origen de la trayectoria. Con varianza unitaria, \(N=2\) y autocorrelación \(\phi^{|\ell|}\) para \(\phi=3/4\), se tiene \(V_N=7/8\) y la covarianza de la tercera línea es \(21/32\). Los riesgos son \(1/8\), \(15/8\) y \(9/16\). Para el mismo origen, si la innovación del AR(1) tiene media condicional nula dada la historia, el mejor predictor es \(\phi Z_N\) tras centrar la serie y su riesgo es \(7/16\). La diferencia de la evaluación marginal respecto de la continuación depende de la covarianza y puede cambiar de signo.
+
+% C3-U1-04 C3-U1-05 · F-03 F-08
+Para pérdida cuadrática, (2.156) permite separar el efecto de las variaciones entre ajustes. Sea \(m(x)=\mathbb E_P[Y\mid X=x]\) y \(\bar f=\mathbb E_{\mathrm{aj}}\widehat f\), donde \(\mathbb E_{\mathrm{aj}}\) promedia sobre la ley conjunta de \((\mathcal T,U)\). Si \(Y\) y el predictor tienen segundo momento finito bajo la evaluación marginal independiente, la expansión del cuadrado en \(L^2(P_X)\) da
+\begin{equation}
+ \mathbb E_{\mathrm{aj}}R_P(\widehat f)
+ =R_P(m)+\|m-\bar f\|_{P_X}^2
+   +\mathbb E_{\mathrm{aj}}\|\widehat f-\bar f\|_{P_X}^2.
+ \label{eq:c3_sesgo_varianza}
+\end{equation}
+El último término cuantifica la variación entre ajustes bajo una ley de evaluación fija \cite[Sección~7.3, ec.~(7.9), p.~223]{hastie2009c3}. Si las reglas ajustadas pertenecen al subespacio de funciones afines de~\eqref{eq:normales_predictor_afin}, también pertenece a él su esperanza en \(L^2(P_X)\). En una base ortonormal de ese subespacio cerrado y finito-dimensional se promedian las coordenadas del predictor. El argumento vale aunque los coeficientes de la representación original sean redundantes. Con \(p_{\mathrm{af}}^\star\) el óptimo afín, la norma central se descompone en \(\|m-p_{\mathrm{af}}^\star\|_{P_X}^2+\|p_{\mathrm{af}}^\star-\bar f\|_{P_X}^2\) por la misma ortogonalidad que da~\eqref{eq:brecha_predictor_afin}. Así se separa la aproximación de la clase del sesgo del ajuste dentro de ella.
+
+Los retardos y las covariables atmosféricas pueden aportar información redundante al ajuste afín. Penalizar las pendientes es una forma de limitar su variación. En un diseño \(X_{\mathcal T}\) y respuesta \(y_{\mathcal T}\) centrados sobre los registros admisibles para ajustar, la regresión ridge minimiza \(\|y_{\mathcal T}-X_{\mathcal T}b\|^2+\lambda\|b\|^2\), con \(\lambda>0\). Las ecuaciones del mínimo suman \(\lambda I\) a \(X_{\mathcal T}^{\mathsf T}X_{\mathcal T}\), que así se vuelve definida positiva incluso con columnas redundantes. Respecto de mínimos cuadrados de norma mínima, cada componente identificable se contrae por \(d_j^2/(d_j^2+\lambda)\), donde \(d_j>0\) es el valor singular correspondiente \cite[Sección~3.4.1, ecs.~(3.41)--(3.47), pp.~63--66]{hastie2009c3}. Con diseño y penalización fijos, las direcciones más contraídas transmiten menor varianza de la estimación de esa componente. La contracción también puede aumentar su sesgo. Su efecto predictivo depende de los regresores evaluados, de la ley conjunta y de cómo se eligió la penalización. Si se divide la suma de cuadrados por \(N\), el coeficiente equivalente de la penalización es \(\lambda/N\).
+
+% C3-U2-01 C3-U2-02 · F-07 en el pie de fig:c3_riesgo_dependencia
+La incertidumbre de un promedio temporal depende de la variable que se promedia. Bajo la estacionariedad de segundo orden de \(Z_n\), con varianza \(\sigma_Z^2>0\) y autocorrelación \(r_Z\), la identidad~\eqref{eq:media_temporal_varianza} permite escribir
+\begin{equation}
+ \operatorname{Var}(\bar Z_N)=\frac{\sigma_Z^2}{N}\,\kappa_N,\qquad
+ \kappa_N=1+2\sum_{\ell=1}^{N-1}(1-\ell/N)r_Z(\ell),\qquad
+ N_{\mathrm{ef}}=\frac{N}{\kappa_N}\quad(\kappa_N>0).
+ \label{eq:c3_tamano_efectivo}
+\end{equation}
+El tamaño efectivo compara esta varianza con la de una media de variables incorreladas de igual varianza marginal \cite[Secciones~5.2.4 y 8.3.5, ecs.~(5.12)--(5.13) y (8.36)--(8.41), pp.~144 y 363--364]{wilks2006}. Si las contribuciones de autocorrelación se cancelan, puede resultar \(N_{\mathrm{ef}}=N\) en presencia de dependencia. Con autocorrelaciones negativas predominantes puede resultar \(N_{\mathrm{ef}}>N\). Si la media tiene varianza nula con \(\sigma_Z^2>0\), no existe un tamaño finito equivalente. El número obtenido describe la media de ese observable bajo esa ley.
+
+Para \(r_Z(\ell)=\phi^{|\ell|}\), \(|\phi|<1\), las sumas geométricas en~\eqref{eq:c3_tamano_efectivo} dan
+\begin{equation}
+ \kappa_N=
+ \frac{1+\phi}{1-\phi}
+ -\frac{2\phi(1-\phi^N)}{N(1-\phi)^2},\qquad
+ \frac{N_{\mathrm{ef}}}{N}\longrightarrow\frac{1-\phi}{1+\phi}
+ \quad(\phi\ \mathrm{fijo}).
+ \label{eq:c3_factor_ar1}
+\end{equation}
+El límite concuerda con el factor de largo plazo de Wilks \cite[p.~364, ec.~(8.40)]{wilks2006}. La corrección finita importa cuando \(\phi\) está cerca de uno. Por ejemplo, con \(N=24\) y \(\phi=0{,}99\), el cálculo exacto da \(N_{\mathrm{ef}}\simeq1{,}08\), frente a \(0{,}12\) con el atajo asintótico. Por Cauchy--Schwarz, la varianza de la media es a lo sumo \(\sigma_Z^2\), de modo que el tamaño efectivo finito es al menos uno cuando se define. La Figura~\ref{fig:c3_riesgo_dependencia} relaciona la diferencia entre las leyes de evaluación con la sensibilidad de la media a la dependencia.
+
+\begin{figure}[!htbp]
+ \centering
+ \includegraphics[width=\textwidth]{figuras/fig_c3_riesgo_dependencia.pdf}
+ \caption[Riesgo de una media ajustada y dependencia temporal]{Ejemplos analíticos bajo un AR(1) estacionario de varianza marginal unitaria. (a) Pérdidas cuadráticas esperadas al ajustar una constante con \(N=2\), evaluar una copia independiente o evaluar el siguiente origen. El óptimo constante marginal compara constantes fijas. La curva de continuación usa una media ajustada con la historia de la misma trayectoria. (b) Cociente entre el tamaño efectivo de la media y \(N\), con cálculo exacto para \(N=24\) y límite para \(\phi\) fijo. La ordenada es logarítmica. Elaboración propia.}
+ \label{fig:c3_riesgo_dependencia}
+\end{figure}
+
+% C3-U2-03 C3-U2-04 C3-U2-05 C3-U1-06
+Al evaluar pronósticos, interesa la secuencia de pérdidas por origen y horizonte. Su dependencia puede diferir de la de los registros y de la de los errores. Para una serie de errores \(e_n\) conjuntamente gaussianos centrados con autocovarianza \(\gamma_e\), la expansión del cuarto momento de un par da \(\operatorname{Cov}(e_n^2,e_{n+\ell}^2)=2\gamma_e(\ell)^2\). Por ello incluso errores con autocorrelación negativa pueden producir pérdidas cuadráticas positivamente correlacionadas. Para comparar dos reglas en los mismos orígenes, la incertidumbre corresponde a la media de las diferencias de pérdida, que incorpora las covarianzas cruzadas entre reglas. El solapamiento de horizontes puede generar dependencia adicional al compartir innovaciones. Un promedio consistente de pérdidas y el uso de un intervalo normal requieren justificaciones distintas. La aplicación de~\eqref{eq:c3_tamano_efectivo} exige hipótesis de segundo orden para el observable evaluado. Para la pérdida cuadrática, la varianza de la pérdida requiere cuarto momento del error.
+
+% C3-U3-01 C3-U3-02 C3-U3-03 C3-U3-04 C3-U3-05 · F-01 F-04
+Una referencia de persistencia utiliza el último registro pasado comparable cuya versión se puede usar al corte. La elección se hace por validez entre los registros admisibles y, dentro de cada registro, con la política de versiones de~\eqref{eq:c2_mensajes_filtracion}. Si falta un dato, la regla necesita una alternativa preespecificada o debe abstenerse. Una referencia estacional utiliza el homólogo más reciente de la fase objetivo. En una malla regular sin retardo ni huecos, con observaciones disponibles hasta \(n\), período entero \(s\) y objetivo \(n+h\), el índice homólogo es
+\begin{equation}
+ n+h-s\lceil h/s\rceil,\qquad h\ge 1.
+ \label{eq:c3_homologo}
+\end{equation}
+Al haber latencias se busca el último homólogo efectivamente disponible. La definición de fase debe corresponder al soporte temporal y al calendario del registro. La plausibilidad de ciclos atmosféricos motiva el contraste estacional y su fuerza como referencia se evalúa en cada tarea.
+
+Wilks incluye la climatología y la persistencia entre las referencias para evaluar pronósticos \cite[Sección~7.1.4, p.~259]{wilks2006}. Al agrupar registros por fase, la elección del resumen sigue los criterios de~\eqref{eq:c2_riesgo_cuadratico} y~\eqref{eq:c2_pinball_cuantiles}, por ejemplo, la media para pérdida cuadrática o un cuantil para pérdida cuantílica. También se puede construir una ley empírica de referencia y evaluarla mediante CRPS, conservando la distinción entre la medida y su función de distribución. El alisamiento exponencial simple actualiza un nivel ponderando la observación y el nivel previo. Su pronóstico plano recupera la persistencia cuando la última observación recibe todo el peso \cite[Secciones~1.5.1 y 10.2.1, pp.~23 y 314]{brockwell2016}. Una referencia afín puede combinar retardos propios o una ampliación declarada con entradas admisibles. En todos estos casos se deben alinear objetivo, relojes, versión, pérdida y conjunto de orígenes. Comparar familias con igual información responde a una pregunta distinta de comparar una regla ampliada con una referencia deliberadamente restringida.
+
+Las entradas admisibles en \(u_n\) y la emisión en \(e_n\) se verifican por separado de la disponibilidad posterior del objetivo. Comparar donde ambas reglas emitieron y el objetivo se pudo verificar estima un riesgo condicionado a esos orígenes. Evaluar una política sobre todos los orígenes previstos exige especificar su respuesta y su pérdida cuando faltan entradas o una emisión. La selección puede invertir el orden entre métodos. Seleccionar por disponibilidad del objetivo puede elevar o reducir el riesgo estimado.
+
+Para una referencia dinámica, una formulación ARX escalar de primer orden escribe
+\begin{equation}
+ Y_{j+1}=a_0+a_1Y_j+\mathbf b^{\mathsf T}X_j+\varepsilon_{j+1}.
+ \label{eq:c3_arx}
+\end{equation}
+Si \(Y_j\) y \(X_j\) se conocen al corte y la innovación tiene media condicional nula dada esa información, el miembro sin innovación da la media a un paso para el modelo especificado. A varios pasos, reiterar la transición requiere conocer o modelizar los insumos de los pasos siguientes. El ajuste directo a cada horizonte estima otra regla sobre las entradas disponibles al origen. Para regresores rezagados, la ortogonalidad de una innovación a la historia de su origen no implica exogeneidad condicionada a toda la matriz de ajuste, que puede incluir observaciones posteriores.
+
+En un AR(1) centrado, estacionario y conocido, con observación inmediata, la persistencia tiene riesgo cuadrático \(2\sigma_Z^2(1-\phi^h)\) a \(h\) pasos, al expandir la varianza de \(Z_{n+h}-Z_n\). La referencia constante igual a la media tiene riesgo \(\sigma_Z^2\). La primera obtiene menor error cuando \(\phi^h>1/2\). El orden depende del horizonte y de la dependencia supuesta, incluso en este caso simple. La comparación en los registros atmosféricos requiere estimar el desempeño bajo la disponibilidad y el horizonte de interés.
+
+% C3-U4-01 C3-U4-02 · F-02
+Una motivación física para una transición con memoria y forzamiento proviene del balance de caja~\eqref{eq:caja_aerosol_incorporacion_relativa}. Con sus hipótesis de homogeneidad y continuidad, \(h(t)>0\) absolutamente continua y \(e^+=[\dot h-w_i]_+\), se escribe
+\[
+ \dot C_m+\lambda(t)C_m=b(t),\qquad
+ \lambda=\frac{e^+}{h},\qquad
+ b=\frac{E_f-D_f+\mathcal S_f+e^+C_e}{h}.
+\]
+Cuando \(D_f=v_d C_m\) con \(v_d\) prescrito, se usa en su lugar
+\[
+ \lambda=\frac{e^++v_d}{h},\qquad
+ b=\frac{E_f+\mathcal S_f+e^+C_e}{h}.
+\]
+La deposición queda incorporada en \(\lambda\). Si los coeficientes del caso elegido son prescritos e integrables en el tramo, el factor integrante da
+\begin{equation}
+ C_{k+1}=A_k C_k+B_k,\qquad
+ \begin{aligned}
+ A_k&=\exp\left(-\int_{t_k}^{t_{k+1}}\lambda(r)\,\mathrm dr\right),\\
+ B_k&=\int_{t_k}^{t_{k+1}}
+       \exp\left(-\int_s^{t_{k+1}}\lambda(r)\,\mathrm dr\right)b(s)\,\mathrm ds ,
+ \end{aligned}
+ \label{eq:c3_caja_discreta}
+\end{equation}
+donde \(C_k=C_m(t_k)\). En la caja creciente sin subsidencia ni otros aportes ni pérdidas, con \(C_e\) constante, resulta \(A_k=h(t_k)/h(t_{k+1})\) y \(B_k=(1-A_k)C_e\), conforme a~\eqref{eq:solucion_caja_creciente_aerosol}. Si los coeficientes varían con el estado o están inciertos al emitir, la expresión requiere un modelo que especifique esa dependencia o su ley. Para propagar medias se utiliza~\eqref{eq:c2_torre_estados}. Con \(A_k\) aleatorio al corte, en \(E[A_k C_k\mid\mathcal G_n]\) interviene en general la dependencia entre el coeficiente y el estado. Una transición exacta bajo insumos prescritos caracteriza un escenario. Su uso operativo exige disponibilidad o una formulación predictiva para esos insumos.
+
+% C3-U4-03 C3-U4-04 · P-03
+La transición se refiere al estado de la caja. Para relacionarlo con el dato se requiere un operador de observación, como en~\eqref{eq:operador_registro_temporal}. Si la caja representa la concentración del receptor y se considera un promedio ideal uniforme durante un paso de longitud \(\Delta t_k\), con \(\lambda>0\) y \(b\) constantes, se obtiene
+\begin{equation}
+ \frac{1}{\Delta t_k}\int_{t_k}^{t_{k+1}} C_m(t)\,\mathrm dt
+  =c_*+(C_k-c_*)\,\frac{1-e^{-\lambda\Delta t_k}}{\lambda\Delta t_k},
+ \qquad c_*=\frac b\lambda .
+ \label{eq:c3_caja_promedio}
+\end{equation}
+Cuando \(\lambda=0\), la solución en el paso es lineal y el promedio vale \(C_k+b\Delta t_k/2\). La Figura~\ref{fig:c3_caja_observacion} ilustra por qué el promedio y el estado al cierre difieren aun sin error instrumental ni procesamiento adicional.
+
+\begin{figure}[!tp]
+ \centering
+ \includegraphics[width=\textwidth]{figuras/fig_c3_caja_observacion.pdf}
+ \caption[Estado de una caja y observación promediada]{Solución de una caja lineal con \(C_0=60\) y \(c_*=20\,\mu\mathrm{g}\,\mathrm{m}^{-3}\), \(\lambda=1\,\mathrm{h}^{-1}\) e intervalos uniformes de una hora. Las líneas discontinuas son las medias sobre cada intervalo y los círculos muestran el estado al cierre. El área de cada rectángulo sobre el nivel de equilibrio equivale a la integral del exceso de concentración en ese intervalo. Las duraciones y concentraciones son ilustrativas. Elaboración propia.}
+ \label{fig:c3_caja_observacion}
+\end{figure}
+
+En los modelos en espacio de estados se especifican por separado una ecuación de transición y una de observación \cite[Sección~6.1, ecs.~(6.1)--(6.4), pp.~319--320]{shumway2011}. Incluso con una observación puntual simplificada \(Y_k=C_k+\nu_k\) y una dinámica \(C_{k+1}=aC_k+bX_k+\eta_{k+1}\), al escribir la ecuación en términos de \(Y_k\) aparece el residual \(\eta_{k+1}+\nu_{k+1}-a\nu_k\). Con segundos momentos finitos, supóngase que \(\eta_{k+1}\) y \(\nu_{k+1}\) están incorrelacionados con \(Y_k\) y que \(\nu_k\) está incorrelacionado con \(C_k\). Entonces la covarianza del residual con \(Y_k\) vale \(-a\operatorname{Var}(\nu_k)\). El residual puede así depender del regresor aun con una transición física lineal.
+
+Las referencias permiten comparar reglas de persistencia, estacionales y afines. Las familias siguientes amplían ese conjunto de reglas. Su desempeño se evalúa bajo la misma tarea, y el aporte de información atmosférica requiere distinguir el efecto de añadir entradas del efecto de cambiar de familia.
