@@ -1,0 +1,169 @@
+\section[Integración física y validación predictiva]{Integración físico-computacional y fundamentos teóricos de la validación predictiva}
+\label{sec:c7_integracion_validacion}
+
+La física atmosférica permite proponer información sobre emisiones, transporte, mezcla y remoción para pronosticar \(\mathrm{PM}_{2,5}\). Su utilidad depende de qué parte de esa información llega a tiempo, qué aspectos del blanco permite anticipar y qué regla puede ajustarse con los datos disponibles. La verificación debe distinguir esas preguntas. Mejorar un pronóstico superficial bajo una pérdida y un protocolo definidos tampoco identifica por sí solo el proceso que originó la mejora.
+
+\subsection*{Integración de modelos físicos y estadísticos}
+
+Las formas de integración pueden coexistir en un mismo sistema \parencite[pp.~200--202]{reichstein2019c7}. Una regla \(f_h(H_n,\Phi(\Xi_n))\) usa la historia admisible \(H_n\) y diagnósticos \(\Phi\) calculados a partir de insumos físicos \(\Xi_n\), como viento, altura de mezcla o indicadores de incendios. También se pueden usar como entradas campos resueltos por modelos numéricos. Sean \(D_{\rm met}\) los insumos y la configuración meteorológica, \(U\) los campos que produce WRF, \(E\) las emisiones, \(B\) las condiciones químicas iniciales y de contorno, y \(C\) el estado químico-atmosférico simulado. La cadena que permite incorporar una salida a un predictor en el receptor \(s\) puede representarse como
+\begin{equation}
+ \begin{aligned}
+ U&=\mathcal W(D_{\rm met}), & C&=\mathcal C(U,E,B),\\
+ M_{n,h}&=\mathcal E_{s,I_{k(n,h)}}C, &
+ \widehat Y_{n,h}&=f_h(H_n,M_{n,h},\Phi(\Xi_n)).
+ \end{aligned}
+ \label{eq:c7_cadena_fisica}
+\end{equation}
+En el enlace fuera de línea, WRF suministra meteorología y CHIMERE calcula transporte y química sin devolver tendencias al modelo meteorológico \parencite[pp.~6784, 6805]{menut2021c7}. La salida de esa simulación puede informar un diagnóstico físico, servir como referencia o entrar a una regla de aprendizaje. Cada uso exige identificar el producto y su disponibilidad conforme a \eqref{eq:c2_prediccion_medible} y \eqref{eq:c6_regla_procedencia}. Una reconstrucción con meteorología asimilada puede informar la predictibilidad condicionada a esos campos. Para simular una emisión histórica se requieren las versiones que efectivamente podían utilizarse en el corte.
+
+El operador de extracción \(\mathcal E\) debe considerar proyección y coordenadas, nivel vertical, unidades y soporte del blanco. Puede requerir interpolar celdas, desescalonar componentes del viento, seleccionar alturas y agregar la salida al intervalo pertinente. Una concentración en la celda superficial representa un volumen resuelto del modelo, mientras el registro responde al operador instrumental y temporal de las secciones anteriores. Diferencias de elevación u horarias pueden separar ambas magnitudes incluso con una dinámica bien representada. Las salidas horarias de concentración y las acumulaciones de depósito tampoco comparten necesariamente la misma convención temporal. Cuando se evalúa \(M_{n,h}\) frente al registro, su discrepancia incorpora representatividad y medición además de errores de emisiones, transporte, química o remoción.
+
+El posprocesamiento estadístico ajusta una acción o una ley de \(Y\) condicionada a las salidas físicas y a otros insumos permitidos. En el método histórico de estadísticas de salida del modelo (\textit{Model Output Statistics}, MOS), las salidas numéricas forman parte de la muestra de desarrollo emparejada con observaciones \parencite[pp.~1203--1205]{glahnlowry1972c7}. El ajuste puede ser directo o usar un residuo. Para \(Y,M\in L^2\), con \(E_r=Y-M\), la regla aditiva cuadrática óptima se obtiene mediante
+\begin{equation}
+ b^*(\mathcal I)=\mathbb E[E_r\mid\mathcal I],\qquad
+ \mathbb E[Y\mid\mathcal I]=M+b^*(\mathcal I)
+ \quad\text{si \(M\) es \(\mathcal I\)-medible}.
+ \label{eq:c7_residuo}
+\end{equation}
+La condición sobre \(M\) permite que las correcciones cuadrado-integrables \(\mathcal I\)-medibles \(b\) recorran las mismas acciones que un ajuste directo mediante la traslación \(b\mapsto M+b\). Si las familias se restringen, la equivalencia exige que sus clases estén relacionadas por esa traslación. Cuando \(M\) no se conoce al corte, la identidad usa \(\mathbb E[M\mid\mathcal I]\) en lugar de \(M\). Para una salida conocida, la distribución condicional del residuo también puede trasladarse: \(F_{Y\mid\mathcal I}(y)=F_{E_r\mid\mathcal I}(y-M)\). Estimar sólo la media residual recupera un pronóstico puntual. Si \(M\) es desconocida, reconstruir la ley de la suma \(M+E_r\) exige determinar la dependencia condicional entre sus términos.
+
+Una corrección multiplicativa usa un factor \(g\). En \(M\ne0\),
+\[
+ (Y-Mg)^2=M^2(Y/M-g)^2.
+\]
+Para una clase restringida de factores, ajustar el cociente por error cuadrático puede dar otro óptimo porque el criterio en unidades de \(Y\) da mayor peso a valores de \(|M|\) más grandes. Si \(M\) es conocido al corte, ambas pérdidas condicionales tienen los mismos minimizadores puntuales donde \(M\ne0\), siempre que los momentos correspondientes existan. En \(M=0\) el cociente queda indefinido y un factor finito predice cero. Cerca de cero, el cociente puede carecer de segundo momento. El signo de \(M\) afecta el soporte y el orden de las acciones transformadas, como ocurre con otras retransformaciones de C2 y C5. Una mejora del posprocesamiento puede ser compatible con varias explicaciones físicas e instrumentales del error. El posprocesamiento con IA de la salida de CHIMERE permanece en discusión para esta tesis.
+
+Un emulador aproxima \(\mathcal C\) o un suboperador del simulador. Si \(\widetilde M\) es su aproximación a la salida física alineada, el error ante el registro satisface \(Y-\widetilde M=(Y-M)+(M-\widetilde M)\). Para las dos diferencias en \(L^2\),
+\[
+ \mathbb E[(Y-\widetilde M)^2]
+ =\mathbb E[(Y-M)^2]+\mathbb E[(M-\widetilde M)^2]
+   +2\mathbb E[(Y-M)(M-\widetilde M)].
+\]
+El término cruzado se anula bajo ortogonalidad. Puede tener cualquier signo y la discrepancia del emulador puede compensar parte del error original o aumentarlo. La estabilidad al sustituir un componente también depende de cómo se propagan esas discrepancias durante la integración dinámica.
+
+La información física también puede restringir la arquitectura o incorporarse en una pérdida \parencite[seccs.~2.3--2.6 y 3.1--3.3]{willard2023c7}. Por ejemplo, a partir de \eqref{eq:balance_conservativo_fraccion_favre}, puede penalizarse el residuo de un balance de concentración \(c_\theta\) y flujo \(J_\theta\):
+\begin{equation}
+ \mathcal L(\theta,\eta)=\mathcal L_{\rm obs}(\theta)
+   +\frac{\lambda}{|\mathcal Q|}\sum_{q\in\mathcal Q}
+       \left|\frac{\partial_t c_\theta(q)+\nabla\cdot J_\theta(q)-S_\eta(q)}
+                    {r_*}\right|^2
+   +\lambda_b\mathcal L_{\rm cont}+\lambda_0\mathcal L_{\rm ini}.
+ \label{eq:c7_perdida_fisica}
+\end{equation}
+Aquí \(\mathcal Q\) son puntos de colocación, \(S_\eta\) representa términos fuente y \(r_*>0\) fija una escala de residuo. Los términos observacionales comparan \(\mathcal O_i(c_\theta)\) con el registro y los términos de contorno e inicio establecen otras condiciones del problema. La penalización es una restricción blanda. Una parametrización que imponga exactamente una condición, como un valor de frontera, da una restricción dura para esa condición. La positividad de una concentración, la conservación de masa, el orden de cuantiles y la satisfacción de una ecuación diferencial son propiedades distintas. Imponer positividad al registro verificado requiere justificarla a partir del operador de observación.
+
+Una red informada por física puede formularse con observaciones puntuales y un estado continuo diferenciable \parencite[seccs.~2--4]{raissi2019c7}. La posibilidad de formularla deja abierta la identificabilidad. En un problema unidimensional de difusión, tómese \(c_1=b>0\) y \(c_2=b+\alpha t\phi(x)\), con \(\phi(x)=x(1-x)(x-1/2)\), tiempos finitos y \(|\alpha|\) pequeño. Ambas concentraciones son positivas, coinciden inicialmente y en los extremos, y dan la misma observación en \(x=1/2\), incluso al promediarla. Para \(\partial_t c-\kappa\partial_{xx}c=S\), los residuos son nulos con \(S_1=0\) y \(S_2=\alpha(\phi-\kappa t\phi'')\), respectivamente. Una fuente neta no observada permite dos estados compatibles con los mismos datos y condiciones. El problema directo con fuente conocida puede tener otra propiedad de unicidad. La observabilidad de los estados, los términos fuente, los cierres y la resolución deben examinarse antes de inferir mecanismos.
+
+\subsection*{Valor predictivo de la información adicional}
+
+Fijados el blanco \(Y\), su horizonte, el origen, la ley de evaluación y la pérdida, sean \(\mathcal I_0\) la información base y \(\mathcal I_1=\sigma(\mathcal I_0\cup\mathcal I_{\rm atm})\) la información ampliada. Se supone que ambas se construyen bajo el mismo corte. Las transformaciones de las entradas pueden descartar parte de esa información. La inclusión formal se aplica a las \(\sigma\)-álgebras efectivamente disponibles y a la comparación de acciones que son medibles respecto de ellas.
+
+Si \(Y\in L^2\), sea \(m_j=\mathbb E[Y\mid\mathcal I_j]\) y \(R_j^*=\mathbb E[(Y-m_j)^2]\). La torre da \(\mathbb E[m_1\mid\mathcal I_0]=m_0\). La diferencia \(m_1-m_0\) pertenece a \(L^2(\mathcal I_1)\) y es ortogonal al residuo \(Y-m_1\). Al expandir el error de la regla base se obtiene
+\begin{equation}
+ R_0^*-R_1^*
+  =\mathbb E[(m_1-m_0)^2]
+  =\mathbb E[\operatorname{Var}(Y\mid\mathcal I_0)]
+   -\mathbb E[\operatorname{Var}(Y\mid\mathcal I_1)]\geq 0.
+ \label{eq:c7_valor_mse}
+\end{equation}
+Esta descomposición corresponde a proyecciones sobre espacios anidados. Hay igualdad si y sólo si \(m_1=m_0\) casi seguramente. Si la información atmosférica ya era medible con la base, la ley condicional tampoco cambia. En cambio, \(Y=3+S\varepsilon\), con \(S\) equiprobable en \(\{1,2\}\) y \(\varepsilon\) un signo simétrico independiente, tiene media tres con o sin acceso a \(S\). Sin embargo, la probabilidad de \(Y>4\) es cero dado \(S=1\) y \(1/2\) dado \(S=2\). Conocer \(S\) reduce el riesgo Brier de la excedencia en \(1/16\) aunque ambos riesgos cuadráticos óptimos sean \(5/2\).
+
+Para una pérdida común y riesgos definidos, la inclusión de clases de acciones admisibles ordena sus ínfimos. La existencia de acciones de Bayes requiere además que pueda elegirse un minimizador medible y admisible. Si ambos mínimos son finitos, la igualdad de riesgos significa que una acción óptima base también lo es en la clase ampliada. Dos elecciones óptimas pueden diferir, por ejemplo si hay varias medianas. Cuando los riesgos pueden restarse, la ganancia es el arrepentimiento condicional esperado de la acción base ante la información ampliada.
+
+Para una regla de puntuación propia orientada a minimizar, sean \(F_j\) versiones medibles de las leyes de \(Y\) dadas \(\mathcal I_j\), en la clase admisible. Con riesgos integrables, \(R_0^*-R_1^*=\mathbb E[D_L(F_1,F_0)]\), donde \(D_L(P,Q)\) es el exceso de riesgo de reportar \(Q\) bajo \(P\) \parencite{gneitingraftery2007}. Basta condicionar ambos términos a \(\mathcal I_1\) y aplicar la definición del exceso. Para Brier, al aplicar \eqref{eq:c7_valor_mse} al indicador, se obtiene \(\mathbb E[(p_1-p_0)^2]\). Para la pérdida logarítmica, densidades conjuntamente medibles respecto de una medida dominante común y pérdidas integrables dan \(\mathbb E[\mathrm{KL}(F_1\,\|\,F_0)]\). Si \(\mathcal I_0=\sigma(U)\) y \(\mathcal I_1=\sigma(U,V)\), con variables de valores borelianos estándar, ésta es la información mutua condicional entre \(Y\) y \(V\) dado \(U\). Para CRPS, con \(\mathbb E|Y|<\infty\), la ganancia es \(\int \mathbb E[(F_1(z)-F_0(z))^2]\,\mathrm dz\). Se aplica la identidad de Brier por umbral a \eqref{eq:c2_crps_brier}. Una divergencia puede estar definida aun cuando la resta de dos riesgos infinitos sea indeterminada.
+
+Dentro de familias restringidas, la monotonía requiere inclusión de clases de funciones bajo el mismo riesgo objetivo. Permitir a un modelo ignorar una entrada mediante pesos nulos puede dar esa inclusión. Cambiar la normalización, capacidad o regularización puede impedirla. Aun si las clases son anidadas, el riesgo de los artefactos ajustados puede ordenarse al revés. Considérese \(Y=bX+\varepsilon\), con signos simétricos independientes \(X,\varepsilon\), y dos casos de entrenamiento con diseño fijo \(x_1=-1,x_2=1\). La regla de intercepto ajusta \(\hat a=(\varepsilon_1+\varepsilon_2)/2\). La recta ajusta además \(\hat b=b+(\varepsilon_2-\varepsilon_1)/2\). Los riesgos óptimos sin y con \(X\) son \(1+b^2\) y \(1\). En un caso nuevo independiente, los riesgos de las reglas ajustadas, promediados sobre el entrenamiento, son \(3/2+b^2\) y \(2\). Para \(b=0\), la información adicional carece de señal y la recta aumenta el riesgo medio. Con \(b=1/2\), la señal reduce el riesgo óptimo de \(1{,}25\) a \(1\), pero el riesgo medio de ajuste aumenta de \(1{,}75\) a \(2\). En ese diseño, la diferencia de riesgos medios ajustados es \(b^2-1/2\). La ampliación aumenta el riesgo medio si \(|b|<1/\sqrt 2\), lo deja igual en el cruce y lo reduce si \(|b|>1/\sqrt 2\). El umbral resulta de la varianza de estimar la pendiente con esos dos casos.
+
+Por ello, el riesgo óptimo entre acciones medibles, el ínfimo dentro de una familia, el riesgo de la regla ajustada y su estimación fuera de muestra deben declararse separadamente. El último depende de los orígenes cubiertos, el blanco disponible para verificar y cómo se seleccionaron o reajustaron las reglas. Esta distinción enlaza el valor matemático de la información con las comparaciones que puede sostener un diseño experimental.
+
+La Figura~\ref{fig:c7_riesgos_informacion} reúne los riesgos de ambos ajustes para distintas magnitudes de señal.
+\begin{figure}[htbp]
+ \centering
+ \includegraphics[width=0.95\textwidth]{figuras/fig_c7_riesgos_informacion.pdf}
+ \caption[Riesgo óptimo y riesgo del modelo ajustado]{Riesgo cuadrático en el ejemplo analítico \(Y=bX+\varepsilon\), con signos simétricos e independientes. La regla base usa un intercepto y la ampliada incorpora \(X\). El panel (a) muestra el riesgo óptimo en las dos clases. El panel (b) muestra el riesgo esperado en un caso nuevo, al promediar sobre las posibles respuestas de entrenamiento en \(x_1=-1\) y \(x_2=1\). Los símbolos indican \(b=1/2\), donde la regla ampliada reduce el riesgo óptimo y aumenta el riesgo medio tras el ajuste. El cruce en el panel (b) ocurre en \(b=1/\sqrt{2}\).}
+ \label{fig:c7_riesgos_informacion}
+\end{figure}
+
+\subsection*{Evaluación cronológica y dependencia de las pérdidas}
+
+Una unidad de evaluación identifica origen \(n\), corte de información \(u_n\), emisión, horizonte \(h\), intervalo del blanco, versión de verificación y pérdida. Sea \(a_n\le u_n\) el corte de ajuste y \(A_i^Y\) la recepción de la etiqueta admisible de un caso de entrenamiento \(i\). La regla puede usar para el ajuste
+\begin{equation}
+ \mathcal D_n=\{i:\ u_i\in W(a_n),\ A_i^Y\le a_n,\ i\text{ admisible}\},
+ \label{eq:c7_elegibilidad}
+\end{equation}
+donde \(W(a_n)\) fija el período de orígenes históricos. Construir las entradas de esos casos exige aplicar la política informativa de sus orígenes. Las transformaciones globales y la selección se ajustan con los casos permitidos en \(a_n\), conforme a C4 y \eqref{eq:c6_regla_procedencia}. Una etiqueta agregada puede cerrar antes de \(a_n\) y recibirse después. En un pronóstico multihorizonte debe indicarse si se ajusta por horizonte o si se necesita la trayectoria completa.
+
+La evaluación con origen móvil recorre sucesivos cortes de pronóstico. Puede avanzar con artefacto fijo, actualizar estados, o reajustar cada cierto número de orígenes. Con ventana expansiva se mantiene el inicio del entrenamiento y con ventana deslizante se actualiza su límite inferior. Una separación única fija una partición de ajuste y otra posterior de evaluación. En todos los casos la selección de transformaciones, hiperparámetros y reglas tiene un papel distinto del de la prueba. Si se selecciona con la prueba, esos resultados también informan el ajuste. Estas distinciones recuperan los elementos de diseño de \textcite[seccs.~4.1--4.4]{tashman2000c7}.
+
+Dos orígenes consecutivos pueden compartir registros históricos recibidos antes de ambos cortes. Esa coincidencia es compatible con la emisión real. En un origen de las 11, un blanco anterior válido en \((10,11]\), publicado a las 12, todavía no puede entrar al ajuste de las 11. Blancos solapados pueden además inducir dependencia entre pérdidas cuando su construcción respeta todos los cortes. Purgar casos sólo se justifica respecto de una infracción informativa, una dependencia o una pregunta de generalización especificada. Separar estaciones o episodios puede evaluar transferencia a otros receptores o regímenes, mientras predecir nuevas horas en estaciones conocidas define otra población. Una longitud fija de purga no se deduce del horizonte o de la memoria del predictor.
+
+\textcite[secc.~3]{bergmeir2018c7} establecen un resultado de validación cruzada para filas autorregresivas bajo estacionariedad, ergodicidad, consistencia del ajuste y condiciones sobre las innovaciones. El teorema usa exclusión de una fila por vez. Los experimentos del artículo también comparan particiones aleatorias por pliegues. La ausencia de correlación de errores no sustituye esas hipótesis. Aproximar el riesgo de una regla autorregresiva bajo ese régimen es una pregunta distinta de reproducir una emisión histórica con deriva, revisiones y etiquetas retardadas. El ejemplo fuera de bolsa de C4 ilustra por qué omitir una fila no evita que su blanco reaparezca como entrada de un caso posterior.
+
+Para un pronóstico cuadrático óptimo, \(e_{n,h}=Y_{n,h}-\mathbb E[Y_{n,h}\mid\mathcal I_n]\) es ortogonal a variables cuadrado-integrables medibles en \(\mathcal I_n\). Por tanto, su covarianza con un error anterior es cero si el predictor y el blanco de ese error ya eran medibles en \(\mathcal I_n\). Los desfases nominales por horizonte no garantizan disponibilidad. Tampoco se deduce independencia ni una estructura universal de media móvil. Por ejemplo, con \(\epsilon_t\) normales estándar iid y \(Y_{t+1}=\epsilon_{t+1}\epsilon_t\), se pronostica cero con el historial hasta \(t\). Las autocovarianzas a desfase no nulo son cero, mientras la covarianza de cuadrados consecutivos es \(3-1=2\), por la innovación compartida. Como contraste, una caminata aleatoria con innovaciones iid centradas, de varianza \(\sigma^2\), observada sin retardo, tiene error a horizonte \(h\) igual a \(\sum_{j=1}^h\epsilon_{t+j}\). Por origen éste es un MA de orden \(h-1\), con covarianza \((h-|k|)_+\sigma^2\) a desfase \(k\). Ambas conclusiones se refieren a reglas óptimas específicas. Una regla estimada puede conservar sesgo y dependencia incluso a desfases mayores.
+
+Sean \(L_{b,n}\) y \(L_{a,n}\) las pérdidas de la base y la ampliada en los mismos orígenes. Para \(\delta_n=L_{b,n}-L_{a,n}\), el signo positivo favorece a la ampliada. Si hay segundos momentos, el promedio y su varianza son
+\begin{equation}
+ \bar\delta=\frac{1}{N}\sum_{n=1}^N\delta_n,\qquad
+ \operatorname{Var}(\bar\delta)=\frac{1}{N^2}
+     \sum_{i,j=1}^N\operatorname{Cov}(\delta_i,\delta_j).
+ \label{eq:c7_varianza_pareada}
+\end{equation}
+La dependencia del blanco, del error, de la pérdida individual y de la diferencia \(\delta_n\) corresponde a cuatro procesos distintos. En el ejemplo de los productos de innovaciones, la pérdida cuadrática tiene varianza ocho y covarianza dos a distancia uno. Por \eqref{eq:c7_varianza_pareada}, aplicada a esas pérdidas, la varianza de su promedio es \((12N-4)/N^2\). Omitir la covarianza daría \(8/N\). Por otra parte, si \(Y_t\) es un signo de una cadena estacionaria simétrica con probabilidad \((1+\rho)/2\) de conservar el signo, \(0<\rho<1\), las reglas constantes \(+1\) y \(-1\) a un paso producen \(\delta_t=-4Y_{t+1}\) y \(\gamma_\delta(k)=16\rho^{|k|}\). La dependencia de la diferencia se extiende más allá del horizonte nominal.
+
+Con estacionariedad de segundo orden, las autocovarianzas de \(\delta\) permiten agrupar \eqref{eq:c7_varianza_pareada} por desfase, como en C3. Su sumabilidad absoluta es suficiente para que \(N\operatorname{Var}(\bar\delta)\) converja a la suma de autocovarianzas. La ergodicidad de la secuencia integrable permite justificar la consistencia de la media temporal. Ninguna de esas condiciones proporciona por sí sola un teorema central del límite. Los cambios de regla o régimen, la dependencia entre estaciones y las colas de las pérdidas pueden requerir hipótesis diferentes para justificar inferencia.
+
+En el contraste de \textcite[secc.~1.1]{dieboldmariano1995c7}, la hipótesis de igualdad en pérdida esperada se refiere a \(\mathbb E\delta=0\). Con normalidad asintótica de \(\sqrt N(\bar\delta-\mathbb E\delta)\), varianza de largo plazo \(V=\sum_{k=-\infty}^{\infty}\gamma_\delta(k)\) finita y positiva y un estimador consistente \(\widehat V\), el estadístico \(\sqrt N\bar\delta/\sqrt{\widehat V}\) converge a una normal estándar bajo la hipótesis nula. Los estimadores HAC ponderan autocovarianzas empíricas y requieren justificar pesos y ancho de banda. Truncar en \(h-1\) exige argumentos sobre las diferencias de pérdida, aun si alguno de los errores tiene autocorrelación sólo hasta ese rezago. Al comparar modelos anidados estimados, el ruido de estimación bajo el modelo restringido verdadero puede cambiar la distribución del contraste. La corrección de error cuadrático de Clark y West se deriva para ese tipo de comparación \parencite{clarkwest2005c7}. La selección y el reajuste pueden alterar tanto el riesgo que se compara como la ley muestral de la diferencia. Las correcciones finitas y el remuestreo temporal dependen del diseño y de sus supuestos. El efecto estimado debe expresarse también en unidades interpretables de la pérdida, separando magnitud, incertidumbre y relevancia práctica.
+
+\subsection*{Eventos extremos y calidad de pronósticos probabilísticos}
+
+La excedencia \(\mathbf1\{Y_{n,h}>u\}\) se define sobre la magnitud y el soporte del blanco elegido. Exceder un umbral como media horaria, registrar un máximo superior al umbral, o superar el umbral en al menos uno de varios horizontes son eventos distintos. También lo son la duración del episodio y la intensidad como exceso acumulado. La duración de bloques con media excedente no mide necesariamente el tiempo físico por encima del umbral dentro de esos bloques. Si dos horizontes tienen probabilidades \(p,q\), la unión puede variar entre \(\max(p,q)\) y \(\min(1,p+q)\). Conocer sus marginales no identifica la unión, y para ventanas solapadas la duración exige las probabilidades de unión de \eqref{eq:c2_duracion_union}. Un umbral debe vincularse a su fuente, unidades y período de promediado.
+
+Para un evento con probabilidad condicional \(p\), sean \(c_{\rm FP},c_{\rm FN}>0\) los costos incrementales de falsa alarma y omisión respecto del acierto en cada estado. Si son finitos y conocidos al decidir, los riesgos incrementales son \(c_{\rm FP}(1-p)\) para alertar y \(c_{\rm FN}p\) para abstenerse. Con alerta en caso de empate, la regla es emitir cuando \(p\ge c_{\rm FP}/(c_{\rm FP}+c_{\rm FN})\), conforme a \eqref{eq:c2_umbral_alerta}. Costos futuros no medibles o restricciones que vinculan decisiones entre horizontes requieren otro cálculo. Tasas de detección y falsas alarmas caracterizan acciones bajo una política, mientras el Brier evalúa probabilidades sobre un conjunto declarado de casos.
+
+Seleccionar los orígenes de prueba después de observar una excedencia cambia la tarea de puntuación \parencite[secc.~2]{lerch2017c7}. Si \(B\) es Bernoulli con probabilidad \(p\), el Brier esperado de reportar \(q\) es \(p(1-p)+(q-p)^2\). En los casos retenidos porque \(B=1\), la pérdida es \((q-1)^2\) y favorece \(q=1\) aunque la probabilidad real sea menor. La evaluación seleccionada omite falsas alarmas, aunque sigue siendo útil para describir los errores de esos episodios. En general, un peso \(w(Y)\ge0\) en la pérdida equivale, tras normalizarlo, a evaluar bajo la ley inclinada por \(w\). Un estrato de probabilidad positiva medible al corte conserva dentro del estrato el óptimo condicionado a la información del origen.
+
+Una ponderación fija de umbrales, en cambio, puntúa todos los resultados. El CRPS ponderado integra Brier con un peso medible \(v(z)\ge0\) multiplicando al integrando respecto de \(z\). Respecto de la CDF verdadera \(F_*\), el exceso esperado de reportar \(F\) es
+\[
+ \int v(z)[F(z)-F_*(z)]^2\,\mathrm dz.
+\]
+Un peso acotado y leyes de primer momento absoluto finito garantizan riesgos finitos. Si el peso es no acotado, se requiere controlar los momentos de la pérdida ponderada. La regla es propia cuando el auto-riesgo es finito, pues el exceso es no negativo. Es estricta en una clase de leyes si coincidir donde actúa el peso identifica la CDF completa. Por continuidad a la derecha, basta que cada intervalo abierto no vacío tenga masa de peso positiva.
+
+Para una probabilidad emitida \(Q\), sea \(r(Q)=\mathbb P(B=1\mid Q)\) y sea \(p=\mathbb E[B]\). La ortogonalidad del residuo \(B-r(Q)\) y la varianza total dan la descomposición poblacional \parencite[p.~286]{wilks2006}
+\[
+ \mathbb E[(Q-B)^2]
+ =p(1-p)-\operatorname{Var}(r(Q))+\mathbb E[(Q-r(Q))^2].
+\]
+Los términos son incertidumbre, resolución y error de fiabilidad, respectivamente. La resolución mide cuánto se distinguen las tasas de ocurrencia al condicionar en la probabilidad emitida.
+
+Calibración marginal exige concordancia de \(\mathbb E[F(z)]\) con \(\mathbb P(Y\le z)\). Calibración probabilística exige uniformidad marginal de la transformación integral de probabilidad (PIT). Para una ley discreta o mixta se emplea \(F(Y^-)+V[F(Y)-F(Y^-)]\), con \(V\) uniforme independiente. Si la ley de \(Y\) dado \(F\) es la propia \(F\), se obtienen ambas propiedades \parencite[secc.~6.2]{thorarinschuhen2018c7}. Considérese un régimen equiprobable que sitúa el blanco uniformemente en \([0,1/2]\) o \([1/2,1]\), conocido al corte. El pronóstico constante uniforme en \([0,1]\) tiene PIT marginalmente uniforme y falla dentro de ambos regímenes. Compartir el régimen en el tiempo también induce dependencia entre PIT, aun si las observaciones son independientes dado el régimen. Los cuantiles e intervalos requieren comprobar calibración y cobertura con una convención explícita ante átomos. La nitidez mide la concentración de las leyes emitidas. Brier y CRPS valoran probabilidades o distribuciones, mientras pinball evalúa acciones cuantílicas. La calidad de cualquiera de ellas debe valorarse antes de derivar decisiones de alerta.
+
+\subsection*{Ablación y alcance de la comparación predictiva}
+
+La diferencia \(R(f_{\rm base})-R(f_{\rm ampliada})\) expresa una ganancia de la ampliada cuando es positiva bajo la misma ley y pérdida. Sea \(A_j\) el indicador de disponibilidad de los insumos principales de la regla \(j\), \(E_j\) el indicador de que emite y \(V\) el de que después se recibe un blanco verificable. Puede haber abstención pese a contar con insumos o emisión por respaldo cuando faltan. El evento de cobertura común \(C\) debe especificar qué emisiones admite. Por ejemplo, \(C=\{E_b=E_a=1\}\) admite incluir respaldos. En \(C\), si tiene probabilidad positiva, \( \mathbb E[L_b-L_a\mid C]\) compara las pérdidas conceptualmente definidas para esos orígenes. Seleccionar además por \(V=1\) puede cambiar ese estimando. Igualdad de medias entre casos verificables y no verificables en \(C\) sería suficiente para identificar la comparación a partir de los verificables.
+
+Si se comparan políticas con acciones y pérdidas integrables en todos los orígenes programados, sea \(\Delta=L_b-L_a\). Con ambos estratos de probabilidad positiva,
+\[
+ \mathbb E[\Delta]=\mathbb P(C)\mathbb E[\Delta\mid C]
+                  +\mathbb P(C^c)\mathbb E[\Delta\mid C^c].
+\]
+Por ejemplo, con estratos equiprobables y diferencias de pérdida \(+2\) y \(-3\), la ganancia común es \(+2\) y la global \(-1/2\). La población a la que se refiere la comparación puede alterar incluso su signo. Las políticas deben especificar también cómo se valora una abstención para hablar de un riesgo global.
+
+Los grupos candidatos pueden comprender historia endógena, meteorología, información de incendios, diagnósticos de transporte y salidas químico-atmosféricas. Retirar un grupo durante la inferencia mide sensibilidad del artefacto ajustado y puede llevarlo a entradas fuera de su soporte de entrenamiento. Retirar la información y reajustar compara dos procedimientos y puede afectar la representación, el número de parámetros y la regularización. Una comparación dentro de una familia requiere mantener comparable el ajuste y declarar el presupuesto y la selección. El contraste entre sistemas completos permite que cambien más componentes y responde a otra pregunta.
+
+El aporte de una entrada depende de la información de partida. Sea \(G(S)=R_\varnothing-R_S\) la ganancia de añadir un conjunto de grupos \(S\), con \(G(\varnothing)=0\), en una misma población y bajo una pérdida común. Dentro de cada comparación, los riesgos deben ser todos óptimos, todos de familias restringidas o todos de reglas ajustadas, según la pregunta. Para dos grupos \(A,B\),
+\[
+ J(A,B)=G(A\cup B)-G(A)-G(B).
+\]
+Con base trivial, pérdida cuadrática y signos \(X,Z\) simétricos e independientes, si ambos grupos son copias de \(X\) y \(Y=X\), las ganancias óptimas individuales son uno y la conjunta uno. Si los grupos contienen \(X,Z\) y \(Y=X+Z\), las ganancias son uno, uno y dos. Si \(Y=XZ\), son cero, cero y uno. Se obtienen, respectivamente, redundancia, aditividad y complementariedad para ese riesgo. El contraste de interacción predictiva depende del blanco y de la información base. Atribuir un efecto causal a una fuente exige evidencia adicional \parencite[seccs.~1--2]{shmueli2010c7}.
+
+Para una regla fija \(f\) con predictores \((X,Z)\), una importancia por perturbación es la diferencia esperada entre \(\ell(f(X',Z),Y)\) y \(\ell(f(X,Z),Y)\), con ambas pérdidas integrables. Un reemplazo marginal usa una copia \(X'\) independiente con la ley de \(X\). Un reemplazo condicional usa la ley de \(X\) dado \(Z\) y genera \(X'\) independientemente de \((X,Y)\) dado \(Z\). En este último caso la probabilidad de \(\{X'\in B,Z\in C\}\) se obtiene integrando \(\mathbb P(X\in B\mid Z)\) sobre \(Z\in C\) y coincide con la original. Se conserva la ley conjunta de predictores, aunque puede cambiar su acoplamiento con \(Y\) \parencite[seccs.~2.3--2.5]{strobl2008c7}.
+
+Si \(X=Z=Y\) son el mismo signo simétrico, \(f_X(x,z)=x\) y \(f_Z(x,z)=z\) coinciden en el soporte observado. El reemplazo marginal de \(X\) produce pares \(x\ne z\) la mitad de las veces y da importancias cuadráticas dos y cero, respectivamente. El condicional mantiene \(X=Z\) y da cero para ambas. Permutar grupos o bloques conserva, respectivamente, relaciones internas al grupo o el orden interno del bloque y puede romper sus vínculos con otras variables, otros bloques y el blanco. Retirar información y reajustar compara procedimientos de aprendizaje.
+
+\subsection*{Hipótesis físicas y preguntas de verificación}
+
+El viento y los diagnósticos de trayectorias permiten plantear hipótesis sobre advección y tiempo de tránsito. La Figura~\ref{fig:solapamiento_vertical_aerosol} muestra por qué también importa el nivel al que se encuentra la carga de aerosol. La estabilidad, la mezcla turbulenta y la altura de la capa límite orientan hipótesis sobre redistribución vertical y dilución. Un aumento de altura puede diluir una carga dada o incorporar aerosol desde una capa elevada, según la estratificación y las concentraciones en el entorno. Las emisiones y sus productos observados aproximan los aportes de masa, mientras las transformaciones químicas pueden cambiar la composición y el tamaño del material que llega al receptor. La deposición seca y la remoción húmeda afectan la masa disponible durante el tránsito. La fracción remanente de \eqref{eq:supervivencia_masa_aerosol} requiere conocer la exposición del material seguido; el registro superficial depende además de mezcla y representatividad instrumental.
+
+La selección de variables debe por ello considerar altura, escala espacial, agregación temporal y procedencia. Un indicador de precipitación en el receptor puede asociarse con el pronóstico y aportar poco sobre la remoción que experimentó una pluma aguas arriba. Un diagnóstico de incendios puede indicar actividad de una fuente y dejar indeterminada su contribución a una estación. Los balances conservativos, como \eqref{eq:balance_conservativo_fraccion_favre}, orientan la construcción y lectura de estos grupos. La verificación de su posible aporte requiere comparaciones sobre blancos observados con el soporte, los horizontes, los cortes y las reglas de evaluación definidos.
+
+El marco teórico deja tres preguntas para el diseño experimental. La primera es qué información puede usarse al emitir, atendiendo a las marcas de acceso y a la procedencia de cada artefacto. La segunda es qué aspecto del blanco puede mejorar y bajo qué hipótesis esa información reduce su riesgo. La tercera es cómo estimar el aporte en orígenes verificables mediante referencias comunes, pérdidas apropiadas y una evaluación cronológica. Estas preguntas permiten situar los antecedentes aplicados y fundamentan las decisiones que se explicitarán en el capítulo de Metodología.

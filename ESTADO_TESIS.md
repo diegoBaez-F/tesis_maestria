@@ -338,7 +338,11 @@ La investigación evolucionó hacia dos líneas complementarias:
 
 - **2026-12-05, incorporación oficial de C6 en el clúster.** El investigador autorizó «Preentrenamiento, transferencia de aprendizaje y modelos fundacionales para series temporales» como §2.5.3 tras la confrontación favorable de ChatGPT sobre el expediente `c5b6ced82c01d371160a78a051201404a37d0159`. Los hallazgos H-01–H-05 quedan resueltos. La validación externa integral sigue diferida.
   - **Edición y cotejo.** Se incorporaron la composición aprobada, el PDF vectorial con su generador y las nueve entradas bibliográficas. C6 ocupa las pp. impresas 141–149 / PDF 142–150, con (2.197)–(2.208), Figura 2.26 en p. impresa 145 y referencias [50]–[58]. XeLaTeX y Biber resolvieron las referencias y citas. Las 234 etiquetas precedentes y la composición hasta el cierre de C5, incluida la página compartida, se preservaron. La revisión visual y el cotejo completo con la prueba aprobada confirmaron identidad de contenido y presentación. Persisten los tres avisos técnicos preexistentes, sin desbordamientos.
-  - **PDF y continuidad.** El PDF oficial tiene 159 páginas y SHA-256 `a6e9402f71aaa106fa250340be96b40f9ec878ae8ea1c39dbfec2f74a08534bb`. El [informe de incorporación](notas/informe_incorporacion_c6.md) registra la diferencia de metadatos y tamaño frente a la prueba. El punto de partida de C7 se documentó en `IA/CONTINUIDAD_ORQUESTADOR_TRAS_C6.md` del repositorio de investigación. Su investigación integral queda pendiente.
+  - **PDF y continuidad.** El PDF oficial tiene 159 páginas y SHA-256 `a6e9402f71aaa106fa250340be96b40f9ec878ae8ea1c39dbfec2f74a08534bb`. El [informe de incorporación](notas/informe_incorporacion_c6.md) registra la diferencia de metadatos y tamaño frente a la prueba. El punto de partida de C7 se documentó en `IA/CONTINUIDAD_ORQUESTADOR_TRAS_C6.md` del repositorio de investigación.
+
+- **2026-12-05, incorporación oficial de C7 en el clúster.** El investigador autorizó «Integración físico-computacional y fundamentos teóricos de la validación predictiva» como §2.6 desde el expediente aprobado `3969a94941cb4138f1f185f77455d32089ff2328`, con base oficial `21e0fcec736a0ab4f2209361de8505f2fdd97718`. Los hallazgos H-01–H-06 quedan resueltos. La validación externa integral sigue diferida.
+  - **Edición y cotejo.** Se incorporaron exactamente la composición aprobada, la Figura 2.27 y las trece entradas [59]–[71]. C7 ocupa las pp. impresas 150–160 / PDF 151–161, con (2.209)–(2.214) y la figura en p. impresa 154 / PDF 155. XeLaTeX y Biber resolvieron las referencias y remisiones. Las 248 etiquetas precedentes y las páginas PDF 3–150 se preservaron. Los 171 rasters a 55 ppp coinciden con la prueba aprobada; solo difieren metadatos y tamaño del PDF. Persisten los avisos técnicos preexistentes, sin desbordamientos.
+  - **PDF y continuidad.** El PDF oficial tiene 171 páginas y SHA-256 `da1119aa2d68352c608cc6ef4cdc7b1955de1a32ca1e5cdc235c1ed0de2058d5`. El expediente de incorporación se conserva en `IA/C7/OPENCODE/SAVANT/incorporacion_oficial/` del repositorio de investigación.
 
 
 ## Tareas pendientes (actualizar al cerrar cada sesión)
@@ -410,4 +414,5 @@ La investigación evolucionó hacia dos líneas complementarias:
 - [ ] Completar, en etapa diferida, la validación externa integral de C5.
 - [x] Desarrollar, consolidar e incorporar C6 tras la aprobación del investigador.
 - [ ] Completar, en etapa diferida, la validación externa integral de C6.
-- [ ] Iniciar C7 desde el traspaso científico, las auditorías A9–A10 y el resultado de valor de la información.
+- [x] Desarrollar, consolidar e incorporar C7 tras la aprobación del investigador.
+- [ ] Completar, en etapa diferida, la validación externa integral de C7.
