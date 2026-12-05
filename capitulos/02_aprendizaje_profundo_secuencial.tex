@@ -1,0 +1,130 @@
+\subsection[Aprendizaje profundo secuencial y atención]{Aprendizaje profundo secuencial, mecanismos de atención y Transformers para series temporales}
+\label{subsec:c5_aprendizaje_secuencial}
+
+% C5-U1-01 C5-U1-02
+La ventana de~\eqref{eq:c4_representacion_medible} puede conservar la organización temporal de sus entradas. En un origen $n$, se representa la historia admitida al corte por una matriz $X_n\in\mathbb R^{L\times C}$, con $L$ posiciones históricas y $C$ características por posición. Un lote añade un eje de orígenes. Los campos estáticos y los insumos alineados con los $H$ horizontes futuros pueden conservar ejes propios. Esos insumos deben estar disponibles al corte de~\eqref{eq:c2_prediccion_medible}. Un espacio entre registros, una observación ausente y una fecha posterior al corte tienen consecuencias distintas para la construcción de $X_n$. La arquitectura transforma las entradas en una representación $E_\theta(X_n)$ y un cabezal $F_\psi$ convierte esa representación en acciones. Para un objetivo escalar por horizonte, la salida puntual tiene $H$ componentes. Si se emiten $J$ cuantiles por horizonte, la salida tiene $H\times J$ componentes. Las pérdidas de C2 asignan el significado estadístico a cada componente.
+
+Aprender la representación consiste en ajustar $\theta$ con un criterio que también depende del cabezal. La diferenciación automática aplica la regla de la cadena al grafo de operaciones. La retropropagación calcula derivadas en sentido inverso desde el criterio escalar. El optimizador usa esas derivadas para cambiar los parámetros \parencite[cap.~7]{prince2023c5}. En el descenso estocástico de primer orden se aplica una actualización $\Theta_{j+1}=\Theta_j-\eta_j G_j$, con $\Theta=(\theta,\psi)$ y $G_j$ un gradiente de lote. Para un criterio empírico finito, el muestreo uniforme con reemplazo de orígenes admisibles da un gradiente insesgado del promedio, condicionado a $\Theta_j$ y a la muestra, si los sorteos de ese paso son nuevos y diferenciamos los términos seleccionados. Esa propiedad no exige independencia temporal entre las filas ya fijadas. Tampoco asegura que el gradiente sea insesgado para un riesgo poblacional distinto ni que se alcance un mínimo global. Incluso para un criterio suave y acotado inferiormente, las garantías de estacionariedad dependen del paso y de los momentos del ruido.
+
+% C5-U1-03 C5-U2-01
+En una recurrencia, $h_t=f_\theta(h_{t-1},x_t)$ resume la historia en un estado ajustado para predecir. Su significado depende de la tarea y del criterio. La identificación de un estado físico de la atmósfera requeriría hipótesis sobre la dinámica y las observaciones como las examinadas en C3. Sea $J_j=\partial h_j/\partial h_{j-1}$ con la entrada del paso fijada. Para una suma de pérdidas locales $\mathcal L=\sum_{s=1}^{T}\ell_s(h_s)$, los gradientes columna satisfacen
+\begin{equation}
+ \nabla_{h_t}\mathcal L
+  =\sum_{s=t}^{T} J_{t+1}^{\mathsf T}\cdots J_s^{\mathsf T}
+     \nabla_{h_s}\ell_s .
+ \label{eq:c5_gradiente_temporal}
+\end{equation}
+El producto vacío es la identidad. La ecuación suma las rutas hacia pérdidas intermedias y se reduce a una sola ruta si la pérdida es terminal. Para esta última, la norma del gradiente queda acotada por el producto de las normas inducidas de los jacobianos multiplicado por la norma del gradiente terminal. En norma euclídea, cada factor es su valor singular máximo. Una cota uniforme estrictamente inferior a uno implica decaimiento de esa contribución. Una cota grande permite amplificación y deja abierta su realización en la dirección propagada \parencite[\S\S~10.2 y 10.7]{goodfellow2016c5}.
+
+% H-01
+En el grafo desplegado, los parámetros $\theta$ se reutilizan en todas las transiciones. Sea $\lambda_t$ el gradiente acumulado de~\eqref{eq:c5_gradiente_temporal}, $B_t=\left.\partial_\theta f_\theta(h_{t-1},x_t)\right|_{h_{t-1},x_t}$ y $B_0=\partial_\theta h_0(\theta)$. Para pérdidas $\ell_t(h_t,\theta)$, con entradas fijadas y admitiendo también una pérdida local en $t=0$, la regla de la cadena da
+\begin{equation}
+ \nabla_\theta\mathcal L
+ =\sum_{t=0}^{T}\left.\nabla_\theta\ell_t(h_t,\theta)\right|_{h_t}
+   + B_0^{\mathsf T}\lambda_0
+   +\sum_{t=1}^{T}B_t^{\mathsf T}\lambda_t .
+ \label{eq:c5_gradiente_parametros}
+\end{equation}
+Si el estado inicial es fijo se anula $B_0$, y si la pérdida depende de $\theta$ sólo por los estados desaparecen las derivadas directas. La retropropagación a través del tiempo evalúa $\lambda_t=\nabla_{h_t}\ell_t+J_{t+1}^{\mathsf T}\lambda_{t+1}$ en orden decreciente y acumula las contribuciones de cada uso de los parámetros compartidos.
+
+El orden de los factores es decisivo. Por ejemplo, $A=\bigl(\begin{smallmatrix}0&2\\0&0\end{smallmatrix}\bigr)$ y $B=A^{\mathsf T}$ tienen radio espectral cero. Sin embargo, $BA$ tiene un autovalor igual a cuatro, y alternar ambos factores amplifica repetidamente una dirección. La misma elección de una matriz nilpotente en todos los pasos anula el producto después de dos factores. La presencia de componentes grandes en el gradiente tampoco implica por sí sola que se aprenda una relación útil en horizontes largos.
+
+% C5-U2-02
+Una forma moderna de LSTM sin conexiones directas de la celda a las compuertas usa
+\begin{equation}
+ \begin{aligned}
+   (i_t,f_t,o_t)&=\sigma(Wx_t+Uh_{t-1}+b),&
+   g_t&=\tanh(W_gx_t+U_gh_{t-1}+b_g),\\
+   c_t&=f_t\odot c_{t-1}+i_t\odot g_t,&
+   h_t&=o_t\odot\tanh(c_t).
+ \end{aligned}
+ \label{eq:c5_lstm}
+\end{equation}
+La primera expresión agrupa tres transformaciones afines distintas. El término de retención es aditivo en la actualización de la celda. En el grafo desplegado, la ruta que sigue únicamente los enlaces directos de celda tiene derivada $\operatorname{diag}(\prod_{j=t+1}^{s} f_j)$, donde el producto es por componentes. La derivada completa incluye rutas por $h_j$ y las compuertas o el candidato que dependen de ese estado. Una compuerta de olvido cercana a uno favorece la persistencia en la ruta directa. El mecanismo de memoria se remonta a LSTM de Hochreiter y Schmidhuber. La compuerta de olvido de~\eqref{eq:c5_lstm} corresponde a una formulación posterior \parencites{hochreiter1997c5}[\S~10.10]{goodfellow2016c5}.
+
+La unidad GRU mezcla el estado previo y un candidato. En la convención de Cho et al., $h_t=z_t\odot h_{t-1}+(1-z_t)\odot\widetilde h_t$. Las compuertas $z_t,r_t$ son sigmoides de funciones afines de $(x_t,h_{t-1})$, y $\widetilde h_t=\tanh(Wx_t+U(r_t\odot h_{t-1})+b)$ con sesgos explícitos en esta notación. Otras formulaciones escriben $z_t$ como peso del candidato. Aplicar la compuerta de reinicio después de la multiplicación por $U$ cambia en general el operador. Una matriz que mezcla coordenadas no tiene por qué conmutar con $\operatorname{diag}(r_t)$ \parencite[\S~2.3, ecs.~(5)--(8)]{cho2014c5}.
+
+% C5-U2-03
+Una convolución causal unidimensional con dilatación $d_\ell$, paso $s_\ell$ y $k_\ell$ posiciones de núcleo combina entradas de índices $ts_\ell-a d_\ell$, para $0\le a<k_\ell$, en la capa $\ell$. Al componer capas, los desplazamientos se suman en unidades del eje inicial. El soporte estructural en esas unidades es la suma de conjuntos de los desplazamientos $a d_\ell\prod_{j<\ell}s_j$. Su amplitud, incluida la posición actual, es
+\begin{equation}
+ R=1+\sum_{\ell=1}^{m}(k_\ell-1)d_\ell\prod_{j<\ell}s_j .
+ \label{eq:c5_campo_receptivo}
+\end{equation}
+Deben contarse todas las convoluciones, incluidas las que comparten dilatación en un mismo bloque. Con paso uno, $k_\ell=2$ y dilataciones $1,2,\ldots,2^{m-1}$, los desplazamientos llenan el intervalo de $0$ a $2^m-1$. En cambio, con dos capas de dilataciones 2 y 4 y el mismo núcleo de dos posiciones se accede a $\{0,2,4,6\}$. Cerca del inicio, parte del soporte puede caer en posiciones de relleno. El campo receptivo describe conexiones posibles. El efecto aprendido depende de los pesos, no linealidades y datos. La convolución puede evaluar posiciones en paralelo dentro de una capa, mientras una recurrencia general encadena transiciones \parencite[\S\S~3.2--3.4]{bai2018c5}.
+
+% C5-U3-01 C5-U3-02
+El mecanismo de Bahdanau et al. construye un contexto dependiente de cada paso de salida como promedio de los estados de entrada. Los pesos se obtienen al normalizar las puntuaciones de una red de alineamiento que usa el estado del decodificador y cada estado de entrada \parencite[\S~3.1]{bahdanau2015c5}. En la atención por producto escalar se reúnen consultas $Q\in\mathbb R^{N_q\times d_k}$, claves $K\in\mathbb R^{N_k\times d_k}$ y valores $V\in\mathbb R^{N_k\times d_v}$. Para cada consulta $i$, la máscara $M$ toma el valor cero en claves admisibles y $-\infty$ en las demás. Con al menos una clave admisible de puntuación finita por consulta, la operación es
+\begin{equation}
+ A(Q,K,V;M)=\operatorname{softmax}_{\rm filas}
+       \left(\frac{QK^{\mathsf T}}{\sqrt{d_k}}+M\right)V
+       \in\mathbb R^{N_q\times d_v}.
+ \label{eq:c5_atencion}
+\end{equation}
+Cada fila de pesos suma uno y asigna masa nula a las claves excluidas. Si se excluyen todas las claves, la fórmula tiene denominador cero. El diseño debe omitir esa consulta, proporcionar una clave de respaldo admisible o definir explícitamente una salida especial.
+
+Para vectores centrados independientes $q,k$ de segundo momento finito, la esperanza de $q^{\mathsf T}k$ es cero. Expandir el segundo momento y factorizar $\mathbb E[q_iq_jk_i k_j]$ da $\operatorname{Var}(q^{\mathsf T}k)=\operatorname{tr}(\Sigma_q\Sigma_k)$. Si ambas matrices son identidad, la varianza es $d_k$. Escalar por $1/\sqrt{d_k}$ mantiene unitaria la varianza en ese caso. Con proyecciones aprendidas, la dependencia y la anisotropía pueden cambiar el resultado. La saturación depende de las diferencias entre puntuaciones dentro de cada fila y de las claves admitidas \parencite[\S~3.2.1]{vaswani2017c5}.
+
+% C5-U3-03 C5-U3-04
+En autoatención, las tres matrices se proyectan desde la misma secuencia. Sin información posicional fija, permutar filas por $P$ transforma la matriz de puntuaciones en $P(QK^{\mathsf T})P^{\mathsf T}$. Si la máscara se transforma de igual manera, el softmax por filas conmuta con ese cambio de índices. Multiplicar luego por $PV$ produce $P A(Q,K,V;M)$. La operación es equivariante. Un resumen simétrico de las filas puede ser invariante. En atención cruzada, las consultas provienen de otra secuencia. Si se permutan sólo las claves y los valores conjuntamente, también deben permutarse las columnas de la máscara y de los sesgos. El efecto se cancela en el producto final, que es invariante frente al reordenamiento de la memoria. Una máscara triangular fija o información posicional fija rompe la equivariancia ante permutaciones arbitrarias del contenido. Las posiciones absolutas pueden codificarse por funciones prescritas o vectores aprendidos. Las relativas pueden modificar las puntuaciones según la separación entre posiciones.
+
+Una máscara causal impone un orden de consulta. Otras máscaras excluyen relleno o registros ausentes. La disponibilidad de un dato es una condición adicional de procedencia. Un codificador que opera sobre una historia íntegramente disponible al corte puede atender en ambas direcciones. Para entrenar un decodificador autorregresivo con objetivos observados, la consulta de posición $j$ recibe como entrada el comienzo de secuencia si $j=1$, o $y_{j-1}$ si $j>1$, y predice $y_j$. Al admitir claves de posiciones $k\le j$ se permite usar sólo blancos anteriores. Si se introdujera $y_j$ en la posición $j$, la misma diagonal permitiría acceder al blanco. En emisión, los blancos anteriores aún desconocidos deben sustituirse por valores generados o integrarse según la formulación probabilística de C2 \parencite[\S\S~3.1--3.2]{vaswani2017c5}.
+
+% H-03
+La condición se refiere a la identidad del registro. Dos blancos con el mismo valor numérico pueden tener orígenes y marcas de acceso distintos. Si el blanco $y_j$ se usa para construir la entrada de su propia consulta, puede influir en la puntuación de claves anteriores e ingresar por la conexión residual aunque se excluya la diagonal. Por ello, además de la máscara, debe comprobarse el origen de los datos en las consultas, las claves, los valores y las rutas que llegan al cabezal.
+
+La Figura~\ref{fig:c5_soporte_mascara} compara la conectividad temporal de una convolución dilatada y la admisibilidad de claves en una consulta autorregresiva.
+
+\begin{figure}[htbp]
+ \centering
+ \includegraphics[width=\linewidth]{figuras/fig_c5_soporte_mascara.pdf}
+ \caption{Dos estructuras de acceso a posiciones. (a) Una convolución superior de dilatación 2 y una capa precedente de dilatación 4, ambas con dos coeficientes y paso uno. En la primera fila se muestran los índices de entrada de la convolución superior respecto de su propio eje. La segunda fila muestra el soporte compuesto sobre el eje original. (b) En un decodificador autorregresivo, cada columna indica el símbolo que recibe realmente la clave y cada fila indica el blanco de la consulta. Las celdas oscuras son posiciones conectadas en (a) y claves admisibles en (b). Ejemplos estructurales, sin datos atmosféricos.}
+ \label{fig:c5_soporte_mascara}
+\end{figure}
+
+% C5-U3-05 C5-U4-05
+% H-02
+Sean $U\in\mathbb R^{N_q\times D_q}$ la secuencia de consulta y $S\in\mathbb R^{N_k\times D_s}$ la memoria. En autoatención se toma $U=S$. En atención cruzada, las longitudes y los anchos pueden diferir. Para $B$ cabezas de ancho común, sean $W_b^Q\in\mathbb R^{D_q\times d_k}$, $W_b^K\in\mathbb R^{D_s\times d_k}$ y $W_b^V\in\mathbb R^{D_s\times d_v}$. La atención escalada de~\eqref{eq:c5_atencion} se aplica por cabeza y las salidas se concatenan por columnas,
+\begin{equation}
+ H_b=A(UW_b^Q,SW_b^K,SW_b^V;M_b),\qquad
+ Y_{\mathrm{at}}=[H_1\,\cdots\,H_B]W^O,\qquad
+ W^O\in\mathbb R^{Bd_v\times D_o}.
+ \label{eq:c5_multicabeza}
+\end{equation}
+Cada $H_b$ tiene tamaño $N_q\times d_v$ y $Y_{\mathrm{at}}$ tiene tamaño $N_q\times D_o$. Para sumar el residual de consulta se requiere $D_o=D_q$ o una proyección compatible en esa rama \parencite[\S~3.2.2, pp.~4--5]{vaswani2017c5}.
+
+% H-05
+\begin{samepage}
+El bloque Transformer añade una red por posición y subcapas con conexiones residuales y normalización. En LayerNorm se calculan $\mu=\mathbf1^{\mathsf T}x/D$ y $v=\|x-\mu\mathbf1\|^2/D$ sobre las $D$ características de cada token, con $\sigma=(v+\epsilon)^{1/2}$ y $\epsilon>0$. La salida es $\operatorname{LN}(x)=\gamma\odot(x-\mu\mathbf1)/\sigma+\beta$, con ganancia y sesgo por característica. Los momentos pertenecen a un token y no agrupan casos del lote ni posiciones temporales \parencite[\S~3]{ba2016c5}. Para una rama $F$ con la forma del residual, se obtienen los jacobianos
+\begin{equation}
+ \begin{aligned}
+ J_{\mathrm{pre}}(x)&=I+J_F(\operatorname{LN}(x))J_{\operatorname{LN}}(x),\\
+ J_{\mathrm{post}}(x)&=J_{\operatorname{LN}}(x+F(x))[I+J_F(x)] .
+ \end{aligned}
+ \label{eq:c5_jacobianos_ln}
+\end{equation}\par
+\end{samepage}
+La convención original de Vaswani es Post-LN. En Pre-LN, la ruta identidad queda fuera de la normalización de esa subcapa. La otra ruta puede amplificarla o cancelarla en direcciones específicas. En Post-LN, incluso si $F=0$, la derivada anula las traslaciones comunes entre características. Los efectos sobre la optimización dependen del bloque, los parámetros y el punto de evaluación \parencites[\S~3.1]{vaswani2017c5}[\S\S~2--3]{xiong2020c5}. Un codificador transforma el contexto, un decodificador causal procesa un prefijo, y un diseño codificador--decodificador puede consultar la memoria de entrada mediante atención cruzada.
+
+Para $B$ cabezas de dimensiones comunes $d_k,d_v$, los productos densos de una capa de atención cuestan del orden de $B N_qN_k(d_k+d_v)$ operaciones, además de la normalización y las proyecciones. Materializar todos los mapas almacena $B N_q N_k$ pesos. La memoria efectiva depende de qué intermedios conserva o reconstruye la implementación. Las proyecciones añaden un costo del orden de $B[N_qD_qd_k+N_kD_s(d_k+d_v)+N_qd_vD_o]$. Para una red por posición con ancho de entrada y salida $D_o$ e intermedio $D_f$, el costo es del orden de $N_qD_oD_f$. Con atención temporal densa sobre $L$ posiciones aparecen $L^2$ pares por cabeza. Con $N$ parches por canal, hay $CN^2$ pares si se atiende por canal, y $(CN)^2$ si todos los tokens se aplanan y se atienden juntos. Con un token por variable hay $C^2$ pares, con un costo separado de incrustar su historia.
+
+% C5-U4-01 C5-U4-02
+En PatchTST, un parche reúne $P$ valores consecutivos y el siguiente comienza $S$ posiciones después. Para $L\ge P$ y sin relleno hay $1+\lfloor(L-P)/S\rfloor$ comienzos completos. El artículo añade $S$ copias del último registro, por lo que usa $2+\lfloor(L-P)/S\rfloor$. Su atención se aplica dentro de cada canal, con pesos compartidos entre canales \parencite[\S~3.1]{nie2023c5}. Compartir pesos permite estimarlos con varias series y no introduce, por sí mismo, mezcla entre canales en la predicción. Una extracción que cubre todas las posiciones puede preservar la secuencia si se conocen los índices de los parches. La proyección posterior puede perder información, y una extracción sin cobertura deja huecos. En iTransformer, una proyección toma la historia de cada variable y produce un token. La atención opera entre variables, y las transformaciones por token trabajan sobre su representación latente \parencite[\S~3.1]{liu2024c5}. La interacción entre tokens no establece una relación causal física.
+
+% C5-U4-03 C5-U4-04
+RevIN utiliza la media $\mu$ y la varianza $v=L^{-1}\sum_t(x_t-\mu)^2$ de una ventana por canal. Para $\epsilon>0$, su par de transformaciones con los mismos estadísticos es
+\begin{equation}
+ z=\gamma\,\frac{x-\mu}{\sqrt{v+\epsilon}}+\beta,\qquad
+ x=\mu+\sqrt{v+\epsilon}\,\frac{z-\beta}{\gamma},\quad \gamma\ne 0 .
+ \label{eq:c5_revin}
+\end{equation}
+En ventanas constantes $v=0$, la transformación sigue definida y las entradas se llevan a $\beta$. Para recuperar niveles se conservan los estadísticos. Cuando faltan observaciones, calcular momentos sobre posiciones observadas exige un conjunto no vacío y una regla de respaldo para el caso vacío. En emisión sólo pueden intervenir posiciones admisibles al corte. El procedimiento aborda diferencias de nivel y escala. Distribuciones con los mismos dos primeros momentos pueden conservar asimetrías y dependencias distintas \parencite[\S~3 y apéndice A.8]{kim2022c5}.
+
+% H-04
+La transformación inversa $g(z)=\mu+\sqrt{v+\epsilon}(z-\beta)/\gamma$ actúa sobre la ley predictiva con los estadísticos y parámetros fijados al emitir. Si $\gamma>0$, lleva el cuantil inferior de nivel $p$ al cuantil inferior de $g(Z)$ del mismo nivel. Si $\gamma<0$, el cuantil inferior de $g(Z)$ es $g(q^+_{F_Z}(1-p))$, donde $q^+$ es el extremo superior de~\eqref{eq:c2_extremos_cuantiles}. Una transformación decreciente intercambia los extremos del intervalo de cuantiles. Por ejemplo, para una ley equiprobable en $\{0,2\}$ y $g(z)=-z$, la mediana inferior es $-2$ tras transformar, mientras $g$ lleva la mediana inferior original a cero. Si $\gamma=0$, la normalización afín colapsa las entradas en $\beta$ y la inversión algebraica deja de estar definida.
+
+\begin{samepage}
+El Temporal Fusion Transformer distingue atributos estáticos, series observadas históricamente e insumos futuros conocidos. Aplicar esa taxonomía a PM$_{2{,}5}$ requiere comprobar acceso y versión como en C2. La arquitectura combina selección de variables mediante pesos normalizados, contexto estático, procesamiento recurrente local, compuertas y atención temporal. Su atención usa una transformación de valores compartida y promedia los pesos de las cabezas antes de la proyección final. Los pesos describen operaciones internas de una regla ajustada. La identificación de efectos físicos requiere evidencia adicional. Los cuantiles del artículo se ajustan por variable objetivo y horizonte mediante una suma de pérdidas pinball. Describen decisiones marginales y no especifican por sí solos la ley conjunta de las futuras concentraciones \parencite[\S\S~3--5]{lim2020tft}.\par
+\end{samepage}
+
+% C5-U5-01
+DLinear usa un promedio móvil para separar dos componentes y aplicarles proyecciones lineales en la ventana. Con una descomposición lineal fija, la regla resultante sigue siendo afín si las proyecciones incluyen sesgos. N-BEATS combina proyecciones a bases de pronóstico y reconstrucciones parciales de la historia. N-HiTS continúa ese enfoque mediante agrupación de entradas a distintas escalas e interpolación de la salida \parencite{zeng2023c5,oreshkin2020c5,challu2023c5}. Estos contrastes distinguen estado recurrente, conectividad convolucional, interacción dependiente de las entradas y descomposición temporal. La expresividad, el costo, la capacidad de ajustar los parámetros y el riesgo fuera de muestra requieren evaluaciones distintas. Las comparaciones publicadas caracterizan sus propios dominios. Para el pronóstico de PM$_{2{,}5}$, el desempeño en los episodios de interés depende de la tarea, las covariables disponibles y la evaluación con las referencias establecidas en C3. Los mecanismos descritos también pueden estudiarse cuando los parámetros se obtienen de series externas, cuestión que corresponde al bloque sobre preentrenamiento y transferencia.

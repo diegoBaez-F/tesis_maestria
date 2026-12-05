@@ -331,6 +331,11 @@ La investigación evolucionó hacia dos líneas complementarias:
   - **PDF y continuidad.** El PDF oficial tiene 142 páginas y SHA-256 cb3c6b8757d789883cd436b7d9fff531660a35c2108c867bb70599fa5680f61d. La trazabilidad de la integración y de la figura se recoge en el [informe de incorporación de C4](notas/informe_incorporacion_c4.md). C3 quedó versionado en aaa8cada0717d3e90c887af1429b3ed13ce03703. El punto de continuación es el desarrollo científico de C5, «Aprendizaje profundo secuencial, mecanismos de atención y Transformers para series temporales». Su incorporación al manuscrito requiere autorización posterior.
 
 
+- **2026-12-05, incorporación oficial de C5 en el clúster.** El investigador autorizó «Aprendizaje profundo secuencial, mecanismos de atención y Transformers para series temporales» como §2.5.2 tras la confrontación favorable de ChatGPT del expediente d516823572b003c973c231508abc801b4363dcf1. El expediente parte de 650cb67a65f6acc9813565174ab92f937a8d31ca. Se consideran resueltos H-01–H-05. La validación externa integral queda diferida.
+  - **Composición y cotejo.** La fuente LaTeX, la Figura 2.25 y las 15 entradas bibliográficas se incorporaron desde el expediente aprobado. XeLaTeX y Biber produjeron 150 páginas y resolvieron las referencias [1]–[49] y las remisiones cruzadas, sin avisos nuevos ni desbordamientos. C5 ocupa las pp. impresas 135–141 / PDF 136–142, con ecuaciones (2.189)–(2.196) y la Figura 2.25 en p. impresa 139 / PDF 140. Se comprobaron las 224 etiquetas anteriores, el contenido y la presentación de C1–C4 y de los fundamentos atmosféricos. El texto completo y los rasters de las siete páginas nuevas coinciden con la prueba aprobada.
+  - **PDF y continuidad.** El SHA-256 del PDF oficial es 76195b63170d9346814619f78b665efa8dba17c9c0a46b89c5a60b4e75a36760. El [informe de incorporación de C5](notas/informe_incorporacion_c5.md) conserva la trazabilidad. C6 continúa con preentrenamiento, transferencia y modelos fundacionales para series temporales a partir de A8 y de la matriz de versiones. Su investigación integral queda pendiente.
+
+
 ## Tareas pendientes (actualizar al cerrar cada sesión)
 
 - [x] Revisar el estado de los repositorios en Debian y `cluster` y completar la sincronización inicial (sincronizados en `95acb40`).
@@ -396,4 +401,6 @@ La investigación evolucionó hacia dos líneas complementarias:
 - [x] Versionar la incorporación de C3.
 - [x] Autorizar, incorporar y verificar C4 en la sección 2.5.1.
 - [ ] Completar, en etapa diferida, la validación externa integral de C4.
-- [ ] Desarrollar C5 a partir de su arquitectura científica y someter su composición a revisión antes de incorporar el bloque.
+- [x] Desarrollar, consolidar e incorporar C5 tras la aprobación del investigador.
+- [ ] Completar, en etapa diferida, la validación externa integral de C5.
+- [ ] Iniciar C6 desde el traspaso científico y la auditoría A8.
