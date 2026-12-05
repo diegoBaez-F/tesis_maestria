@@ -325,6 +325,12 @@ La investigación evolucionó hacia dos líneas complementarias:
   - **PDF y continuidad.** El SHA-256 de main.pdf es 546ffac4e1b9effa056da80f77803144855c50d168691fe9d55dbe6cd276c010. El [informe de incorporación](notas/informe_incorporacion_c3.md) recoge la paginación, las verificaciones y los archivos. C3 queda cerrado en lo científico y editorial, con el commit de incorporación pendiente de autorización. C4, aprendizaje supervisado y ensambles de árboles, es el punto de continuación sujeto a una nueva instrucción.
 
 
+- **2026-12-05, incorporación oficial de C4 en el clúster.** El investigador autorizó «Aprendizaje supervisado sobre ventanas temporales y ensambles de árboles de decisión» como §2.5.1 tras la confrontación favorable de ChatGPT sobre el expediente de investigación en b7af15ce101151019c1e90b74cdbf59d7a620268. Ese expediente parte de f5e33352a1bbcb8f4156ccb8b937468e9952dbc2 y registra la validación parcial de DeepSeek/OpenCode en c8a3d835096650251cbf2d0e17e99cb922e04382. La validación externa integral sigue diferida.
+  - **Edición autorizada.** La precisión posterior a (2.188) establece que la segunda derivada ordinaria de pinball respecto de la acción es cero fuera del quiebre e indefinida en él. Si se cruza el quiebre, la aproximación cuadrática local no recoge el cambio de pendiente. Es la única intervención científica respecto de la composición consolidada.
+  - **Compilación y cotejo.** C4 ocupa las pp. impresas 128–134 / PDF 129–135, con (2.181)–(2.188), Figura 2.24 en p. impresa 134 / PDF 135 y referencias [32]–[34]. XeLaTeX y Biber resolvieron las citas y referencias cruzadas. La revisión visual, la comparación de páginas y las 213 etiquetas anteriores confirman la preservación de C1–C3 y de los fundamentos atmosféricos. Persisten los tres tipos de avisos técnicos preexistentes, sin desbordamientos.
+  - **PDF y continuidad.** El PDF oficial tiene 142 páginas y SHA-256 cb3c6b8757d789883cd436b7d9fff531660a35c2108c867bb70599fa5680f61d. La trazabilidad de la integración y de la figura se recoge en el [informe de incorporación de C4](notas/informe_incorporacion_c4.md). C3 quedó versionado en aaa8cada0717d3e90c887af1429b3ed13ce03703. El punto de continuación es el desarrollo científico de C5, «Aprendizaje profundo secuencial, mecanismos de atención y Transformers para series temporales». Su incorporación al manuscrito requiere autorización posterior.
+
+
 ## Tareas pendientes (actualizar al cerrar cada sesión)
 
 - [x] Revisar el estado de los repositorios en Debian y `cluster` y completar la sincronización inicial (sincronizados en `95acb40`).
@@ -387,5 +393,7 @@ La investigación evolucionó hacia dos líneas complementarias:
 - [x] Consolidar C2 mediante un commit específico en el clúster.
 
 - [x] Aprobar la composición, incorporar y verificar C3 en la sección 2.4.2.
-- [ ] Autorizar el commit de incorporación de C3.
-- [ ] Autorizar el inicio de C4.
+- [x] Versionar la incorporación de C3.
+- [x] Autorizar, incorporar y verificar C4 en la sección 2.5.1.
+- [ ] Completar, en etapa diferida, la validación externa integral de C4.
+- [ ] Desarrollar C5 a partir de su arquitectura científica y someter su composición a revisión antes de incorporar el bloque.

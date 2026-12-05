@@ -1,0 +1,153 @@
+% C4. Composición consolidada para decisión de incorporación. Los marcadores H-01 a H-06 remiten al expediente.
+\section[Aprendizaje automático y modelos para series temporales]{Aprendizaje automático,\\ arquitecturas profundas y modelos\\ preentrenados para series temporales}
+\label{sec:aprendizaje_series_temporales}
+\subsection[Aprendizaje supervisado y ensambles de árboles]{Aprendizaje supervisado sobre ventanas temporales\\ y ensambles de árboles de decisión}
+\label{subsec:aprendizaje_supervisado_ensambles}
+
+% C4-U1-01, C4-U1-02, C4-U1-03 · H-02
+Las referencias de la subsección anterior fijan un desempeño de comparación a partir de la misma tarea de pronóstico. Para aproximar relaciones más generales entre la información de emisión y el registro futuro de $\text{PM}_{2{,}5}$, primero se debe especificar qué información recibe la regla y cómo se representa. Para el objetivo $Y_{n,h}$ de~\eqref{eq:c2_objetivo_relojes}, sean $\Phi_{n,h}$ un vector de entradas y $\widehat f_h$ una función ajustada para el horizonte $h$. Con las marcas de acceso y versiones de~\eqref{eq:c2_mensajes_filtracion}, una representación operativa sin sorteos para ese horizonte satisface
+\begin{equation}
+  \Phi_{n,h}\colon\Omega\longrightarrow\mathbb R^{d_h},
+  \qquad
+  \Phi_{n,h}\text{ es }\mathcal G_n\text{-medible},
+  \qquad
+  \sigma(\Phi_{n,h})\subseteq\mathcal G_n .
+  \label{eq:c4_representacion_medible}
+\end{equation}
+La regla ajustada y las transformaciones que utiliza para emitir deben quedar determinadas por la información del corte $u_n$, con la ampliación de~\eqref{eq:c2_prediccion_medible} si se usan sorteos admisibles. La representación puede incluir registros retardados, diferencias entre observaciones comparables, estadísticos móviles y productos con validez futura que ya hayan llegado al corte. Por ejemplo, el intervalo de validez de un pronóstico meteorológico determina su correspondencia con la ventana objetivo. Su marca de acceso determina si puede utilizarse como entrada.
+
+Una ventana de observaciones permite representar nivel, cambios recientes o variabilidad de la concentración. Si $Z_i$ es una entrada de esa ventana, $M_{ni}$ indica su disponibilidad y $a_{ni}\geq 0$ son pesos, una media móvil se calcula como $\sum_{i\in W}M_{ni}a_{ni}Z_i/\sum_{i\in W}M_{ni}a_{ni}$ cuando el denominador es positivo. El numerador usa una contribución nula cuando $Z_i$ está ausente. Si el denominador es cero, se requiere una regla definida para ese caso, por ejemplo acompañar un valor convencional con un indicador de ausencia. La elección de índices y pesos debe respetar el mismo corte de disponibilidad. Para campos atmosféricos, también pueden resumirse valores sobre celdas o estratos de altura mediante pesos acordes con el área, la profundidad o el objetivo físico del resumen. Estos son atributos de la regla de pronóstico. La reconstrucción de un promedio físico a partir de registros procesados exige las condiciones de agregación desarrolladas en C2. Las ventanas solapadas pueden además inducir dependencia entre filas, como muestra~\eqref{eq:autocovarianza_ventanas_solapadas}.
+
+El número de coordenadas de $\Phi_{n,h}$ describe la dimensión de la representación. Duplicar una coordenada aumenta la dimensión y deja igual la información generada. En cambio, resumir una ventana por su media pierde el orden de las observaciones y puede eliminar diferencias pertinentes para pronosticar el siguiente registro. Bajo pérdida cuadrática, conservar el óptimo poblacional requiere que $\mathbb E[Y_{n,h}\mid\mathcal G_n]$ sea casi seguramente una función de $\Phi_{n,h}$, por~\eqref{eq:descomposicion_error_condicional} y la propiedad de torre. Conservar toda la ley condicional exige una condición más fuerte. Una ventana finita puede aportar información sobre un estado atmosférico parcialmente observado. Su capacidad para recuperar ese estado depende de la dinámica y del operador de observación discutidos en C3.
+
+Para ajustar una regla al corte $u_n$, se reconstruyen las entradas base $Z_{i,h}$ de cada origen histórico a partir de la información $\mathcal G_i$ que le corresponde. En el régimen operativo, $Z_{i,h}$ es $\mathcal G_i$-medible y conserva el estado de acceso y las versiones de ese origen. En el conjunto de ajuste entran solo las filas cuya versión objetivo se haya recibido al corte $u_n$. El cierre del intervalo de validez no asegura ese acceso.
+
+Una transformación puede estimarse después de los orígenes de ajuste. Si $\widehat\theta_n$ recoge parámetros y decisiones calculados con datos admisibles al corte $u_n$ y $g_h$ es conjuntamente medible, los pares de ajuste usan entradas $g_h(Z_{i,h},\widehat\theta_n)$ y la emisión usa $g_h(Z_{n,h},\widehat\theta_n)$. La última composición es medible al corte de emisión, incluida la aleatoriedad autorizada si corresponde. La entrada transformada de una fila de ajuste puede depender de datos recibidos después de $u_i$ a través de $\widehat\theta_n$. Por ejemplo, un centrado estimado con registros de ajuste puede aplicarse a todos ellos sin cambiar sus versiones de origen. Para evaluar una emisión en $u_i$, tanto la regla como sus transformaciones deben quedar determinados por la información admisible en $u_i$. La normalización, la imputación, la selección de variables y el ajuste de hiperparámetros se someten al mismo límite. Si una transformación usa etiquetas para construir predictores, también debe reproducirse la forma en que tales entradas podrán construirse al emitir.
+
+% C4-U1-04
+Para varios horizontes, una estrategia directa ajusta una regla por horizonte. Una estrategia recursiva ajusta una transición de un paso y utiliza sus propias salidas en predicciones sucesivas \parencite[\S\S~2--3, pp.~4--6]{lim2020tft}. El uso recursivo puede generar entradas distintas de las empleadas durante el ajuste y requiere especificar el tratamiento de las covariables futuras aún desconocidas. Por~\eqref{eq:c2_torre_estados} y~\eqref{eq:c2_propagacion_nucleos}, aplicar una transición no lineal a una media no reproduce en general la media obtenida al propagar la distribución del estado. Una regla multisalida emite el vector de pronósticos en un solo ajuste. Con acciones libres y pérdida separable, la decisión poblacional se descompone como en~\eqref{eq:c2_riesgo_separable}, aunque el uso de parámetros compartidos puede acoplar las estimaciones. Para pronosticar un funcional que depende de varios horizontes, como la probabilidad de al menos una excedencia, un vector de estimaciones puntuales generalmente es insuficiente. Las estrategias híbridas pueden ajustar reglas por horizonte que reciben pronósticos de pasos previos, siempre que esas entradas se construyan de forma compatible con el régimen de emisión.
+
+% C4-U2-01 · H-01
+Una vez definida la representación, un árbol aproxima la relación entre entradas y objetivo mediante divisiones sucesivas. Con predictores reales, los cortes paralelos a los ejes separan el dominio en regiones terminales $R_j$.
+
+Un árbol de regresión con salida constante en cada hoja toma la forma
+\begin{equation}
+  T(x)=\sum_{j=1}^{J}c_j\,\mathbf 1_{\{x\in R_j\}},
+  \qquad
+  c_j\in\operatorname*{arg\,min}_{c}
+      \sum_{i:x_i\in R_j}w_i L(c,y_i),
+  \label{eq:c4_arbol_riesgo_hoja}
+\end{equation}
+donde $w_i$ son pesos no negativos con suma positiva en cada hoja considerada. Como en C2 y C3, la pérdida $L(a,y)$ recibe primero la acción $a$ y después el resultado $y$. Una división aplicada dentro de una región ya delimitada puede representar que el efecto de un predictor depende de los valores de otro. Para pérdida cuadrática, $c_j$ es la media ponderada de las respuestas en la hoja. Cada valor es una combinación convexa y permanece en el intervalo de respuestas con peso positivo. Las pérdidas absoluta y cuantílica conducen, respectivamente, a medianas y cuantiles empíricos ponderados. Bajo Brier, la salida de hoja para el indicador de excedencia es la proporción ponderada de casos excedentes. Una decisión de emitir una alerta a partir de esa probabilidad exige además los costos de C2 \parencite[\S\S~9.2.2--9.2.3, pp.~307--310]{hastie2009c3}.
+
+% C4-U2-02
+Para un nodo $A$ dividido en dos hijos $L$ y $R$, sea $\operatorname{SSE}(A)$ la suma ponderada de cuadrados de los residuos respecto de la media $\bar y_A$, y sean $W_A,W_L,W_R$ los pesos totales. Si los dos hijos tienen peso positivo, expandir cada residuo respecto de la media de su hijo da
+\begin{equation}
+  \operatorname{SSE}(A)-\operatorname{SSE}(L)-\operatorname{SSE}(R)
+   =\frac{W_LW_R}{W_A}(\bar y_L-\bar y_R)^2 .
+  \label{eq:c4_ganancia_cuadratica}
+\end{equation}
+Los términos cruzados se anulan porque los residuos ponderados suman cero dentro de cada hijo. La ganancia es positiva si las medias difieren. Así se comparan cortes admisibles en un nodo, dada la partición que imponen sus antecesores. La elección que más reduce el error en ese nodo puede dejar menos margen para mejorar el ajuste con los cortes restantes. Por ello, la búsqueda voraz local no garantiza un árbol globalmente óptimo para una profundidad o complejidad dada \parencite[\S~9.2.2, pp.~307--308]{hastie2009c3}.
+
+% C4-U2-03
+Si se evalúan todas las particiones admisibles determinadas por el orden de una variable, una transformación estrictamente creciente conserva las particiones de entrenamiento y las ganancias. Esta afirmación supone criterios que sólo dependen de la pertenencia a las regiones y procedimientos compatibles para resolver empates. Una transformación estrictamente decreciente invierte la orientación de las divisiones, con el ajuste correspondiente de la convención de los bordes. Transformaciones que agrupan valores distintos, rejillas de umbrales y tratamientos diferentes de valores faltantes pueden cambiar los cortes candidatos. Incluso con el mismo orden de entrenamiento, la predicción en una observación nueva puede depender de cómo se elige el umbral entre dos valores consecutivos. El panel (a) de la Figura~\ref{fig:c4_arbol_potenciacion} compara puntos medios en las escalas $x$ y $e^x$. Si se transportara el umbral original mediante la transformación, en lugar de recalcular el punto medio, se conservaría también la predicción del caso nuevo.
+
+% C4-U3-01
+{\clubpenalty=10000
+El \emph{bagging} genera aprendices sobre remuestras del conjunto de ajuste y combina sus predicciones. En su forma regresiva habitual se promedian las salidas. Una construcción usual de bosques aleatorios añade una selección aleatoria de predictores candidatos en cada división, además de la aleatorización de las muestras. Esta construcción ilustra el principio y deja lugar a variantes con otras formas de aleatorización \parencite[\S\S~1.1, 4 y 11, pp.~6, 11--12 y 25--26]{breiman2001rf}. Un promedio convexo de árboles de medias de hoja ajustados con remuestras conserva el intervalo de respuestas de entrenamiento. Bajo pérdida cuadrática, su error para una misma observación es a lo sumo el promedio de los errores de sus componentes, por convexidad. Para compararlo con el mejor componente o con otro tipo de predictor, se requiere un argumento adicional \parencite[\S\S~8.7 y 15.2, pp.~282--283 y 587--588]{hastie2009c3}.\par}
+
+% C4-U3-02, C4-U3-03 · H-03
+Sea $\overline T_B(x)=B^{-1}\sum_{b=1}^B T_b(x)$ el promedio de predicciones cuadrado-integrables en un punto fijo $x$. Su varianza depende de la ley respecto de la cual se evalúa la variabilidad. La identidad general y su reducción cuando hay varianza común $\sigma_T^2>0$ y correlación común $\rho$ son
+\begin{equation}
+\begin{aligned}
+  \operatorname{Var}(\overline T_B)
+    &=\frac{1}{B^2}
+      \left[\sum_{b=1}^B\operatorname{Var}(T_b)
+      +2\sum_{b<c}\operatorname{Cov}(T_b,T_c)\right],\\
+  \operatorname{Var}(\overline T_B)
+    &=\sigma_T^2\left[\rho+\frac{1-\rho}{B}\right].
+\end{aligned}
+  \label{eq:c4_varianza_arboles}
+\end{equation}
+Para $B\geq2$ se requiere $-1/(B-1)\leq\rho\leq1$. En efecto, la matriz de correlación actúa por $1+(B-1)\rho$ en la dirección del vector constante y por $1-\rho$ en sus direcciones ortogonales. Una correlación negativa fija es incompatible con un número arbitrariamente grande de árboles \parencite[\S\S~15.2 y 15.4.1, pp.~588 y 597--598]{hastie2009c3}.
+
+Considérese ahora la muestra original $\mathcal D$ y supóngase que, condicionados a ella y a las decisiones comunes de ajuste, los árboles se generan con aleatorizaciones independientes de igual ley. Incluyendo en el condicionamiento las decisiones comunes si éstas también son aleatorias, denótense por $\mu_{\mathcal D}(x)$ y $v_{\mathcal D}(x)$ la media y la varianza condicionales de un árbol. La ley de varianza total da
+\begin{equation}
+  \operatorname{Var}(\overline T_B(x))
+  =\frac{\mathbb E[v_{\mathcal D}(x)]}{B}
+   +\operatorname{Var}(\mu_{\mathcal D}(x)).
+  \label{eq:c4_varianza_condicional_bosque}
+\end{equation}
+Para dos árboles distintos, la covarianza marginal es $\operatorname{Var}(\mu_{\mathcal D}(x))$. Aumentar $B$ reduce la variación que queda al fijar $\mathcal D$ y deja la variación de la media condicional entre ajustes.
+
+Para evaluar el bosque en un par aleatorio $(X,Y)$, supóngase que $Y$ y las predicciones $T_b(X)$ son cuadrado-integrables y que, dada $\mathcal D$, el conjunto de sorteos de los árboles es independiente de $(X,Y)$. Entonces, al condicionar en $(\mathcal D,X,Y)$, la media de $\overline T_B(X)$ es $\mu_{\mathcal D}(X)$ y su varianza es $v_{\mathcal D}(X)/B$. El término cruzado se anula al expandir el cuadrado y se obtiene
+\begin{equation}
+  \mathbb E[(Y-\overline T_B(X))^2]
+   =\mathbb E[(Y-\mu_{\mathcal D}(X))^2]
+      +\frac{1}{B}\mathbb E[v_{\mathcal D}(X)] .
+  \label{eq:c4_riesgo_bosque_finito}
+\end{equation}
+El término adicional mide el efecto de usar un número finito de árboles.
+
+{\clubpenalty=10000
+Con el diseño de copia independiente de~\eqref{eq:c3_riesgos}, la identidad corresponde al riesgo bajo la ley fija $P$, promediado sobre los ajustes. Una continuación temporal puede depender de la historia de entrenamiento. La identidad usa entonces esa ley conjunta. La comparación entre familias depende también del riesgo de cada predictor medio.\par}
+
+% C4-U3-04 · H-04
+El bootstrap ordinario con $m$ extracciones uniformes independientes sobre $n$ filas omite un índice dado con probabilidad $(1-1/n)^m$. La evaluación fuera de bolsa utiliza para cada caso los árboles que omitieron ese índice \parencite[\S~3.1, p.~11]{breiman2001rf}. Considérese una secuencia de registros Bernoulli equiprobables e independientes, recibidos sin demora. La fila de origen $i$ es $(Y_i,Y_{i+1})$, para $i=0,1,2$, con el registro actual como entrada y el siguiente como etiqueta. En la trayectoria $(0,1,0,1)$, una remuestra de orígenes $(1,2,2)$ omite la fila de origen 0 y utiliza su etiqueta $Y_1$ como entrada del origen 1. Un árbol con un corte ajustado a la remuestra predice 1 en $Y_0=0$. Si solo cambia $Y_1$ a cero, las entradas de la remuestra son iguales y el árbol de medias predice $2/3$. Las dos historias comparten la información de origen 0, y la predicción fuera de bolsa cambia con un dato posterior a ese corte.
+
+El solapamiento de filas surge aquí al repetir un registro en dos papeles y puede generar dependencia incluso con registros independientes. La violación del régimen de emisión se comprueba por el acceso posterior del registro. La dependencia entre filas y el incumplimiento del corte son cuestiones distintas. La definición del tamaño efectivo de~\eqref{eq:c3_tamano_efectivo} se refiere a la varianza de un promedio específico. El diseño de la evaluación y el uso de remuestras que conserven la dependencia requieren establecer su finalidad y sus hipótesis.
+
+% C4-U4-01, C4-U4-02 · H-01, H-05
+En la potenciación por gradiente, o \emph{gradient boosting}, los árboles se ajustan sucesivamente para construir una función aditiva. Sea $\mathcal L(F)=\sum_i L(F(x_i),y_i)$ la pérdida empírica y supóngase que se alcanza un mínimo constante $F_0$. Para una pérdida diferenciable en su primer argumento, la derivada con respecto a $F(x_i)$ determina la coordenada $i$ del gradiente en el vector de predicciones sobre la muestra. Una iteración de la formulación de Friedman puede expresarse como
+\begin{equation}
+\begin{aligned}
+  r_{im}&=-\left.\partial_a L(a,y_i)\right|_{a=F_{m-1}(x_i)},\\
+  H_m&\in\operatorname*{arg\,min}_{H}\sum_i(r_{im}-H(x_i))^2,\\
+  \eta_m&\in\operatorname*{arg\,min}_{\eta\in\Lambda_m}
+                \mathcal L(F_{m-1}+\eta H_m),\\
+  F_m&=F_{m-1}+\nu\eta_m H_m,\qquad 0<\nu\leq1 .
+\end{aligned}
+  \label{eq:c4_boosting_funcional}
+\end{equation}
+La clase de aprendices débiles delimita la aproximación al gradiente. La búsqueda de paso usa la pérdida original y la contracción $\nu$ modera el incremento. Con una partición fija, pueden buscarse correcciones separadas por hoja \parencite[\S\S~2--4 y 5, pp.~1191--1196 y 1203]{friedman2001gbm}.
+
+{\clubpenalty=10000
+Si el dominio de búsqueda $\Lambda_m$ incluye cero y el mínimo se alcanza, el paso completo deja una pérdida a lo sumo igual a la anterior. Una pérdida continua sobre un intervalo compacto de pasos admisibles satisface la hipótesis de existencia. Si la dirección ajustada se anula en la muestra, todos los pasos dejan su pérdida igual y puede elegirse cero. Para una dirección no nula, la contracción conserva la desigualdad cuando el segmento de actualización es admisible y la pérdida es convexa a lo largo de él. En efecto, el valor contraído está acotado por la interpolación lineal entre las pérdidas inicial y final. Con pérdidas no convexas se puede comprobar el descenso en el paso efectivamente aplicado. Un mínimo en el extremo del recorrido, por sí solo, no garantiza descenso en un punto interior.\par}
+
+Con $L(a,y)=(y-a)^2/2$, los pseudorresiduos son los residuos del ajuste vigente. Para hojas de medias residuales se cumple $\sum_i r_{im}H_m(x_i)=\sum_i H_m(x_i)^2$. Por ello el paso óptimo sobre $\mathbb R$ es uno cuando el vector ajustado es distinto de cero. Con pérdida absoluta, el signo del residuo da el pseudorresiduo fuera de los empates y una mediana del residuo minimiza la pérdida original en una hoja fija \parencite[\S\S~4.1--4.2, pp.~1194--1196]{friedman2001gbm}. Para $L_\tau(a,y)=\rho_\tau(y-a)$, como en~\eqref{eq:c2_pinball_cuantiles}, el pseudorresiduo vale $\tau$ cuando $y_i>F_{m-1}(x_i)$ y $\tau-1$ cuando $y_i<F_{m-1}(x_i)$. En un empate puede tomarse un valor de $[\tau-1,\tau]$, el negativo del intervalo de subgradientes respecto de la acción. Una vez fijada la partición, un cuantil del residuo de cada hoja minimiza la pinball respecto de un incremento común para esa hoja.
+
+% C4-U4-03 · H-01, H-06
+Chen y Guestrin formulan XGBoost con una pérdida diferenciable y convexa. En su aproximación de segundo orden, cuando la pérdida admite una expansión cuadrática en la acción alrededor del ajuste actual, sean $g_i$ y $k_i$ sus derivadas primera y segunda respecto de ese argumento. En una partición en $J$ hojas, denote $G_j=\sum_{i:x_i\in R_j}g_i$ y $H_j=\sum_{i:x_i\in R_j}k_i$. Para penalizaciones $\lambda,\gamma\geq0$, el objetivo aproximado, salvo constantes, y el incremento óptimo de cada hoja son
+\begin{equation}
+\begin{aligned}
+  Q(w)&=\sum_{j=1}^{J}\left[G_jw_j+\tfrac12(H_j+\lambda)w_j^2\right]
+                +\gamma J,\\
+  w_j^\star&=-\frac{G_j}{H_j+\lambda},
+          \qquad H_j+\lambda>0 .
+\end{aligned}
+  \label{eq:c4_xgboost_segundo_orden}
+\end{equation}
+Con curvatura positiva, sustituir $w_j^\star$ da la contribución $-G_j^2/[2(H_j+\lambda)]$. Comparar el nodo con sus dos hijos y descontar el costo de una hoja adicional da la ganancia de la división, cuando los mínimos comparados están definidos. Si $H_j+\lambda=0$, la contribución es constante si $G_j=0$, y lineal sin mínimo finito sobre $\mathbb R$ si $G_j\ne0$. Con curvatura negativa, el objetivo cuadrático no está acotado inferiormente sobre $\mathbb R$. Este último caso delimita la extensión algebraica fuera de la hipótesis convexa de la fuente.
+
+La expansión es exacta para pérdida cuadrática. Con otras pérdidas suaves, reducir el objetivo aproximado puede aumentar el original, según el paso y el resto de Taylor \parencite[\S\S~2.1--2.3, ecs.~(1)--(7)]{chen2016xgboost}. En \eqref{eq:c2_pinball_cuantiles}, la segunda derivada ordinaria respecto de la acción es cero fuera del quiebre e indefinida en él. Si el paso cruza el quiebre, la aproximación cuadrática local no recoge el cambio de pendiente.
+
+% C4-U4-04 y C4-U2-03
+Las correcciones aditivas son de signo libre. En el panel (b) de la Figura~\ref{fig:c4_arbol_potenciacion}, cuatro casos con respuestas $(0,1,1,1)$ dan un ajuste constante inicial de $0{,}75$. Para pérdida cuadrática y árboles de un corte, las dos variables empatan en la primera división. Si se elige $x_1$, la primera corrección da $(0{,}50,0{,}50,1,1)$. La segunda elige $x_2$ y produce $(0{,}25,0{,}75,0{,}75,1{,}25)$. El exceso sobre el máximo observado ocurre en un caso del conjunto de entrenamiento.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{figuras/fig_c4_arbol_potenciacion.pdf}
+  \caption{Dos ejemplos sintéticos de árboles con hojas constantes.
+  (a) Las observaciones de entrenamiento en $x=0$ y $x=2$ tienen respuestas 0 y 1.
+  El punto medio en $x$ es 1 y el punto medio en $e^x$, expresado en la escala de $x$,
+  es $\log[(1+e^2)/2]\simeq1{,}434$.
+  Ambos cortes separan las mismas observaciones de entrenamiento.
+  La línea punteada en $x=1{,}2$ identifica un caso nuevo que recibe predicciones distintas.
+  (b) Respuestas y predicciones antes del primer ajuste ($F_0$) y después de dos correcciones
+  ($F_1$ y $F_2$), con pérdida cuadrática, profundidad uno y contracción unitaria.
+  Las líneas conectan los casos para facilitar la lectura y la franja gris marca el rango
+  de las respuestas. El valor $F_2(1,1)=1{,}25$ supera ese rango.}
+  \label{fig:c4_arbol_potenciacion}
+\end{figure}
+
+La acotación por las respuestas de entrenamiento y la continuación de una tendencia fuera del dominio observado son propiedades distintas. Para una suma finita de árboles de hojas constantes, al fijar las demás coordenadas y variar una entrada más allá de todos sus umbrales aprendidos, las asignaciones a hojas permanecen constantes. El ejemplo de potenciación excede el rango de respuestas y conserva ese comportamiento por tramos. Los árboles y sus ensambles amplían las relaciones que pueden representarse a partir de las entradas disponibles. Las arquitecturas que aprenden representaciones temporales internamente ofrecen otra vía para construir esas relaciones. En ambos casos, establecer la utilidad predictiva de la información atmosférica requiere una comparación sobre la misma tarea de pronóstico.
