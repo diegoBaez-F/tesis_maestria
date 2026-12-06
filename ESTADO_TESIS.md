@@ -431,3 +431,4 @@ La investigación evolucionó hacia dos líneas complementarias:
 - [x] Incorporar, verificar en compilación e inspeccionar visualmente la apertura del Capítulo 3 y la Sección 3.1 (`463eae4` + `a0d1611`).
 - [x] Incorporar, verificar en compilación e inspeccionar visualmente la Sección 3.2 del Capítulo 3 (`bde73ce` + `295e570`).
 - [x] Incorporar, verificar en compilación e inspeccionar visualmente la Sección 3.3 del Capítulo 3 y la Tabla 3.1 (`9cb1376` + `8fda104` / `ae17793`, con las tres precisiones localizadas previas a la incorporación).
+- [x] Incorporar, verificar en compilación e inspeccionar visualmente la Sección 3.4 del Capítulo 3 y la Tabla 3.2 (`ea39bd6` + `1b44c1a` / `2b01c2d`, con las cinco precisiones localizadas previas a la incorporación).
