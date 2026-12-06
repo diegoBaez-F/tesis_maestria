@@ -345,6 +345,10 @@ La investigación evolucionó hacia dos líneas complementarias:
   - **PDF y continuidad.** El PDF oficial tiene 171 páginas y SHA-256 `da1119aa2d68352c608cc6ef4cdc7b1955de1a32ca1e5cdc235c1ed0de2058d5`. El expediente de incorporación se conserva en `IA/C7/OPENCODE/SAVANT/incorporacion_oficial/` del repositorio de investigación.
 
 
+- **2026-12-06, incorporación de los fundamentos estadísticos complementarios.** Conforme a la propuesta aprobada `c2bbb6e2ff868646766e3dac6e01b1ff843fc0ef` de investigación se incorporaron IF-01–IF-06 en C1, C3 y C7 y TR-01 en C7 y `AGENTS.md`. C3 incluye ambos regímenes gaussianos de mínimos cuadrados, la tolerancia de exceso esperado y sus límites de aplicación. Quedan abiertas las decisiones metodológicas y experimentales.
+  - **Verificación.** XeLaTeX, Biber y latexmk produjeron 175 páginas. Se conservaron las 256 etiquetas, las ecuaciones (2.1)–(2.214) y las 27 figuras del capítulo 2. Se revisaron los pasajes incorporados, sus transiciones, la repaginación y la bibliografía. Las páginas PDF 3–90 coinciden por texto y raster con el borrador de partida. La entrada nueva es Hastie et al. (2022), [32]. El registro final resuelve citas y referencias sin desbordamientos ni caracteres ausentes. Permanecen los avisos técnicos preexistentes.
+  - **Trazabilidad.** SHA-256 de `main.pdf`: `257442ccfe4e7a325e7d5eff1ef76054b70fff82f024d32caeca1cac513b0b12`. Véase el [informe de incorporación](../investigacion_tesis/ESTADO_DEL_ARTE/EA6/INTEGRACION_FUNDAMENTOS/CODEX/INFORME_INCORPORACION_FUNDAMENTOS.md). Pendiente de revisión del investigador, sin commit ni sincronización.
+
 ## Tareas pendientes (actualizar al cerrar cada sesión)
 
 - [x] Revisar el estado de los repositorios en Debian y `cluster` y completar la sincronización inicial (sincronizados en `95acb40`).

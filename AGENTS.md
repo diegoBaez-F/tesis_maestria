@@ -21,6 +21,11 @@
   - hipótesis o líneas en discusión.
 - No copiar grandes conjuntos de datos desde proyectos experimentales. Incorporar únicamente los productos finales necesarios para la memoria (figuras, tablas o resúmenes verificados).
 
+## Fundamentación de las decisiones metodológicas
+
+- Justificar cada decisión metodológica relevante mediante el marco teórico, el estado del arte, una propiedad verificada de los datos o una inferencia explícitamente fundamentada. Registrar la población, el supuesto y el alcance de la justificación cuando afecten la interpretación.
+- Cuando esos fundamentos sean insuficientes, formular una hipótesis experimental verificable. Distinguir la hipótesis, las condiciones para contrastarla y el resultado efectivamente observado.
+
 ## Criterios de redacción científica
 
 - Redactar en español académico, con un estilo natural, sobrio, preciso y directo.
