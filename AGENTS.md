@@ -29,6 +29,11 @@
 ## Criterios de redacción científica
 
 - Redactar en español académico, con un estilo natural, sobrio, preciso y directo.
+- Favorecer una voz académica natural que refleje el pensamiento y la comprensión del investigador.
+- Evitar la recurrencia excesiva de patrones sintácticos formularios y prestar especial atención al uso reiterado de los dos puntos como mecanismo explicativo en la prosa. No prohibirlos: conservarlos cuando cumplan una función natural, especialmente al introducir ecuaciones o enumeraciones.
+- Evitar sustituir mecánicamente un patrón repetitivo por otro. La simplificación sintáctica no debe eliminar contenido científico; retirar aclaraciones redundantes únicamente cuando no aporten al desarrollo.
+- Mantener una correspondencia precisa entre cada afirmación científica y las referencias que la sustentan, separando de ellas los anuncios sobre la organización expositiva propia.
+- Distinguir en los registros las revisiones personales del investigador de las auditorías efectuadas por agentes de IA.
 - Priorizar el contenido científico y la claridad argumental sobre la ornamentación lingüística.
 - Evitar expresiones grandilocuentes, afirmaciones genéricas, frases de relleno y fórmulas discursivas características de textos generados por IA.
 - Evitar el uso reiterado de conectores como «En este contexto», «Cabe destacar», «Resulta fundamental» o expresiones similares cuando no cumplan una función argumental concreta.
