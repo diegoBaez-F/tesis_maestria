@@ -6,7 +6,7 @@
 - **Objeto:** primera lectura rápida del capítulo 3, «Estado del arte», pp. impresas 166–186 del manuscrito de 203 páginas titulado «Caracterización de contaminantes atmosféricos y predicción horaria de material particulado fino mediante aprendizaje automático».
 - **Naturaleza:** segunda revisión personal del investigador, posterior a la primera revisión personal del marco teórico. No es una auditoría bibliográfica exhaustiva ni una aprobación definitiva del capítulo. Codex preserva y organiza las instrucciones del investigador; no presenta esta tarea documental como una validación científica independiente.
 - **Base del repositorio:** rama `main`, HEAD `15dae1db225c46164fe68472b21f7a1c014613bb`, coincidente con `github/main` mediante consulta directa al remoto. Sin modificaciones iniciales de archivos versionados; único archivo sin seguimiento: `main_anotado.pdf`, cuya preservación y exclusión del commit están expresamente autorizadas en esta sesión.
-- **Alcance ejecutado:** registro, criterios generales y planificación. No se modifican capítulos LaTeX, citas, ecuaciones, bibliografía, tablas o figuras; no se realizan auditorías ni se compila. No se inicia la etapa 2.
+- **Alcance de la etapa documental (90c94d0):** registro, criterios generales y planificación. No se modifican capítulos LaTeX, citas, ecuaciones, bibliografía, tablas o figuras; no se realizan auditorías ni se compila. No se inicia la etapa 2.
 - **Sincronización de esta sesión:** publicación normal en GitHub solicitada expresamente por el investigador, conforme al alcance de las sesiones anteriores en Debian. No se accede a `cluster` ni se afirma que esté sincronizado; la descripción histórica de dos copias sin remoto central en `AGENTS.md` no describe la publicación actual en GitHub.
 
 ## Identificación y preservación del PDF personal
@@ -234,3 +234,197 @@ Las auditorías deberán distinguir errores de atribución, interpretaciones ins
 - Revisión del diff documental y de su alcance; sin cambios en el manuscrito ni sus recursos. No se compila el PDF.
 - Conservación del SHA-256 del PDF personal identificado, fuera del staging y del commit; conservación de `main.pdf`.
 - Commit específico solicitado: «Registra segunda revisión personal del investigador sobre el estado del arte». Publicación mediante push normal a `github/main` y comprobación de coincidencia del HEAD local con el remoto; el identificador y resultado efectivos se comunican al cierre, sin anticiparlos como realizados.
+
+
+## Etapa 2 — Decisiones del investigador y ejecución editorial
+
+Base autorizada: `90c94d0e275388588220318dfde38450a956d295`, verificada coincidente con GitHub. Árbol inicial sin cambios versionados; PDF personal autorizado sin seguimiento, SHA-256 intacto `291abe25e6c91e94825518060757dc0fdaff0e5e6f517ec7f6db9d1266eb30f8`. Esta actualización sucede a la etapa documental descrita arriba; sus restricciones históricas no describen la nueva autorización editorial. No se inicia la etapa 3 ni se reconstruye 3.5.
+
+### Resolución de los siete resaltados
+
+Las transcripciones y fechas originales se conservan arriba. Los siete resaltados dejan de estar pendientes de discusión; las comprobaciones científicas indicadas siguen pendientes.
+
+| Registro | Decisión aprobada por el investigador | Aplicación y comprobaciones pendientes |
+| --- | --- | --- |
+| RP2-177-01 | Describir directamente el efecto del preprocesamiento sobre la predicción y separar metodología de resultados cuantitativos. | Aplicada la reformulación editorial y la separación en párrafos. Pendientes autoría, procedimiento experimental y cifras originales de Milli; no se cambian atribución, diseño ni resultados publicados en el manuscrito de base. |
+| RP2-177-02 | Corregir asteriscos de series mode mediante composición LaTeX. | Aplicado `\emph{series mode}`. Significado preciso pendiente de comprobación bibliográfica. |
+| RP2-177-03 | Sustituir «blanco» por «variable objetivo». | Aplicado en el cierre de 3.3. Se conserva la oración sobre Tabla 3.1; su permanencia depende de la evaluación estructural futura. |
+| RP2-177-04 | Eliminar la aclaración sobre imposibilidad de regla universal de deterioro por horizonte o superioridad general de arquitectura; exponer directamente factores del desempeño. | Eliminada únicamente la aclaración indicada, conservando red, plazo, variable objetivo, pérdida y decisión evaluada como factores, y todos los resultados anteriores. |
+| RP2-177-05 | Retirar transición artificial si la continuidad basta; si hiciera falta, introducir brevemente el aporte de información atmosférica y modelos físico-químicos. | Retirada la oración: la introducción inmediata de 3.4 presenta las cinco vías de integración y aporta continuidad. |
+| RP2-180-01 | Integrar CHIMERE sin paréntesis en la descripción del ensamble CAMS; conservar IFS, diseño y resultados. | Aplicado «ensamble europeo CAMS de siete CTM, entre ellos CHIMERE, con meteorología IFS». Composición histórica del ensamble pendiente de comprobación. |
+| RP2-180-02 | Eliminar «El estudio mostró además matices de especificación» y presentar directamente los tres resultados. | Aplicado: párrafo independiente y oraciones separadas para predictores meteorológicos, máximos diarios y excedencias, con cifras y citas conservadas. |
+
+**Relevancia para decisiones futuras:** Milli y Bertrand et al. se registran como antecedentes especialmente relevantes para el preprocesamiento de observaciones y la incorporación de información atmosférica. Esta pertinencia no valida sus afirmaciones ni decide todavía el procedimiento de nuestra investigación.
+
+### Preservación y comprobación de localizadores de las citas simplificadas
+
+Se conservan a continuación los tres párrafos originales de la base con todos sus comandos bibliográficos, localizadores y afirmaciones. Las dos citas de la p. 166 y las tres llamadas de la p. 167 (una de ellas múltiple) pasan a presentación numérica simple. Son seis referencias individuales; no se eliminan claves ni se trasladan citas a otra afirmación. La comprobación es documental contra la fuente LaTeX y el registro histórico, sin lectura nueva de publicaciones ni validación bibliográfica.
+
+```latex
+En Asunción, la campaña de junio de 2014 documentó concentraciones superficiales de \(\mathrm{PM}_{2{,}5}\) mediante muestras gravimétricas de 24 horas obtenidas con impactadores Harvard. El diagnóstico del Centro Mario Molina Chile reporta un promedio de \(15{,}7\,\mu\mathrm{g}\,\mathrm{m}^{-3}\) para esa campaña y de \(22{,}6\,\mu\mathrm{g}\,\mathrm{m}^{-3}\) para la de 2010. Los emplazamientos de fondo urbano y de influencia vehicular registraron descensos de distinta magnitud \cite[§§7--7.1, pp.~18--20, tabla~2]{cmmch2015eaaire}. La disminución corresponde a esos sitios y períodos. La tendencia de largo plazo y las causas de la diferencia quedan indeterminadas. En junio de 2014, los niveles más altos coincidieron con días secos en el período mostrado por el informe. La coincidencia es compatible con remoción húmeda y admite también cambios en el transporte y los aportes de masa \cite[fig.~28, p.~34]{cmmch2015eaaire}.
+
+La red de la Facultad de Ingeniería de la Universidad Nacional de Asunción (FIUNA) amplió la observación a una escala útil para comparar la evolución de varios receptores durante un mismo episodio. En el episodio del 18 de junio de 2019, la ponencia reportó que nueve de once estaciones superaron el umbral diario de \(\mathrm{PM}_{2{,}5}\) empleado en el estudio. En el conjunto del año, Cerrito registró más superaciones que los emplazamientos urbanos, con diferencias también entre estaciones de alta influencia vehicular \cite[pp.~3--5 del PDF]{recalde2021eamono}. La extensión del episodio y la frecuencia de superaciones en el sitio de fondo rural motivan examinar aportes externos al tránsito urbano. La neblina observada el 18 de junio deja abierta una cuestión adicional sobre la respuesta de los contadores durante el episodio. Ese período está comprendido en el conjunto de datos publicado posteriormente para la misma red. Ambas publicaciones aportan niveles distintos de documentación sobre registros que se solapan \cites[pp.~1--2]{recalde2021eamono}[pp.~1--2 y §5]{recalde2026eadatos}.
+
+El artículo de datos describe once nodos con contadores ópticos Alphasense OPC--N2, diez en Asunción y su área metropolitana y uno en Cerrito. El conjunto abarca de abril de 2019 a diciembre de 2021. Los equipos adquieren lecturas cada cinco minutos y programan el envío cada treinta minutos. Cuando se interrumpe la conexión, los registros pueden permanecer almacenados en el nodo hasta transmitirse. El archivo publicado distingue lecturas originales y productos procesados, entre ellos interpolaciones lineales para huecos de hasta tres horas y medias móviles centradas de 24 horas \cite[pp.~1--2, tablas~1--2 y §§7.3--7.4, pp.~8--9]{recalde2026eadatos}. Por ello, la hora consignada en la serie y el momento de acceso a una versión deben interpretarse por separado. Una media centrada puede describir retrospectivamente el entorno de un episodio. Su uso como entrada al emitir depende de que estén disponibles las lecturas de toda la ventana, incluidas las posteriores a su centro. La distinción entre operador y disponibilidad, formulada en~\eqref{eq:operador_registro_temporal} y~\eqref{eq:historia_acceso_registro}, delimita así lo que el archivo publicado permite reconstruir sobre una emisión histórica.
+```
+
+Correspondencia recuperada del registro histórico `../investigacion_tesis/ESTADO_DEL_ARTE/REDACCION/SECCION_01/CODEX/REGISTRO_AFIRMACIONES_EA_03_01.tsv`. Se preservan las filas completas, con páginas impresas/internas y PDF, evidencia descrita, naturaleza y límites. Sus estados son históricos, no dictámenes de esta sesión. EA31-04 y la afirmación motivadora de aportes externos siguen pendientes de auditoría.
+
+```tsv
+id	pasaje	objeto	afirmacion	naturaleza	clave_bib	antecedente	localizador_impreso_o_interno	pagina_fisica_pdf	ejemplar_o_version	limite
+EA31-02	Campañas de Asunción	Concentración superficial	La campaña de junio de 2014 usó gravimetría de 24 horas con impactadores Harvard. La tabla informa 15,7 µg/m³ en 2014 y 22,6 µg/m³ en la campaña de 2010, con diferencias por emplazamiento.	Resultado publicado y límite de inferencia	cmmch2015eaaire	EA1-01 / EA2-03	§§7–7.1, pp. 18–20, figura 9 y tabla 2	19–21	medicion_atmosferica/CentroMarioMolinaChile2015_Asuncion.pdf	Campañas y sitios concretos. El contraste no identifica una tendencia ni su causa.
+EA31-03	Campañas de Asunción	Lluvia y concentración	Los niveles más altos coincidieron con días secos en el período mostrado. La remoción húmeda es una interpretación compatible.	Cotejo publicado e interpretación delimitada	cmmch2015eaaire	EA1-01 / EA2-03	p. 34, figura 28 y texto precedente	35	medicion_atmosferica/CentroMarioMolinaChile2015_Asuncion.pdf	Sin estimación de un efecto causal de la lluvia; pueden haber variado aportes y transporte.
+EA31-04	Primer año de la red FIUNA	Concentración por receptor	La ponencia informa nueve de once estaciones sobre el umbral diario de PM₂,₅ que empleó el 18 de junio de 2019. Cerrito registró más superaciones en el año y hubo contrastes incluso entre emplazamientos de tráfico.	Resultado publicado	recalde2021eamono	EA1-03 / EA2-02	Resultados, texto del episodio y contraste por estación, figura 2 para el contraste espacial	3–5; recuento en 4	medicion_atmosferica/Recalde2021_MonitoreoAsuncion.pdf	El recuento usa el umbral de la ponencia. La fuente del episodio y la respuesta instrumental bajo la neblina que documenta el estudio quedan indeterminadas.
+EA31-05	Primer año de la red FIUNA	Proveniencia	La ponencia cubre un año del mismo proyecto y red que el artículo de datos posterior, cuyo período incluye el de la ponencia.	Correspondencia documental	recalde2021eamono; recalde2026eadatos	EA1-02 / EA1-03	Resumen de ambas publicaciones y §5 del artículo posterior	2021: 1–2; 2026: 1–2, 5	medicion_atmosferica/Recalde2021_MonitoreoAsuncion.pdf; medicion_atmosferica/Recalde2026.pdf	Evidencias solapadas. Los productos y criterios de las dos publicaciones no tienen por qué coincidir registro a registro.
+EA31-06	Archivo FIUNA	Instrumento, red y relojes	Once nodos OPC–N2 en Asunción, área metropolitana y Cerrito, entre abril de 2019 y diciembre de 2021. Adquisición cada 5 minutos y transmisión programada cada 30 minutos con almacenamiento local en caso de interrupción.	Documentación del artículo de datos	recalde2026eadatos	EA1-02 / EA2-01	Resumen, especificaciones, tabla 1 y §7.3, pp. 1–2, 5 y 8	1–2, 5, 8	medicion_atmosferica/Recalde2026.pdf	Las frecuencias nominales no establecen la fecha efectiva de acceso ni la cobertura de cada nodo.
+EA31-07	Archivo FIUNA	Soporte y transformación	Se documentan interpolaciones lineales en huecos de hasta tres horas y medias centradas de 24 horas. Para utilizar el valor centrado al emitir se requieren las lecturas de toda su ventana.	Documentación del producto y deducción a partir de C1–C2	recalde2026eadatos	EA1-02 / EA2-01 y C1–C2	Tabla 2 y §7.4, pasos 2 y 4, pp. 6 y 8–9. Operador e historia observacional del capítulo 2	6, 8–9	medicion_atmosferica/Recalde2026.pdf	La marca de un resumen retrospectivo no documenta su disponibilidad histórica.
+```
+
+Las restantes citas detalladas del capítulo se mantienen en esta etapa; el criterio transversal no se aplica globalmente. En particular se conservan los localizadores de antecedentes pendientes y los ligados a formulaciones concretas.
+
+### Intervenciones aplicadas individualmente
+
+Los identificadores con página remiten a la paginación del PDF anotado de 203 páginas. Los identificadores TIP distinguen cada aparición, en orden de lectura de la fuente; no representan nuevas decisiones científicas.
+
+| Identificador | Cambio aplicado |
+| --- | --- |
+| 166-01 | Cita de campañas: presentación numérica simple tras preservar §§7–7.1, pp. 18–20 y tabla 2. |
+| 166-02 | Cita sobre días secos: presentación simple tras preservar figura 28 y p. 34. |
+| 167-01 | Cita del episodio y Cerrito: presentación simple; preservadas pp. 3–5 PDF. |
+| 167-02 | Cita múltiple de publicaciones solapadas: presentación simple; conservadas ambas claves y sus localizadores. |
+| 167-03 | Cita del archivo FIUNA: presentación simple; preservadas pp. 1–2, tablas 1–2, §§7.3–7.4 y pp. 8–9. |
+| 167-04 | Eliminada exclusivamente la oración sobre interpretar por separado hora de la serie y momento de acceso. |
+| 169-01 | Introducción de 3.2 sustituida por la formulación acordada; suprimida la reiteración inmediata del marco teórico. |
+| 172-01 | Aplicada la oración acordada sobre insumos oportunos y evaluación por horizonte. |
+| 172-02 | Aplicadas las dos oraciones acordadas sobre llegada de pluma, CPTEC, CAMS y AOD; conservada por ahora la salvedad superficial posterior. |
+| 172-03 | Punto seguido después de GAW y OpenAQ; resultados de GEOS-CF intactos. |
+| 173-01 | Transición acordada hacia modelos ajustados sobre concentraciones observadas. |
+| 173-02 | Título de 3.3: «Predicción de concentraciones atmosféricas». Etiqueta estable conservada. |
+| 173-03 | Introducción de 3.3 sustituida por la oración acordada sobre variable, horizonte, referencia y diseño. |
+| TIP-TimeSeriesSplit-1 | Residuo `*TimeSeriesSplit*` → `\emph{TimeSeriesSplit}`. |
+| TIP-TimeSeriesSplit-2 | Residuo `*TimeSeriesSplit*` → `\emph{TimeSeriesSplit}`. |
+| TIP-hold-out-1 | Residuo `*hold-out*` → `\emph{hold-out}`. |
+| TIP-Seasonal Naive-1 | Residuo `*Seasonal Naive*` → `\emph{Seasonal Naive}`. |
+| TIP-Seasonal Naive-2 | Residuo `*Seasonal Naive*` → `\emph{Seasonal Naive}`. |
+| TIP-Seasonal Naive-3 | Residuo `*Seasonal Naive*` → `\emph{Seasonal Naive}`. |
+| TIP-stacking-1 | Residuo `*stacking*` → `\emph{stacking}`. Se conserva Ridge cuando acompaña al término. |
+| TIP-stacking-2 | Residuo `*stacking*` → `\emph{stacking}`. Se conserva Ridge cuando acompaña al término. |
+| TIP-Stacking Ridge K-Fold-1 | Residuo `*Stacking Ridge K-Fold*` → `\emph{Stacking Ridge K-Fold}`. |
+| TIP-zero-shot-1 | Residuo `*zero-shot*` → `\emph{zero-shot}`. |
+| TIP-series mode-1 | Residuo `*series mode*` → `\emph{series mode}`. Corresponde a RP2-177-02. |
+| 175-01 | Punto seguido después de «y 28 días». |
+| 175-02 | Punto seguido después de «autocorrelación». |
+| 175-03 | Presentadas directamente las tres tareas predictivas, sin «alcance de la habilidad reportada». |
+| 176-01 | «misma habilidad» → «mismo desempeño predictivo» en Peralta; no se modifica la valoración de generalización pendiente. |
+| 176-02 | Kairos: «obtuvo un error superior al del modelo de referencia». Valor 1,0121 conservado. |
+| RP2-177-01 | Milli: introducción directa sobre preprocesamiento, separada en párrafos de los resultados; conservados procedimiento descrito, cifras y atribución. |
+| RP2-177-03a | «diferencias de blanco» → «diferencias de variable objetivo» en la oración de la Tabla 3.1, conservada provisionalmente. |
+| RP2-177-03b | «definición del blanco» → «definición de la variable objetivo» en los factores de desempeño del cierre de 3.3. |
+| RP2-177-04 | Retirada la salvedad universal indicada; conservados factores y resultados anteriores. |
+| RP2-177-05 | Retirada la transición artificial; la introducción de 3.4 presenta la continuidad. |
+| 178-01 | Título de 3.4: «Integración física y estadística». Etiqueta estable conservada. |
+| 178-02y03 | Simplificadas las cinco vías y la presentación de cuatro cuestiones de evaluación, sin repetir remisiones al marco teórico. |
+| 179-01 | Retirada exclusivamente la aclaración parentética sobre certificar el reloj operativo; conservado viento histórico. |
+| 179-02 | Aira: introducción directa de tres estaciones de Buenos Aires, conservando control del rezago y demás configuración. |
+| 175-04 | En la primera descripción de Aira se sustituye «red rala de tres estaciones» por «tres estaciones», sin alterar su alcance. |
+| 179-03 | Hinestroza-Ramírez: introducción directa del acoplamiento físico determinista sin «Conviene distinguir» ni dos puntos; resultados intactos. |
+| RP2-180-01 | Integrado CHIMERE entre comas en el ensamble de siete CTM; conservados IFS y diseño. |
+| RP2-180-02a | Retirada la introducción sobre «matices de especificación»; resultados de predictores en párrafo propio. |
+| RP2-180-02b | Punto seguido antes de resultados sobre máximos diarios; conservada su cita. |
+| RP2-180-02c | Punto seguido antes de evaluación de excedencias; conservada su cita. |
+| 183-01 | Aurora: presentación continua de salidas cada 12 h y coste para cinco días en GPU A6000; conservados ≈120 s y ≈0,03 GPU-h, retirada la salvedad sobre cociente homogéneo. |
+| 186-01 | Único ajuste local en 3.5: introducción directa de Berlinghieri sin «según verificador, población y objetivo de decisión». Resto de la síntesis intacto. |
+
+### Intervenciones aplazadas individualmente
+
+| Página / registro | Pendiente | Motivo |
+| --- | --- | --- |
+| 167 / EA31-04 | Interpretación del episodio, Cerrito, neblina y aportes externos al tránsito. | Cotejo original de Recalde et al. (2021), etapa 3. No se cambia la afirmación. |
+| 167 | Desarrollo posterior sobre promedios centrados y disponibilidad, tras retirar la oración expresamente aprobada. | Solo se acordó revisar su pertinencia; no existe decisión de retirarlo. Descripción del archivo FIUNA conservada. |
+| 170 | Valoración de WRF–SMOKE–CMAQ, resultados químicos, GDAS/FNL y limitaciones. | Auditoría de Recalde Acosta pendiente; no hay reformulación científica definitiva aprobada. Párrafo intacto. |
+| 172 | Retirada de la salvedad sobre ausencia de verificación superficial tras CPTEC/CAMS. | Se pidió reconsiderarla, sin decidir su eliminación. Se conserva como oración independiente. |
+| 172 | Interpretación de cifras de GEOS-CF. | Verificación bibliográfica futura; solo cambia puntuación. |
+| 174-1 | Ausencia de R² en Carlés 2023. | Utilidad de mencionarla por decidir en auditoría; no se elimina. |
+| 174-2 | MinMax, orden de partición y selección a partir de prueba. | No se infiere ejecución a partir de orden expositivo; cotejo pendiente. |
+| 174-3 | Independencia de evaluación con TimeSeriesSplit. | Solo se corrige tipografía, sin dictamen sobre procedimiento. |
+| 174-4 | Spearman, calendario, retardos y disponibilidad. | Afirmaciones científicas inseparables de auditoría; conservadas. |
+| 174-5 | «Persisten vacíos documentales» y evaluación prospectiva. | Pertinencia crítica ligada al alcance del póster; discusión tras cotejo. |
+| 174-6 | Corrección higroscópica y AQI2,5. | Descripción original pendiente de verificación. |
+| 174-7 | Calibración mensual, ventanas y separación validación/prueba. | Auditoría científica pendiente, sin cambios. |
+| 174-8 | Aislamiento del efecto LightGBM/XGBoost. | Pertinencia de comparación causal pendiente; no se modifica. |
+| 175 | Interpolación, relleno hacia atrás y causalidad dentro de ventanas. | Distinguir disponibilidad cronológica y causalidad requiere auditoría; no se reformula la afirmación. |
+| 176 | Generalización a sitios ausentes del ajuste. | Se corrige solo «habilidad»; pertinencia y alcance de la valoración siguen pendientes. |
+| 176 | Transferencia Arequipa–Ciudad de México. | Modelo congelado, particiones y horizonte externo requieren cotejo; texto científico conservado. |
+| 176 | Exposición de modelos fundacionales al preentrenamiento. | No se convierte posibilidad no descartada en evidencia; auditoría pendiente, sin reescritura. |
+| RP2-177-01 | Autoría, procedimiento y cifras de Milli. | Verificación original expresamente diferida; modificación solo expositiva. |
+| RP2-177-02 | Significado preciso de series mode. | Comprobación bibliográfica pendiente; no se añade definición. |
+| RP2-177-03 / 178 | Permanencia de oración y Tabla 3.1. | Evaluación estructural de la tabla en etapa 4; conservados entorno, título y contenido. |
+| RP2-180-01 | Composición histórica de CAMS. | Comprobación posterior; se conservan siete CTM, CHIMERE e IFS tal como constan en la base. |
+| 180–182 | Otros cambios no acordados. | Los dos resaltados recuperados de p. 180 ya tienen decisión; no se infieren intervenciones adicionales. |
+| 183 | Datos computacionales de Aurora. | Conservados provisionalmente todos los datos, incluida equivalencia GPU-h; fuente por verificar. |
+| 183 | Existencia, título y contenido de Tabla 3.2. | Decisión estructural pendiente; entorno y contenido intactos. |
+| 184 | Título provisional «Síntesis del estado del arte» y presentación de las tres tareas. | No se reconstruye 3.5 ni se adopta su título provisional. |
+| 184 | Salvedad sobre inexistencia de estudios, cadena local, OPC–N2/SPS30 y Saide. | Reconsideración estructural y auditorías vinculadas a p. 170; texto intacto. |
+| 185 | Motivación sobre transporte regional y pregunta predictiva. | Reconstrucción de síntesis reservada para etapa 4. |
+| 185 | Críticas de Carlés, aislamiento incremental, «blanco» y desarrollos de riesgo/pérdidas/dependencia. | Dependencia de auditoría de p. 174 y revisión integral de 3.5; no se efectúan sustituciones indiscriminadas. |
+| 186 | Párrafo final y reubicación de principios metodológicos. | Reconstrucción no autorizada; se conserva íntegro. |
+
+### Conocimiento metodológico retirado de la exposición
+
+La simplificación editorial no invalida las consideraciones retiradas. Para su posible uso en metodología, discusión o registros internos se conservan literalmente las formulaciones originales que contenían remisiones o salvedades. No son resultados nuevos ni decisiones metodológicas adoptadas para los experimentos.
+
+**169-01 — texto previo:**
+
+```latex
+Evaluar la capacidad de los modelos atmosféricos para conectar fuentes, transporte y concentración en superficie exige separar tres preguntas distintas: si la cadena numérica puede implementarse con los insumos disponibles, qué concordancia alcanza frente a observaciones de soporte definido en modo retrospectivo y qué habilidad conserva al operar como pronóstico por plazo con información efectivamente disponible al emitir. En términos de la cadena física formulada en~\eqref{eq:c7_cadena_fisica}, las discrepancias observadas pueden originarse en el forzamiento meteorológico, en los inventarios y la inyección vertical, en el transporte o en el operador de observación que traduce el campo simulado al instrumento de contraste.
+```
+
+**172-01 — texto previo:**
+
+```latex
+El tránsito desde estas reconstrucciones retrospectivas hacia el pronóstico operativo introduce dos exigencias adicionales: la disponibilidad temporal efectiva de los insumos en el origen de emisión, formalizada en~\eqref{eq:c6_regla_procedencia} y~\eqref{eq:c7_elegibilidad}, y la evaluación explícita por plazo.
+```
+
+**173-03 — texto previo:**
+
+```latex
+Frente a las cadenas físico-químicas examinadas en la sección anterior, los modelos estadísticos, de aprendizaje automático y fundacionales operan directamente sobre el registro observado en superficie para estimar valores futuros en un horizonte dado. Su desempeño real no puede leerse únicamente a partir de métricas agregadas: depende de cómo se define el blanco (concentración horaria o diaria, índice de calidad del aire o serie suavizada), qué referencia predictiva se utiliza, qué información estaba disponible en el origen de emisión conforme a~\eqref{eq:c6_regla_procedencia} y~\eqref{eq:c7_elegibilidad}, y si la partición separa adecuadamente el futuro de la misma serie, otro período o un emplazamiento distinto.
+```
+
+**RP2-177-04 — texto previo:**
+
+```latex
+, sin que el corpus permita establecer una regla universal de deterioro con el horizonte ni la superioridad general de una arquitectura.
+```
+
+**RP2-177-05 — texto previo:**
+
+```latex
+ Queda así planteada como transición hacia la sección siguiente si la incorporación de covariables atmosféricas, la corrección estadística de modelos físico-químicos o la asimilación de observaciones aportan habilidad incremental atribuible más allá de la historia del propio receptor.
+```
+
+**178-02y03 — texto previo:**
+
+```latex
+Una vez delimitada la habilidad de los modelos ajustados únicamente sobre registros de superficie, corresponde examinar qué cambia cuando se incorpora información o estructura de la física atmosférica mediante cinco vías: la adición de variables atmosféricas como predictores o restricciones de grafo, el posprocesamiento estadístico de salidas de modelos físico-químicos (\emph{Model Output Statistics}, MOS), la asimilación o fusión de observaciones en el estado del modelo, la imposición de restricciones físicas en esquemas híbridos, y la emulación o refinamiento de simuladores junto con modelos fundacionales. Conforme al marco establecido en las ecuaciones~\eqref{eq:c7_cadena_fisica}--\eqref{eq:c7_varianza_pareada} del capítulo~2, esta evaluación exige separar cuatro preguntas distintas: si existe ganancia predictiva incremental frente a una referencia comparable bajo disponibilidad efectiva en el origen~\eqref{eq:c7_elegibilidad}, si se reduce el sesgo estadístico respecto de observaciones independientes, qué propiedad física específica queda verificada y si el diseño experimental permite atribuir la diferencia a la información física añadida en lugar de a cambios simultáneos de arquitectura, cobertura o procedimiento de ajuste.
+```
+
+**183-01 — texto previo:**
+
+```latex
+Al evaluar \emph{Aurora} durante 2025 desde análisis CAMS hasta 120 horas (salidas cada 12 horas; \(\approx 120\,\mathrm{s}\) o \(\approx 0{,}03\,\mathrm{GPU\text{-}h}\) en una A6000 para cinco días, sin constituir un cociente homogéneo frente a las cifras externas de CPU/GPU de AIFS-COMPO/IFS-COMPO citadas en el texto),
+```
+
+
+### Verificación y cierre de la etapa 2
+
+- **Alcance del diff:** exclusivamente `capitulos/03_estado_del_arte.tex`, este registro y `ESTADO_TESIS.md`. `AGENTS.md` mantiene los criterios aprobados, sin nueva edición. No se modifican otros capítulos, `main.tex`, `bibliografia/referencias.bib`, figuras ni archivos de tablas externos.
+- **Control científico y bibliográfico:** las 417 expresiones matemáticas en línea de capítulo 3 son idénticas, en el mismo orden; los dos entornos completos `table`, sus títulos, contenido y etiquetas son idénticos byte a byte a la base. Se conservan las ocho etiquetas del capítulo. Las 144 apariciones de claves bibliográficas conservan orden y cantidad; las 125 entradas del documento están resueltas y `main.bbl` es idéntico byte a byte a la base. Las únicas simplificaciones de localizadores son las cinco llamadas de pp. 166–167 (seis referencias individuales), cuyos comandos íntegros y correspondencias EA31-02–EA31-07 quedan archivados arriba. No se atribuye una nueva lectura de fuentes.
+- **Compilación:** `latexmk -xelatex -interaction=nonstopmode -halt-on-error main.tex`, procedimiento XeLaTeX + BibLaTeX/Biber establecido; compilación y pasadas hasta estabilización completadas correctamente. Resultado de 202 páginas, frente a 203 en la base; no se fuerza la paginación anterior. Sin citas o referencias indefinidas, caracteres ausentes, errores de LaTeX ni avisos bibliográficos en `main.blg`. El contenido bibliográfico no requirió regenerar `main.bbl`, ya resuelto por Biber y comprobado idéntico.
+- **Incidencias preexistentes:** permanecen exactamente los mismos 5 avisos Overfull y 69 Underfull de tablas y bibliografía, con igual secuencia de magnitudes y solo desplazamiento de líneas fuente. Persiste `xdvipdfmx:warning: Object @page.1 already defined.` No se detectan nuevos avisos relevantes. No se modifican las tablas para resolver sus problemas previos de composición, cuya evaluación estructural sigue pendiente.
+- **Tipografía y legibilidad:** no quedan asteriscos de Markdown en la fuente del capítulo 3. Se comprobaron las composiciones de hold-out, Seasonal Naive, stacking, TimeSeriesSplit, Stacking Ridge K-Fold, zero-shot y series mode. Inspección visual de PDF 166–186 (impresas 165–185), incluidas todas las intervenciones, ambas tablas, títulos y continuidad de Milli/Bertrand. No se detectan nuevos problemas de legibilidad en los fragmentos modificados. Los avisos previos de tablas se conservan como tales.
+- **Conservación fuera del alcance:** el texto extraído con Poppler de PDF 4–166, que abarca el manuscrito anterior al capítulo 3 salvo el índice, es idéntico byte a byte a la base. La comprobación con PyPDF produjo diferencias de espacios en la extracción; se utilizó Poppler para el cotejo, sin atribuir esas diferencias a cambios del manuscrito. Los recursos de figuras y ecuaciones de los restantes capítulos no se editan.
+- **Paginación resultante:** capítulo 3 y 3.1 en p. impresa 166; 3.2 en 169; 3.3 en 173; Tabla 3.1 y 3.4 en 177; Tabla 3.2 en 182; 3.5 en 183. El cierre del capítulo queda en 185. Los identificadores de observación conservan las páginas del PDF personal original.
+- **PDF generado:** `main.pdf`, 202 páginas, SHA-256 `41c1aa22f7ec6d252ac6a1a7455f43445024b80494a6d837b21219d7ae4de764`, excluido de Git por la configuración existente. El PDF anotado personal permanece íntegro, sin seguimiento y fuera del staging y del commit; SHA-256 final `291abe25e6c91e94825518060757dc0fdaff0e5e6f517ec7f6db9d1266eb30f8`, idéntico al inicial. No se sobrescribe ni se elimina ningún PDF personal.
+- **Continuidad:** etapa 2 completada en su alcance editorial autorizado; las correcciones inseparables de incertidumbres científicas permanecen aplazadas en la tabla precedente. No se realizan auditorías de etapa 3, validaciones delegadas ni reconstrucción de la síntesis de etapa 4. Milli y Bertrand quedan señalados para decisiones metodológicas futuras, sin adoptarlas automáticamente.
+- **Control de versiones:** commit específico «Aplica correcciones editoriales de la segunda revisión personal» y publicación mediante push normal en `github/main`, con cotejo final del HEAD remoto. El identificador y el resultado efectivo se informan al cierre. Trabajo en Debian, sin acceso a `cluster` ni presunción de sincronización de esa copia.
