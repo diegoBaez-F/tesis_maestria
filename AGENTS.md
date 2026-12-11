@@ -46,6 +46,10 @@
 - Distinguir entre causalidad física, asociación estadística, hipótesis e interpretación de resultados.
 - No anticipar conclusiones experimentales dentro de los fundamentos teóricos.
 - Evitar redactar el marco teórico como un manual de las herramientas computacionales empleadas. Su contenido debe responder al problema científico de la investigación.
+- Privilegiar la densidad conceptual, la claridad y la continuidad argumental. La economía del lenguaje no implica superficialidad: desarrollar los contenidos que lo requieran y evitar explicaciones, transiciones y reiteraciones que no aporten conocimiento, especialmente repeticiones del marco teórico en el estado del arte.
+- Examinar las introducciones formularias («conviene distinguir», «exige separar»), las oraciones excesivamente extensas, las expresiones abstractas, la acumulación de salvedades y las referencias cruzadas innecesarias. Evaluar cada contexto, sin prohibiciones gramaticales ni sustituciones mecánicas.
+- Corregir los residuos de Markdown en LaTeX y componer adecuadamente los términos especializados. No traducir automáticamente términos consolidados ni nombres de algoritmos, modelos o implementaciones (por ejemplo, hold-out, Seasonal Naive, stacking, Stacking Ridge K-Fold, zero-shot y TimeSeriesSplit).
+- Revisar contextualmente «habilidad», «redes ralas», «reloj de calibración», «reloj de publicación operativa» y «blanco»; considerar formulaciones directas como capacidad o desempeño predictivo, redes de baja densidad espacial y variable objetivo, sin sustituir indiscriminadamente significados técnicos específicos.
 
 ## Rigor bibliográfico
 
@@ -59,6 +63,9 @@
 - Distinguir explícitamente las fuentes consultadas íntegramente de aquellas para las que solo se dispone del resumen o de información parcial.
 - Centralizar las referencias verificadas en `bibliografia/referencias.bib`, evitando duplicados y manteniendo claves bibliográficas consistentes.
 - No trasladar automáticamente las referencias del anteproyecto a la memoria sin verificar su pertinencia.
+- Distinguir la presentación al lector de la trazabilidad interna. Favorecer citas numéricas simples en la prosa ordinaria solo después de comprobar que los registros preservan claves estables, secciones, páginas impresas y PDF, figuras, tablas, ecuaciones, afirmaciones sustentadas, evidencia examinada y estado de validación, diferenciando resultados publicados e interpretaciones propias. Conservar localizadores visibles cuando los requieran reproducciones de figuras, citas textuales o formulaciones matemáticas concretas. Este criterio es transversal y su aplicación requiere una intervención autorizada; no habilita una simplificación global automática.
+- Cotejar las afirmaciones relevantes con las publicaciones originales; la existencia de una referencia y un localizador correctos no garantiza fidelidad. Distinguir objetivos, metodología efectivamente empleada, resultados, interpretaciones y limitaciones de los autores de las interpretaciones y limitaciones inferidas en nuestra investigación.
+- Extremar el cuidado de atribución en los antecedentes paraguayos, cuyos autores podrían integrar el tribunal, sin condicionar las conclusiones científicas ni eliminar críticas pertinentes por esa circunstancia.
 
 ## Biblioteca científica local
 
@@ -110,6 +117,8 @@ El autor deberá revisar y aprobar esta propuesta antes de comenzar la redacció
 - Distinguir conocimientos establecidos, inferencias propias e hipótesis experimentales.
 - Mantener trazabilidad bibliográfica verificable.
 - Priorizar una redacción académica natural, directa y precisa.
+- Presentar prioritariamente las contribuciones de los antecedentes. Antes de señalar una limitación, comprobar su respaldo en la fuente, su pertinencia respecto de los objetivos originales y su aporte a la tesis; no exigir retrospectivamente a otros trabajos todos nuestros criterios metodológicos ni convertir el estado del arte en un inventario de deficiencias.
+- Examinar las aclaraciones procedentes de respuestas a objeciones internas (disponibilidad al emitir, publicación y calibración, ausencia de métricas, imposibilidad de certificar procedimientos, comparadores comunes, aislamiento de efectos o descarte de escenarios alternativos y justificación de decisiones futuras). Preservar el conocimiento metodológico en los registros y decidir si corresponde al marco teórico, la metodología, la discusión o los documentos internos, evitando su repetición defensiva en el estado del arte.
 
 ## Figuras y tablas científicas
 
