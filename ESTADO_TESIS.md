@@ -79,7 +79,7 @@ La investigación evolucionó hacia dos líneas complementarias:
 
 ## Próximos trabajos
 
-- Tras el cierre editorial de la etapa 2 de la segunda revisión personal, aguardar una nueva instrucción para la etapa 3 (auditorías prioritarias de antecedentes paraguayos) y la etapa 4 (evaluación de tablas y reconstrucción de la síntesis). Las incertidumbres bibliográficas y científicas no se resolvieron editorialmente. Véase el [registro específico](notas/segunda_revision_personal_estado_del_arte.md), con intervenciones y aplazamientos individuales.
+- Discutir la auditoría U01 de los antecedentes observacionales de FIUNA con el investigador y someterla a validación independiente. Las demás unidades de etapa 3 y la evaluación estructural de etapa 4 conservan su estado pendiente.
 - Acordar el inicio de C4, aprendizaje supervisado y ensambles de árboles, tras el cierre científico y editorial de C3.
 - Sincronizar Debian y el clúster tras la consolidación del Bloque 7, según el procedimiento de AGENTS.md.
 - Sincronizar la consolidación de la revisión integral atmosférica una vez completada la verificación final.
@@ -418,12 +418,20 @@ La investigación evolucionó hacia dos líneas complementarias:
 - **PDF y preservación:** `main.pdf`, generado y excluido de Git, SHA-256 `41c1aa22f7ec6d252ac6a1a7455f43445024b80494a6d837b21219d7ae4de764`. PDF anotado personal intacto y fuera del staging/commit, SHA-256 inicial y final `291abe25e6c91e94825518060757dc0fdaff0e5e6f517ec7f6db9d1266eb30f8`. No se modifica `.gitignore`.
 - **Cierre solicitado:** cambios limitados a `capitulos/03_estado_del_arte.tex`, el registro de revisión y este documento. Commit «Aplica correcciones editoriales de la segunda revisión personal», publicación mediante push normal y comprobación final de coincidencia entre HEAD local y remoto. No se avanza automáticamente a auditorías ni reconstrucción de síntesis.
 
+## Etapa 3 · U01 · Antecedentes observacionales de FIUNA
+
+- **Estado.** U01 investigada por Codex sobre la base de la memoria `069474657da6d1a380081f0c9930835e3f78d751`. Pendiente de discusión con el investigador y validación independiente. El [expediente de investigación](https://github.com/diegoBaez-F/investigacion_tesis/tree/25afd862b9f615f2542acbee5901f276336b2a29/ESTADO_DEL_ARTE/REDACCION/SECCION_01/CODEX/U01) contiene informe, matriz de afirmaciones, discrepancias, propuesta de exposición, síntesis didáctica y encargo de segunda lectura. Continúa los registros EA31-04–EA31-07 y recupera los cotejos de EA1, EA2 y de los productos de FIUNA.
+- **Fuentes originales.** Lectura íntegra de la ponencia de Recalde, Bernal, Colmán y Rincón (2021), `recalde2021eamono`, PDF 1–6, figuras 1 y 2a–b. Lectura íntegra de Recalde, Bernal, Rincón y Stalder (2026), `recalde2026eadatos`, DOI 10.1016/j.dib.2026.112752, pp. impresas/PDF 1–16, figuras 1–7, tabla de especificaciones y tablas 1–3. Se cotejó visualmente la tabla y la definición histórica de media diaria de SEAM 259/15 (PDF 4) y se leyó la celda del notebook del depósito identificado por su huella. Las verificaciones del CSV publicado se atribuyen al expediente previo, pues las rutas históricas del depósito no estaban disponibles en el entorno.
+- **Hallazgos.** La ponencia reporta nueve de once estaciones sobre el criterio de PM₂,₅ el 18/06/2019 y clasifica Cerrito como fondo rural. La pertenencia de Cerrito a las nueve estaciones, la duración y los valores por receptor quedan indeterminados. El recuento anual de Cerrito motiva investigar otras contribuciones además del tránsito urbano. Comparar con la interpretación agrícola de los autores exige distinguir el contraste observado de la atribución causal. La ponencia da recuentos incompatibles para PM₁₀. En 2026, las medias de la tabla 3 documentan contrastes por región y período. El notebook difiere del artículo en límite de interpolación, corrección por humedad y cálculo/exportación de agregados y AQI. La marca de observación, cadencia de emisión del nodo y disponibilidad para un pronóstico se documentan por separado.
+- **Auditoría.** 27 afirmaciones: 12 confirmadas, 6 confirmadas con necesidad de precisar el alcance, 6 interpretaciones propias sustentadas en el alcance explicitado, 2 errores de contenido y 1 pendiente por falta de evidencia. Las discrepancias y acciones propuestas quedan trazadas por afirmación y página. La propuesta solo aborda los dos párrafos de §3.1 para discusión. La fuente LaTeX, las tablas y el PDF anotado personal se preservaron. SHA-256 del PDF personal `291abe25e6c91e94825518060757dc0fdaff0e5e6f517ec7f6db9d1266eb30f8`.
+
 ## Tareas pendientes (actualizar al cerrar cada sesión)
 
 - [x] Concluir y preservar la segunda revisión personal del investigador del estado del arte (10–11 de diciembre de 2026), sin intervenir el manuscrito.
 - [x] Discutir y registrar las decisiones aprobadas sobre los cinco resaltados de p. 177 y los dos de p. 180, manteniendo las comprobaciones bibliográficas pendientes.
 - [x] Ejecutar y verificar la etapa 2 de correcciones editoriales autorizadas del estado del arte, preservando localizadores y documentando individualmente intervenciones y aplazamientos.
-- [ ] Realizar la etapa 3 de auditorías especializadas, comenzando por los antecedentes paraguayos de Recalde et al. (2021), Recalde Acosta y Carlés et al.; discutir los dictámenes con el investigador antes de cambios científicos definitivos.
+- [x] Investigar U01 en etapa 3 y documentar el examen de las dos publicaciones de Recalde et al. sobre observaciones y datos FIUNA.
+- [ ] Discutir U01 con el investigador y obtener la validación independiente antes de decidir su incorporación. Las demás unidades de etapa 3 quedan pendientes.
 - [ ] Evaluar en la etapa 4 ambas tablas del estado del arte y reconstruir, tras discusión y autorización, la síntesis de 3.5 y el párrafo final del capítulo.
 
 - [x] Revisar el estado de los repositorios en Debian y `cluster` y completar la sincronización inicial (sincronizados en `95acb40`).
