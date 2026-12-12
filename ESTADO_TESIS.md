@@ -473,6 +473,12 @@ La investigación evolucionó hacia dos líneas complementarias:
 - **Incorporación.** Se adoptó la apertura de §3.4 con cinco vías que pueden coexistir y se integraron los pasajes aprobados sobre AirPhyNet, Aira, Hinestroza-Ramírez y Bertrand. Se preservaron los resultados publicados y se precisaron las atribuciones, los localizadores y las métricas por estación. Las tablas 3.1 y 3.2, §3.5, la bibliografía y los antecedentes adyacentes conservan su texto. Los ecos sobre AirFormer, las variables de viento, el MFB y las pérdidas cuadráticas quedan registrados para la revisión estructural.
 - **Verificación y estado.** Compilación aislada con XeLaTeX y Biber mediante `latexmk -xelatex -interaction=nonstopmode -halt-on-error main.tex`. El PDF pasó de 202 a 203 páginas por el reflujo al final del capítulo 3. Se conservaron 125 referencias en el mismo orden y el pase final resolvió las citas. Persisten los mismos 5 avisos Overfull, 69 Underfull y el aviso previo de `xdvipdfmx`. Se inspeccionaron PDF 1–3, 178–192 y 200–203, con los pasajes editados en pp. impresas 177–179 / PDF 178–180. SHA-256 de la compilación `66110cbc7d69096ba91b0ec18afc2bae6d67633d47c9af4bac0d0403cbfb0a75`. El PDF anotado y los originales bibliográficos y de los agentes conservan sus huellas. Se preservó el HEAD de `infraestructura-colab`. U06 queda consolidada científica y editorialmente, con aceptación provisional hasta la próxima revisión manual. La sincronización con `cluster` queda pendiente.
 
+## Etapa 3 · U07 · Modelos fundacionales atmosféricos
+
+- **Cotejo focalizado de Codex (12 de diciembre de 2026).** El [expediente U07](https://github.com/diegoBaez-F/investigacion_tesis/tree/c65085aaaea34c8e700f0e0bfea9e6afee84f70b/ESTADO_DEL_ARTE/REDACCION/SECCION_04/CODEX/U07) parte de la memoria `c90c218d7f17dc89539c325a1148fac9372c3b53` y de investigación `6dad55b32691da7587330de00f6a181a18d7c7bb`. Responde la observación histórica 183-01, su aclaración de costes y la anotación estructural asociada. Consta de seis documentos y 14 registros. Se cotejaron el arXiv v3, el artículo y suplemento editorial de Bodnar, y el artículo y anexo de Li.
+- **Hallazgos y propuesta.** En Li, 12 h es la cadencia, 120 h es el horizonte y aproximadamente 120 s es el tiempo de inferencia de un pronóstico global completo en una A6000, sobre una malla de 0,4°. Se propone presentar ese cronometraje de forma directa y conservar la conversión a GPU-h en el expediente. En Bodnar, la cifra de 1,1 s por hora de plazo en una A100 corresponde al arXiv v3. La versión de Nature comunica 0,6 s por hora de plazo y el expediente registra la discrepancia de versión y de metadatos. Se distinguen el preentrenamiento, la adaptación, la inferencia y los verificadores de los dos estudios.
+- **Estado.** El cotejo de la última unidad bibliográfica queda pendiente de discusión con el investigador y validación focalizada independiente. El LaTeX, la bibliografía, las tablas 3.1 y 3.2 y §3.5 conservan su texto. La pertinencia de la Tabla 3.2 y las repercusiones en la síntesis quedan reservadas para la revisión estructural. El PDF anotado y los originales conservaron sus huellas, y la rama `infraestructura-colab` su HEAD. La sincronización con `cluster` queda pendiente.
+
 ## Tareas pendientes (actualizar al cerrar cada sesión)
 
 - [x] Concluir y preservar la segunda revisión personal del investigador del estado del arte (10–11 de diciembre de 2026), sin intervenir el manuscrito.
@@ -491,7 +497,8 @@ La investigación evolucionó hacia dos líneas complementarias:
 - [x] Completar el estudio personal, la validación independiente y la incorporación aprobada de U05.
 - [x] Investigar U06 y publicar el expediente focalizado.
 - [x] Completar la discusión, la validación independiente y la incorporación aprobada de U06 en §3.4.
-- [ ] Continuar las demás unidades de etapa 3 mediante autorización específica.
+- [x] Investigar U07 y publicar el expediente focalizado.
+- [ ] Discutir y validar independientemente U07 antes de considerar su incorporación en §3.4.
 - [ ] Evaluar en la etapa 4 ambas tablas del estado del arte y reconstruir, tras discusión y autorización, la síntesis de 3.5 y el párrafo final del capítulo.
 
 - [x] Revisar el estado de los repositorios en Debian y `cluster` y completar la sincronización inicial (sincronizados en `95acb40`).
