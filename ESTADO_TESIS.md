@@ -507,6 +507,15 @@ La investigación evolucionó hacia dos líneas complementarias:
 - PDF actualizado `main.pdf` (SHA-256 `99c772490c670194a7fd6e52fbe7a34813caf8fd42800bf1f76a75200274880c`). PDF anotado personal intacto (SHA-256 `b17ef7143e600cba17eaa6b14a035a560b3c7cdb7bb4b0696fc769e36aac5fae`).
 - Próxima acción: revisión personal de §4.1 y su figura por el investigador antes de iniciar §4.2. Sincronización con cluster pendiente. Se preserva la rama infraestructura-colab.
 
+## Observaciones superficiales de FIUNA · 18 de diciembre de 2026
+
+- El investigador aprobó preliminarmente la consolidación de §4.2.1, la tabla y el mapa. Se incorpora §4.2.1 bajo §4.2, Fuentes de datos. Se preservan la propuesta, el dictamen independiente, la consolidación y el registro de incorporación en el [expediente METODOLOGIA](https://github.com/diegoBaez-F/investigacion_tesis/tree/fa2834a6765e24752bc2b7d1e0db1826b668abea/METODOLOGIA).
+- Se distinguió el caudal total nominal de 1,2 L/min del caudal de muestra de 220 mL/min del OPC-N2, según Recalde Acosta (2021), §5.1.1, p. impresa 63/PDF 78, clave `recaldeacosta2021eacmaq`. Se simplificó la descripción de calibración y validación declaradas conservando sus limitaciones documentales. La Tabla 4.1 incluye una nota sobre las tres denominaciones de la estación 4.
+- Se adopta provisionalmente la georreferenciación de 2026 y se preservan las dos ubicaciones documentadas de Cerrito, la ausencia de temperatura, humedad relativa y presión válidas en sus archivos originales, y la interpretación de la presión local en hPa. Se distinguen inicio operativo, primeras marcas y período utilizable. Se describe la procedencia de los 32 CSV, su estructura y la ausencia de un reloj de recepción.
+- Figura 4.2 vectorial (dos paneles), idéntica al mapa aprobado y reproducible a partir de `METODOLOGIA/FIUNA_4_2_1` en investigación. SHA-256 `a88411370efe7368b83b9ff39fec208db93d62985bf8cdfe1ff404997ad04bfd`. La tabla y el mapa se incorporaron sin alterar los originales documentales.
+- Compilación satisfactoria XeLaTeX + Biber. 205 páginas (antes 202), 129 referencias y bibliografía idéntica. Inspeccionadas PDF 187–190 (impresas 186–189), con Tabla 4.1 y Figura 4.2 en páginas impresas 187 y 188. Citas numéricas y referencias cruzadas resueltas. Avisos preexistentes sin incremento (5 Overfull, 69 Underfull y aviso xdvipdfmx). PDF compilado `main.pdf`, SHA-256 `b91f1eba23de5bd4d18ecd537f322233bf6f6217829892b58f9c4c0bb8f3c8b0`. PDF anotado personal intacto, SHA-256 `b17ef7143e600cba17eaa6b14a035a560b3c7cdb7bb4b0696fc769e36aac5fae`.
+- La cobertura cuantitativa y el tratamiento de las observaciones se reservan para §4.3. Quedan diferidas las comprobaciones de procedencia del archivo de metadatos y las bitácoras instrumentales. Próximo paso: revisión del investigador de §4.2.1 antes de iniciar §4.2.2. Sincronización con cluster pendiente; rama infraestructura-colab preservada.
+
 ## Tareas pendientes (actualizar al cerrar cada sesión)
 
 - [x] Consolidar la corrección editorial transversal del marco teórico aceptada preliminarmente y preservar sus entregables.
