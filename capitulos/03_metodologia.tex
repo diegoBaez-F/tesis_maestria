@@ -1,2 +1,31 @@
 \chapter{Metodología}
-% Contenido pendiente de redacción.
+
+\section{Diseño de la investigación}
+\label{sec:diseno_investigacion}
+
+La investigación tiene por objeto caracterizar la contaminación atmosférica en Paraguay y desarrollar y evaluar métodos de predicción horaria de las concentraciones superficiales de material particulado fino mediante aprendizaje automático. Se adopta un diseño empírico basado en el análisis de observaciones, simulaciones atmosféricas y experimentos computacionales. El ámbito geográfico comprende el área metropolitana de Asunción y otros emplazamientos paraguayos para los cuales se dispone de información pertinente.
+
+El estudio se organiza en tres ejes complementarios (Figura~\ref{fig:diseno_investigacion}). El primero aborda la caracterización de la variabilidad temporal y espacial de las concentraciones observadas, la consistencia de los registros y su relación con los procesos atmosféricos. El segundo comprende el desarrollo y la evaluación de modelos de predicción horaria mediante aprendizaje automático. El tercero estudia la integración de estos métodos con las simulaciones WRF--CHIMERE, utilizadas también en la caracterización física de los episodios de contaminación.
+
+Las observaciones de las redes FIUNA y MADES constituyen la base del análisis superficial. Sus características instrumentales, cobertura y distribución espacial permiten estudiar las poblaciones correspondientes a cada red. Para la caracterización se consideran las fracciones de material particulado y las demás variables pertinentes para interpretar su evolución. La variable objetivo principal de los experimentos predictivos es la concentración media horaria de \(\mathrm{PM}_{2{,}5}\), expresada en \(\mu\mathrm{g}\,\mathrm{m}^{-3}\). La estación-hora constituye la unidad primaria de evaluación predictiva para cada horizonte de pronóstico. Las celdas de simulación, los conjuntos de estaciones y los episodios proporcionan unidades adicionales de análisis físico y espacial.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.98\textwidth]{figuras/fig_04_diseno_investigacion.pdf}
+  \caption{Articulación de los tres ejes de investigación. Las simulaciones WRF--CHIMERE contribuyen a la caracterización física y proporcionan información para la integración con aprendizaje automático. La capacidad de pronóstico se evalúa según la disponibilidad temporal de los predictores. Elaboración propia.}
+  \label{fig:diseno_investigacion}
+\end{figure}
+
+\begin{samepage}
+De acuerdo con los problemas planteados en el estado del arte, se formulan las siguientes hipótesis de trabajo.
+
+\begin{enumerate}
+  \item[\textbf{H1.}] La evolución temporal y espacial de las concentraciones superficiales durante los episodios de contaminación estudiados presenta patrones asociados a las condiciones de transporte regional, acumulación local, mezcla y remoción atmosférica.
+  \item[\textbf{H2.}] La incorporación de información meteorológica y de indicadores de incendios y transporte atmosférico disponibles al momento de emisión aporta información predictiva adicional respecto de la historia de las concentraciones de \(\mathrm{PM}_{2{,}5}\), con una contribución que depende del horizonte de predicción y de las condiciones atmosféricas.
+  \item[\textbf{H3.}] Las reconstrucciones atmosféricas contienen información física y temporal aprovechable mediante aprendizaje automático para mejorar la estimación de las concentraciones superficiales en episodios distintos de aquellos utilizados para el ajuste de los modelos.
+\end{enumerate}
+\end{samepage}
+
+La caracterización física de los episodios permite examinar las relaciones planteadas en H1. El estudio de los mecanismos de mezcla vertical se adecua a la evidencia disponible sobre la estructura atmosférica y la distribución del aerosol. Los experimentos predictivos se evalúan sobre observaciones reservadas para ese propósito, mediante comparaciones para distintos horizontes de pronóstico. Se examina el desempeño tanto sobre el conjunto de casos evaluables como durante el inicio, permanencia y disipación de episodios, y se analizan las diferencias según las condiciones atmosféricas cuando la caracterización física lo permite.
+
+Las reconstrucciones atmosféricas retrospectivas permiten caracterizar la evolución de los episodios, evaluar su correspondencia con las observaciones y estudiar métodos de estimación y corrección estadística de las concentraciones simuladas. Su utilización en experimentos de pronóstico exige establecer la disponibilidad de los insumos al momento de emisión. El alcance de las conclusiones se determina a partir de los receptores, períodos y condiciones atmosféricas examinados. Los procedimientos empleados se documentan mediante registros de procedencia, versiones de datos, configuraciones de simulación y experimentos computacionales, de forma que los resultados puedan reproducirse y vincularse con las condiciones en las que fueron obtenidos.
