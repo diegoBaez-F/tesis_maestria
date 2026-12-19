@@ -98,6 +98,20 @@ La fuente primaria de las observaciones FIUNA utilizadas en esta investigación 
 
 Las primeras marcas escritas en los archivos de 2019 corresponden al 1 de abril y aparecen escalonadamente en los diez emplazamientos con archivos disponibles hasta el 17 de abril. El conjunto de datos comprende registros de diez estaciones en 2019 y de once estaciones en 2020 y 2021. Los registros se extienden hasta el 31 de diciembre de 2021. En Cerrito, los archivos originales contienen mediciones de material particulado y carecen de observaciones válidas de temperatura, humedad relativa y presión atmosférica. El período de las observaciones finalmente utilizables y su cobertura se establecen mediante los procedimientos de reconstrucción temporal y evaluación de los registros descritos en la Sección~4.3.
 
+% Numeración provisional: §4.2.2 (MADES) permanece aplazada.
+% Retirar este ajuste al incorporar la subsección 4.2.2.
+\setcounter{subsection}{2}
+\subsection[Observaciones meteorológicas y productos de análisis y reanálisis]{Observaciones meteorológicas y productos de\\análisis y reanálisis}
+\label{sec:observaciones_meteorologicas}
+
+La caracterización de las condiciones atmosféricas se sustenta en observaciones meteorológicas de superficie y productos de análisis y reanálisis atmosférico. Estas fuentes permiten examinar las condiciones de transporte, dispersión y remoción del material particulado, complementar los registros de calidad del aire y proporcionar información para los experimentos de predicción y modelización atmosférica.
+
+Además de las variables meteorológicas registradas por la red LME--FIUNA, se dispone de series horarias correspondientes a la estación meteorológica de Asunción (OMM 86218), obtenidas mediante Meteostat para el período 2019--2025 \cite{meteostatdatos}. Estas series comprenden temperatura, presión reducida al nivel del mar, velocidad y dirección del viento y precipitación, esta última con cobertura incompleta. El producto combina observaciones meteorológicas con valores estimados mediante modelos en determinados intervalos \cite{meteostatquality}. Para los años 2019 y 2020 se dispone también de series obtenidas sin dicho relleno.
+
+Se utilizaron campos horarios del reanálisis ERA5 correspondientes al período 2019--2020, distribuidos sobre una malla regular de \(0{,}25^{\circ}\times0{,}25^{\circ}\) \cite{hersbach2018era5single}. Los campos de temperatura a dos metros y presión superficial se emplearon como referencia complementaria para examinar la consistencia temporal de los registros de LME--FIUNA.
+
+Los campos de análisis meteorológico NCEP GDAS/FNL, disponibles en una malla de \(0{,}25^{\circ}\times0{,}25^{\circ}\) y con resolución temporal de seis horas, se emplearon como forzamiento de las simulaciones atmosféricas mediante WRF \cite{ncep2015gdasfnl}. Las características de estos insumos y las configuraciones utilizadas se describen en la sección dedicada a la modelización atmosférica. Para el cálculo de retrotrayectorias mediante HYSPLIT se utilizaron campos meteorológicos del archivo GDAS1 de NOAA, con resolución espacial de \(1^{\circ}\) e intervalo temporal de tres horas \cite{noaaarlgdas1}.
+
 \section[Tratamiento y caracterización de las observaciones]{Tratamiento y caracterización de las\\observaciones}
 
 \subsection{Ingestión y reconstrucción de la referencia temporal}
