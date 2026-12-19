@@ -97,3 +97,94 @@ La fuente primaria de las observaciones FIUNA utilizadas en esta investigación 
 \end{samepage}
 
 Las primeras marcas escritas en los archivos de 2019 corresponden al 1 de abril y aparecen escalonadamente en los diez emplazamientos con archivos disponibles hasta el 17 de abril. El conjunto de datos comprende registros de diez estaciones en 2019 y de once estaciones en 2020 y 2021. Los registros se extienden hasta el 31 de diciembre de 2021. En Cerrito, los archivos originales contienen mediciones de material particulado y carecen de observaciones válidas de temperatura, humedad relativa y presión atmosférica. El período de las observaciones finalmente utilizables y su cobertura se establecen mediante los procedimientos de reconstrucción temporal y evaluación de los registros descritos en la Sección~4.3.
+
+\section[Tratamiento y caracterización de las observaciones]{Tratamiento y caracterización de las\\observaciones}
+
+\subsection{Ingestión y reconstrucción de la referencia temporal}
+\label{sec:referencia_temporal_fiuna}
+
+Los registros originales de FIUNA se incorporaron conservando el archivo y la línea de procedencia, el orden de las filas, los identificadores secuenciales y las marcas de fecha y hora. Cada registro quedó vinculado a su contenido original, cuya integridad se verificó mediante huellas digitales de los archivos. Las líneas terminales completamente vacías se conservaron en el registro de procedencia y se excluyeron de las observaciones.
+
+La frecuencia nominal de adquisición es de cinco minutos \cite{recalde2026eadatos}. Para estudiar la consistencia temporal se calcularon las diferencias entre marcas consecutivas y entre sus identificadores en el orden original de cada archivo. Sean \(r_i\) la marca escrita en la fila \(i\), \(I_i\) su identificador y \(\delta=5\,\mathrm{min}\) el intervalo nominal. Se definió la discrepancia \(d_i\), expresada en minutos, mediante
+\begin{equation}
+  d_i=(r_i-r_{i-1})-\delta(I_i-I_{i-1}).
+  \label{eq:discrepancia_temporal_fiuna}
+\end{equation}
+La secuencia de marcas e identificadores permite reconocer cambios de una hora, retrocesos y repeticiones. Su interpretación se apoya en la cadencia nominal por unidad de identificador y en la continuidad de los registros anteriores y posteriores a cada acontecimiento. Los saltos de identificador no determinan por sí solos la duración física de los intervalos.
+
+Se evaluaron seis hipótesis de conversión a UTC. Las primeras cuatro suman dos, tres, cuatro y cinco horas respectivamente a las marcas originales. La quinta aplica las reglas históricas de la hora civil de Asunción. La sexta utiliza desplazamientos por tramos definidos a partir de las discontinuidades de cada estación y sus ajustes transitorios. La reconstrucción finalmente aplicada en el producto propio se expresa como
+\begin{equation}
+  t_i^{\mathrm c}=r_i+(k_i-b_i)(1\,\mathrm h),
+  \label{eq:utc_candidata_fiuna}
+\end{equation}
+donde \(t_i^{\mathrm c}\) es la UTC candidata, \(k_i\) toma valores de tres o cuatro según el régimen horario de la estación, y \(b_i\) vale uno durante los bloques con adelanto transitorio de una hora y cero en los demás registros.
+
+Los cambios estacionales se aplicaron desde la primera fila del nuevo régimen, identificada por archivo, línea e identificador (Tabla~\ref{tab:regimenes_temporales_fiuna}). La asignación inicial suma cuatro horas a las marcas del archivo de 2019 y tres horas a las de los archivos de 2020 y 2021. En el cambio de marzo de 2020, una diferencia escrita de cinco minutos con incremento de trece identificadores es compatible con un retroceso de una hora y deja doce posiciones intermedias sin registro en la reconstrucción candidata.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Cambios de régimen horario utilizados en la reconstrucción temporal de FIUNA.}
+  \label{tab:regimenes_temporales_fiuna}
+  \small
+  \setlength{\tabcolsep}{6pt}
+  \renewcommand{\arraystretch}{1.15}
+  \begin{tabular}{@{}lrrc@{}}
+    \toprule
+    Fecha del cambio & \(\Delta r\) (min) & \(\Delta I\) & Cambio de \(k_i\) \\
+    \midrule
+    8 de octubre de 2019 & \(+65\) & \(+1\) & \(4\to3\) \\
+    23 de marzo de 2020 & \(+5\) & \(+13\) & \(3\to4\) \\
+    2--6 de octubre de 2020 & \(+65\) & \(+1\) & \(4\to3\) \\
+    29 de marzo de 2021 & \(-55\) & \(+1\) & \(3\to4\) \\
+    4 de octubre de 2021 & \(+65\) & \(+1\) & \(4\to3\) \\
+    \bottomrule
+  \end{tabular}
+
+  \begin{minipage}{0.93\textwidth}
+    \footnotesize
+    \vspace{3pt}
+    \(\Delta r\) y \(\Delta I\) son las diferencias de la marca escrita, en minutos, y del identificador entre las filas que delimitan el cambio. Las posiciones exactas de los cortes se conservan por estación en los registros de investigación. Elaboración propia.
+  \end{minipage}
+\end{table}
+
+Los ajustes transitorios se identificaron por una entrada de \(+65\) minutos y una salida de \(-55\) minutos, ambas con incremento unitario de identificador. Se restó una hora a las 24 filas comprendidas en cada uno de los 22 bloques de marzo de 2020 y 2021. Estas compensaciones formaron parte de la sexta hipótesis evaluada. Posteriormente se identificó un bloque análogo de seis filas en Cerrito el 8 de octubre de 2019, que se corrigió con el mismo criterio conservando el corte estacional posterior. La ecuación~\eqref{eq:utc_candidata_fiuna} incluye también esta compensación adicional.
+
+La coherencia temporal de las seis hipótesis se evaluó mediante las series horarias de temperatura y presión de Asunción obtenidas de Meteostat para 2019--2021, y del reanálisis de superficie ERA5 para 2019--2020. Se utilizaron las estaciones FIUNA 1 a 10, con registros de ambas variables. Las series de ERA5 se extrajeron en la celda más cercana a cada estación y se examinó también la interpolación espacial bilineal. En la comparación de presión se emplearon las lecturas FIUNA comprendidas entre 900 y 1060 hPa. En Cerrito, donde no se dispone de registros meteorológicos originales, la reconstrucción se basó en la secuencia de marcas e identificadores.
+
+El contraste principal se realizó sobre las observaciones FIUNA correspondientes a horas en punto, conservando las mismas filas y exigiendo disponibilidad de la referencia bajo las seis hipótesis. Si varias filas tenían la misma marca bajo una hipótesis, se retuvo la primera aparición en el archivo para este contraste y se examinó la sensibilidad a la media de esas filas. Se compararon las anomalías de nivel de cada variable y sus cambios respecto de la hora anterior, calculados cuando existían ambos extremos separados exactamente una hora. En el análisis específico de las ventanas de cambio de régimen, las diferencias puntuales se cotejaron además manteniendo la identidad de la observación anterior entre hipótesis.
+
+Para las comparaciones de nivel se calculó el RMSE de las anomalías, centradas por estación y período. Sean \(x_i\) la lectura FIUNA, \(y_i^{(h)}\) la referencia emparejada bajo la hipótesis \(h\), \(\mathcal S\) el conjunto de observaciones del soporte común, \(N=|\mathcal S|\) su tamaño y \(s(i)\) la estación correspondiente a la fila \(i\). Se calculó
+\begin{equation}
+  R_h=\left[
+    \frac{1}{N}\sum_{i\in\mathcal S}
+    \left((x_i-\overline{x}_{s(i)})-
+    (y_i^{(h)}-\overline{y}_{s(i)}^{(h)})\right)^2
+    \right]^{1/2},
+  \label{eq:rmse_anomalias_fiuna}
+\end{equation}
+donde las medias de ambas series se calculan dentro del período examinado sobre el soporte común. El centrado permite comparar su evolución ante las diferencias medias de nivel relacionadas con la altitud, la reducción de la presión al nivel del mar y las condiciones locales de temperatura. Para las diferencias horarias se evaluaron directamente los cambios de las series. Se utilizaron también el error absoluto medio y los coeficientes de correlación de Pearson y Spearman en el contraste global. La concordancia meteorológica aportó evidencia sobre la coherencia temporal de las hipótesis de reconstrucción.
+
+Sobre la UTC candidata se estudiaron desplazamientos residuales entre \(-60\) y \(+80\) minutos, con incrementos de cinco minutos. Se comparó la referencia en la hora \(u\) con la lectura FIUNA en \(u-\ell\), de modo que un desplazamiento positivo \(\ell\) asignaría a dicha lectura una hora UTC posterior. Los perfiles de error se calcularon por estación, variable, mes y régimen horario sobre un conjunto común de horas de referencia. Como controles se utilizaron Meteostat sin relleno por modelo en 2019--2020 y la estación 10 como referencia relativa para las demás estaciones metropolitanas.
+
+Se compararon las lecturas puntuales con las medias de doce marcas consecutivas de cinco minutos. Para una media calculada con las marcas comprendidas entre los minutos 0 y 55, el centro de las marcas está en el minuto 27,5. Asignar a la media la hora de la primera lectura introduce un desplazamiento respecto de ese centro temporal. El control aproximadamente centrado utilizó las marcas desde el minuto \(-30\) hasta el \(+25\). Se examinó además la sensibilidad a la interpolación de la referencia entre horas consecutivas y la estabilidad de los perfiles mediante remuestreo de bloques consecutivos de días. Las diferencias entre alineaciones estimadas según variable, referencia y período impiden establecer una corrección subhoraria generalizada con suficiente precisión. Se conservó esta variación temporal como incertidumbre observacional.
+
+La reconstrucción por tramos deja secuencias de observaciones consecutivas con una misma UTC candidata, identificadores distintos y diferencias entre las mediciones. Para cada racha se calcularon dos propuestas temporales mediante las observaciones inmediatamente anterior y posterior, denominadas anclas. Sean \((t_a^{\mathrm c},I_a)\) y \((t_b^{\mathrm c},I_b)\) las marcas e identificadores de ambas anclas. Para una fila de identificador \(I_i\), las propuestas fueron
+\begin{equation}
+  \begin{aligned}
+    t_{i,a}&=t_a^{\mathrm c}+\delta(I_i-I_a),\\
+    t_{i,b}&=t_b^{\mathrm c}+\delta(I_i-I_b).
+  \end{aligned}
+  \label{eq:reconstruccion_dos_anclas_fiuna}
+\end{equation}
+Se asignaron marcas cuando las dos propuestas coincidían, mantenían la sucesión de cinco minutos y no producían colisiones con los registros externos ni con otras rachas asignadas. La Figura~\ref{fig:reconstruccion_anclas_fiuna} muestra dos casos de Cerrito. Se examinaron además la continuidad de las mediciones, el nivel de batería y las condiciones meteorológicas de las estaciones hermanas como elementos de comparación de las duraciones propuestas.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{figuras/fig_04_reconstruccion_anclas.pdf}
+  \caption{Reconstrucción retrospectiva de marcas repetidas mediante dos anclas en Cerrito. (a) Las propuestas coinciden y las posiciones están libres de colisiones. (b) Las propuestas difieren en 500 minutos y colisionan con registros externos, por lo que la hora permanece indeterminada. Las líneas se representan en función del incremento del identificador y el tiempo respecto del ancla anterior. Los rombos indican las anclas con sus marcas UTC candidatas. Elaboración propia a partir de los registros originales.}
+  \label{fig:reconstruccion_anclas_fiuna}
+\end{figure}
+
+La asignación mediante dos anclas es retrospectiva, pues requiere la observación posterior a la racha. Las reglas de reconstrucción de hora entera también se determinaron retrospectivamente sobre los registros disponibles. Su eventual aplicación prospectiva requiere identificar qué reglas y anclas pueden establecerse con la información disponible en cada instante.
+
+El producto intermedio propio conserva la marca original, la UTC candidata y la marca temporal asignada. Esta última coincide con la UTC candidata en las observaciones ordinarias y con la propuesta compatible en las rachas reconstruibles. En las demás rachas se mantienen las mediciones, el orden, la marca candidata y ambas propuestas, dejando nula la marca asignada. Se verificaron la unicidad, el orden creciente y la pertenencia a la retícula de las marcas asignadas, dentro de cada archivo y entre años. La validación independiente reprodujo estas asignaciones a partir de los archivos originales y los registros de reconstrucción.
