@@ -188,3 +188,63 @@ Se asignaron marcas cuando las dos propuestas coincidían, mantenían la sucesi�
 La asignación mediante dos anclas es retrospectiva, pues requiere la observación posterior a la racha. Las reglas de reconstrucción de hora entera también se determinaron retrospectivamente sobre los registros disponibles. Su eventual aplicación prospectiva requiere identificar qué reglas y anclas pueden establecerse con la información disponible en cada instante.
 
 El producto intermedio propio conserva la marca original, la UTC candidata y la marca temporal asignada. Esta última coincide con la UTC candidata en las observaciones ordinarias y con la propuesta compatible en las rachas reconstruibles. En las demás rachas se mantienen las mediciones, el orden, la marca candidata y ambas propuestas, dejando nula la marca asignada. Se verificaron la unicidad, el orden creciente y la pertenencia a la retícula de las marcas asignadas, dentro de cada archivo y entre años. La validación independiente reprodujo estas asignaciones a partir de los archivos originales y los registros de reconstrucción.
+
+\subsection[Integridad, repetición y construcción del producto intermedio]{Integridad, repetición y construcción\\del producto intermedio}
+\label{sec:producto_intermedio_fiuna}
+
+El producto intermedio propio se construyó directamente a partir de los 32 archivos originales, de manera independiente del archivo procesado incluido en el depósito publicado \cite{recalde2026eadatos}. Esta decisión evita las pérdidas de registros asociadas a la localización directa en hora civil, a la anulación de cadenas numéricas con formato atípico y al descarte de filas que comparten marca temporal pero difieren en sus mediciones. En esta etapa se resuelven la integridad de los valores, la organización temporal y la trazabilidad de las observaciones, conservando las escalas originales, los valores extremos y las relaciones entre fracciones granulométricas, cuya evaluación corresponde a las unidades siguientes.
+
+En cada fila con fecha y hora se examinaron siete campos en orden fijo: \(\mathrm{PM}_{1}\), \(\mathrm{PM}_{2{,}5}\), \(\mathrm{PM}_{10}\), temperatura, humedad relativa, presión atmosférica y nivel de batería. Las cadenas vacías y los marcadores textuales de dato ausente se representaron como valores nulos sin invalidar las demás variables de la misma observación. La única transformación aplicada a los textos numéricos corresponde a registros de \(\mathrm{PM}_{10}\) mayores o iguales que \(1000\,\mu\mathrm{g\,m}^{-3}\) exportados con dos puntos, bajo el patrón de un dígito seguido de dos grupos de tres dígitos. En ellos el primer punto actúa como separador de miles y el segundo precede a las tres cifras decimales habituales. Tras comprobar cada caso por estación, archivo, línea, identificador y marca temporal, se suprimió únicamente el primer punto y se conservaron el texto original y el normalizado. Los valores válidos se almacenaron con aritmética decimal exacta y la presencia de cada variable en la fila \(i\) se codificó mediante el vector de disponibilidad \(\mathbf{a}_i=(a_{i,1},\dots,a_{i,7})\in\{0,1\}^{7}\).
+
+Una vez determinada la marca temporal asignada \(t_i^{\mathrm a}\) conforme a la Sección~\ref{sec:referencia_temporal_fiuna} —igual a la UTC candidata \(t_i^{\mathrm c}\) en los registros ordinarios, a la propuesta común en las rachas compatibles con dos anclas y nula en las rachas indeterminadas—, se evaluó la repetición de observaciones dentro de cada estación sin mezclar copias idénticas con lecturas discrepantes. Sean \(\mathbf{v}_i=(v_{i,1},\dots,v_{i,7})\) los valores decimales de la fila \(i\) y \(s(i)\) su estación. Dos filas \(i\neq i'\) con contenido y con \(s(i)=s(i')\) se consideraron equivalentes cuando pertenecían al mismo dominio temporal de comparación —igual marca asignada, \(t_i^{\mathrm a}=t_{i'}^{\mathrm a}\), entre observaciones asignables, o pertenencia a una misma racha indeterminada con igual marca candidata, \(t_i^{\mathrm c}=t_{i'}^{\mathrm c}\)— y satisfacían simultáneamente
+\begin{equation}
+  \sum_{j=1}^{7} a_{i,j} \ge 1,
+  \qquad
+  \mathbf{a}_i = \mathbf{a}_{i'},
+  \qquad
+  v_{i,j} = v_{i',j} \;\;\forall\, j \text{ tal que } a_{i,j}=1.
+  \label{eq:equivalencia_exacta_fiuna}
+\end{equation}
+La consolidación se clasificó como completa cuando las siete variables estaban presentes y como parcial cuando existían campos ausentes comunes a ambas filas, situación característica de Cerrito por la falta de las tres variables meteorológicas. En cada clase de equivalencia se designó como representante a la primera aparición en el orden original del archivo, tanto en repeticiones de filas aisladas como en bloques contiguos repetidos, y cada copia se vinculó a su representante. Ningún par de observaciones con mediciones discrepantes se promedió ni se fusionó.
+
+Tras separar las rachas indeterminadas y vincular las copias exactas, y sin reordenar cronológicamente las filas, se verificó que las marcas asignadas de los representantes fueran únicas, estrictamente crecientes y múltiplos enteros del paso nominal \(\delta=5\,\mathrm{min}\). La comprobación se realizó en el orden original de adquisición, dentro de cada archivo anual y a través de las fronteras entre años consecutivos de una misma estación.
+
+Para cada estación \(s\), sea \(B_s\) el conjunto ordenado de sus observaciones representantes con marca asignada no nula, con extremos \(t_{\min,s}^{\mathrm a}=\min_{i\in B_s} t_i^{\mathrm a}\) y \(t_{\max,s}^{\mathrm a}=\max_{i\in B_s} t_i^{\mathrm a}\). Como ambos son múltiplos de \(\delta\), el número de pasos \(M_s=(t_{\max,s}^{\mathrm a}-t_{\min,s}^{\mathrm a})/\delta\) es un entero y se definió la retícula regular cerrada
+\begin{equation}
+  \mathcal{G}_s = \left\{\, t_{\min,s}^{\mathrm a} + m\delta \;:\; m = 0, 1, \dots, M_s \,\right\},
+  \label{eq:reticula_cinco_minutos_fiuna}
+\end{equation}
+acotada al tramo cubierto por los archivos de cada emplazamiento, sin extrapolar períodos anteriores al inicio de su registro. Las observaciones de \(B_s\) se proyectaron sobre \(\mathcal{G}_s\) por correspondencia exacta de la marca temporal, sin remuestreo por intervalos, agregación ni interpolación. Un indicador de presencia distingue las posiciones vacías, en las que no existe observación asignada y permanecen nulos el identificador de fila, el vector de disponibilidad y las siete variables, de las posiciones observadas que presentan valores nulos solo en variables individuales.
+
+La totalidad de las filas leídas de los archivos originales, \(N_{\mathrm{fís}}\), queda particionada de forma exhaustiva y excluyente mediante
+\begin{equation}
+  N_{\mathrm{fís}} = N_{\mathrm{vac}} + N_{B} + N_{B,\mathrm{vinc}} + N_{C},
+  \label{eq:balance_conservacion_fiuna}
+\end{equation}
+donde \(N_{\mathrm{vac}}\) corresponde a las líneas terminales vacías, \(N_{B}\) a los representantes con marca asignada que ingresan en las retículas \(\mathcal{G}_s\), \(N_{B,\mathrm{vinc}}\) a las copias exactas vinculadas a su representante y \(N_{C}\) a las filas de rachas con marca asignada nula. El producto se organizó en cinco componentes complementarios (Tabla~\ref{tab:componentes_intermedio_fiuna}) que permiten remontarse desde cualquier valor hasta su registro original. Su construcción se ejecutó dos veces con resultados idénticos y se comprobó el balance~\eqref{eq:balance_conservacion_fiuna}, el contenido de cada valor frente a los archivos originales y la retícula de cada estación, además de la validación independiente a partir de las fuentes y las reglas de reconstrucción.
+
+\begin{table}[!t]
+  \centering
+  \caption{Componentes de la representación reversible del producto intermedio propio de FIUNA.}
+  \label{tab:componentes_intermedio_fiuna}
+  \small
+  \setlength{\tabcolsep}{5pt}
+  \renewcommand{\arraystretch}{1.15}
+  \begin{tabular}{@{}c p{2.6cm} p{3.2cm} p{6.0cm}@{}}
+    \toprule
+    Comp. & Denominación & Unidad y clave lógica & Contenido y función metodológica \\
+    \midrule
+    A & {\raggedright Registro de ingestión\par} & {\raggedright Archivo y línea original\par} & {\raggedright Inventario de fuentes con huellas digitales, marcas original, candidata y asignada, destino de cada fila según la partición~\eqref{eq:balance_conservacion_fiuna} y enlace al representante.\par} \\
+    B & {\raggedright Observaciones asignables\par} & {\raggedright Estación y marca asignada \(t_i^{\mathrm a}\)\par} & {\raggedright Representantes únicos en orden estrictamente creciente, con las tres marcas, el vector de disponibilidad y las siete variables.\par} \\
+    C & {\raggedright Observaciones indeterminadas\par} & {\raggedright Fila original de una racha sin marca asignada\par} & {\raggedright Mediciones, orden original, marca candidata, propuestas de ambas anclas y representante numérico interno.\par} \\
+    D & {\raggedright Retícula regular por estación\par} & {\raggedright Estación y posición de \(\mathcal{G}_s\), cada \(5\,\mathrm{min}\)\par} & {\raggedright Serie regular entre las marcas extremas, con indicador de presencia, enlace al representante en B y nulos por variable sin interpolación.\par} \\
+    E & {\raggedright Registro de operaciones\par} & {\raggedright Fila afectada y regla aplicada\par} & {\raggedright Líneas vacías, normalizaciones de \(\mathrm{PM}_{10}\) con texto anterior y posterior, compensaciones horarias, decisiones por racha, consolidaciones y tablas de reglas.\par} \\
+    \bottomrule
+  \end{tabular}
+
+  \begin{minipage}{0.93\textwidth}
+    \footnotesize
+    \vspace{3pt}
+    Las siete variables se almacenan con aritmética decimal exacta. Ninguna fila se elimina del registro A; las copias vinculadas a B y las filas de C permanecen fuera de la retícula D sin pérdida de sus valores originales. Elaboración propia.
+  \end{minipage}
+\end{table}
