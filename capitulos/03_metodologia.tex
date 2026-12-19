@@ -248,3 +248,56 @@ donde \(N_{\mathrm{vac}}\) corresponde a las líneas terminales vacías, \(N_{B}
     Las siete variables se almacenan con aritmética decimal exacta. Ninguna fila se elimina del registro A; las copias vinculadas a B y las filas de C permanecen fuera de la retícula D sin pérdida de sus valores originales. Elaboración propia.
   \end{minipage}
 \end{table}
+
+\subsection[Estabilidad instrumental y representatividad de los registros]{Estabilidad instrumental y representatividad\\de los registros}
+
+La caracterización de los registros de FIUNA comprendió el análisis de la continuidad temporal, las distribuciones de las concentraciones, la consistencia entre fracciones granulométricas y la evolución de la respuesta de cada estación. Estos procedimientos se aplicaron inicialmente a los registros originales, con las marcas temporales tal como fueron exportadas. Se conservaron las filas fechadas y las distintas observaciones asociadas a una misma marca. En cada diagnóstico numérico se utilizaron los campos interpretables y finitos requeridos por el cálculo.
+
+La cobertura temporal se evaluó por estación, año y mes. Para cada archivo se consideraron las posiciones de cinco minutos comprendidas entre la primera y la última marca registrada, y para cada mes se utilizó la intersección de este intervalo con el mes calendario. Sean \(N_{\mathrm{esp}}\) el número de posiciones esperadas, \(N_{\mathrm{reg}}\) el número de posiciones con al menos un registro y \(N_{\mathrm{num}}\) el número de posiciones con al menos una concentración numérica de \(\mathrm{PM}_{2,5}\). Se calcularon las coberturas porcentuales
+
+\begin{equation}
+  C_{\mathrm{reg}}=100\frac{N_{\mathrm{reg}}}{N_{\mathrm{esp}}},
+  \qquad
+  C_{\mathrm{num}}=100\frac{N_{\mathrm{num}}}{N_{\mathrm{esp}}}.
+  \label{eq:cobertura_fiuna}
+\end{equation}
+
+El segundo indicador permite reconocer ausencias de la variable objetivo aun cuando exista un registro. Se identificaron además las secuencias consecutivas de posiciones ausentes y sus duraciones. Un hueco de \(k\) posiciones representa \(k\delta\) minutos sin registro, donde \(\delta=5\,\mathrm{min}\). Se examinó la periodicidad de los huecos, su coincidencia entre estaciones en los intervalos comunes y la evolución de los identificadores en el orden original, con el propósito de distinguir discontinuidades localizadas de patrones compartidos por varios nodos.
+
+Para las tres fracciones de material particulado se calcularon distribuciones mensuales y anuales mediante cuantiles de la distribución empírica, medidas de dispersión, mínimos y máximos. Se registraron las frecuencias de ceros y de valores negativos. La frecuencia de concentraciones extremas se examinó mensualmente tomando como referencia el percentil 99,9 de cada fracción y estación durante todo su período registrado. También se identificaron las diez mayores lecturas por estación y fracción, conservando su vínculo con el registro original. Este percentil define una cola relativa a la distribución observada y se utilizó exclusivamente con fines descriptivos.
+
+Los cambios de nivel se estudiaron mediante comparaciones entre meses consecutivos y entre el mismo mes calendario de distintos años. Como comprobación de sensibilidad se consideraron las comparaciones entre meses completos con cobertura temporal de al menos el 95\,\% en ambos períodos. Se examinó asimismo la influencia de las marcas repetidas sobre las distribuciones, asignando en un cálculo complementario un peso total unitario a cada marca, distribuido uniformemente entre sus filas elegibles. La comparación principal utilizó las filas como unidades de observación.
+
+Se identificaron secuencias de lecturas exactamente iguales dentro de cada canal de partículas. Para establecer su duración se exigieron marcas consecutivas separadas por cinco minutos y, en presencia de varias filas en una misma marca, concordancia numérica de todas ellas para el canal considerado. Los huecos y las discrepancias interrumpieron las secuencias. La duración entre la primera y última marca de una secuencia de \(k\) posiciones fue de \((k-1)\delta\). Se examinaron también los casos persistentes de concentraciones nulas en relación con las demás variables del mismo nodo y con las mediciones coetáneas de otras estaciones.
+
+La naturaleza acumulativa de las fracciones permite evaluar la consistencia interna mediante la relación \(\mathrm{PM}_1\leq\mathrm{PM}_{2,5}\leq\mathrm{PM}_{10}\) en las lecturas simultáneas. Se examinaron tanto los pares comparables como las tripletas completas. Para cuantificar la proporción relativa de las fracciones se calcularon los cocientes \(\mathrm{PM}_1/\mathrm{PM}_{2,5}\), \(\mathrm{PM}_{2,5}/\mathrm{PM}_{10}\) y \(\mathrm{PM}_1/\mathrm{PM}_{10}\) en cada registro con ambas concentraciones numéricas y denominador positivo. Los denominadores elegibles se contabilizaron junto con cada resumen, dada su sensibilidad a la frecuencia de ceros.
+
+Sea \(c_{i,d}\) la concentración de la fracción de diámetro nominal \(d\), expresada en \(\mu\mathrm{g}\,\mathrm{m}^{-3}\), en el registro \(i\). Para estudiar la separación entre fracciones consecutivas se definieron
+
+\begin{equation}
+  \Delta_{i,2{,}5}=c_{i,2{,}5}-c_{i,1},
+  \qquad
+  \Delta_{i,10}=c_{i,10}-c_{i,2{,}5}.
+  \label{eq:separacion_granulometrica_fiuna}
+\end{equation}
+
+Las diferencias se calcularon con la precisión decimal de los registros originales y se resumieron por día mediante cuantiles. Se distinguieron las igualdades entre fracciones positivas de las coincidencias en cero. Para un par ordenado de fracciones nominales \((d_l,d_u)\), la frecuencia de igualdad positiva dentro del conjunto de pares con ambas concentraciones mayores que cero se calculó como
+
+\begin{equation}
+  f_{d_l,d_u}=
+  \frac{\#\{i:c_{i,d_l}=c_{i,d_u}>0\}}
+  {\#\{i:c_{i,d_l}>0,\ c_{i,d_u}>0\}},
+  \label{eq:igualdad_positiva_fiuna}
+\end{equation}
+
+con ambos campos numéricos y finitos. Se calcularon asimismo las frecuencias de igualdad sobre todos los pares comparables y de ceros simultáneos en las tripletas completas. La comparación ponderada por marca permitió examinar el efecto de las repeticiones sobre estos indicadores.
+
+Para localizar cambios persistentes se identificaron períodos de al menos cuatro días consecutivos en los que las igualdades positivas alcanzaban el 50\,\% o el 90\,\% de los pares positivos, o las tripletas en cero alcanzaban el 10\,\%, el 25\,\% o el 50\,\% de las tripletas completas. Cada día debía contener al menos 144 marcas registradas y 30 pares positivos o tripletas completas, según el indicador. Los puntos de interés se seleccionaron mediante la inspección de las series y se contrastaron las distribuciones en ventanas de siete y catorce días a ambos lados de cada punto. Se examinaron además las lecturas originales en torno a las transiciones y se compararon con la evolución diaria de las otras estaciones seleccionadas para contextualizar los cambios de cada estación. El análisis de coherencia espacial se desarrolla en la subsección siguiente.
+
+La reducción de la separación granulométrica puede estar relacionada con los niveles de concentración y la precisión de los valores exportados. Por ello se compararon las frecuencias de igualdad positiva dentro de intervalos de concentración de la fracción superior y se evaluó su sensibilidad al redondeo a centésimas y décimas de \(\mu\mathrm{g}\,\mathrm{m}^{-3}\). Se examinaron también las magnitudes de las diferencias positivas y sus dígitos finales. Estos cálculos permitieron caracterizar la separación observable entre las lecturas y su dependencia del nivel de concentración.
+
+La humedad relativa puede modificar la respuesta de los contadores ópticos por el crecimiento higroscópico y las propiedades ópticas de las partículas \cite{crilley2018eaopc}. Para examinar su relación con los registros de FIUNA se compararon las distribuciones mensuales de \(\mathrm{PM}_{2,5}\) y del cociente \(\mathrm{PM}_{2,5}/\mathrm{PM}_{10}\) en los estratos de humedad relativa concurrente de hasta el 80\,\% y superior al 80\,\%, siguiendo el umbral empleado en el procesamiento del conjunto de datos publicado por Recalde et al.~\cite{recalde2026eadatos}. Las observaciones sin humedad registrada se contabilizaron por separado, incluido Cerrito. Se consideraron las diferencias de nivel entre estratos y la evolución temporal de cada uno durante los cambios observados. La comparación refleja conjuntamente la respuesta del instrumento y las variaciones atmosféricas y de composición del aerosol asociadas a las condiciones de humedad.
+
+Se examinó por separado el procedimiento de corrección por humedad del producto publicado y su efecto sobre la escala de las concentraciones y la consistencia granulométrica. Se compararon los valores originales, interpolados y corregidos, teniendo en cuenta que el procesamiento de las distintas fracciones y las variables meteorológicas empleadas difiere entre columnas. La evaluación de estabilidad se basó en las concentraciones de los registros originales.
+
+La interpretación de las discontinuidades se apoyó en la convergencia entre cambios de nivel, persistencia de ceros, reducción de la separación granulométrica, continuidad de los demás canales y comparación con la evolución de otras estaciones. Estas señales permiten identificar períodos que requieren especial atención al valorar la representatividad de las mediciones. Su origen puede involucrar tanto la cadena de medición como las condiciones atmosféricas y locales. En ausencia de comprobaciones metrológicas concurrentes por instrumento, se mantuvieron las escalas de concentración, los extremos y las relaciones granulométricas en el producto intermedio descrito en la sección anterior. La definición de las observaciones admisibles para la construcción de las series horarias se desarrolla posteriormente.
