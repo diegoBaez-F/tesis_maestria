@@ -76,7 +76,7 @@ La red está constituida por once estaciones, diez distribuidas en el área metr
 \begin{figure}[!t]
   \centering
   \includegraphics[width=\textwidth]{figuras/fig_04_estaciones_fiuna.pdf}
-  \caption{Distribución espacial de las estaciones del LME--FIUNA. (a) Contexto nacional y regional. (b) Localización de Asunción y Cerrito. (c) Identificación de las estaciones metropolitanas según la clasificación funcional del diseño original. Los rectángulos señalan las áreas ampliadas. Elaboración propia a partir de los metadatos archivados, \cite{recalde2021eamono} y cartografía Natural Earth.}
+  \caption{Distribución espacial de las estaciones del LME--FIUNA según la clasificación funcional del diseño original. El recuadro muestra la ubicación del dominio del mapa principal en Paraguay y los países limítrofes. Elaboración propia a partir de los metadatos archivados, \cite{recalde2021eamono} y cartografía Natural Earth.}
   \label{fig:estaciones_fiuna}
 \end{figure}
 
@@ -88,7 +88,9 @@ Las estaciones fueron equipadas con plataformas Libelium Smart Environment Pro, 
 Las concentraciones de material particulado se expresan en \(\mu\mathrm{g}\,\mathrm{m}^{-3}\), la temperatura en \({}^{\circ}\mathrm{C}\) y la humedad relativa en porcentaje. La presión corresponde a la presión barométrica local sin reducción al nivel del mar y se interpreta en hPa, de acuerdo con la escala de los valores originales y su contraste con observaciones meteorológicas y reanálisis. También se registra el nivel de carga de la batería en porcentaje. Los autores declaran que los instrumentos fueron calibrados de fábrica y validados antes de la puesta en servicio. Advierten que la precisión pudo variar durante el estudio y que el Instituto Nacional de Tecnología, Normalización y Metrología (INTN) no ofrecía certificación de calibración para estos instrumentos al momento del envío del artículo \cite{recalde2026eadatos}.\par
 \end{samepage}
 
-El sistema fue configurado para adquirir observaciones cada cinco minutos y efectuar transmisiones al servidor central cada treinta minutos. Las mediciones se acumulaban en un búfer no volátil en la tarjeta SD y se conservaban hasta la confirmación de su recepción, lo que permitía su transmisión posterior al restablecerse la conectividad. El servidor almacenaba los datos recibidos en una base MySQL \cite{recalde2026eadatos}. Los registros contienen la fecha y la hora de observación, pero no las de recepción en el servidor.
+\begin{samepage}
+El sistema fue configurado para adquirir observaciones cada cinco minutos y efectuar transmisiones al servidor central cada treinta minutos. Las mediciones se acumulaban en un búfer no volátil en la tarjeta SD y se conservaban hasta la confirmación de su recepción, lo que permitía su transmisión posterior al restablecerse la conectividad. El servidor almacenaba los datos recibidos en una base MySQL \cite{recalde2026eadatos}. Los registros contienen la fecha y la hora de observación, pero no las de recepción en el servidor.\par
+\end{samepage}
 
 \begin{samepage}
 La fuente primaria de las observaciones FIUNA utilizadas en esta investigación son los 32 archivos CSV originales del conjunto de datos publicado en Mendeley Data, versión 1 \cite{recalde2026eadatos}. Los archivos se organizan por estación y año y carecen de encabezados. Cada registro contiene diez campos correspondientes al identificador, la fecha, la hora, las tres concentraciones de material particulado, la temperatura, la humedad relativa, la presión y el nivel de batería. La identificación de la estación se recupera del nombre del archivo.\par

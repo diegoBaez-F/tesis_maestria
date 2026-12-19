@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Mapa de FIUNA en tres escalas, a partir de cartografía y metadatos archivados."""
+"""Figura 4.2: Red de monitoreo del LME–FIUNA con mapa principal e inset regional."""
 import argparse
 import csv
 from datetime import datetime, timezone
@@ -9,29 +9,65 @@ from pathlib import Path
 
 import matplotlib
 matplotlib.use("Agg")
+import matplotlib.patheffects as pe
 import matplotlib.pyplot as plt
 from matplotlib.lines import Line2D
-from matplotlib.patches import Rectangle
-from matplotlib.ticker import FuncFormatter, MultipleLocator
+from matplotlib.patches import Polygon, Rectangle
+from matplotlib.ticker import FixedLocator, FuncFormatter, MultipleLocator
 
 ROOT = Path(__file__).resolve().parent
-DATA = ROOT / "datos_fig_04_estaciones_fiuna"
-OUTPUT = ROOT.parent / "figuras/fig_04_estaciones_fiuna.pdf"
+DEFAULT_OUTPUT = ROOT / "fig_04_estaciones_fiuna.pdf"
 STAMP = datetime(2026, 12, 19, tzinfo=timezone.utc)
-NATIONAL = (-63.3, -53.9, -28.0, -18.8)
-REGION = (-57.82, -57.40, -25.39, -24.88)
-METRO = (-57.679, -57.482, -25.367, -25.224)
-STYLES = {"Tráfico": ("#a13b36", "o"),
-          "Fondo urbano": ("#246c86", "s"),
-          "Fondo rural": ("#386d50", "^")}
-INK = "#273940"
-BORDER = "#656c71"
-RIVER = "#5d95b4"
-DEPT = "#869880"
+
+# Dominios geográficos (oeste, este, sur, norte) en grados WGS 84.
+# Mapa principal: dominio completo de la red FIUNA (Asunción, área metropolitana y Cerrito).
+MAIN_BOUNDS = (-57.935, -57.415, -25.374, -24.924)
+# Inset: contexto regional (Paraguay y países limítrofes).
+REGIONAL_BOUNDS = (-63.40, -53.70, -28.10, -18.70)
+
+STYLES = {
+    "Tráfico": ("#a63631", "o"),
+    "Fondo urbano": ("#1f6985", "s"),
+    "Fondo rural": ("#2f6f4e", "^"),
+}
+
+BG_EXTERIOR = "#f8f8f5"
+BG_PARAGUAY = "#edf2e8"
+BG_PARAGUAY_INSET = "#e4ecde"
+INK = "#203139"
+MUTED_INK = "#56646b"
+ADMIN_INK = "#58675b"
+BORDER = "#525b61"
+RIVER = "#4c8aad"
+RIVER_CASING = "#cfe2ec"
+RIVER_INK = "#326785"
+DEPT = "#859681"
+GRID = "#dce1df"
+SPINE = "#5e686d"
+EXTENT_COLOR = "#8f2d28"
 
 
-def load_stations():
-    with (DATA / "estaciones_fiuna.tsv").open(encoding="utf-8") as source:
+def resolve_data_dirs():
+    """Localiza los insumos existentes sin modificar archivos de datos."""
+    local_data = ROOT / "datos_fig_04_estaciones_fiuna"
+    stations_candidates = [
+        local_data / "estaciones_fiuna.tsv",
+        ROOT / "estaciones_fiuna.tsv",
+    ]
+    carto_candidates = [
+        local_data / "cartografia.geojson",
+        Path("/tmp/tesis_rev_metodologia/ensayos_rechazados/datos_fig_04_estaciones_fiuna/cartografia.geojson"),
+        ROOT.parent.parent.parent / "tesis_maestria/scripts/datos_fig_04_estaciones_fiuna/cartografia.geojson",
+    ]
+    stations_path = next((p for p in stations_candidates if p.exists()), None)
+    carto_path = next((p for p in carto_candidates if p.exists()), None)
+    if stations_path is None or carto_path is None:
+        raise FileNotFoundError("No se encontraron estaciones_fiuna.tsv o cartografia.geojson.")
+    return stations_path, carto_path
+
+
+def load_stations(stations_path: Path):
+    with stations_path.open(encoding="utf-8") as source:
         rows = list(csv.DictReader(source, delimiter="\t"))
     for row in rows:
         row["id"] = int(row["id"])
@@ -41,147 +77,677 @@ def load_stations():
     return rows
 
 
-def lines(geometry):
-    if geometry["type"] == "LineString":
+def iter_lines(geometry):
+    gtype = geometry["type"]
+    if gtype == "LineString":
         return [geometry["coordinates"]]
-    if geometry["type"] == "MultiLineString":
+    if gtype == "MultiLineString":
         return geometry["coordinates"]
-    raise ValueError(geometry["type"])
+    raise ValueError(f"Geometría lineal no soportada: {gtype}")
 
 
-def draw_base(ax, features, bounds, step, decimals, hydro=True):
+def fmt_lon(x, decimals):
+    val = f"{abs(x):.{decimals}f}".replace(".", ",")
+    return f"{val}° O"
+
+
+def fmt_lat(y, decimals):
+    val = f"{abs(y):.{decimals}f}".replace(".", ",")
+    return f"{val}° S"
+
+
+def halo(width=2.6, color=BG_PARAGUAY):
+    return [pe.withStroke(linewidth=width, foreground=color)]
+
+
+BOUNDARY_RIVER_IDS = {
+    1159116483,  # Río Pilcomayo (tramo limítrofe)
+    1159129191,  # Río Paraná (límite oriental PY–BR)
+    1159129199,  # Río Paraná (límite suroriental PY–AR)
+    1159118169,  # Río Paraguay (eje divisorio y limítrofe)
+}
+
+
+def iter_boundary_river_segments(feature):
+    """ Conserva únicamente tramos fluviales que actúan como límites naturales de Paraguay/Asunción. """
+    ne_id = feature["properties"].get("ne_id")
+    if ne_id not in BOUNDARY_RIVER_IDS:
+        return []
+    segments = []
+    for coords in iter_lines(feature["geometry"]):
+        if ne_id == 1159116483:  # Pilcomayo: solo desde el trifinio Esmeralda (-62,64°) hasta Asunción
+            pts = [p for p in coords if p[0] >= -62.65]
+        elif ne_id == 1159129199:  # Paraná: excluir bifurcaciones internas en Brasil al norte de Salto del Guairá (-24,06°)
+            if min(p[1] for p in coords) > -24.065:
+                continue
+            pts = coords
+        elif ne_id == 1159118169:  # Paraguay: excluir tramo argentino aguas abajo de Confluencia (-27,32°) y Pantanal interno
+            pts = [p for p in coords if -27.32 <= p[1] <= -19.88]
+        else:
+            pts = coords
+        if len(pts) >= 2:
+            segments.append(pts)
+    return segments
+
+
+def draw_cartography(
+    ax,
+    features,
+    bounds,
+    paraguay_fill=BG_PARAGUAY,
+    river_lw=1.75,
+    river_casing=True,
+    border_lw=0.72,
+    dept_lw=0.62,
+):
     west, east, south, north = bounds
-    ax.set(xlim=(west, east), ylim=(south, north), facecolor="#fcfcfa")
-    ax.set_aspect(1 / cos(radians((south + north) / 2)))
+    ax.set(xlim=(west, east), ylim=(south, north), facecolor=BG_EXTERIOR)
+    ax.set_aspect(1.0 / cos(radians((south + north) / 2.0)))
+
     for f in features:
         if f["properties"]["tipo"] == "pais":
-            ax.fill(*zip(*f["geometry"]["coordinates"][0]),
-                    facecolor="#edf2e8", edgecolor="none", zorder=0)
-            continue
+            ax.fill(
+                *zip(*f["geometry"]["coordinates"][0]),
+                facecolor=paraguay_fill,
+                edgecolor="none",
+                zorder=1.0,
+            )
+
+    for f in features:
         if f["properties"]["tipo"] == "departamento":
-            ax.plot(*zip(*f["geometry"]["coordinates"][0]),
-                    color=DEPT, lw=0.5, zorder=1, alpha=0.85)
-            continue
-        is_river = f["properties"]["tipo"] == "rio"
-        if is_river and not hydro:
-            continue
-        for coords in lines(f["geometry"]):
-            ax.plot(*zip(*coords), color=RIVER if is_river else BORDER,
-                    lw=0.85 if is_river else 0.65,
-                    ls="-" if is_river else "--", zorder=1 if is_river else 2)
-    ax.xaxis.set_major_locator(MultipleLocator(step))
-    ax.yaxis.set_major_locator(MultipleLocator(step))
-    ax.xaxis.set_major_formatter(FuncFormatter(lambda x, _: f"{abs(x):.{decimals}f}° O"))
-    ax.yaxis.set_major_formatter(FuncFormatter(lambda y, _: f"{abs(y):.{decimals}f}° S"))
-    ax.tick_params(labelsize=7.4, length=2.5, pad=2)
-    ax.grid(color="#d5d9d9", lw=0.38, zorder=0)
-    for spine in ax.spines.values():
-        spine.set_color("#777777")
-        spine.set_linewidth(0.65)
+            ax.plot(
+                *zip(*f["geometry"]["coordinates"][0]),
+                color=DEPT,
+                lw=dept_lw,
+                ls="-",
+                zorder=2.2,
+            )
+
+    for f in features:
+        if f["properties"]["tipo"] == "rio":
+            for coords in iter_boundary_river_segments(f):
+                xs, ys = zip(*coords)
+                if river_casing:
+                    ax.plot(
+                        xs,
+                        ys,
+                        color=RIVER_CASING,
+                        lw=river_lw + 1.0,
+                        solid_capstyle="round",
+                        solid_joinstyle="round",
+                        zorder=3.0,
+                    )
+                ax.plot(
+                    xs,
+                    ys,
+                    color=RIVER,
+                    lw=river_lw,
+                    solid_capstyle="round",
+                    solid_joinstyle="round",
+                    zorder=3.1,
+                )
+
+    for f in features:
+        if f["properties"]["tipo"] == "limite":
+            for coords in iter_lines(f["geometry"]):
+                ax.plot(
+                    *zip(*coords),
+                    color=BORDER,
+                    lw=border_lw,
+                    ls=(0, (3.4, 2.2)),
+                    zorder=3.6,
+                )
 
 
-def scale(ax, bounds, km, x_fraction=0.93, y_fraction=0.07):
+def draw_scale_bar(ax, bounds, km, x_right_frac, y_frac, tick_h_frac=0.015, fontsize=7.4, bg=BG_PARAGUAY):
     west, east, south, north = bounds
-    lat = south + y_fraction * (north - south)
-    lon = west + x_fraction * (east - west)
+    lat = south + y_frac * (north - south)
+    lon_right = west + x_right_frac * (east - west)
     span = km / (111.32 * cos(radians(lat)))
-    ax.plot([lon-span, lon], [lat, lat], color=INK, lw=1.9,
-            solid_capstyle="butt", zorder=6)
-    ax.text(lon-span/2, lat + 0.015*(north-south), f"{km} km",
-            ha="center", va="bottom", fontsize=7.5, zorder=6,
-            bbox=dict(facecolor="#fcfcfa", edgecolor="none", pad=0.5))
+    lon_left = lon_right - span
+    lon_mid = 0.5 * (lon_left + lon_right)
+    tick_h = tick_h_frac * (north - south)
+
+    ax.plot(
+        [lon_left, lon_right],
+        [lat, lat],
+        color=bg,
+        lw=4.0,
+        solid_capstyle="butt",
+        zorder=6.0,
+    )
+    ax.plot(
+        [lon_left, lon_right],
+        [lat, lat],
+        color=INK,
+        lw=1.7,
+        solid_capstyle="butt",
+        zorder=6.2,
+    )
+    for x_tick, h in ((lon_left, tick_h), (lon_mid, 0.65 * tick_h), (lon_right, tick_h)):
+        ax.plot(
+            [x_tick, x_tick],
+            [lat - 0.45 * h, lat + 0.55 * h],
+            color=INK,
+            lw=0.82,
+            zorder=6.3,
+        )
+    ax.text(
+        lon_mid,
+        lat + 0.72 * tick_h,
+        f"{km} km",
+        ha="center",
+        va="bottom",
+        fontsize=fontsize,
+        color=INK,
+        path_effects=halo(2.5, bg),
+        zorder=6.4,
+    )
 
 
-def extent(ax, bounds, label, offset=(4, 4)):
+def draw_north_arrow(ax, bounds, x_frac=0.945, y_frac=0.925):
     west, east, south, north = bounds
-    ax.add_patch(Rectangle((west, south), east-west, north-south,
-                           fill=False, ec=INK, lw=1.05, ls=":", zorder=4))
-    ax.annotate(label, (east, north), xytext=offset, textcoords="offset points",
-                ha="left", va="bottom", fontsize=8, color=INK,
-                bbox=dict(facecolor="#fcfcfa", edgecolor="none", pad=0.5), zorder=7)
+    cx = west + x_frac * (east - west)
+    cy = south + y_frac * (north - south)
+    dy = 0.036 * (north - south)
+    dx = 0.34 * dy / cos(radians((south + north) / 2.0))
+
+    left_wing = Polygon(
+        [(cx, cy + dy * 0.55), (cx - dx, cy - dy * 0.45), (cx, cy - dy * 0.20)],
+        closed=True,
+        facecolor=INK,
+        edgecolor=INK,
+        lw=0.45,
+        zorder=6.5,
+    )
+    right_wing = Polygon(
+        [(cx, cy + dy * 0.55), (cx + dx, cy - dy * 0.45), (cx, cy - dy * 0.20)],
+        closed=True,
+        facecolor="#ffffff",
+        edgecolor=INK,
+        lw=0.55,
+        zorder=6.5,
+    )
+    ax.add_patch(left_wing)
+    ax.add_patch(right_wing)
+    ax.text(
+        cx,
+        cy + dy * 0.66,
+        "N",
+        ha="center",
+        va="bottom",
+        fontsize=7.7,
+        fontweight="bold",
+        color=INK,
+        path_effects=halo(2.4, BG_PARAGUAY),
+        zorder=6.6,
+    )
 
 
-def points(ax, stations, size):
+def plot_stations(ax, stations, sizes, rim_lw=0.95, zorder=5.8):
     for s in stations:
         color, marker = STYLES[s["clase"]]
-        ax.scatter(s["longitud"], s["latitud"], s=size, c=color,
-                   marker=marker, edgecolors="white", linewidths=0.55,
-                   zorder=5)
+        size = sizes.get(s["clase"], 44) if isinstance(sizes, dict) else sizes
+        ax.scatter(
+            s["longitud"],
+            s["latitud"],
+            s=size * 1.35,
+            c="#1b2930",
+            marker=marker,
+            alpha=0.16,
+            linewidths=0,
+            zorder=zorder - 0.1,
+        )
+        ax.scatter(
+            s["longitud"],
+            s["latitud"],
+            s=size,
+            c=color,
+            marker=marker,
+            edgecolors="#ffffff",
+            linewidths=rim_lw,
+            zorder=zorder,
+        )
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--output", type=Path, default=OUTPUT)
+    parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT)
     args = parser.parse_args()
-    stations = load_stations()
-    features = json.loads((DATA / "cartografia.geojson").read_text())["features"]
-    plt.rcParams.update({"font.family": "serif", "font.serif": ["DejaVu Serif"],
-                         "font.size": 8, "pdf.fonttype": 42})
-    fig = plt.figure(figsize=(7.1, 5.6))
-    country = fig.add_axes([0.075, 0.23, 0.42, 0.68])
-    region = fig.add_axes([0.575, 0.56, 0.395, 0.38])
-    metro = fig.add_axes([0.575, 0.14, 0.395, 0.32])
 
-    draw_base(country, features, NATIONAL, 2, 0)
-    draw_base(region, features, REGION, 0.2, 1)
-    draw_base(metro, features, METRO, 0.05, 2)
-    for ax, text in ((country, "(a) Paraguay y países limítrofes"),
-                     (region, "(b) Asunción y Cerrito"),
-                     (metro, "(c) Área metropolitana")):
-        ax.set_title(text, fontsize=9.4, fontweight="bold", pad=7)
+    stations_path, carto_path = resolve_data_dirs()
+    stations = load_stations(stations_path)
+    features = json.loads(carto_path.read_text(encoding="utf-8"))["features"]
 
-    for lon, lat, text in [(-61.1,-19.05,"Bolivia"),(-55.3,-22.0,"Brasil"),
-                           (-59.45,-23.65,"Paraguay"),(-60.0,-26.5,"Argentina")]:
-        country.text(lon, lat, text, fontsize=8.5, color=INK, ha="center",
-                     bbox=dict(facecolor="#fcfcfa", edgecolor="none", pad=0.8))
-    country.annotate("Río Paraguay", (-57.81,-22.58), xytext=(-60.55,-22.6),
-                     arrowprops=dict(arrowstyle="-", color=RIVER, lw=0.7),
-                     ha="left", va="center", fontsize=8, color="#477e9c")
-    extent(country, REGION, "(b)", (4, 5))
-    country.annotate("Asunción", (-57.60,-25.30), xytext=(-59.6,-25.15),
-                     ha="right", fontsize=8,
-                     arrowprops=dict(arrowstyle="-", lw=0.7, color=INK))
-    scale(country, NATIONAL, 200, x_fraction=0.34, y_fraction=0.07)
+    plt.rcParams.update({
+        "font.family": "serif",
+        "font.serif": ["DejaVu Serif"],
+        "font.size": 8.0,
+        "pdf.fonttype": 42,
+        "axes.unicode_minus": False,
+    })
 
-    points(region, stations, 17)
-    extent(region, METRO, "(c)", (3, 3))
-    region.annotate("11  Cerrito", (stations[-1]["longitud"],stations[-1]["latitud"]),
-                    xytext=(-28, 10), textcoords="offset points",
-                    ha="right", va="bottom", fontsize=8.4,
-                    arrowprops=dict(arrowstyle="-", lw=0.6, color=STYLES["Fondo rural"][0]))
-    region.text(-57.79,-25.10,"Presidente Hayes", fontsize=7.7, color=INK)
-    region.text(-57.80,-25.365,"Argentina", fontsize=7.6, color=INK)
-    region.annotate("Asunción",(-57.64,-25.29),xytext=(-57.80,-25.245),
-                    ha="left", va="bottom", fontsize=8,
-                    arrowprops=dict(arrowstyle="-", color=INK, lw=0.6))
-    region.annotate("Río Paraguay",(-57.554736328125,-25.201690362506),
-                    xytext=(-57.47,-25.19), ha="right", color="#477e9c",
-                    arrowprops=dict(arrowstyle="-",color=RIVER,lw=0.65),fontsize=7.6)
-    scale(region, REGION, 10, x_fraction=0.95, y_fraction=0.64)
+    # Proporción exacta alineada con MAIN_BOUNDS (W/H físico = 1,0460).
+    fig = plt.figure(figsize=(6.8, 6.35))
+    ax = fig.add_axes([0.090, 0.185, 0.805, 0.757])
 
-    metro.text(-57.665,-25.235,"Asunción",fontsize=7.8,color=INK,va="top")
-    metro.text(-57.51,-25.30,"Central",fontsize=7.8,color=INK,ha="center")
-    points(metro, stations[:-1], 29)
-    offsets={1:(9,-5),2:(9,1),3:(0,-10),4:(-8,-7),5:(8,-8),
-             6:(6,8),7:(-3,-10),8:(-9,7),9:(11,0),10:(7,7)}
-    for s in stations[:-1]:
-        metro.annotate(str(s["id"]), (s["longitud"],s["latitud"]),
-                       xytext=offsets[s["id"]], textcoords="offset points",
-                       ha="center", va="center", fontsize=8, color=INK,zorder=6)
-    scale(metro,METRO,5)
+    # --- MAPA PRINCIPAL: RED COMPLETA LME–FIUNA (ESTACIONES 1–11) ---
+    draw_cartography(
+        ax,
+        features,
+        MAIN_BOUNDS,
+        paraguay_fill=BG_PARAGUAY,
+        river_lw=1.75,
+        river_casing=True,
+        border_lw=0.75,
+        dept_lw=0.65,
+    )
 
-    handles=[Line2D([],[],marker=marker,ls="",color=color,markersize=5.6,
-                    label=label) for label,(color,marker) in STYLES.items()]
-    handles.extend([Line2D([],[],color=BORDER,ls="--",lw=0.9,label="Límite internacional"),
-                    Line2D([],[],color=DEPT,lw=0.7,label="Límite departamental / capital"),
-                    Line2D([],[],color=RIVER,lw=1.15,label="Hidrografía")])
-    fig.legend(handles=handles,loc="lower left",bbox_to_anchor=(0.085,0.09),
-               ncol=2,frameon=False,fontsize=8,handletextpad=0.5,columnspacing=1.35)
-    fig.text(0.5,0.022,"WGS 84 · Cartografía Natural Earth 1:10 millones",
-             ha="center",fontsize=7.5,color="#555555")
-    args.output.parent.mkdir(parents=True,exist_ok=True)
-    fig.savefig(args.output,metadata={"Title":"Red de monitoreo del LME–FIUNA",
-                                     "CreationDate":STAMP,"ModDate":STAMP})
+    ax.xaxis.set_major_locator(MultipleLocator(0.1))
+    ax.yaxis.set_major_locator(MultipleLocator(0.1))
+    ax.xaxis.set_major_formatter(FuncFormatter(lambda x, _: fmt_lon(x, 1)))
+    ax.yaxis.set_major_formatter(FuncFormatter(lambda y, _: fmt_lat(y, 1)))
+    ax.tick_params(
+        axis="x",
+        bottom=True,
+        top=False,
+        labelbottom=True,
+        labelsize=7.5,
+        colors=INK,
+        length=2.8,
+        width=0.65,
+        pad=2.5,
+    )
+    ax.tick_params(
+        axis="y",
+        left=False,
+        right=True,
+        labelleft=False,
+        labelright=True,
+        labelsize=7.5,
+        colors=INK,
+        length=2.8,
+        width=0.65,
+        pad=2.5,
+    )
+    ax.grid(color=GRID, lw=0.38, zorder=1.6)
+    for spine in ax.spines.values():
+        spine.set_color(SPINE)
+        spine.set_linewidth(0.8)
+
+    # Toponimia territorial e hidrográfica en el mapa principal.
+    ax.text(
+        -57.605,
+        -25.055,
+        "Presidente Hayes",
+        fontsize=8.4,
+        color=ADMIN_INK,
+        ha="center",
+        va="center",
+        path_effects=halo(2.6, BG_PARAGUAY),
+        zorder=4.1,
+    )
+    ax.text(
+        -57.596,
+        -25.251,
+        "Asunción",
+        fontsize=7.9,
+        color=ADMIN_INK,
+        ha="center",
+        va="center",
+        path_effects=halo(2.5, BG_PARAGUAY),
+        zorder=4.1,
+    )
+    ax.text(
+        -57.468,
+        -25.205,
+        "Central",
+        fontsize=8.4,
+        color=ADMIN_INK,
+        ha="center",
+        va="center",
+        path_effects=halo(2.6, BG_PARAGUAY),
+        zorder=4.1,
+    )
+    ax.text(
+        -57.427,
+        -25.080,
+        "Cordillera",
+        fontsize=7.7,
+        color=ADMIN_INK,
+        ha="right",
+        va="center",
+        path_effects=halo(2.5, BG_PARAGUAY),
+        zorder=4.1,
+    )
+    ax.text(
+        -57.825,
+        -25.295,
+        "ARGENTINA",
+        fontsize=8.0,
+        color=MUTED_INK,
+        ha="center",
+        va="center",
+        path_effects=halo(2.5, BG_EXTERIOR),
+        zorder=4.1,
+    )
+    ax.text(
+        -57.552,
+        -25.165,
+        "Río Paraguay",
+        fontsize=7.6,
+        style="italic",
+        color=RIVER_INK,
+        rotation=67,
+        ha="center",
+        va="center",
+        path_effects=halo(2.4, BG_PARAGUAY),
+        zorder=4.2,
+    )
+    ax.text(
+        -57.742,
+        -25.222,
+        "Río Pilcomayo",
+        fontsize=7.3,
+        style="italic",
+        color=RIVER_INK,
+        rotation=-53,
+        ha="center",
+        va="center",
+        path_effects=halo(2.4, BG_EXTERIOR),
+        zorder=4.2,
+    )
+
+    # Estaciones (1–11) con alta jerarquía visual.
+    station_sizes = {"Tráfico": 42, "Fondo urbano": 40, "Fondo rural": 58}
+    plot_stations(ax, stations, station_sizes, rim_lw=0.9, zorder=5.8)
+
+    # Etiquetas "ID · Sitio" con líneas guía finas donde hay proximidad metropolitana.
+    # Formato: id -> (lon_text, lat_text, ha, va, use_leader, bg_halo)
+    callouts = {
+        11: (-57.558, -24.9546, "right", "center", False, BG_PARAGUAY),
+        10: (-57.533, -25.2435, "left", "center", True, BG_PARAGUAY),
+        9: (-57.531, -25.2655, "left", "center", True, BG_PARAGUAY),
+        5: (-57.526, -25.2930, "left", "center", True, BG_PARAGUAY),
+        2: (-57.526, -25.3165, "left", "center", True, BG_PARAGUAY),
+        1: (-57.498, -25.3475, "center", "top", True, BG_PARAGUAY),
+        3: (-57.5843, -25.3545, "center", "top", True, BG_PARAGUAY),
+        4: (-57.668, -25.3350, "right", "center", True, BG_EXTERIOR),
+        7: (-57.674, -25.3080, "right", "center", True, BG_EXTERIOR),
+        8: (-57.678, -25.2815, "right", "center", True, BG_EXTERIOR),
+        6: (-57.6033, -25.2765, "center", "bottom", True, BG_PARAGUAY),
+    }
+    for s in stations:
+        tx, ty, ha, va, leader, bg_col = callouts[s["id"]]
+        label_text = f"{s['id']} · {s['nombre_corto']}"
+        weight = "bold" if s["id"] == 11 else "normal"
+        arrow = (
+            dict(
+                arrowstyle="-",
+                color="#5c6a70",
+                lw=0.55,
+                shrinkA=1.5,
+                shrinkB=3.2,
+            )
+            if leader
+            else None
+        )
+        ax.annotate(
+            label_text,
+            (s["longitud"], s["latitud"]),
+            xytext=(tx, ty),
+            textcoords="data",
+            ha=ha,
+            va=va,
+            fontsize=7.35 if s["id"] != 11 else 7.8,
+            fontweight=weight,
+            color=INK,
+            arrowprops=arrow,
+            path_effects=halo(2.6, bg_col),
+            zorder=6.3,
+        )
+
+    draw_north_arrow(ax, MAIN_BOUNDS, x_frac=0.942, y_frac=0.930)
+    draw_scale_bar(ax, MAIN_BOUNDS, km=10, x_right_frac=0.285, y_frac=0.052, tick_h_frac=0.012, bg=BG_EXTERIOR)
+
+    # --- INSET REGIONAL ACOPLADO EN ESQUINA NOROESTE: PARAGUAY Y PAÍSES LIMÍTROFES ---
+    # Proporción física exacta de REGIONAL_BOUNDS (W/H = 0,9470) dentro de ax (W/H = 1,0460):
+    # w_in = 0,444 -> h_in = 0,444 * 1,0460 / 0,9470 = 0,4904.
+    inset_rect = [0.0, 0.510, 0.444, 0.490]
+    buffer_patch = Rectangle(
+        (0.0, inset_rect[1] - 0.008),
+        inset_rect[2] + 0.007,
+        inset_rect[3] + 0.008,
+        transform=ax.transAxes,
+        facecolor="#ffffff",
+        edgecolor="none",
+        zorder=7.0,
+    )
+    ax.add_patch(buffer_patch)
+
+    ax_in = ax.inset_axes(inset_rect, zorder=7.5)
+    draw_cartography(
+        ax_in,
+        features,
+        REGIONAL_BOUNDS,
+        paraguay_fill=BG_PARAGUAY_INSET,
+        river_lw=0.68,
+        river_casing=False,
+        border_lw=0.58,
+        dept_lw=0.34,
+    )
+
+    ax_in.xaxis.set_major_locator(FixedLocator([-62, -58, -54]))
+    ax_in.yaxis.set_major_locator(FixedLocator([-28, -24, -20]))
+    ax_in.xaxis.set_major_formatter(FuncFormatter(lambda x, _: fmt_lon(x, 0)))
+    ax_in.yaxis.set_major_formatter(FuncFormatter(lambda y, _: fmt_lat(y, 0)))
+    ax_in.tick_params(
+        axis="x",
+        bottom=False,
+        top=True,
+        labelbottom=False,
+        labeltop=True,
+        labelsize=6.7,
+        colors=MUTED_INK,
+        length=2.2,
+        width=0.55,
+        pad=2.0,
+    )
+    ax_in.tick_params(
+        axis="y",
+        left=True,
+        right=False,
+        labelleft=True,
+        labelright=False,
+        labelsize=6.7,
+        colors=MUTED_INK,
+        length=2.2,
+        width=0.55,
+        pad=2.0,
+    )
+    ax_in.grid(color=GRID, lw=0.30, zorder=1.5)
+    for side, spine in ax_in.spines.items():
+        spine.set_color("#3e4c53" if side in ("right", "bottom") else SPINE)
+        spine.set_linewidth(0.95 if side in ("right", "bottom") else 0.8)
+
+    # Toponimia regional (Paraguay y países limítrofes).
+    ax_in.text(
+        -59.65,
+        -22.15,
+        "PARAGUAY",
+        fontsize=7.1,
+        fontweight="bold",
+        color=INK,
+        ha="center",
+        va="center",
+        path_effects=halo(2.3, BG_PARAGUAY_INSET),
+        zorder=4.5,
+    )
+    ax_in.text(
+        -61.35,
+        -19.25,
+        "BOLIVIA",
+        fontsize=6.5,
+        color=MUTED_INK,
+        ha="center",
+        va="center",
+        path_effects=halo(2.1, BG_EXTERIOR),
+        zorder=4.4,
+    )
+    ax_in.text(
+        -55.05,
+        -21.55,
+        "BRASIL",
+        fontsize=6.5,
+        color=MUTED_INK,
+        ha="center",
+        va="center",
+        path_effects=halo(2.1, BG_EXTERIOR),
+        zorder=4.4,
+    )
+    ax_in.text(
+        -60.45,
+        -26.25,
+        "ARGENTINA",
+        fontsize=6.5,
+        color=MUTED_INK,
+        ha="center",
+        va="center",
+        path_effects=halo(2.1, BG_EXTERIOR),
+        zorder=4.4,
+    )
+    ax_in.text(
+        -57.42,
+        -23.65,
+        "Río Paraguay",
+        fontsize=5.9,
+        style="italic",
+        color=RIVER_INK,
+        rotation=-78,
+        ha="center",
+        va="center",
+        path_effects=halo(2.0, BG_PARAGUAY_INSET),
+        zorder=4.4,
+    )
+
+    # Rectángulo del dominio del mapa principal en el contexto regional.
+    mw, me, ms, mn = MAIN_BOUNDS
+    ax_in.add_patch(
+        Rectangle(
+            (mw, ms),
+            me - mw,
+            mn - ms,
+            facecolor=(0.56, 0.18, 0.16, 0.18),
+            edgecolor=EXTENT_COLOR,
+            lw=1.1,
+            zorder=6.2,
+        )
+    )
+    ax_in.annotate(
+        "Asunción",
+        (mw, (ms + mn) / 2.0),
+        xytext=(-59.35, -25.10),
+        textcoords="data",
+        ha="right",
+        va="center",
+        fontsize=6.6,
+        color=INK,
+        arrowprops=dict(arrowstyle="-", color=EXTENT_COLOR, lw=0.65, shrinkA=1.0, shrinkB=1.5),
+        path_effects=halo(2.1, BG_EXTERIOR),
+        zorder=6.5,
+    )
+    draw_scale_bar(
+        ax_in,
+        REGIONAL_BOUNDS,
+        km=200,
+        x_right_frac=0.36,
+        y_frac=0.075,
+        tick_h_frac=0.018,
+        fontsize=6.4,
+        bg=BG_EXTERIOR,
+    )
+
+    # --- LEYENDA SIMÉTRICA ALINEADA POR LÍNEA BASE SUPERIOR Y PIE ---
+    station_handles = [
+        Line2D(
+            [],
+            [],
+            marker=marker,
+            ls="",
+            markerfacecolor=color,
+            markeredgecolor="#ffffff",
+            markeredgewidth=0.8,
+            markersize=6.6,
+            label=label,
+        )
+        for label, (color, marker) in STYLES.items()
+    ]
+    carto_handles = [
+        Line2D([], [], color=RIVER, lw=1.75, label="Ríos limítrofes"),
+        Line2D([], [], color=BORDER, ls=(0, (3.4, 2.2)), lw=0.9, label="Límite internacional"),
+        Line2D([], [], color=DEPT, lw=0.85, label="Límite departamental / capital"),
+        Rectangle(
+            (0, 0),
+            1,
+            1,
+            facecolor=(0.56, 0.18, 0.16, 0.18),
+            edgecolor=EXTENT_COLOR,
+            lw=1.0,
+            label="Dominio del mapa principal",
+        ),
+    ]
+
+    leg1 = fig.legend(
+        handles=station_handles,
+        title="Clasificación funcional",
+        loc="upper left",
+        bbox_to_anchor=(0.088, 0.128),
+        ncol=2,
+        frameon=False,
+        fontsize=7.5,
+        title_fontsize=7.7,
+        handletextpad=0.45,
+        columnspacing=1.20,
+        labelspacing=0.45,
+    )
+    leg1.get_title().set_fontweight("bold")
+    leg1.get_title().set_color(INK)
+
+    leg2 = fig.legend(
+        handles=carto_handles,
+        title="Elementos cartográficos",
+        loc="upper right",
+        bbox_to_anchor=(0.915, 0.128),
+        ncol=2,
+        frameon=False,
+        fontsize=7.45,
+        title_fontsize=7.7,
+        handletextpad=0.5,
+        columnspacing=1.15,
+        labelspacing=0.45,
+    )
+    leg2.get_title().set_fontweight("bold")
+    leg2.get_title().set_color(INK)
+
+    fig.text(
+        0.50,
+        0.014,
+        "WGS 84 · Cartografía Natural Earth 1:10 millones",
+        ha="center",
+        va="bottom",
+        fontsize=7.2,
+        color=MUTED_INK,
+    )
+
+    args.output.parent.mkdir(parents=True, exist_ok=True)
+    fig.savefig(
+        args.output,
+        metadata={
+            "Title": "Red de monitoreo del LME–FIUNA",
+            "CreationDate": STAMP,
+            "ModDate": STAMP,
+        },
+    )
     plt.close(fig)
 
 
