@@ -78,7 +78,7 @@ def main():
         arrow(middle, 0.80, 0.48)
 
     box(0.15, 0.08, 5.90, 0.37, "#f5f6f7")
-    center(3.10, 0.265, "Evaluación según la tarea, el soporte y la procedencia temporal",
+    center(3.10, 0.265, "Evaluación e interpretación científica de los resultados",
            fontweight="bold", fontsize=8.8)
 
     args.output.parent.mkdir(parents=True, exist_ok=True)
