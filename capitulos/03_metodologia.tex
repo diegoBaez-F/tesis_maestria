@@ -112,6 +112,19 @@ Se utilizaron campos horarios del reanálisis ERA5 correspondientes al período 
 
 Los campos de análisis meteorológico NCEP GDAS/FNL, disponibles en una malla de \(0{,}25^{\circ}\times0{,}25^{\circ}\) y con resolución temporal de seis horas, se emplearon como forzamiento de las simulaciones atmosféricas mediante WRF \cite{ncep2015gdasfnl}. Las características de estos insumos y las configuraciones utilizadas se describen en la sección dedicada a la modelización atmosférica. Para el cálculo de retrotrayectorias mediante HYSPLIT se utilizaron campos meteorológicos del archivo GDAS1 de NOAA, con resolución espacial de \(1^{\circ}\) e intervalo temporal de tres horas \cite{noaaarlgdas1}.
 
+\subsection{Incendios, aerosoles y observaciones satelitales}
+\label{sec:incendios_observaciones_satelitales}
+
+La caracterización de los incendios y de su relación con la contaminación atmosférica se apoya en detecciones satelitales de fuego activo, estimaciones de emisiones por quema de biomasa y observaciones de la composición atmosférica.
+
+Se dispone de registros de fuego activo del sistema Fire Information for Resource Management System (FIRMS) de la NASA. Entre los productos adquiridos se encuentran las detecciones del instrumento VIIRS a bordo del satélite Suomi-NPP, de resolución espacial nominal de 375 m, correspondientes a los años 2019 y 2020 \cite{nasafirmsviirs}. Los registros incluyen las coordenadas de las detecciones, el instante de observación, el nivel de confianza y la potencia radiativa del fuego (FRP), expresada en MW \cite{nasafirmsviirsatributos}. Se emplearon indicadores derivados de las detecciones FIRMS en experimentos previos de predicción de concentraciones de material particulado.
+
+Para la modelización atmosférica se utilizaron estimaciones de emisiones de incendios del Global Fire Assimilation System de Copernicus Atmosphere Monitoring Service (CAMS GFAS), versión 1.2 \cite{cams2022gfas}. Se dispone de campos diarios de 2019--2020 sobre una malla regular de \(0{,}1^{\circ}\times0{,}1^{\circ}\) en un dominio sudamericano. Estos campos incluyen flujos de emisión de gases y partículas, potencia radiativa por unidad de superficie y estimaciones de alturas de inyección. GFAS proporcionó las emisiones de incendios para las simulaciones CHIMERE de los episodios de 2019--2020 y septiembre de 2024.
+
+Las observaciones de profundidad óptica de aerosoles (AOD) proceden de los productos \texttt{MOD04\_L2} y \texttt{MYD04\_L2} de los instrumentos MODIS de los satélites Terra y Aqua, respectivamente. Se dispone de archivos de nivel 2 entre enero de 2019 y diciembre de 2020, con resolución nominal de 10 km en el nadir \cite{nasamodis04l2}. Se empleó la AOD a 550 nm en una comparación con las simulaciones CHIMERE durante el episodio de julio de 2019.
+
+También se utilizaron productos de nivel 2 del instrumento TROPOMI del satélite Sentinel-5P, correspondientes a las columnas troposféricas de dióxido de nitrógeno (\(\mathrm{NO}_2\)) y totales de monóxido de carbono (CO), expresadas en \(\mathrm{mol}\,\mathrm{m}^{-2}\). Las observaciones se distribuyen por órbitas y presentan una resolución espacial nominal en el nadir de \mbox{\(3{,}5\times5{,}5\,\mathrm{km}\)} para \(\mathrm{NO}_2\) y \mbox{\(7\times5{,}5\,\mathrm{km}\)} para CO desde agosto de 2019. Antes de ese cambio, las dimensiones respectivas eran de \mbox{\(3{,}5\times7\,\mathrm{km}\)} y \mbox{\(7\times7\,\mathrm{km}\)} \cite{esa2021tropomino2,esa2021tropomico}. Estas observaciones se compararon con las columnas simuladas en julio de 2019 y septiembre de 2024.
+
 \section[Tratamiento y caracterización de las observaciones]{Tratamiento y caracterización de las\\observaciones}
 
 \subsection{Ingestión y reconstrucción de la referencia temporal}
