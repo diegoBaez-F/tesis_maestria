@@ -425,3 +425,41 @@ La Tabla~\ref{tab:parametrizaciones_fisicas_wrf} resume las parametrizaciones f�
 La interfaz meteorológica de CHIMERE leyó directamente las salidas de WRF y ordenó los campos según sus marcas temporales. Entre las variables transferidas se encuentran los componentes del viento, la temperatura, la presión, la humedad, los hidrometeoros, la precipitación, la radiación y las variables de intercambio con la superficie. La interfaz reconstruyó las presiones atmosféricas a partir de las coordenadas verticales y la presión superficial, obtuvo las alturas a partir del geopotencial y la presión reconstruida y transformó la temperatura potencial en temperatura del aire. Los componentes horizontales del viento se adaptaron a la malla de masa y se rotaron a componentes geográficas. La precipitación se obtuvo por diferencia de las acumulaciones respecto del primer estado del archivo.
 
 La correspondencia de las mallas horizontales permitió transferir los campos sin remapeo horizontal adicional. La adaptación vertical comprendió la interpolación en presión de las alturas y velocidades verticales en las interfaces y el promedio de las variables de capa según los espesores de las capas de WRF intersectadas. Los campos se expresaron en las unidades internas de CHIMERE. La interfaz utilizó la altura de la capa límite, la velocidad de fricción y los flujos superficiales procedentes de WRF, mientras que CHIMERE calculó los coeficientes de difusión turbulenta empleados en el transporte químico.
+
+\subsection{Inventarios de emisiones y condiciones químicas}
+\label{sec:inventarios_emisiones_condiciones_quimicas}
+
+Las emisiones antropogénicas superficiales se incorporaron a partir del inventario global mensual CAMS-GLOB-ANT v6.2, con resolución espacial de 0,1\(^{\circ}\), procesado mediante emiSURF. El preprocesamiento comprendió el remapeo sobre el dominio regional de 9 km, la especiación hacia el mecanismo químico y la aplicación de perfiles temporales genéricos y distribución vertical estándar, sin un inventario independiente de fuentes puntuales elevadas. Las emisiones por quema de biomasa se obtuvieron del inventario diario CAMS GFAS v1.2, también de 0,1\(^{\circ}\) de resolución \cite{cams2022gfas}, procesado mediante emiFIRES para su modulación temporal horaria. Durante la integración, CHIMERE distribuyó verticalmente las emisiones de incendios mediante un esquema de inyección en pluma en línea \cite{baezrincon2026argencon}.
+
+En cuanto a las fuentes naturales locales, el esquema contempla las emisiones biogénicas calculadas en línea mediante MEGAN y la emisión local de polvo mineral acoplada a la actividad de incendios\footnote{En la simulación de septiembre de 2024 las emisiones biogénicas locales, el polvo mineral local y su acoplamiento con incendios permanecieron desactivados por configuración por defecto, manteniéndose el aporte de polvo mineral a través de las condiciones de contorno.}. Las emisiones de sal marina, sulfuro de dimetilo, polen y óxidos de nitrógeno por descargas eléctricas se mantuvieron desactivadas en todas las simulaciones.
+
+La química en fase gaseosa se resolvió mediante el mecanismo reducido MELCHIOR2 acoplado a un módulo seccional de aerosoles químicamente interactivo \cite{menut2021c7}. La distribución granulométrica se discretizó en diez intervalos de diámetro entre 0,01 y 40 \(\mu\)m —incluyendo cortes en 2,5 y 10 \(\mu\)m—, abarcando especies carbonáceas, polvo mineral, material particulado primario, aerosoles orgánicos secundarios, especies inorgánicas en equilibrio termodinámico y agua del aerosol. Los procesos de remoción comprendieron la deposición seca, el lavado húmedo y la resuspensión superficial de partículas. La Tabla~\ref{tab:configuracion_quimica_emisiones} sintetiza la configuración de emisiones y química adoptada.
+
+Las condiciones químicas de contorno, tanto laterales como en el límite superior del dominio, se prescribieron a partir de climatologías globales mensuales interpoladas a la discretización de CHIMERE: LMDz4-INCA para gases y aerosoles no minerales, y GOCART para polvo mineral. En los arranques en frío, el estado químico inicial se obtuvo por interpolación tridimensional de dichas climatologías —como en el inicio del episodio de septiembre de 2024 a las 00:00 UTC del 1 de septiembre \cite{baezrincon2026argencon}—, mientras que entre bloques consecutivos la continuidad química se preservó mediante archivos de reinicio del modelo. La definición de los diagnósticos de $\mathrm{PM}_{2,5}$ y $\mathrm{PM}_{10}$ y los operadores de comparación frente a observaciones se detallan en la Sección~4.5.4.
+
+\begin{table}[!htbp]
+  \centering
+  \caption{Configuración de emisiones, química, aerosoles y condiciones de contorno en CHIMERE.}
+  \label{tab:configuracion_quimica_emisiones}
+  \small
+  \setlength{\tabcolsep}{6pt}
+  \renewcommand{\arraystretch}{1.15}
+  \begin{tabular}{@{}p{0.25\textwidth}p{0.71\textwidth}@{}}
+    \toprule
+    Componente & Configuración \\
+    \midrule
+    Emisiones antropogénicas & CAMS-GLOB-ANT v6.2 (0,1\(^{\circ}\), mensual), preprocesado con emiSURF (remapeo, especiación y perfiles temporales y verticales estándar; sin fuentes puntuales independientes) \\
+    Quema de biomasa & CAMS GFAS v1.2 (0,1\(^{\circ}\), diario) \cite{cams2022gfas}, modulación horaria con emiFIRES e inyección vertical en pluma en línea \\
+    Fuentes naturales locales & Biogénicas (MEGAN) y polvo mineral local acoplado al fuego (desactivados en septiembre de 2024); sal marina, DMS, polen y rayos inactivos \\
+    Química gaseosa & Mecanismo reducido MELCHIOR2 \cite{menut2021c7} \\
+    Aerosoles & Módulo seccional interactivo en 10 intervalos (0,01--40 \(\mu\)m; cortes en 2,5 y 10 \(\mu\)m), carbono, polvo, primario, SOA, inorgánicos y agua \\
+    Remoción & Deposición seca, lavado húmedo y resuspensión superficial \\
+    Condiciones iniciales y de contorno & Climatologías mensuales LMDz4-INCA (gases y aerosoles no minerales) y GOCART (polvo mineral), laterales y techo; reinicios entre bloques consecutivos \\
+    \bottomrule
+  \end{tabular}
+  \begin{minipage}{0.94\textwidth}
+    \footnotesize
+    \vspace{3pt}
+    Elaboración propia (véase también \cite{baezrincon2026argencon}).
+  \end{minipage}
+\end{table}
