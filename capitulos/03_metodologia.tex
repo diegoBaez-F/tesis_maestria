@@ -337,9 +337,9 @@ Se examinó asimismo la influencia del procedimiento de corrección por humedad 
 
 Las simulaciones atmosféricas mediante WRF--CHIMERE se orientaron al estudio de la evolución meteorológica y de la composición atmosférica durante episodios de contaminación en Paraguay y su región circundante. Se realizaron reconstrucciones de quince episodios de 2019--2020 y una reconstrucción mensual correspondiente a septiembre de 2024. Las simulaciones proporcionan campos tridimensionales para examinar los procesos de transporte y transformación de contaminantes y su correspondencia con las observaciones disponibles.
 
-Los episodios de 2019--2020 se identificaron mediante la evolución de la mediana de las concentraciones de \(\mathrm{PM}_{2{,}5}\) de las estaciones del LME--FIUNA y la persistencia de concentraciones elevadas. La capacidad de almacenamiento disponible limitó el número de episodios simulados. El procedimiento de identificación se desarrolla en la Sección~4.4.1. La campaña de septiembre de 2024 respondió al mismo interés científico, dada la relevancia ambiental y social del episodio de contaminación asociado a incendios regionales, estudiado en el trabajo presentado en ARGENCON~\cite{baezrincon2026argencon}.
+Los episodios de 2019--2020 se identificaron mediante la evolución de la mediana de las concentraciones de \(\mathrm{PM}_{2{,}5}\) de las estaciones del LME--FIUNA y la persistencia de concentraciones elevadas. La capacidad de almacenamiento disponible limitó el número de episodios simulados. El procedimiento de identificación se desarrolla en la Sección~4.4.1. La campaña de septiembre de 2024 respondió al mismo interés científico, dada la relevancia ambiental y social del episodio de contaminación asociado a incendios regionales, cuya evaluación se presentó en ARGENCON~\cite{baezrincon2026argencon}.
 
-Ambas campañas emplearon WRF, versión 4.3.3, y CHIMERE, versión v2023r3, sobre un dominio regional único que comprende Paraguay y áreas vecinas de Sudamérica (Figura~\ref{fig:dominio_regional_wrf_chimere}). El espaciamiento horizontal de la malla es de 9 km. En la configuración documentada de 2019--2020 se empleó una proyección cónica conforme de Lambert, con centro de referencia en 23,5\(^{\circ}\) S y 58,5\(^{\circ}\) O, y paralelos estándar de 15\(^{\circ}\) S y 30\(^{\circ}\) S. La extensión del dominio permite representar procesos de transporte a escala regional.
+Los dieciséis períodos se simularon mediante WRF, versión 4.3.3, y CHIMERE, versión v2023r3, sobre un dominio regional único que comprende Paraguay y áreas vecinas de Sudamérica (Figura~\ref{fig:dominio_regional_wrf_chimere}). Se empleó una proyección cónica conforme de Lambert, con centro de referencia en 23,5\(^{\circ}\) S y 58,5\(^{\circ}\) O, y paralelos estándar de 15\(^{\circ}\) S y 30\(^{\circ}\) S. La extensión del dominio permite representar procesos de transporte a escala regional.
 
 \begin{figure}[!t]
   \centering
@@ -349,7 +349,7 @@ Ambas campañas emplearon WRF, versión 4.3.3, y CHIMERE, versión v2023r3, sobr
 \end{figure}
 
 \begin{samepage}
-En ambas campañas, la definición de la malla meteorológica utiliza 220\(\times\)200 puntos y un límite superior de 50 hPa. En 2019--2020 se verificaron 219\(\times\)199 celdas de masa y 44 capas atmosféricas, delimitadas por 45 interfaces en una coordenada vertical híbrida. El artículo de ARGENCON describe 45 niveles verticales para la campaña de 2024. Su correspondencia con las capas de masa y la coincidencia de los parámetros de proyección quedan pendientes de cotejo documental. CHIMERE utiliza 15 capas con los parámetros de presión de primera interfaz y de límite superior de 998 y 300 hPa, respectivamente. En la campaña histórica, CHIMERE comparte la malla horizontal de masa de WRF. Los campos meteorológicos horarios de WRF forzaron las simulaciones químicas fuera de línea en ambas campañas.\par
+La malla meteorológica tiene un espaciamiento horizontal de 9 km, con 220\(\times\)200 puntos en la definición escalonada de WRF, correspondientes a 219\(\times\)199 celdas de masa. La discretización vertical comprende 44 capas atmosféricas delimitadas por 45 interfaces en una coordenada vertical híbrida, con un límite superior de 50 hPa. CHIMERE comparte la malla horizontal de masa de WRF y utiliza 15 capas en coordenada híbrida sigma-presión, con los parámetros de presión de primera interfaz y de límite superior de 998 y 300 hPa, respectivamente. Las simulaciones químicas se realizaron fuera de línea a partir de los campos meteorológicos horarios de WRF. Las salidas principales de CHIMERE se organizaron en bloques diarios de 24 registros horarios.\par
 \end{samepage}
 
 Los períodos simulados se presentan en la Tabla~\ref{tab:periodos_simulados_wrf_chimere}. Los episodios históricos se distribuyen entre julio de 2019 y noviembre de 2020 y comprenden ventanas de siete a treinta y tres días. E03 y E04 incluyen el 12 de septiembre de 2019. El período de análisis de E03 se limitó a seis días, finalizando a las 00:00 UTC de dicha fecha, para evitar contabilizar dos veces el intervalo común. Las reconstrucciones de los quince episodios abarcan 144 días cronológicos distintos.
@@ -385,10 +385,43 @@ Los períodos simulados se presentan en la Tabla~\ref{tab:periodos_simulados_wrf
   \begin{minipage}{0.94\textwidth}
     \footnotesize
     \vspace{3pt}
-    Las fechas de inicio y fin corresponden a las 00:00 UTC. El inicio es inclusivo y el fin exclusivo. E03 comprende siete días simulados y seis días de análisis. \textsuperscript{*}El límite final y la duración de 2024 corresponden al mes completo descrito en \cite{baezrincon2026argencon}; la marca final efectiva se comprobará en los archivos originales. Elaboración propia.
+    Las fechas de inicio y fin corresponden a las 00:00 UTC. El inicio es inclusivo y el fin exclusivo. E03 comprende siete días simulados y seis días de análisis. \textsuperscript{*}El límite final y la duración de 2024 corresponden al mes completo descrito en \cite{baezrincon2026argencon}. Elaboración propia.
   \end{minipage}
 \end{table}
 
-\begin{samepage}
-En la campaña de 2019--2020, la integración meteorológica se realizó por episodios y las salidas principales de CHIMERE se organizaron en bloques diarios de 24 registros horarios, con reinicios según la configuración de cada caso. En 2024, la simulación química comprendió el mes de septiembre, con inicialización a las 00:00 UTC del día 1. Los períodos adicionales de inicialización y calentamiento se encuentran pendientes de comprobación en los registros de ejecución.\par
-\end{samepage}
+\subsection[Configuración meteorológica e interfaz con el transporte químico]{Configuración meteorológica e interfaz con el\\transporte químico}
+\label{sec:configuracion_meteorologica_interfaz}
+
+WRF se inicializó y forzó mediante los campos de análisis meteorológico NCEP GDAS\slash FNL, con resolución espacial de 0,25\(^{\circ}\) y temporal de seis horas \cite{ncep2015gdasfnl}. Estos campos proporcionan información tridimensional de la atmósfera y del estado de la superficie terrestre. El sistema de preprocesamiento WPS preparó las características geográficas del dominio, decodificó los campos meteorológicos e interpoló horizontalmente las variables sobre la malla de WRF. A partir de estos campos, REAL completó la interpolación vertical y generó el estado inicial atmosférico y del suelo y las condiciones de contorno laterales dependientes del tiempo.
+
+La Tabla~\ref{tab:parametrizaciones_fisicas_wrf} resume las parametrizaciones físicas de WRF empleadas en las simulaciones, coincidentes entre las reconstrucciones históricas y la campaña de septiembre de 2024 documentada en \cite{baezrincon2026argencon}. WRF integró la evolución atmosférica mediante su núcleo dinámico no hidrostático y generó campos meteorológicos horarios.
+
+\begin{table}[!htbp]
+  \centering
+  \caption{Parametrizaciones físicas de WRF empleadas en las simulaciones.}
+  \label{tab:parametrizaciones_fisicas_wrf}
+  \small
+  \setlength{\tabcolsep}{6pt}
+  \renewcommand{\arraystretch}{1.15}
+  \begin{tabular}{@{}ll@{}}
+    \toprule
+    Proceso & Esquema \\
+    \midrule
+    Microfísica de nubes & Thompson \\
+    Convección & Tiedtke modificado \\
+    Radiación de onda corta y larga & RRTMG \\
+    Capa límite planetaria & Mellor--Yamada--Janjic (MYJ) \\
+    Capa superficial & Monin--Obukhov, formulación de Janjic (Eta Similarity) \\
+    Superficie terrestre & Noah (unified Noah LSM) \\
+    \bottomrule
+  \end{tabular}
+  \begin{minipage}{0.94\textwidth}
+    \footnotesize
+    \vspace{3pt}
+    Configuración común de las simulaciones. Véase también \cite{baezrincon2026argencon} para la campaña de septiembre de 2024. Elaboración propia.
+  \end{minipage}
+\end{table}
+
+La interfaz meteorológica de CHIMERE leyó directamente las salidas de WRF y ordenó los campos según sus marcas temporales. Entre las variables transferidas se encuentran los componentes del viento, la temperatura, la presión, la humedad, los hidrometeoros, la precipitación, la radiación y las variables de intercambio con la superficie. La interfaz reconstruyó las presiones atmosféricas a partir de las coordenadas verticales y la presión superficial, obtuvo las alturas a partir del geopotencial y la presión reconstruida y transformó la temperatura potencial en temperatura del aire. Los componentes horizontales del viento se adaptaron a la malla de masa y se rotaron a componentes geográficas. La precipitación se obtuvo por diferencia de las acumulaciones respecto del primer estado del archivo.
+
+La correspondencia de las mallas horizontales permitió transferir los campos sin remapeo horizontal adicional. La adaptación vertical comprendió la interpolación en presión de las alturas y velocidades verticales en las interfaces y el promedio de las variables de capa según los espesores de las capas de WRF intersectadas. Los campos se expresaron en las unidades internas de CHIMERE. La interfaz utilizó la altura de la capa límite, la velocidad de fricción y los flujos superficiales procedentes de WRF, mientras que CHIMERE calculó los coeficientes de difusión turbulenta empleados en el transporte químico.
