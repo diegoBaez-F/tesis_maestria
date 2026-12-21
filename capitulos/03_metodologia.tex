@@ -512,3 +512,24 @@ En septiembre de 2024 se evaluó la evolución horaria de \(\mathrm{PM}_{2{,}5}\
 \end{figure}
 
 La verificación mediante MODIS comprendió un piloto de comparación espacial de la profundidad óptica de aerosoles durante E01 con diagnósticos agrupados por sobrevuelo. En la evaluación multiorbital de TROPOMI de septiembre de 2024 se emplearon, para cada gas y sobrevuelo, los píxeles válidos comunes a la columna modelada original y a la ajustada mediante el kernel de promediado. Se calcularon las correlaciones espaciales de Pearson y Spearman, la mediana de las diferencias pareadas modelo--observación y la mediana de los cocientes modelo/observación para observaciones distintas de cero. Los resultados por sobrevuelo se resumieron mediante sus medianas y rangos \cite{baezrincon2026argencon}. El piloto TROPOMI de E01 produjo pares y mapas comparativos de \(\mathrm{NO}_2\) y CO mediante los operadores correspondientes, con registro de cobertura y exclusiones por sobrevuelo.
+
+\section[Predicción horaria mediante aprendizaje automático]{Predicción horaria mediante\\aprendizaje automático}
+\label{sec:prediccion_horaria_aprendizaje}
+
+\subsection{Definición de tarea, orígenes y horizontes}
+\label{sec:definicion_tarea_horizontes}
+
+La tarea predictiva consiste en estimar la concentración superficial media de \(\mathrm{PM}_{2{,}5}\) correspondiente a una hora futura en un emplazamiento de monitoreo. Las concentraciones se expresan en \(\mu\mathrm{g}\,\mathrm{m}^{-3}\) y se representan mediante series sobre una retícula horaria UTC, construidas a partir de las observaciones conforme a los procedimientos de tratamiento y agregación de la Sección 4.3. Cada predicción se vincula con una estación, un origen y un horizonte temporal. La comparación entre modelos se refiere a la misma variable objetivo y al mismo intervalo de verificación.
+
+La configuración temporal distingue el origen nominal del pronóstico, el corte de información y el instante de emisión. Para explicitar el alineamiento horario, sea $t_n$ el cierre de la última hora de referencia del origen $n$, $\Delta t=1\ \mathrm{h}$ y $h$ el número de horas de anticipación respecto de la marca de cierre. Se considera como objetivo el registro de concentración horaria de la estación $s$, $Y_{s,n,h}$, cuyo soporte temporal es
+
+\begin{equation}
+  I_{n,h}=[t_n+(h-1)\Delta t,\ t_n+h\Delta t).
+  \label{eq:intervalo_objetivo_horario}
+\end{equation}
+
+Con esta convención, el primer horizonte corresponde a la hora inmediatamente posterior a $t_n$. El corte de información determina las observaciones y demás registros disponibles para formar las entradas; la emisión puede producirse después del origen nominal. Se conserva la relación temporal entre la emisión y el intervalo objetivo para interpretar la antelación efectiva. Las ventanas de entrada comprenden la historia disponible del emplazamiento y las demás variables incluidas en cada configuración experimental. Los predictores con validez posterior al corte requieren disponibilidad previa, como ocurre con los productos genuinamente pronosticados.
+
+En los experimentos previos se exploraron distintas frecuencias y longitudes de historia, así como la predicción de \(\mathrm{PM}_{2{,}5}\) para diferentes horizontes. En los ensayos horarios se han considerado horizontes de 1, 3, 6, 12 y 24 horas, con configuraciones de entrada de distinta duración. Se adopta esta rejilla de horizontes para la tarea predictiva principal. Se desarrollaron también exploraciones sobre series regionales construidas a partir de varias estaciones de LME--FIUNA. La unidad primaria de evaluación de esta investigación es la estación--hora por horizonte, con las agregaciones regionales como unidad complementaria de análisis. Las configuraciones experimentales se identificarán por su receptor, resolución temporal, soporte de la variable objetivo, ventana de entrada y horizonte efectivo.
+
+El pronóstico de una concentración horaria futura se diferencia de la estimación de una concentración correspondiente a una hora en curso o ya concluida cuyo registro todavía no está disponible. Asimismo, en los experimentos previos se estudió el subíndice de calidad del aire de \(\mathrm{PM}_{2{,}5}\) calculado a partir de concentraciones medias móviles de veinticuatro horas. Cuando se estima el índice para un horizonte inferior a un día, su intervalo de referencia puede incluir horas anteriores al origen. La predicción de esa magnitud combina, por tanto, información sobre la parte ya transcurrida de la ventana con la estimación de su parte futura, según la disponibilidad de observaciones en el momento de emisión. La estimación del índice móvil constituye una tarea complementaria de la predicción de concentración horaria.
