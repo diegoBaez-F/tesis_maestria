@@ -696,6 +696,14 @@ La investigación evolucionó hacia dos líneas complementarias:
 - **Consolidación:** manuscrito en `308cee9` («Aplica las correcciones editoriales transversales del capítulo 4»); dictamen en `32e0d08` del repositorio de investigación. Este registro se publica en un commit posterior.
 - **Continuidad:** revisión personal del investigador y validación independiente pendientes. No se iniciaron nuevas subsecciones ni experimentos, no se accedió a datos reservados y no se modificaron los productos de E01 conservados en investigación.
 
+## Revisión editorial integral de §4.5 · 21 de diciembre de 2026
+
+- **Aprobación preliminar del investigador:** reorganización de las cinco subsecciones de modelización atmosférica como una metodología común para los dieciséis períodos, no como relato de campañas sucesivas.
+- **Manuscrito:** commit `613e517`, publicado en GitHub. Se conservan las tablas, figuras, ecuación, etiquetas y claves bibliográficas. Las diferencias menores de configuración se consignan en notas al pie; se mantienen los operadores específicos de FIUNA, MADES y TROPOMI y los criterios de cobertura empleados en sus evaluaciones.
+- Se preservan las cautelas sobre presión superficial frente a presión reducida al nivel del mar y la rotación del viento de septiembre de 2024. No se realizaron nuevos experimentos ni búsquedas.
+- **Pendiente:** sincronización con Debian, compilación, inspección visual, revisión personal del investigador y validaciones independientes pendientes. El manuscrito anterior permanece recuperable en el historial Git. No se inicia ninguna nueva subsección.
+
+
 ## Tareas pendientes (actualizar al cerrar cada sesión)
 
 - [x] Consolidar la corrección editorial transversal del marco teórico aceptada preliminarmente y preservar sus entregables.
