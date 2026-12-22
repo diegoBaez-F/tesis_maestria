@@ -682,6 +682,20 @@ La investigación evolucionó hacia dos líneas complementarias:
 - **Consolidación:** cambio del manuscrito en el commit `106003e`; este registro se publica en un commit posterior. Sin ejecución de experimentos, sin acceso a datos reservados de prueba o de 2021 y sin iniciar §4.6.2.
 - **Continuidad:** la **validación independiente permanece pendiente**, así como la revisión personal del PDF incorporado. §4.3.4, §4.2.2 (MADES) y la sincronización con `cluster` continúan pendientes.
 
+## Aplicación de las correcciones editoriales transversales del capítulo 4 · 21 de diciembre de 2026
+
+- **Dictamen de referencia:** `METODOLOGIA/REVISION_EDITORIAL_TRANSVERSAL_CAPITULO_4.md`, preservado en el repositorio de investigación en el commit `32e0d08` (SHA-256 `ffc8bba21f444558145d0bef73809a149e24c0eea9b5b8351727d2052d6f2bbc`). Contiene las decisiones aprobadas, las propuestas textuales y las redacciones anteriores citadas.
+- **E01:** se retiraron del manuscrito las comparaciones exploratorias MODIS y TROPOMI de E01 y sus procedimientos exclusivos: la descripción de la fuente MODIS AOD, la ecuación de conversión espectral AOD, el emparejamiento MODIS por sobrevuelo, la mención al piloto TROPOMI de E01 y el cierre del piloto en §4.5.5. No se eliminó ningún producto del repositorio de investigación. La redacción anterior se conserva en el commit `4616952` y en el dictamen.
+- **Septiembre de 2024:** se preservó la metodología de la evaluación presentada en ARGENCON, incluidos los operadores TROPOMI y la comparación con MADES. Los valores cuantitativos se reservan para el capítulo de Resultados.
+- **§4.3.1 y §4.3.3:** se aplicaron las simplificaciones aprobadas. Se mantuvo la ecuación del RMSE de anomalías (4.3) y las definiciones matemáticas de §4.3.3 (4.8–4.10), junto con la duración de secuencias y el criterio de ponderación por marca.
+- **Otras correcciones:** se eliminaron las menciones innecesarias a experimentos previos en §4.2.4 y §4.6.1. El AQI móvil ya no se anuncia como tarea complementaria definitiva: su inclusión queda sujeta a decisión experimental.
+- **Pendientes estructurales:** la concentración de reglas de partición, entrenamiento y validación en §4.8 no se aplicó porque §4.8 no está redactada y esta intervención no debía iniciar nuevas subsecciones. §4.2.2 (MADES) continúa pendiente.
+- **Numeración y referencias:** se eliminó `eq:conversion_espectral_aod`. Las ecuaciones del capítulo quedan numeradas 4.1–4.18; `eq:media_horaria_simulada` es 4.17 y `eq:intervalo_objetivo_horario`, 4.18. No quedaron referencias indefinidas. La referencia preexistente a la Sección 4.4.1 sigue pendiente de la redacción de §4.4.
+- **Compilación e inspección:** XeLaTeX + Biber en copia aislada, 229 páginas (antes 230), 141 referencias, sin errores ni referencias indefinidas; 5 Overfull, 69 Underfull y aviso preexistente de `xdvipdfmx`. Inspección visual de las páginas PDF 191, 193, 198, 200, 208, 209, 210, 211, 212 y 213 (impresas 190, 192, 197, 199, 207, 208, 209, 210, 211 y 212).
+- **Huellas:** `capitulos/03_metodologia.tex` SHA-256 `6806a4c1e6eb901010fba82704e874b5ee51d6617d688e2ae996447a71e774d8`; `main.pdf` SHA-256 `4de3c0cb86e65cd597b5780894c4737c8ff2ece28640e41a7c7fd513ac88502d`. El PDF anotado personal permanece intacto y fuera de Git (`369287ee80d4225c4e076e602bc2cc91d54c073895ed1c4b952631696218d398`).
+- **Consolidación:** manuscrito en `308cee9` («Aplica las correcciones editoriales transversales del capítulo 4»); dictamen en `32e0d08` del repositorio de investigación. Este registro se publica en un commit posterior.
+- **Continuidad:** revisión personal del investigador y validación independiente pendientes. No se iniciaron nuevas subsecciones ni experimentos, no se accedió a datos reservados y no se modificaron los productos de E01 conservados en investigación.
+
 ## Tareas pendientes (actualizar al cerrar cada sesión)
 
 - [x] Consolidar la corrección editorial transversal del marco teórico aceptada preliminarmente y preservar sus entregables.
