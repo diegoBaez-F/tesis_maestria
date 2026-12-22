@@ -327,6 +327,89 @@ La humedad relativa puede modificar la respuesta de los contadores ópticos por 
 
 Se examinó asimismo la influencia del procedimiento de corrección por humedad empleado en el conjunto de datos publicado sobre la escala de las concentraciones y su consistencia granulométrica. La evaluación de estabilidad se basó en los registros originales y consideró conjuntamente los cambios de nivel, la persistencia de ceros, la separación entre fracciones, la continuidad de los demás canales y la evolución de las demás estaciones. Estos análisis permiten identificar períodos que requieren especial atención al determinar la representatividad de las observaciones, sin atribuir las discontinuidades exclusivamente al instrumento. El producto intermedio conserva las concentraciones originales, cuya admisibilidad para la construcción de las series horarias se establece posteriormente.
 
+% Numeración provisional: §4.3.4 permanece pendiente.
+% Retirar este ajuste al incorporar la subsección 4.3.4.
+\setcounter{subsection}{4}
+\subsection[Construcción del producto horario y admisibilidad de observaciones]{Construcción del producto horario y\\admisibilidad de observaciones}
+\label{sec:producto_horario_fiuna}
+
+Las series horarias se construyeron a partir del producto intermedio descrito en la Sección~4.3.2, mediante la agregación de las observaciones correspondientes a intervalos de una hora en tiempo UTC. Cada intervalo comprende hasta doce posiciones de la retícula de cinco minutos. La media horaria de cada variable se calculó a partir de los valores numéricos finitos disponibles, utilizando un denominador independiente para cada variable.
+
+Sea \(O_{s,t,j}\) el conjunto de posiciones observadas con valor finito de la variable \(j\) en la estación \(s\) y el intervalo \([t-\Delta t,t)\), con \(\Delta t=1\,\mathrm{h}\), marca de cierre \(t\), y \(n_{s,t,j}=|O_{s,t,j}|\). La marca almacenada \texttt{hora\_utc} identifica el inicio del intervalo, \(t-\Delta t\). Se define, para \(n_{s,t,j}>0\),
+\begin{equation}
+  \bar c_{s,t,j}=\frac{1}{n_{s,t,j}}\sum_{i\in O_{s,t,j}}v_{i,j},
+  \qquad
+  \omega^{(m)}_{s,t,j}=\mathbf{1}\{n_{s,t,j}\ge m\}.
+  \label{eq:media_horaria_cobertura_fiuna}
+\end{equation}
+El indicador \(\omega^{(m)}\) se define incluso cuando no hay lecturas; la media con soporte mínimo \(m\) permanece ausente si el indicador vale cero. En adelante \(c_{s,t}\) designa la serie horaria de \(\mathrm{PM}_{2{,}5}\) con \(m=6\).
+
+El producto conserva el número de observaciones utilizadas, su distribución temporal dentro de cada intervalo y los indicadores de calidad y procedencia derivados de las etapas anteriores. No se interpolaron las observaciones ausentes ni se aplicaron correcciones instrumentales adicionales. La asignación temporal corresponde a las marcas de observación reconstruidas y no al instante de recepción de los registros, cuya información no se encuentra disponible.
+
+Para determinar el número mínimo de observaciones necesario para representar cada intervalo horario, se evaluó la sensibilidad de las concentraciones medias de \(\mathrm{PM}_{2{,}5}\) a las ausencias. Sobre las horas con doce observaciones se reprodujeron los patrones de ausencia identificados en los registros de cada estación, tomando como referencia la media horaria completa del propio instrumento.
+\begin{equation}
+  e_{s,t}(\mathcal M)=\frac{1}{|\mathcal M|}\sum_{i\in\mathcal M}v_i-\frac{1}{12}\sum_{i=1}^{12}v_i,
+  \label{eq:error_submuestreo_horario_fiuna}
+\end{equation}
+donde \(\mathcal M\) es el conjunto no vacío de posiciones conservadas por la máscara.
+
+Las horas se clasificaron según su variabilidad interna mediante el máximo cambio absoluto entre observaciones consecutivas. Se evaluaron diferentes requisitos de cobertura, considerando tanto el número de observaciones disponibles como su distribución temporal dentro de la hora. El análisis de las concentraciones se restringió al período de desarrollo, mientras que los metadatos posteriores permitieron identificar los patrones de ausencia estudiados.
+
+A partir de esta evaluación se adoptó un mínimo de seis observaciones por hora, sin imponer una extensión temporal mínima entre la primera y la última lectura. Las alternativas de nueve y doce observaciones se conservaron para análisis de sensibilidad. Este criterio establece el soporte requerido para el cálculo de la media y no garantiza por sí mismo la validez física de la concentración estimada.
+
+El período principal de estudio comprende desde abril de 2019 hasta diciembre de 2020, respetando el inicio efectivo de los registros de cada estación. Los indicadores de estabilidad instrumental se conservaron para evaluar la admisibilidad de las observaciones en las distintas configuraciones experimentales. Los registros de 2021 se reservaron para posibles análisis complementarios de estabilidad y generalización, considerando las alteraciones documentadas en la Sección~4.3.3.
+
+\subsection[Caracterización estadística y espaciotemporal de las series horarias]{Caracterización estadística y espaciotemporal\\de las series horarias}
+\label{sec:caracterizacion_estadistica_fiuna}
+
+Las series horarias de \(\mathrm{PM}_{2{,}5}\) se caracterizaron con el propósito de identificar sus escalas de dependencia temporal, sus ciclos recurrentes, la magnitud de sus variaciones y la coherencia entre estaciones. Los análisis se realizaron sobre el período de desarrollo comprendido entre abril de 2019 y abril de 2020, preservando los períodos reservados para la evaluación predictiva. Los estadísticos se calcularon sobre observaciones disponibles, sin imputar los valores ausentes.
+
+\textbf{Estructura temporal y dependencia.} Para examinar el comportamiento periódico de las concentraciones se calcularon perfiles horarios por estación, diferenciando los semestres cálido y frío. A partir de las medianas correspondientes a cada fase se definieron las anomalías horarias:
+\begin{equation}
+  \widetilde c_{s,t}=c_{s,t}-\operatorname{med}_s(u(t),g(t)),
+  \label{eq:anomalia_fase_fiuna}
+\end{equation}
+donde \(u(t)\) representa la hora UTC de inicio del intervalo y \(g(t)\) el semestre correspondiente.
+
+La dependencia temporal se examinó mediante la autocorrelación muestral de las concentraciones y sus anomalías, considerando desfases de hasta 168 horas:
+\begin{equation}
+  \widehat r_s(\ell)=\operatorname{Corr}\left(z_{s,t},z_{s,t+\ell\Delta t}\right)_{t\in \mathcal T_{s,\ell}},
+  \label{eq:acf_pares_observados_fiuna}
+\end{equation}
+donde \(z\) representa la serie original o sus anomalías y \(\mathcal T_{s,\ell}\) el conjunto de pares observados separados por el desfase considerado.
+
+La autocorrelación parcial se estimó mediante regresiones lineales sobre secuencias contiguas completas, considerando órdenes de hasta 48 horas. Estos procedimientos permiten examinar la estructura de dependencia lineal y fundamentar la elección de retardos y ventanas temporales, cuya utilidad predictiva se contrastará posteriormente.
+
+\textbf{Variabilidad multihorizonte.} La magnitud y distribución de los cambios de concentración se estudiaron mediante los incrementos
+\begin{equation}
+  D_{s,t}^{(h)}=c_{s,t+h\Delta t}-c_{s,t},
+  \label{eq:incremento_horizonte_fiuna}
+\end{equation}
+para horizontes de 1, 3, 6, 12 y 24 horas.
+
+Se calcularon medidas de tendencia central, dispersión y cuantiles empíricos sobre orígenes comunes a los cinco horizontes. Los incrementos permiten caracterizar el error de la persistencia simple y contrastarlo con el obtenido mediante una referencia homóloga del ciclo diario, \(c_{s,t+h\Delta t}-c_{s,t+(h-24)\Delta t}\).
+
+Esta comparación permite examinar la influencia de la periodicidad diurna sobre la dificultad predictiva de cada horizonte.
+
+\textbf{Persistencia de concentraciones elevadas.} La persistencia de las concentraciones elevadas se caracterizó mediante rachas de excedencia horaria. Se utilizaron los percentiles 90 y 95 de cada estación y, como referencias numéricas complementarias sin interpretación sanitaria, concentraciones de \(15\), \(25\) y \(35\,\mu\mathrm{g}\,\mathrm{m}^{-3}\).
+
+Las rachas se definieron como secuencias consecutivas de observaciones superiores al umbral considerado. Se distinguieron aquellas delimitadas por observaciones inferiores o iguales al umbral de las interrumpidas por ausencias o por los límites del período estudiado.
+
+También se evaluó la sensibilidad de las duraciones al agrupamiento de rachas separadas por menos de seis horas consecutivas observadas bajo el umbral, sin atravesar huecos. Estos agrupamientos no implican una excedencia ininterrumpida.
+
+\textbf{Dependencia espacial.} La coherencia entre estaciones se examinó mediante las correlaciones de Pearson y Spearman de las concentraciones simultáneas y de sus anomalías, considerando las distancias entre los emplazamientos y sus características observacionales.
+
+La relación temporal entre estaciones se estudió mediante la correlación cruzada de las anomalías,
+\begin{equation}
+  \widehat\rho_{s,r}(\ell)=\operatorname{Corr}\left(\widetilde c_{s,t+\ell\Delta t},\widetilde c_{r,t}\right)_{t\in\mathcal T_{s,r,\ell}},
+  \label{eq:ccf_anomalias_fiuna}
+\end{equation}
+donde un desfase positivo indica que las observaciones de la estación \(r\) anteceden a las de la estación \(s\).
+
+Se consideraron desfases de hasta seis horas entre estaciones metropolitanas y de hasta doce horas en las comparaciones que incluyen a Cerrito. Estas correlaciones describen la asociación temporal entre los registros, sin establecer por sí mismas relaciones causales de transporte ni garantizar una mejora predictiva.
+
+Los diagnósticos obtenidos constituyen una base empírica para el diseño de los experimentos de aprendizaje automático. Los parámetros derivados de las observaciones que intervengan en la validación temporal se estimarán exclusivamente sobre los respectivos conjuntos de entrenamiento.
+
 % Numeración provisional: §4.4 permanece pendiente.
 % Retirar este ajuste al incorporar la sección 4.4.
 \setcounter{section}{4}
