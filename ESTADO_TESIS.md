@@ -9,20 +9,17 @@
 
 ## Evolución y estado de las líneas de investigación
 
-La investigación evolucionó hacia dos líneas complementarias:
+La investigación se articula en dos líneas con grados de madurez muy distintos:
 
 1. **Aprendizaje automático con series temporales y variables exógenas**
-   - *Comprobado / ejecutado:* gran parte de los experimentos ya se ejecutaron.
-   - *Observación crítica:* algunos resultados no confirmaron las hipótesis iniciales.
-   - *Pendiente:* organizar sistemáticamente la evidencia disponible y repetir selectivamente experimentos clave.
+   - *Estado real:* **no existe todavía una base experimental válida para la tesis.** Solo se realizaron corridas preliminares *ad hoc* previas a la consolidación del marco teórico (Cap. 2, en particular C1–C7), de la revisión del estado del arte (Cap. 3), del producto horario actual (`cubre_6`) y de la partición preliminar 2A.
+   - *Valor documental:* dichas corridas no se sostienen como evidencia experimental para contrastar H2 ni H3, ni deben tomarse como base para justificar retrospectivamente variables, modelos o hiperparámetros. Se conservan únicamente como referencia histórica y exploratoria.
+   - *Pendiente:* diseñar y ejecutar desde cero el programa experimental sobre bases metodológicas y datos consistentes, comenzando por establecer qué indicadores físicos y de transporte (§§4.4.2–4.4.5) son efectivamente construibles y con qué disponibilidad temporal.
 
 2. **Modelización atmosférica con WRF–CHIMERE**
    - *Origen:* surgió durante la evolución de la investigación.
-   - *Comprobado / ejecutado:* simulaciones de episodios de 2019–2020 y septiembre de 2024, evaluaciones frente a observaciones y un trabajo presentado en **ARGENCON 2026**.
-
-### Aclaración importante sobre hipótesis en discusión
-
-- **No presentar** la corrección estadística de CHIMERE mediante IA como un experimento ya realizado. Actualmente es una línea en discusión con colaboradores.
+   - *Comprobado / ejecutado:* simulaciones de episodios de 2019–2020 y septiembre de 2024 (16 períodos respaldados), evaluaciones frente a observaciones y un trabajo presentado en **ARGENCON 2026**, con los cotejos de configuración efectiva aún registrados como pendientes.
+   - *Integración con IA (H3):* la corrección estadística e integración supervisada de CHIMERE mediante IA **no cuenta con experimentos ejecutados**; sigue siendo una línea por diseñar y contrastar.
 
 ## Documentación histórica de referencia
 
@@ -55,7 +52,7 @@ Este mapa actualiza los estados históricos de las entradas siguientes. Registro
 | 4.5.1–4.5.5 | Modelización WRF–CHIMERE incorporada; revisión integral preliminar aprobada y corrección 4.5.1 del 23/12 | Cotejos documentales y validaciones específicas de acuerdo con los expedientes; revisión personal pendiente. |
 | 4.6.1 | Tarea, orígenes y horizontes incorporados preliminarmente | Validación independiente y revisión personal pendientes. |
 | 4.6.2–4.6.5, 4.7, 4.8 | Pendientes | Formalización de variables, modelos, integración y protocolo de evaluación por discutir; particiones 2A adoptadas preliminarmente. |
-| Introducción, Resultados, Discusión y Conclusiones | Archivos de capítulo pendientes de desarrollo | Organizar la evidencia existente y acordar la estructura definitiva. |
+| Introducción, Resultados, Discusión y Conclusiones | Archivos de capítulo pendientes de desarrollo | Organizar la evidencia observacional y WRF–CHIMERE existente; diseñar y ejecutar primero el programa experimental de IA aún pendiente; acordar la estructura definitiva. |
 
 - La sesión de cierre comprobó que ambos repositorios de cluster coincidían con GitHub antes de los nuevos documentos (`27de5d5` y `40eff34`). Los expedientes MADES, DINAC, WRF, CHIMERE y GFAS (`87efea5`), selección de EA5 (`05bac52`), propuestas y registros 4.2.2 (`86fd1cd`), 4.3.4 (`13740dc`) y 4.4.1 (`f5270a0`, `40eff34`) permanecen publicados. Los archivos locales sin seguimiento (dos notas breves CHIMERE y 57 materiales de trabajo EA5) se preservan en cluster; no se incluyeron en el cierre. Estado de las copias de Debian pendiente de confirmación desde ese equipo.
 - **Recuperación documental completada en Debian (23/12):** [síntesis original de fundamentos del diseño experimental](https://github.com/diegoBaez-F/investigacion_tesis/blob/36f22a1937ea93bae83f8c76add33830063eae91/METODOLOGIA/SINTESIS_FUNDAMENTOS_DISENO_EXPERIMENTAL.md), SHA-256 `ff247392aa83474ef6ea55503ffbe26fd1365ffbf00c28841e80558b13b94b00`. El original local fechado el 21/12 se preserva íntegro en el árbol de `infraestructura-colab`; se publicó la copia idéntica en investigación `main` (`36f22a1`). La síntesis conserva su carácter de documento para discusión, sin constancia de aprobación definitiva ni validación independiente. Los dos `main` de Debian se actualizaron por avance rápido a las bases de GitHub verificadas (`5c42025` y `86ddbf4`) antes de esta incorporación. Se preservaron el worktree principal de investigación, la rama `infraestructura-colab` y ambos PDF anotados personales. El PDF de Debian permanece como estaba, pendiente de actualización en una sesión autorizada. No se inicia §4.4.2.
@@ -112,7 +109,7 @@ Este mapa actualiza los estados históricos de las entradas siguientes. Registro
 - Sincronizar Debian y el clúster tras la consolidación del Bloque 7, según el procedimiento de AGENTS.md.
 - Sincronizar la consolidación de la revisión integral atmosférica una vez completada la verificación final.
 - Evaluar la propuesta independiente de Carbon para los fundamentos de inteligencia artificial, realizar el cotejo matemático, conceptual y bibliográfico independiente de Codex y someter la arquitectura de los fundamentos matemáticos y computacionales a aprobación antes de redactar.
-- Recuperar y organizar los resultados experimentales.
+- Organizar los resultados observacionales y WRF–CHIMERE ya preservados; diseñar y ejecutar el programa experimental de IA (sin tratar las corridas ad hoc previas como base de resultados).
 - Documentar la metodología efectivamente utilizada.
 - Revisar la organización definitiva de capítulos con el tutor.
 - Incorporar posteriormente la plantilla institucional de FIUNA.
@@ -759,6 +756,13 @@ Este mapa actualiza los estados históricos de las entradas siguientes. Registro
 - Huellas finales: `capitulos/03_metodologia.tex` SHA-256 `869f26da46d4a90489913e5592473996bb3f7a163fe2566cd068803ed0a1102e`; `bibliografia/referencias.bib` SHA-256 `afe520e3c8dbb04de91ca1550e6be3539dc4cc289ed0a0a3c0cd25826a198c5c`; `main.pdf` SHA-256 `eb73a7db672b1d04d8f4aead36bb98ef84a1408e241c38cd812271ee9aae1b02`.
 - **Validación independiente y revisión personal del investigador pendientes.** No se ejecutaron nuevos análisis ni se iniciaron otras subsecciones.
 
+## Rectificación del estatus experimental de la línea de IA · 23 de diciembre de 2026
+
+- **Decisión del investigador:** se deja constancia explícita de que las corridas previas de aprendizaje automático (`EXP01`–`EXP05`, ensayos por frecuencia, barridos de contexto y pruebas asociadas registradas en expedientes anteriores) constituyen **exploraciones preliminares *ad hoc*** y no representan una base experimental válida ni resultados consolidados de la tesis.
+- **Fundamento:** dichas ejecuciones se realizaron sin los fundamentos teóricos y criterios de validez desarrollados posteriormente en los capítulos 2 y 3 (disponibilidad temporal efectiva al corte, separación de fuga, evaluación bajo dependencia temporal, referencias admisibles y pérdidas acordes al estimando) y fuera del producto horario (`cubre_6`) y esquema de partición preliminar actuales (2A). No se utilizarán para justificar retrospectivamente decisiones metodológicas ni como resultados principales de H2 o H3.
+- **Alcance:** los expedientes históricos previos permanecen preservados solo como trazabilidad, sin eliminar archivos ni alterar las entradas fechadas anteriores. Las referencias previas a «gran parte de los experimentos ya se ejecutaron» o a «repetir selectivamente» quedan sustituidas por la formulación vigente al inicio de este registro. `METODOLOGIA/CONTINUIDAD_20261223.md` se conserva congelado para preservar su SHA-256 registrado.
+- **Consecuencia para la planificación:** el componente experimental de IA de la tesis está por diseñarse y ejecutarse, y depende además de establecer previamente qué herramientas e indicadores físicos (§§4.4.2–4.4.5) están realmente disponibles. La línea WRF–CHIMERE y los diagnósticos observacionales conservan su estatus de evidencia ejecutada y preservada.
+
 ## Tareas pendientes (actualizar al cerrar cada sesión)
 
 - [x] Consolidar la corrección editorial transversal del marco teórico aceptada preliminarmente y preservar sus entregables.
@@ -830,7 +834,8 @@ Este mapa actualiza los estados históricos de las entradas siguientes. Registro
 - [ ] Revisar los dos avisos Perl no fatales de Biber 2.17 (`Biber/Config.pm`, líneas 228 y 307) observados al regenerar la bibliografía del Bloque 5 ampliado.
 - [x] Incorporar en Debian los commits posteriores a `a543a3f` (Debian y `cluster` sincronizados hasta `7c94f3b`, confirmado por el autor el 2026-11-28).
 - [ ] Comprobar los permisos editoriales de reproducción directa de figuras de terceros para la versión definitiva de la memoria (actualmente: Figuras 1.4 y 8.10 de Seinfeld y Pandis, 2016, incorporadas como Figuras 2.2 y 2.4, y Figura 10.4 incorporada como Figura 2.6 del Bloque 4 aprobado).
-- [ ] Inventariar y organizar los resultados experimentales existentes de ambas líneas (ML y WRF–CHIMERE).
+- [ ] Consolidar el inventario de resultados ya preservados de caracterización observacional y WRF–CHIMERE.
+- [ ] Inventariar las corridas ML previas únicamente como registro histórico y definir desde cero el programa experimental de IA (H2 y H3) y sus herramientas previas (§§4.4.2–4.4.5).
 - [ ] Acordar con el tutor la estructura definitiva de capítulos.
 
 - [x] Completar la composición y compilar el borrador de C1 tras la aprobación editorial.
