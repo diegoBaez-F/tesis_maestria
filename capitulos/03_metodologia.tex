@@ -39,7 +39,7 @@ La Facultad de Ingeniería de la Universidad Nacional de Asunción (FIUNA), medi
 
 La red está constituida por once estaciones, diez distribuidas en el área metropolitana de Asunción y una situada en Cerrito, en el distrito de Benjamín Aceval, región Occidental del Paraguay. El diseño original comprende nueve emplazamientos asociados al tránsito vehicular y dos estaciones de fondo, una urbana y otra rural. La Tabla~\ref{tab:estaciones_fiuna} y la Figura~\ref{fig:estaciones_fiuna} presentan su identificación y distribución espacial a partir de las coordenadas asociadas al conjunto de datos publicado en 2026 y la clasificación funcional del diseño original \cite{recalde2021eamono}. Las separaciones entre estaciones metropolitanas se encuentran entre aproximadamente 2 y 14 km, mientras que Cerrito dista entre 32 y 43 km de ellas.\footnote{Las coordenadas de Cerrito publicadas en 2021 (\(-24{,}962842^\circ\), \(-57{,}550335^\circ\)) y las asociadas al conjunto de datos de 2026 (\(-24{,}954630^\circ\), \(-57{,}544753^\circ\)) difieren aproximadamente 1,07 km. Se utilizan provisionalmente las de 2026.}
 
-\begin{table}[!t]
+\begin{table}[tp]
   \centering
   \caption{Identificación y localización de las estaciones de la red FIUNA.}
   \label{tab:estaciones_fiuna}
@@ -98,9 +98,50 @@ La fuente primaria de las observaciones FIUNA utilizadas en esta investigación 
 
 Las primeras marcas escritas en los archivos de 2019 corresponden al 1 de abril y aparecen escalonadamente en los diez emplazamientos con archivos disponibles hasta el 17 de abril. El conjunto de datos comprende registros de diez estaciones en 2019 y de once estaciones en 2020 y 2021. Los registros se extienden hasta el 31 de diciembre de 2021. En Cerrito, los archivos originales contienen mediciones de material particulado y carecen de observaciones válidas de temperatura, humedad relativa y presión atmosférica. El período de las observaciones finalmente utilizables y su cobertura se establecen mediante los procedimientos de reconstrucción temporal y evaluación de los registros descritos en la Sección~4.3.
 
-% Numeración provisional: §4.2.2 (MADES) permanece aplazada.
-% Retirar este ajuste al incorporar la subsección 4.2.2.
-\setcounter{subsection}{2}
+\subsection{Red de monitoreo de la calidad del aire del MADES}
+\label{sec:observaciones_mades}
+
+El Ministerio del Ambiente y Desarrollo Sostenible (MADES) dispone de una red de monitoreo de la calidad del aire que comprende estaciones de referencia e indicativas. En marzo de 2021 se instaló la primera estación de referencia del país en el Parque Guasú Metropolitano, en las inmediaciones de la avenida Madame Lynch, en Asunción. El informe MADES--PNUMA de 2023 documenta su capacidad de monitoreo continuo de material particulado, contaminantes gaseosos y variables meteorológicas, así como la proximidad del emplazamiento a una avenida de tránsito intenso \cite{madespnuma2023}.
+
+El catálogo del MADES consultado en diciembre de 2026 comprende nueve estaciones distribuidas entre Asunción, Villa Elisa, Ciudad del Este y Hernandarias. La estación de referencia de Parque Guasú está identificada como Thermo Fisher; las estaciones indicativas comprenden cinco equipos Oizom y tres equipos Kunak AirPro. Los archivos históricos incluyen también una estación en el campus de la Universidad Nacional de Asunción. La Tabla~\ref{tab:estaciones_mades} identifica los emplazamientos y las familias instrumentales documentadas. Los equipos 8 y 9 aparecen con otras coordenadas en el catálogo histórico, por lo que su localización debe asociarse al período de las observaciones \cite{madesportal2026}.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Emplazamientos y familias instrumentales de las estaciones MADES documentadas en los registros de la investigación.}
+  \label{tab:estaciones_mades}
+  \small
+  \begin{tabular}{@{}r p{0.59\textwidth} l@{}}
+    \toprule
+    ID & Emplazamiento & Familia instrumental \\
+    \midrule
+    1 & Parque Guasú, Asunción (referencia) & Thermo Fisher \\
+    2 & Costanera de Asunción & Oizom \\
+    3 & Villa Elisa & Oizom \\
+    4 & Campus UNA (histórico) & Oizom \\
+    5 & Itaipú Km 3,5, Ciudad del Este & Oizom \\
+    6 & Itaipú Piscicultura, Hernandarias & Oizom \\
+    7 & Itaipú Tati Yupi, Hernandarias & Oizom \\
+    8 & Facultad de Ingeniería, UNA & Kunak AirPro 2 \\
+    9 & Av. Costanera José Asunción López, Asunción & Kunak AirPro 3 \\
+    10 & Parque Guasú, Asunción (indicativa) & Kunak AirPro 4 \\
+    \bottomrule
+  \end{tabular}
+
+  \begin{minipage}{\textwidth}
+    \footnotesize
+    \vspace{3pt}
+    Identificación según el catálogo y las fichas del MADES consultados el 6 de diciembre de 2026 \cite{madesportal2026}; la estación 4 se identifica por la documentación y exportación histórica de Oizom de 2024. Los equipos 8 y 9 tenían coordenadas próximas a Parque Guasú en el catálogo archivado, sin fecha de traslado establecida.
+  \end{minipage}
+\end{table}
+
+Las variables disponibles dependen de la estación. En Parque Guasú se documentan las concentraciones de \(\mathrm{PM}_{2{,}5}\) y \(\mathrm{PM}_{10}\), ozono, monóxido de carbono, dióxido de nitrógeno y dióxido de azufre, además de la temperatura del aire, humedad relativa, presión atmosférica, precipitación, rapidez y dirección del viento y radiación ultravioleta \cite{madespnuma2023}. Las estaciones indicativas proporcionan series de material particulado y otras variables ambientales, con una disponibilidad que depende de los equipos y canales de registro. El modelo y método de todos los analizadores y su historial de calibración requieren confirmación. Las concentraciones de \(\mathrm{PM}_{2{,}5}\) empleadas en las comparaciones de septiembre de 2024 se expresan en \(\mu\mathrm{g}\,\mathrm{m}^{-3}\).
+
+Se dispone de dos tipos de registros históricos. Los libros anuales de 2021, 2022 y 2023 contienen series horarias identificadas con el rótulo \texttt{MADES\_PARAGUAY}, que comprenden material particulado y contaminantes gaseosos. La documentación institucional y la estructura de estas exportaciones permiten asociarlas provisionalmente con la estación de referencia de Parque Guasú. La identificación instrumental, el huso de las marcas y el intervalo de integración de las mediciones requieren confirmación. En las series de 2021 y 2022 existe cobertura incompleta de material particulado, y los archivos horarios de 2021 coinciden parcialmente en fechas con las observaciones del LME--FIUNA.
+
+La información de la red automática se obtuvo mediante el servicio de acceso a datos del MADES, cuyos registros se organizan por estación, variable y marca temporal \cite{madesapi2026}. Los archivos locales de las estaciones indicativas de Asunción, Central y Alto Paraná contienen series regulares desde fines de 2023; desde diciembre de 2025 se dispone además de registros de la estación de referencia y de los equipos Kunak. La separación más frecuente entre marcas es de cinco minutos en las muestras de estaciones Oizom, diez minutos en las muestras de \(\mathrm{PM}_{2{,}5}\) de Kunak y una hora en las de \(\mathrm{PM}_{2{,}5}\) de la estación de referencia. La documentación del servicio no precisa el intervalo de integración de cada variable ni la latencia de publicación de las mediciones. La cobertura temporal y la disponibilidad de variables varían entre estaciones.
+
+Para la evaluación de la reconstrucción atmosférica de septiembre de 2024 se emplearon observaciones de \(\mathrm{PM}_{2{,}5}\) de siete emplazamientos, correspondientes a Asunción y Central y al este del Paraguay, y observaciones de viento de seis estaciones indicativas \cite{baezrincon2026argencon}. Los registros de \(\mathrm{PM}_{2{,}5}\) utilizados corresponden a un producto horario de cobertura variable entre el 1 y el 16 de septiembre. Estos conjuntos de observaciones complementan los de FIUNA en la caracterización de los contaminantes atmosféricos y en la evaluación de las simulaciones regionales. Los procedimientos de preparación y comparación se desarrollan en las Secciones~4.3 y~4.5.
+
 \subsection[Observaciones meteorológicas y productos de análisis y reanálisis]{Observaciones meteorológicas y productos de\\análisis y reanálisis}
 \label{sec:observaciones_meteorologicas}
 
