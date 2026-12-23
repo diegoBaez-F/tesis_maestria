@@ -457,15 +457,30 @@ Se consideraron desfases de hasta seis horas entre estaciones metropolitanas y d
 
 Los diagnósticos obtenidos constituyen una base empírica para el diseño de los experimentos de aprendizaje automático. Los parámetros derivados de las observaciones que intervengan en la validación temporal se estimarán exclusivamente sobre los respectivos conjuntos de entrenamiento.
 
-% Numeración provisional: §4.4 permanece pendiente.
-% Retirar este ajuste al incorporar la sección 4.4.
-\setcounter{section}{4}
+\section{Caracterización de episodios y procesos atmosféricos}
+\label{sec:caracterizacion_episodios}
+
+\subsection{Selección y delimitación temporal de episodios}
+\label{sec:seleccion_episodios}
+
+La caracterización de los episodios de contaminación atmosférica considera la evolución de las concentraciones superficiales, las condiciones meteorológicas y la información disponible sobre los posibles aportes de contaminantes. La identificación de períodos de concentración elevada y la selección de casos atmosféricos de interés para estudiar el transporte de humo se apoyaron en observaciones de diferente naturaleza.
+
+Las reconstrucciones atmosféricas de 2019 y 2020 se plantearon como una etapa inicial de un estudio de simulación continua. Para seleccionar los casos se recurrió a reportes de humo en Asunción y a observaciones meteorológicas de este fenómeno, incluidos partes aeronáuticos METAR con el código FU, que identifica la presencia de humo en el entorno del aeródromo \cite{iemmetarsgas,awcmetar}. Entre los antecedentes de esos casos figuran los informes del MADES de agosto y septiembre de 2019 y de agosto de 2020 \cite{mades2019humoagosto,mades2019humoseptiembre,mades2020humoagosto}.
+
+Los reportes temporalmente próximos se agruparon cuando se consideró que podían corresponder a una misma campaña atmosférica. Las ventanas de simulación se extendieron alrededor de las fechas o secuencias de reportes, incluyendo días anteriores y posteriores. Se utilizaron generalmente ventanas de siete días para casos aislados y períodos mayores para campañas prolongadas. Se seleccionaron quince ventanas entre julio de 2019 y noviembre de 2020, cuyos intervalos de integración se presentan en la Sección~4.5.1. Las fuentes específicas de algunos reportes y los criterios detallados de agrupamiento requieren completar su documentación.
+
+Para caracterizar la intensidad y persistencia de las concentraciones de \(\mathrm{PM}_{2{,}5}\) se desarrollaron procedimientos estadísticos complementarios sobre la serie regional de FIUNA de 2019--2020, construida mediante la mediana de las concentraciones medianas horarias de las estaciones con datos elegibles. Se identificaron diez eventos ordenando las medias móviles retrospectivas de seis horas completas y exigiendo una separación superior a 72 horas entre las marcas de cierre seleccionadas.
+
+Los episodios de concentración sostenida se examinaron mediante los percentiles 75, 80, 85 y 90 de la distribución horaria de la serie regional y duraciones mínimas de seis, doce y veinticuatro horas por encima de esos umbrales. Se consideraron secuencias sin interrupciones y se evaluó la sensibilidad a una hora intermedia con observación disponible por debajo del umbral. Las detecciones sin interrupciones que se solapaban entre distintas combinaciones de umbral y duración se consolidaron en eventos. Estos procedimientos históricos se emplearon para caracterizar la intensidad y persistencia de las concentraciones observadas.
+
+La campaña correspondiente a septiembre de 2024 se motivó por la relevancia ambiental de los incendios regionales y sus repercusiones en la calidad del aire en Paraguay \cite{baezrincon2026argencon}. Se consideró el mes completo como ventana de reconstrucción y se utilizaron las observaciones disponibles para los períodos de evaluación.
+
 \section[Modelización atmosférica mediante WRF--CHIMERE]{Modelización atmosférica mediante\\WRF--CHIMERE}
 
 \subsection{Diseño de simulaciones, dominio y períodos}
 \label{sec:diseno_simulaciones_atmosfericas}
 
-Las simulaciones atmosféricas mediante WRF--CHIMERE se realizaron con el propósito de estudiar la evolución meteorológica y la composición atmosférica durante episodios de contaminación en Paraguay y su región circundante. Se simularon dieciséis períodos comprendidos entre 2019 y 2024, seleccionados atendiendo a la magnitud y persistencia de las concentraciones elevadas de material particulado y a la relevancia ambiental de los episodios. La identificación de episodios se apoyó en la evolución de la mediana de las concentraciones de la red LME--FIUNA y en la persistencia de niveles elevados, según el procedimiento descrito en la Sección~4.4.1.
+Las reconstrucciones atmosféricas mediante WRF--CHIMERE se realizaron para estudiar la evolución meteorológica y la composición atmosférica durante los períodos delimitados en la Sección~\ref{sec:seleccion_episodios}.
 
 Se emplearon WRF, versión 4.3.3, y CHIMERE, versión v2023r3, sobre un dominio regional que comprende Paraguay y amplias áreas de los países vecinos (Figura~\ref{fig:dominio_regional_wrf_chimere}). El dominio se definió mediante una proyección cónica conforme de Lambert, con centro de referencia en 23,5\(^{\circ}\) S y 58,5\(^{\circ}\) O y paralelos estándar de 15\(^{\circ}\) S y 30\(^{\circ}\) S. Su extensión permite representar los procesos de transporte atmosférico a escala regional.
 
@@ -480,7 +495,7 @@ La malla meteorológica presenta un espaciamiento horizontal de 9 km, con 219\(\
 
 CHIMERE comparte la malla horizontal de masa de WRF y utiliza 15 capas en coordenada híbrida sigma-presión, con los parámetros de presión de primera interfaz y límite superior de 998 y 300 hPa, respectivamente. La integración química se realizó fuera de línea, utilizando los campos meteorológicos horarios generados por WRF. Las salidas principales se organizaron en bloques diarios de 24 registros horarios.
 
-Los períodos simulados se presentan en la Tabla~\ref{tab:periodos_simulados_wrf_chimere}. La selección estuvo condicionada por la capacidad de almacenamiento disponible.
+Los períodos simulados se presentan en la Tabla~\ref{tab:periodos_simulados_wrf_chimere}.
 
 \begin{table}[!htbp]
   \centering
