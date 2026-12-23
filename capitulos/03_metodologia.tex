@@ -475,6 +475,39 @@ Los episodios de concentración sostenida se examinaron mediante los percentiles
 
 La campaña correspondiente a septiembre de 2024 se motivó por la relevancia ambiental de los incendios regionales y sus repercusiones en la calidad del aire en Paraguay \cite{baezrincon2026argencon}. Se consideró el mes completo como ventana de reconstrucción y se utilizaron las observaciones disponibles para los períodos de evaluación.
 
+\subsection{Caracterización satelital de incendios y emisiones}
+\label{sec:caracterizacion_incendios_emisiones}
+
+La caracterización regional de los incendios y de sus emisiones se estructura distinguiendo explícitamente tres magnitudes con soporte físico e instrumental diferente: las detecciones satelitales de fuego activo, la potencia radiativa del fuego (FRP) muestreada por paso orbital y los flujos diarios de emisión asimilados.
+
+Para el análisis de detecciones y FRP se emplearon los registros del instrumento VIIRS a bordo de Suomi-NPP (\(\mathrm{VIIRS\_SNPP\_SP}\), colección 2; Sección~\ref{sec:incendios_observaciones_satelitales}) \cite{nasafirmsviirs,nasafirmsviirsatributos}. La población principal conserva únicamente las anomalías térmicas clasificadas como incendios de vegetación presumidos (\(\text{type}=0\)) con \(\mathrm{FRP}>0\). Como análisis de sensibilidad a la categoría algorítmica de confianza, se evaluó adicionalmente el subconjunto de detecciones con confianza nominal o alta (\(\text{confidence}\in\{\mathrm{n},\mathrm{h}\}\)). Para cada región \(R\) y día calendario UTC \(d\), la señal radiativa muestreada se resume mediante la suma diaria de FRP de las detecciones válidas:
+\begin{equation}
+  S_V(R,d) = \sum_{i \in R,\,d} P_i \quad [\mathrm{MW}],
+  \label{eq:suma_frp_viirs}
+\end{equation}
+donde \(P_i\) es la FRP instantánea de la detección \(i\). Debido al muestreo orbital discontinuo y a la huella variable del píxel, \(S_V\) caracteriza la potencia radiativa muestreada en las pasadas disponibles y no equivale a energía radiativa integrada (FRE) ni a masa de combustible consumida.
+
+La caracterización de emisiones estimadas se basó en la colección base de diecinueve variables de CAMS GFAS v1.2 \cite{cams2022gfas}, compuesta por campos diarios promediados sobre 0--24~h UTC en malla regular de \(0{,}1^{\circ}\times0{,}1^{\circ}\). Se seleccionaron por separado las especies de interés físico directo —material particulado fino (\(\mathrm{PM}_{2{,}5}\)), monóxido de carbono (CO), carbono negro (BC), carbono orgánico (OC) y óxidos de nitrógeno (\(\mathrm{NO}_x\))—, evitando sumar fracciones o especies superpuestas, junto con la densidad de potencia radiativa (\texttt{frpfire}) y las estimaciones de altura de inyección: altura media de máxima inyección (\texttt{mami}), tope de pluma (\texttt{apt}) y altura de inyección de IS4FIRES (\texttt{injh}).
+
+Con el fin de garantizar comparabilidad geométrica exacta entre fuentes, se definió una malla común de \(306\times263\) celdas completas de GFAS (\(0{,}1^{\circ}\), centros entre \(-73{,}75^{\circ}\) y \(-43{,}25^{\circ}\) de longitud y entre \(-36{,}45^{\circ}\) y \(-10{,}25^{\circ}\) de latitud) contenidas en el rectángulo de adquisición VIIRS. Para evitar normalizaciones contaminadas por superficie oceánica, la malla común se enmascaró a superficie continental mediante la capa de cobertura de suelo Copernicus LC100 de 2019, excluyendo la clase oceánica (código 200). Adicionalmente, se delimitió el subdominio interior definido por la huella real de la proyección cónica conforme de Lambert empleada en WRF--CHIMERE (\(219\times199\) celdas a \(9\,\mathrm{km}\); Sección~\ref{sec:diseno_simulaciones_atmosfericas}). Cada detección VIIRS se asignó a su celda correspondiente de la malla común, asegurando identidad de soporte espacial en ambos dominios.
+
+Sobre cada celda \(c\) de límites latitudinales \([\phi_{\mathrm{S}},\phi_{\mathrm{N}}]\) y anchura longitudinal \(\Delta\lambda\) (en radianes), el área esférica exacta se calcula como
+\begin{equation}
+  A_c = R_{\mathrm{T}}^2 \,\Delta\lambda\,(\sin\phi_{\mathrm{N}} - \sin\phi_{\mathrm{S}}),
+  \label{eq:area_celda_gfas}
+\end{equation}
+con \(R_{\mathrm{T}}=6{,}371\times10^{6}\,\mathrm{m}\). A partir del flujo promedio diario \(q_{s,c,d}\) (\(\mathrm{kg\,m^{-2}\,s^{-1}}\)) de la especie \(s\) y de la densidad de potencia radiativa \(p_{c,d}\) (\(\mathrm{W\,m^{-2}}\)), la masa diaria emitida y la potencia media diaria integradas sobre la región \(R\) se obtienen mediante
+\begin{equation}
+  M_s(R,d) = 86\,400 \sum_{c \in R} q_{s,c,d}\,A_c \quad [\mathrm{kg\,d^{-1}}], \qquad
+  P_G(R,d) = 10^{-6} \sum_{c \in R} p_{c,d}\,A_c \quad [\mathrm{MW}].
+  \label{eq:masa_potencia_gfas}
+\end{equation}
+Los cocientes entre especies (\(\mathrm{CO}/\mathrm{PM}_{2{,}5}\) y \(\mathrm{BC}/\mathrm{OC}\)) se calculan sobre las masas integradas del mismo soporte y período. Las alturas de inyección se resumen condicionalmente sobre las celdas-día con emisión positiva de \(\mathrm{PM}_{2{,}5}\) y altura positiva, reportando simultáneamente su cobertura condicional, la mediana por celda y la media ponderada por la masa emitida de \(\mathrm{PM}_{2{,}5}\).
+
+Los controles de validez y semántica incorporan cinco reglas explícitas: (i) el campo diagnóstico \texttt{offire} se excluye de cualquier normalización o estimación de superficie quemada, dado que representa una métrica acumulada de cobertura observacional de pasadas MODIS que supera sistemáticamente la unidad; (ii) la referencia vertical de \texttt{mami}, \texttt{apt} e \texttt{injh} en los archivos locales se verifica respecto de la superficie del terreno (metros sobre el nivel del suelo, AGL); (iii) los días calendario sin registros en el archivo VIIRS se tratan como días de cobertura indeterminada —no como ausencia confirmada de incendios— y se excluyen del denominador de las medias diarias; (iv) para el caso separado de septiembre de 2024, los campos diarios oficiales en formato NetCDF se cotejan numéricamente contra los archivos GRIB diarios disponibles en los días solapados antes de su integración; y (v) las masas de GFAS original se interpretan diferenciándolas de los productos intermedios \texttt{EMISf} y diagnósticos tridimensionales \texttt{\_fem} de CHIMERE (Sección~\ref{sec:inventarios_emisiones_condiciones_quimicas}), ya que la cadena de preparación introduce remuestreo a la malla Lambert, agregación química, modulación diurna y distribución vertical que impiden una equivalencia literal de masa.
+
+El contraste entre FIRMS/VIIRS y GFAS v1.2 se ejecuta sobre el período común 2019--2020 en ambos dominios espaciales como una comparación interinstrumental —y no como una validación independiente, al apoyarse ambos productos en detecciones térmicas satelitales—. Se evalúa la concordancia entre \(S_V\) y \(P_G\) (y secundariamente entre \(S_V\) y la masa diaria de \(\mathrm{PM}_{2{,}5}\)) en cuatro escalas de agregación: celda-día (\(0{,}1^{\circ}\)), diario regional, bloques contiguos no solapados de siete días y mensual. Para separar el efecto de la estacionalidad compartida en la serie diaria regional, se calculan adicionalmente las correlaciones sobre anomalías diarias respecto de la media de cada mes calendario. En cada escala se cuantifican la proporción de ceros, el índice de Jaccard de coincidencia de actividad y de extremos superiores (percentil 90 propio de cada serie), y los coeficientes de correlación de Pearson (\(r\)) y de Spearman (\(\rho\)), tanto sobre el conjunto completo de pares válidos como sobre los pares conjuntamente positivos.
+
 \section[Modelización atmosférica mediante WRF--CHIMERE]{Modelización atmosférica mediante\\WRF--CHIMERE}
 
 \subsection{Diseño de simulaciones, dominio y períodos}
