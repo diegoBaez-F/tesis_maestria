@@ -34,6 +34,34 @@ La investigación evolucionó hacia dos líneas complementarias:
 - Ubicada en `/home/dbaez/biblioteca_tesis/` (misma estructura en Debian y `cluster`, con libros de ciencias atmosféricas en `ciencias_atmosfericas/`), independiente del repositorio Git y sincronizada mediante `rsync` desde Debian hacia `cluster`.
 - Toda redacción debe estar precedida por el análisis directo de fuentes locales y la aprobación de una propuesta conceptual verificable según lo establecido en `AGENTS.md`.
 
+## Mapa vigente de continuidad · 23 de diciembre de 2026
+
+Este mapa actualiza los estados históricos de las entradas siguientes. Registro de entrega para la coordinación científica con Gemini: [METODOLOGIA/CONTINUIDAD_20261223.md](https://github.com/diegoBaez-F/investigacion_tesis/blob/86ddbf4bfb326f67748c3943dae2814714fee793/METODOLOGIA/CONTINUIDAD_20261223.md), SHA-256 `1b01c6b36fb41fd17cf640ada7367021b9595492ec7528fbab47228c24764811`, publicado en investigación y verificado en GitHub. Contiene decisiones, rutas de expedientes, excepciones documentales y punto de continuación.
+
+| Bloque | Incorporación | Validación y continuidad |
+|---|---|---|
+| Capítulo 2 | Fundamentos atmosféricos y matemático-computacionales incorporados | Aprobaciones y validaciones específicas según registros. Validación externa integral C4–C7 diferida; pendientes editoriales/técnicos generales vigentes. |
+| Capítulo 3, §§3.1–3.5 | Incorporado, revisado y sintetizado | U01–U07 con cierres documentados; preservar sus alcances y la síntesis aprobada de brechas. |
+| 4.1 | Diseño e H1–H3 incorporados | Dictamen sobre formulaciones ampliadas preservado; desarrollo experimental pendiente. |
+| 4.2.1 | FIUNA incorporada con aprobación preliminar | Dictamen independiente documentado; cotejos de metadatos y bitácoras diferidos. |
+| 4.2.2 | MADES incorporada el 23/12 | Validación independiente específica y revisión personal pendientes. |
+| 4.2.3–4.2.4 | Fuentes meteorológicas y satelitales incorporadas | Validación independiente y cotejos documentales diferidos. |
+| 4.2.5 | Procedencia y cobertura efectiva, pendiente según propuesta estructural | Decisión editorial y científica pendiente. |
+| 4.3.1–4.3.3 | Incorporadas definitivamente | Dictámenes y aprobaciones personales registrados; conservar cotejos diferidos y revisar alcance de ajustes transversales. |
+| 4.3.4 | Contraste FIUNA–MADES incorporado el 23/12 | Validación independiente específica y revisión personal pendientes. |
+| 4.3.5–4.3.6 | Producto horario y caracterización estadística incorporados | Validación independiente y revisión personal pendientes. Expediente 2A preservado. |
+| 4.4.1 | Selección y delimitación temporal de episodios incorporada el 23/12 | Validación independiente y revisión personal pendientes. Expediente de 70 archivos publicado. |
+| 4.4.2–4.4.5 | Pendientes | Próximo bloque: 4.4.2, actividad ígnea e indicadores regionales. |
+| 4.5.1–4.5.5 | Modelización WRF–CHIMERE incorporada; revisión integral preliminar aprobada y corrección 4.5.1 del 23/12 | Cotejos documentales y validaciones específicas de acuerdo con los expedientes; revisión personal pendiente. |
+| 4.6.1 | Tarea, orígenes y horizontes incorporados preliminarmente | Validación independiente y revisión personal pendientes. |
+| 4.6.2–4.6.5, 4.7, 4.8 | Pendientes | Formalización de variables, modelos, integración y protocolo de evaluación por discutir; particiones 2A adoptadas preliminarmente. |
+| Introducción, Resultados, Discusión y Conclusiones | Archivos de capítulo pendientes de desarrollo | Organizar la evidencia existente y acordar la estructura definitiva. |
+
+- La sesión de cierre comprobó que ambos repositorios de cluster coincidían con GitHub antes de los nuevos documentos (`27de5d5` y `40eff34`). Los expedientes MADES, DINAC, WRF, CHIMERE y GFAS (`87efea5`), selección de EA5 (`05bac52`), propuestas y registros 4.2.2 (`86fd1cd`), 4.3.4 (`13740dc`) y 4.4.1 (`f5270a0`, `40eff34`) permanecen publicados. Los archivos locales sin seguimiento (dos notas breves CHIMERE y 57 materiales de trabajo EA5) se preservan en cluster; no se incluyeron en el cierre. Estado de las copias de Debian pendiente de confirmación desde ese equipo.
+- **Excepción documental:** `METODOLOGIA/SINTESIS_FUNDAMENTOS_DISENO_EXPERIMENTAL.md`, elaborado durante la interrupción según el investigador y citado en una solicitud de revisión posterior en la sesión de Debian, no aparece en la copia de cluster ni en las referencias Git disponibles. Recuperar el original de Debian o su árbol de trabajo y preservar el texto y su procedencia. El resto de los fundamentos de diseño y decisiones registradas está localizado en los expedientes indicados en el documento de continuidad. No se reconstruyó la síntesis ni se presume su aprobación.
+- **Punto exacto de continuación:** §4.4.2, «Actividad ígnea y construcción de indicadores regionales», previa consulta del patrimonio documental y discusión del propósito y alcance con el investigador. Queda pendiente de autorización para iniciarla. La adquisición P1 MADES sigue fuera de este cierre.
+- Manuscrito, bibliografía y PDF permanecen con las huellas del registro de incorporación de §4.4.1. No se realizaron nuevas investigaciones, análisis, compilaciones o intervenciones en los datos.
+
 ## Estado actual de la redacción
 
 - Portada provisional configurada en `main.tex` (título de trabajo del proyecto, autor, tutor, programa e indicación *Borrador de trabajo*) y soporte matemático `amsmath` incorporado. Compilación con XeLaTeX + Biber operativa en `cluster`, sin errores ni advertencias de LaTeX/Biber; queda registrado más abajo el aviso preexistente de `xdvipdfmx` para una futura revisión técnica de la plantilla.
