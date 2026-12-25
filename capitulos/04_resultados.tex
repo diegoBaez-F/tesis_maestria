@@ -163,3 +163,96 @@ Para el caso separado de septiembre de 2024, el cotejo numérico entre los archi
 La desagregación entre masa acumulada e intensidad media diaria resulta decisiva para interpretar la magnitud de cada episodio. Dentro de 2019--2020, E13 (\(33\) días) domina en masa acumulada (\(750{,}7\,\mathrm{kt}\) de \(\mathrm{PM}_{2{,}5}\)), pero su intensidad media diaria (\(22{,}7\,\mathrm{kt\,d^{-1}}\)) es inferior a la de los episodios más compactos de septiembre de 2019: E03 (\(34{,}4\,\mathrm{kt\,d^{-1}}\), pico \(53{,}9\,\mathrm{kt\,d^{-1}}\)) y E04 (\(35{,}0\,\mathrm{kt\,d^{-1}}\), pico \(59{,}5\,\mathrm{kt\,d^{-1}}\)), siendo E04 el que presenta además las mayores alturas de inyección ponderadas por masa (\texttt{mami} de \(2\,293\,\mathrm{m}\) y \texttt{apt} de \(3\,242\,\mathrm{m}\) AGL). En contraste, el episodio de septiembre de 2024 (\(30\) días) supera a todos los casos de 2019--2020 tanto en volumen acumulado (\(1\,403{,}4\,\mathrm{kt}\) de \(\mathrm{PM}_{2{,}5}\) y \(16\,159{,}7\,\mathrm{kt}\) de CO) como en intensidad media diaria (\(46{,}8\,\mathrm{kt\,d^{-1}}\)) y pico diario (\(101{,}3\,\mathrm{kt\,d^{-1}}\)).
 
 Finalmente, la fracción emitida dentro del dominio WRF--CHIMERE varía entre el 44,7\,\% (E04) y el 86,4\,\% (E10) en 2019--2020, y desciende al 43,2\,\% en septiembre de 2024. El hecho de que el 56,8\,\% de la emisión continental de \(\mathrm{PM}_{2{,}5}\) de septiembre de 2024 (y el 43,5\,\% del bienio 2019--2020) se origine fuera de la huella simulada confirma la importancia del transporte extrarregional y de las condiciones de borde químicas en la evaluación de eventos severos de humo sobre Paraguay.
+
+
+\section{Regímenes de transporte lagrangiano}
+\label{sec:res_transporte_hysplit}
+
+Con la configuración de retrotrayectorias de \(48\,\mathrm{h}\) descrita en la Sección~\ref{sec:trayectorias_conectividad_hysplit}, se analizaron \(43\,800\) horas por nivel vertical correspondientes a los años completos 2020, 2021, 2024 y 2025 y a 2019 desde el 3 de enero (\(8\,712\,\mathrm{h}\)), con cobertura horaria íntegra (100\,\%) sobre los quince episodios E01--E15 y sobre septiembre de 2024.
+
+\subsection{Climatología, estacionalidad y estructura vertical del transporte}
+\label{sec:res_hysplit_regimen}
+
+La Tabla~\ref{tab:res_hysplit_regimen} y la Figura~\ref{fig:res_regimenes_hysplit} sintetizan la cinemática, los sectores direccionales y la evolución vertical de las retrotrayectorias arribadas a Asunción.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Resumen cinemático y vertical de retrotrayectorias HYSPLIT de \(48\,\mathrm{h}\) hacia Asunción por altura de partida (AGL), período y régimen estacional.}
+  \label{tab:res_hysplit_regimen}
+  \scriptsize
+  \setlength{\tabcolsep}{3.5pt}
+  \resizebox{\textwidth}{!}{%
+  \begin{tabular}{lrrrrrrrr}
+    \toprule
+    Período / régimen & Altura (m) & Horas & Long.\ 48 h P50 (km) & Dist.\ neta P50 (km) & Sinuos.\ P50 & \(z_{-48\,\mathrm{h}}\) P50 [IQR] (m) & Subsidencia & Ascenso \\
+    \midrule
+    2019--2021, 2024--2025 (anual) & 100 & 43\,800 & 875,6 & 718,6 & 1,169 & 383 [63--1\,044] & 54,7\,\% & 0,0\,\% \\
+    2019--2021, 2024--2025 (anual) & 500 & 43\,800 & 1\,068,1 & 840,3 & 1,205 & 1\,048 [383--1\,900] & 62,4\,\% & 21,5\,\% \\
+    2019--2021, 2024--2025 (anual) & 1\,000 & 43\,800 & 1\,067,3 & 853,7 & 1,185 & 1\,570 [656--2\,503] & 60,2\,\% & 28,9\,\% \\
+    \midrule
+    Estación seca (Jul--Oct) & 100 & 14\,760 & 982,2 & 802,5 & 1,181 & 507 [94--1\,192] & 60,9\,\% & 0,0\,\% \\
+    Estación seca (Jul--Oct) & 500 & 14\,760 & 1\,169,1 & 902,9 & 1,240 & 1\,209 [462--2\,112] & 66,8\,\% & 18,5\,\% \\
+    Estación seca (Jul--Oct) & 1\,000 & 14\,760 & 1\,173,5 & 922,8 & 1,219 & 1\,719 [721--2\,695] & 63,2\,\% & 27,0\,\% \\
+    Resto del año (Nov--Jun) & 500 & 29\,040 & 1\,009,9 & 813,0 & 1,188 & 973 [347--1\,788] & 60,2\,\% & 23,0\,\% \\
+    \midrule
+    Bienio 2019--2020 (anual) & 500 & 17\,496 & 1\,102,8 & 859,4 & 1,212 & 1\,086 [434--1\,943] & 64,4\,\% & 19,3\,\% \\
+    Bienio 2019--2020 (Jul--Oct) & 500 & 5\,904 & 1\,212,1 & 916,5 & 1,267 & 1\,279 [496--2\,238] & 68,0\,\% & 18,0\,\% \\
+    \bottomrule
+  \end{tabular}
+  }
+  \\[0.3em]
+  {\footnotesize Nota: subsidencia definida como \(\Delta z = z_{-48}-z_0 > +200\,\mathrm{m}\) y ascenso como \(\Delta z < -200\,\mathrm{m}\). Los años 2022 y 2023 están ausentes por brecha de cobertura GDAS1.}
+\end{table}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{fig_05_regimenes_hysplit_alturas.pdf}
+  \caption{Regímenes de transporte lagrangiano hacia Asunción (2019--2021 y 2024--2025): (a--c)~densidad espacial de puntos horarios en la estación seca (julio--octubre) para \(100\), \(500\) y \(1\,000\,\mathrm{m}\) AGL; (d)~frecuencia de sectores de procedencia a \(-24\,\mathrm{h}\) en julio--octubre; (e)~evolución vertical mediana (P50) y rango intercuartílico (IQR) entre \(0\) y \(-48\,\mathrm{h}\).}
+  \label{fig:res_regimenes_hysplit}
+\end{figure}
+
+El alcance cinemático aumenta entre la capa superficial y los niveles superiores: en el conjunto anual, la longitud mediana recorrida en \(48\,\mathrm{h}\) pasa de \(875{,}6\,\mathrm{km}\) a \(100\,\mathrm{m}\) AGL a \(1\,068{,}1\,\mathrm{km}\) a \(500\,\mathrm{m}\) y \(1\,067{,}3\,\mathrm{km}\) a \(1\,000\,\mathrm{m}\) AGL. Durante la estación seca y de incendios (julio--octubre), el transporte se intensifica aproximadamente un 16\,\% respecto del resto del año (a \(500\,\mathrm{m}\) AGL, \(1\,169{,}1\,\mathrm{km}\) frente a \(1\,009{,}9\,\mathrm{km}\)) y muestra un predominio claro de subsidencia (66,8\,\% de las horas con \(\Delta z > +200\,\mathrm{m}\) a \(500\,\mathrm{m}\) AGL, con altura mediana de \(1\,209\,\mathrm{m}\) a \(-48\,\mathrm{h}\)), comportamiento coherente con el descenso gradual de masas de aire transportadas desde niveles elevados hacia la capa límite regional.
+
+Direccionalmente, los paneles (a--d) de la Figura~\ref{fig:res_regimenes_hysplit} evidencian un giro sistemático con la altura hacia el cuadrante norte durante julio--octubre: mientras a \(100\,\mathrm{m}\) AGL predominan las procedencias del NE (25,6\,\%), SE (22,9\,\%) y S (20,3\,\%), a \(1\,000\,\mathrm{m}\) AGL el sector N concentra por sí solo un tercio de las llegadas y el cuadrante N--NO--NE agrupa el corredor principal de transporte en capas bajas. Esta rotación vertical se traduce en una cizalladura direccional pronunciada: entre \(100\) y \(1\,000\,\mathrm{m}\) AGL, la divergencia angular mediana alcanza \(23{,}5^{\circ}\) (P90 de \(90{,}3^{\circ}\)) a \(-24\,\mathrm{h}\) y \(25{,}9^{\circ}\) (P90 de \(110{,}3^{\circ}\)) a \(-48\,\mathrm{h}\), superando los \(45^{\circ}\) en el 25,5\,\% y el 31,2\,\% de las horas, respectivamente (27,3\,\% y 33,2\,\% en 2019--2020). Entre \(100\) y \(500\,\mathrm{m}\) AGL la divergencia supera \(45^{\circ}\) en el 9,7\,\% (\(-24\,\mathrm{h}\)) y el 16,3\,\% (\(-48\,\mathrm{h}\)) de las horas. El bienio 2019--2020 reproduce estrechamente las distribuciones de la serie quinquenal disponible.
+
+\subsection{Corredores de transporte en los episodios E01--E15 y septiembre de 2024}
+\label{sec:res_hysplit_episodios}
+
+La Tabla~\ref{tab:res_hysplit_episodios} resume el régimen de transporte a \(500\,\mathrm{m}\) AGL y la cizalladura vertical \(100\text{--}1\,000\,\mathrm{m}\) en los quince episodios históricos y en el caso de septiembre de 2024.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Caracterización lagrangiana a \(500\,\mathrm{m}\) AGL y cizalladura vertical \(100\text{--}1\,000\,\mathrm{m}\) en los episodios históricos E01--E15 (2019--2020) y septiembre de 2024.}
+  \label{tab:res_hysplit_episodios}
+  \scriptsize
+  \setlength{\tabcolsep}{3.5pt}
+  \resizebox{\textwidth}{!}{%
+  \begin{tabular}{lrccccrr}
+    \toprule
+    Episodio & Horas & Sector dom.\ (\(-24\,\mathrm{h}\)) & \% N--NE--NO & Long.\ 48 h P50 (km) & \(z_{-48\,\mathrm{h}}\) P50 (m) & Subsidencia & Cizall.\ 100--1000 m \\
+    \midrule
+    E01 & 168 & N (37\,\%) & 69,0\,\% & 1\,429 & 695 & 49,4\,\% & 29,2$^{\circ}$ \\
+    E02 & 240 & SE (31\,\%) & 40,4\,\% & 1\,092 & 2\,304 & 92,1\,\% & 44,9$^{\circ}$ \\
+    E03$^*$ & 168 & N (38\,\%) & 51,2\,\% & 1\,478 & 768 & 51,8\,\% & 24,7$^{\circ}$ \\
+    E04$^*$ & 192 & S (34\,\%) & 34,4\,\% & 1\,149 & 1\,409 & 66,7\,\% & 33,2$^{\circ}$ \\
+    E05 & 168 & NE (40\,\%) & 60,1\,\% & 992 & 673 & 50,0\,\% & 24,8$^{\circ}$ \\
+    E06 & 168 & N (35\,\%) & 71,4\,\% & 1\,074 & 910 & 55,4\,\% & 17,4$^{\circ}$ \\
+    E07 & 168 & S (45\,\%) & 26,2\,\% & 1\,116 & 1\,132 & 64,3\,\% & 15,4$^{\circ}$ \\
+    E08 & 168 & NE (37\,\%) & 53,6\,\% & 1\,015 & 786 & 55,4\,\% & 8,9$^{\circ}$ \\
+    E09 & 168 & SE (41\,\%) & 31,5\,\% & 960 & 1\,203 & 73,2\,\% & 19,4$^{\circ}$ \\
+    E10 & 408 & NE (35\,\%) & 51,2\,\% & 877 & 1\,237 & 64,7\,\% & 13,9$^{\circ}$ \\
+    E11 & 168 & NE (41\,\%) & 47,0\,\% & 1\,210 & 1\,917 & 78,6\,\% & 60,9$^{\circ}$ \\
+    E12 & 168 & NE (73\,\%) & 89,9\,\% & 1\,247 & 1\,041 & 67,3\,\% & 54,8$^{\circ}$ \\
+    E13 & 792 & N (25\,\%) & 41,9\,\% & 1\,198 & 1\,308 & 69,3\,\% & 41,7$^{\circ}$ \\
+    E14 & 168 & SE (35\,\%) & 19,0\,\% & 836 & 1\,428 & 67,3\,\% & 38,4$^{\circ}$ \\
+    E15 & 168 & NE (36\,\%) & 44,6\,\% & 989 & 1\,862 & 76,2\,\% & 22,2$^{\circ}$ \\
+    \midrule
+    \textbf{2024-09} & 720 & \textbf{N (39\,\%)} & 57,2\,\% & 1\,258 & 735 & 51,2\,\% & 29,1$^{\circ}$ \\
+    \bottomrule
+  \end{tabular}
+  }
+  \\[0.3em]
+  {\footnotesize Nota: sector dominante y porcentaje N--NE--NO evaluados a \(-24\,\mathrm{h}\) en \(500\,\mathrm{m}\) AGL; cizalladura reportada como mediana de la diferencia angular entre \(100\) y \(1\,000\,\mathrm{m}\) AGL a \(-48\,\mathrm{h}\). $^*$E03 y E04 comparten el día nominal 2019-09-12.}
+\end{table}
+
+Los episodios de mayor emisión regional analizados en la Sección~\ref{sec:res_episodios_incendios} exhiben patrones de transporte bien diferenciados. En E03 (38\,\% sector N, recorrido mediano de \(1\,478\,\mathrm{km}\)), E06 (71,4\,\% en N--NE--NO), E12 (89,9\,\% en N--NE--NO) y septiembre de 2024 (39\,\% sector N, 57,2\,\% en N--NE--NO, \(1\,258\,\mathrm{km}\)), el flujo se canaliza de manera persistente desde el cuadrante norte hacia Asunción, conectando el receptor con las áreas fuente más intensas del norte del dominio común. En cambio, episodios como E02 (92,1\,\% de subsidencia, altura mediana de \(2\,304\,\mathrm{m}\) a \(-48\,\mathrm{h}\)), E04 (34\,\% sector S por alternancia frontal tras la irrupción de humo) y E13 (69,3\,\% de subsidencia, cizalladura mediana de \(41{,}7^{\circ}\)) combinan períodos de advección norte con pasos frontales del sur y marcada rotación vertical entre niveles (\(41{,}7^{\circ}\text{--}60{,}9^{\circ}\) en E11--E13), reforzando la necesidad de considerar múltiples alturas al vincular emisiones regionales con impactos en superficie.
