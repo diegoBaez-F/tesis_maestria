@@ -1,5 +1,299 @@
 \chapter{Resultados}
 
+% Incorporación preliminar de §5.1 (LME--FIUNA) conforme a RESULTADOS/PROPUESTA_5_1_FIUNA.md y Opción A aprobada.
+% Estado interno de trazabilidad: los cuatro expedientes núcleo de §5.1 cuentan con verificación determinista interna y mantienen validación científica independiente pendiente.
+
+\section{Caracterización observacional de la red LME--FIUNA}
+\label{sec:res_fiuna}
+
+La caracterización observacional de la red del Laboratorio de Mecánica y Energía de la Facultad de Ingeniería de la Universidad Nacional de Asunción (LME--FIUNA), cuya distribución espacial y tipología operativa se detallan en la Sección~\ref{sec:observaciones_fiuna} (Tabla~\ref{tab:estaciones_fiuna} y Figura~\ref{fig:estaciones_fiuna}), se organiza en dos niveles temporales diferenciados. La Sección~\ref{sec:res_fiuna_soporte} sintetiza la integridad estructural, la reconstrucción temporal, la cobertura efectiva y la sensibilidad al submuestreo horario sobre el repositorio 2019--2021, sin exponer estadísticas de concentración del período reservado de evaluación. Las Secciones~\ref{sec:res_fiuna_distribuciones_ciclos} a~\ref{sec:res_fiuna_episodios_multisitio} se circunscriben estrictamente al bloque de desarrollo de la Partición~2A, correspondiente al intervalo UTC semiabierto \([2019\text{-}04\text{-}01\ 00\text{:}00,\ 2020\text{-}05\text{-}01\ 00\text{:}00)\), de modo que ninguna distribución, correlación ni estadística de concentración incorpora registros posteriores a abril de 2020.
+
+\subsection{Soporte efectivo, reconstrucción temporal, cobertura y sensibilidad al submuestreo}
+\label{sec:res_fiuna_soporte}
+
+Al aplicar el protocolo de ingestión y conservación definido en las Secciones~\ref{sec:referencia_temporal_fiuna} y~\ref{sec:producto_intermedio_fiuna} (Tabla~\ref{tab:componentes_intermedio_fiuna} y Ecuación~\eqref{eq:balance_conservacion_fiuna}) sobre los \(32\) archivos originales de 2019--2021, las \(2\,901\,003\) filas físicas (\(72\) líneas terminales vacías y \(2\,900\,931\) filas observacionales) satisfacen el balance exacto de conservación: \(2\,897\,064\) observaciones ingresan como representantes temporalmente asignables (componente~B), \(1\,620\) quedan vinculadas como copias exactas sin duplicar peso (\(1\,432\) completas y \(188\) parciales) y \(2\,247\) (\(2\,244\) vectores) permanecen sin marca temporal asignada (componente~C). El procesamiento aplicó \(94\) normalizaciones verificadas de \(\mathrm{PM}_{10}\) (\(93\) en representantes), \(534\) compensaciones horarias en \(23\) bloques y \(33\) asignaciones mediante el criterio de dos anclas (Figura~\ref{fig:reconstruccion_anclas_fiuna}). La retícula regular resultante de cinco minutos (componente~D) contiene \(3\,090\,138\) posiciones (\(193\,074\) vacías), sin interpolación ni imputación.
+
+En el contraste de las seis hipótesis de localización UTC (Sección~\ref{sec:referencia_temporal_fiuna}, Tabla~\ref{tab:regimenes_temporales_fiuna}), la reconstrucción estructural por tramos evita las \(627\) pérdidas artificiales que introduce la localización directa mediante \texttt{America/Asuncion}, corrige la inversión de signo de los \(22\) bloques compensatorios del 8 de marzo de 2020 y del 14 de marzo de 2021 y obtiene el menor error en las cuatro métricas frente a ERA5 durante 2019--2020 (\(N=131\,172\) niveles y \(123\,718\) diferencias; \(\mathrm{RMSE}_{\mathrm{anom}}=0{,}5643\,\mathrm{hPa}\) en presión y \(1{,}8493\,^{\circ}\mathrm{C}\) en temperatura), así como en todas las ventanas de transición diferida (\(37\text{--}69\,\mathrm{h}\)). El barrido cada cinco minutos documenta una deriva diferencial progresiva de los relojes internos RTC entre nodos, desde \(3\text{--}4\,\text{min}\,\text{año}^{-1}\) en la Estación~10 hasta cerca de \(18\,\text{min}\,\text{año}^{-1}\) en las Estaciones~4 y~5 (acumulando \(+45\text{--}55\,\mathrm{min}\) hacia fines de 2021), que permanece como incertidumbre subhoraria no corregida.
+
+En los registros originales de cinco minutos, la cobertura temporal evaluada conforme a~\eqref{eq:cobertura_fiuna} alcanza 99,66\,\% en 2019, 83,62\,\% en 2020 y 99,91\,\% en 2021, sin lecturas negativas y con una única marca con dato faltante (\texttt{N/A}, Estación~10, 5 de noviembre de 2021). Entre julio y septiembre de 2020 la cobertura desciende a 59,97--59,98\,\% por efecto de \(29\,125\) huecos de cuatro posiciones (\(20\,\mathrm{min}\)) cuyos inicios se repiten cada \(50\,\mathrm{min}\) (\(29\,072\) de \(29\,092\) pares consecutivos), lo que deja \(24\,246\) de \(24\,288\) estaciones-hora (99,83\,\%) con \(6\), \(7\) u \(8\) lecturas; el hueco continuo más prolongado alcanza \(30\,\mathrm{d}\ 14\,\mathrm{h}\ 55\,\mathrm{min}\) (Estación~10, octubre--noviembre de 2020). En cuanto a la integridad estructural de 2021, los registros crudos exhiben incidencias localizadas de ceros persistentes y pérdidas de separación granulométrica en nodos específicos (en particular las Estaciones~2, 3, 6 y~11), antecedente operativo que sustenta la reserva de 2021 declarada en la Sección~\ref{sec:producto_horario_fiuna} y se consigna aquí estrictamente a nivel de integridad, sin incorporar estadísticas de concentración del período reservado de mayo a diciembre de 2020.
+
+La Tabla~\ref{tab:res_fiuna_soporte} sintetiza la cobertura horaria bajo los criterios~\eqref{eq:media_horaria_cobertura_fiuna} y el error contrafactual de submuestreo~\eqref{eq:error_submuestreo_horario_fiuna} evaluado sobre \(90\,953\) horas completas de desarrollo (\(498\,375\) combinaciones del patrón de \(50\,\mathrm{min}\)). En 2020, el umbral \(m=6\) (\texttt{cubre\_6}) preserva el 97,79\,\% de las horas del intervalo activo (\(94\,485\) de \(96\,621\), reteniendo \(24\,280\) de \(24\,288\) en julio--septiembre), frente al 64,87\,\% con \(m=9\) y el 58,82\,\% con \(m=12\). Aunque el sesgo medio del submuestreo permanece próximo a cero (\(-0{,}0014\) a \(+0{,}0066\,\mu\mathrm{g}\,\mathrm{m}^{-3}\)), el error absoluto medio crece de \(0{,}146\,\mu\mathrm{g}\,\mathrm{m}^{-3}\) en régimen estable a \(1{,}940\,\mu\mathrm{g}\,\mathrm{m}^{-3}\) en cambio intrahorario rápido (\(\mathrm{P95}\,|e|=6{,}562\,\mu\mathrm{g}\,\mathrm{m}^{-3}\), \(13{,}3\) veces el régimen estable). Exigir además extensión temporal \(\ge 30\,\mathrm{min}\) reduce el MAE rápido a \(1{,}784\,\mu\mathrm{g}\,\mathrm{m}^{-3}\), pero descarta cerca del 31\,\% de las horas afectadas por el patrón periódico de julio--septiembre de 2020. Dentro del bloque de desarrollo 2A (\(104\,544\) posiciones calendario en \(11\) estaciones), las tres fracciones comparten exactamente la misma máscara efectiva de \(96\,423\) estaciones-hora elegibles bajo \texttt{cubre\_6} (\(94\,798\) completas con \(12\) lecturas, \(1\,625\) parciales con \(6\text{--}11\), \(19\) huecos internos operativos y \(0\) lecturas por dos anclas), distribuidas en \(93\,523\) horas en el núcleo de diez estaciones (Estaciones~2 a~11) y \(2\,900\) horas en la Estación~1 (Campus UNA, activa desde enero de 2020).
+
+\begin{table}[htbp]
+  \centering
+  \caption{Soporte horario efectivo de la red LME--FIUNA (2019--2021), sensibilidad contrafactual al submuestreo del patrón de \(50\,\mathrm{min}\) sobre horas completas de desarrollo (\(n=90\,953\,\mathrm{h}\)) y soporte final del bloque de desarrollo~2A.}
+  \label{tab:res_fiuna_soporte}
+  \scriptsize
+  \setlength{\tabcolsep}{3.5pt}
+  \textbf{(a) Cobertura horaria del producto exploratorio v1 (\(\mathrm{PM}_{2{,}5}\), calendario UTC 2019--2021)}\\[0.3em]
+  \resizebox{\textwidth}{!}{%
+  \begin{tabular}{lrrrrrr}
+    \toprule
+    Año UTC & Horas calendario & Horas en intervalo v1 & \(\ge 6\) (\texttt{cubre\_6}) & \(\ge 9\) (\texttt{cubre\_9}) & \(12\) (\texttt{cubre\_12}) & \(\ge 6\) y ext.\ \(\ge 30\,\mathrm{min}\) \\
+    \midrule
+    2019 & 96\,360 & 64\,501 & 64\,498 (100,00\,\%) & 64\,332 (99,74\,\%) & 63\,391 (98,28\,\%) & 64\,482 (99,97\,\%) \\
+    2020 & 96\,624 & 96\,621 & 94\,485 (97,79\,\%) & 62\,682 (64,87\,\%) & 56\,834 (58,82\,\%) & 85\,406 (88,39\,\%) \\
+    2021 & 96\,360 & 96\,360 & 96\,360 (100,00\,\%) & 96\,308 (99,95\,\%) & 96\,001 (99,63\,\%) & 96\,355 (99,99\,\%) \\
+    \midrule
+    \textbf{Desarrollo 2A (abr.\ 2019--abr.\ 2020)} & \textbf{104\,544} & \textbf{96\,442} & \textbf{96\,423 (99,98\,\%)} & \textbf{96\,177 (99,73\,\%)} & \textbf{94\,798 (98,30\,\%)} & --- \\
+    \bottomrule
+  \end{tabular}
+  }
+
+  \vspace{0.6em}
+  \textbf{(b) Error contrafactual del patrón periódico de \(50\,\mathrm{min}\) frente a la media completa de \(12\) lecturas (\(\mu\mathrm{g}\,\mathrm{m}^{-3}\))}\\[0.3em]
+  \resizebox{\textwidth}{!}{%
+  \begin{tabular}{lrrrrrrr}
+    \toprule
+    Régimen intrahorario & Combinaciones & Horas completas & Sesgo & MAE & RMSE & \(\mathrm{P50}\,|e|\) & \(\mathrm{P95}\,|e|\) \\
+    \midrule
+    Estable & 124\,665 & 22\,751 & \(-0{,}0014\) & 0,146 & 0,214 & 0,099 & 0,447 \\
+    Intermedio & 249\,045 & 45\,450 & \(-0{,}0014\) & 0,402 & 0,603 & 0,265 & 1,246 \\
+    Cambio rápido & 124\,665 & 22\,752 & \(+0{,}0066\) & 1,940 & 3,951 & 1,014 & 6,562 \\
+    \bottomrule
+  \end{tabular}
+  }
+  \\[0.3em]
+  {\footnotesize Nota: en (a), los porcentajes se calculan respecto de las horas dentro del intervalo v1 de cada año; en Desarrollo~2A las tres fracciones (\(\mathrm{PM}_1\), \(\mathrm{PM}_{2{,}5}\) y \(\mathrm{PM}_{10}\)) comparten exactamente las \(96\,423\) estaciones-hora elegibles (\(93\,523\) en el núcleo 2--11 y \(2\,900\) en la Estación~1).}
+\end{table}
+
+\subsection{Magnitud, variabilidad y ciclos temporales de \texorpdfstring{\(\mathrm{PM}_1\), \(\mathrm{PM}_{2{,}5}\) y \(\mathrm{PM}_{10}\)}{PM1, PM2,5 y PM10}}
+\label{sec:res_fiuna_distribuciones_ciclos}
+
+La Tabla~\ref{tab:res_fiuna_distribuciones} resume las distribuciones horarias por tipología y semestre sobre las \(9\,100\) horas simultáneamente válidas del núcleo de diez estaciones (Estaciones~2 a~11) y sobre las \(2\,893\) horas simultáneamente válidas de las once estaciones en la ventana común de enero a abril de 2020; la Figura~\ref{fig:res_fiuna_distribuciones} compara las once estaciones en dicha ventana común. Sobre el bloque completo del núcleo 2--11, las medianas de la serie agregada de tráfico (mediana horaria de las ocho estaciones urbanas de tráfico) son \(4{,}20\), \(5{,}59\) y \(9{,}57\,\mu\mathrm{g}\,\mathrm{m}^{-3}\) para \(\mathrm{PM}_1\), \(\mathrm{PM}_{2{,}5}\) y \(\mathrm{PM}_{10}\), respectivamente. El emplazamiento de fondo urbano (Ñu Guasu, Estación~9) registra concentraciones sistemáticamente inferiores (\(2{,}66\), \(3{,}66\) y \(6{,}44\,\mu\mathrm{g}\,\mathrm{m}^{-3}\)), mientras que el fondo rural (Cerrito, Estación~11) alcanza medianas comparables o ligeramente superiores a la agregación de tráfico (\(4{,}61\), \(5{,}94\) y \(9{,}67\,\mu\mathrm{g}\,\mathrm{m}^{-3}\)), con mayor dispersión intercuartílica y cola superior más extendida. En la ventana común de las once estaciones (Figura~\ref{fig:res_fiuna_distribuciones}), las medianas más elevadas corresponden a Campus UNA (Estación~1: \(6{,}02\,\mu\mathrm{g}\,\mathrm{m}^{-3}\) en \(\mathrm{PM}_1\), \(7{,}73\,\mu\mathrm{g}\,\mathrm{m}^{-3}\) en \(\mathrm{PM}_{2{,}5}\) y \(\mathrm{P95}=60{,}02\,\mu\mathrm{g}\,\mathrm{m}^{-3}\) en \(\mathrm{PM}_{10}\)) y Barrio Jara (Estación~6: \(11{,}62\,\mu\mathrm{g}\,\mathrm{m}^{-3}\) en \(\mathrm{PM}_{10}\)), mientras Ñu Guasu conserva los valores mínimos (\(1{,}55\), \(2{,}17\) y \(3{,}87\,\mu\mathrm{g}\,\mathrm{m}^{-3}\)). Las diferencias medianas contemporáneas frente a la serie agregada de tráfico en esta ventana son negativas en Ñu Guasu (\(-1{,}75\), \(-2{,}23\) y \(-3{,}65\,\mu\mathrm{g}\,\mathrm{m}^{-3}\)) y cercanas a cero en Cerrito (\(-0{,}13\), \(-0{,}19\) y \(+0{,}14\,\mu\mathrm{g}\,\mathrm{m}^{-3}\)).
+
+\begin{table}[htbp]
+  \centering
+  \caption{Medianas, rango intercuartílico (IQR) y percentil 90 (\(\mu\mathrm{g}\,\mathrm{m}^{-3}\)) de \(\mathrm{PM}_1\), \(\mathrm{PM}_{2{,}5}\) y \(\mathrm{PM}_{10}\) por grupo y semestre en el núcleo 2--11 (\(9\,100\,\mathrm{h}\) simultáneas) y en la ventana común de once estaciones (\(2\,893\,\mathrm{h}\) simultáneas, ene.--abr.\ 2020).}
+  \label{tab:res_fiuna_distribuciones}
+  \scriptsize
+  \setlength{\tabcolsep}{3.2pt}
+  \resizebox{\textwidth}{!}{%
+  \begin{tabular}{llrrrrrrrrrr}
+    \toprule
+    & & & \multicolumn{3}{c}{\(\mathrm{PM}_1\) (\(\mu\mathrm{g}\,\mathrm{m}^{-3}\))} & \multicolumn{3}{c}{\(\mathrm{PM}_{2{,}5}\) (\(\mu\mathrm{g}\,\mathrm{m}^{-3}\))} & \multicolumn{3}{c}{\(\mathrm{PM}_{10}\) (\(\mu\mathrm{g}\,\mathrm{m}^{-3}\))} \\
+    \cmidrule(lr){4-6}\cmidrule(lr){7-9}\cmidrule(lr){10-12}
+    Cohorte y período & Grupo / contraste & \(n\) (h) & P50 & IQR & P90 & P50 & IQR & P90 & P50 & IQR & P90 \\
+    \midrule
+    Núcleo 2--11 (todo) & Tráfico (med.\ 8 est.) & 9\,100 & 4,20 & 4,68 & 13,11 & 5,59 & 5,64 & 16,03 & 9,57 & 8,39 & 22,43 \\
+    Núcleo 2--11 (todo) & Fondo urbano (Ñu Guasu) & 9\,100 & 2,66 & 4,48 & 12,91 & 3,66 & 5,65 & 16,11 & 6,44 & 8,29 & 21,63 \\
+    Núcleo 2--11 (todo) & Fondo rural (Cerrito) & 9\,100 & 4,61 & 8,06 & 20,72 & 5,94 & 9,66 & 24,92 & 9,67 & 12,22 & 31,88 \\
+    \midrule
+    Núcleo 2--11 (frío, abr.--sep.) & Tráfico & 4\,710 & 5,07 & 6,01 & 16,30 & 6,69 & 7,14 & 19,86 & 11,84 & 10,03 & 27,30 \\
+    Núcleo 2--11 (frío, abr.--sep.) & Fondo urbano & 4\,710 & 3,69 & 6,58 & 18,56 & 5,02 & 8,13 & 23,35 & 9,03 & 10,84 & 29,73 \\
+    Núcleo 2--11 (frío, abr.--sep.) & Fondo rural & 4\,710 & 5,85 & 9,79 & 26,05 & 7,39 & 11,71 & 32,01 & 11,66 & 14,30 & 39,00 \\
+    \midrule
+    Núcleo 2--11 (cálido, oct.--mar.) & Tráfico & 4\,390 & 3,36 & 3,42 & 9,29 & 4,56 & 4,15 & 11,56 & 7,86 & 5,74 & 16,39 \\
+    Núcleo 2--11 (cálido, oct.--mar.) & Fondo urbano & 4\,390 & 1,73 & 2,74 & 7,03 & 2,44 & 3,45 & 9,04 & 4,66 & 4,88 & 13,30 \\
+    Núcleo 2--11 (cálido, oct.--mar.) & Fondo rural & 4\,390 & 3,50 & 6,12 & 14,89 & 4,57 & 7,39 & 18,51 & 7,77 & 9,37 & 24,26 \\
+    \midrule
+    Red 11 (ene.--abr.\ 2020) & Tráfico (med.\ 9 est.) & 2\,893 & 3,58 & 4,13 & 11,30 & 4,79 & 4,95 & 13,52 & 7,73 & 6,14 & 17,76 \\
+    Red 11 (ene.--abr.\ 2020) & Fondo urbano (Ñu Guasu) & 2\,893 & 1,55 & 2,39 & 6,42 & 2,17 & 2,99 & 8,17 & 3,87 & 4,04 & 10,89 \\
+    Red 11 (ene.--abr.\ 2020) & Fondo rural (Cerrito) & 2\,893 & 3,82 & 6,97 & 16,07 & 5,01 & 8,42 & 20,15 & 8,15 & 10,33 & 26,79 \\
+    Red 11 (ene.--abr.\ 2020) & Urbano menos tráfico & 2\,893 & \(-1{,}75\) & 2,09 & \(-0{,}56\) & \(-2{,}23\) & 2,47 & \(-0{,}69\) & \(-3{,}65\) & 3,69 & \(-0{,}82\) \\
+    Red 11 (ene.--abr.\ 2020) & Rural menos tráfico & 2\,893 & \(-0{,}13\) & 3,77 & 8,15 & \(-0{,}19\) & 4,72 & 10,19 & \(+0{,}14\) & 7,02 & 13,74 \\
+    \bottomrule
+  \end{tabular}
+  }
+  \\[0.3em]
+  {\footnotesize Nota: todas las comparaciones dentro de cada cohorte se calculan sobre las mismas horas simultáneamente válidas (\texttt{cubre\_6}), asignando igual peso a cada estación dentro de la mediana horaria de tráfico.}
+\end{table}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{fig_05_fiuna_distribuciones.pdf}
+  \caption{Distribuciones horarias de \(\mathrm{PM}_1\), \(\mathrm{PM}_{2{,}5}\) y \(\mathrm{PM}_{10}\) en las once estaciones de la red LME--FIUNA sobre la ventana común simultánea de enero a abril de 2020 (\(n=2\,893\,\mathrm{h}\) válidas bajo \texttt{cubre\_6}): bigotes P5--P95, barra gruesa correspondiente al rango intercuartílico (P25--P75) y círculo blanco en la mediana.}
+  \label{fig:res_fiuna_distribuciones}
+\end{figure}
+
+El contraste semestral es marcado en las tres fracciones y tipologías (Tabla~\ref{tab:res_fiuna_distribuciones} y Figura~\ref{fig:res_fiuna_ciclos_diurnos}). En el núcleo 2--11, la mediana de tráfico pasa de \(5{,}07\), \(6{,}69\) y \(11{,}84\,\mu\mathrm{g}\,\mathrm{m}^{-3}\) en el semestre frío (abril--septiembre) a \(3{,}36\), \(4{,}56\) y \(7{,}86\,\mu\mathrm{g}\,\mathrm{m}^{-3}\) en el semestre cálido (octubre--marzo), con descenso generalizado entre octubre y diciembre de 2019 y repunte hacia marzo y abril de 2020. En escala diurna (Figura~\ref{fig:res_fiuna_ciclos_diurnos}), las estaciones urbanas de tráfico exhiben un máximo principal nocturno entre las 22 y 01~UTC, un mínimo vespertino entre las 16 y 18~UTC y un máximo secundario matutino entre las 09 y 11~UTC; Ñu Guasu reproduce esa misma fase con menor amplitud. En contraste, el perfil horario de Cerrito varía entre semestres: durante el semestre frío presenta una meseta elevada de madrugada entre las 03 y 05~UTC (máximo a las 04~UTC con medianas de \(10{,}84\), \(12{,}96\) y \(17{,}02\,\mu\mathrm{g}\,\mathrm{m}^{-3}\) en \(\mathrm{PM}_1\), \(\mathrm{PM}_{2{,}5}\) y \(\mathrm{PM}_{10}\)) acompañada apenas de un hombro secundario leve hacia las 10~UTC (\(8{,}88\), \(11{,}02\) y \(15{,}30\,\mu\mathrm{g}\,\mathrm{m}^{-3}\)), mientras que durante el semestre cálido muestra un pico matutino temprano bien definido alrededor de las 09~UTC (\(7{,}24\), \(9{,}04\) y \(13{,}35\,\mu\mathrm{g}\,\mathrm{m}^{-3}\)), de magnitud comparable al máximo nocturno de las 23~UTC y ligeramente superior en \(\mathrm{PM}_{10}\). Para \(\mathrm{PM}_{2{,}5}\), la estratificación por hora UTC explica entre el 3,78 y el 13,65\,\% de la varianza en el núcleo 2--11 (18,19\,\% en Campus UNA), proporción que asciende a 6,78--19,18\,\% (20,56\,\% en Campus UNA) al incorporar el semestre. La equiponderación por mes calendario, aplicada como control por la presencia de abril en ambos extremos del bloque 2A, modifica la amplitud horaria media en a lo sumo \(0{,}381\), \(0{,}469\) y \(0{,}469\,\mu\mathrm{g}\,\mathrm{m}^{-3}\) en \(\mathrm{PM}_1\), \(\mathrm{PM}_{2{,}5}\) y \(\mathrm{PM}_{10}\), respectivamente.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{fig_05_fiuna_ciclos_diurnos.pdf}
+  \caption{Perfiles horarios medianos de \(\mathrm{PM}_1\), \(\mathrm{PM}_{2{,}5}\) y \(\mathrm{PM}_{10}\) por semestre (frío, abril--septiembre; cálido, octubre--marzo) en el núcleo de diez estaciones (Estaciones~2 a~11, bloque de desarrollo~2A, \(n=93\,523\) estaciones-hora bajo \texttt{cubre\_6}). Cada fila comparte la misma escala vertical para preservar la comparación entre semestres.}
+  \label{fig:res_fiuna_ciclos_diurnos}
+\end{figure}
+
+Aunque la mayor concentración del semestre frío y los máximos nocturnos son compatibles con la combinación de estabilidad atmosférica nocturna, menor altura de mezcla y variación estacional de fuentes, un registro de trece meses con dos sitios de fondo individuales no permite separar cuantitativamente el aporte de emisiones locales, capa límite, transporte regional o diferencias de sensibilidad entre sensores ópticos.
+
+\subsection{Estructura de dependencia temporal y variabilidad multihorizonte}
+\label{sec:res_fiuna_dependencia_temporal}
+
+La Figura~\ref{fig:res_fiuna_dependencia_temporal} y la Tabla~\ref{tab:res_fiuna_dependencia_incrementos}(a) presentan la función de autocorrelación muestral~\eqref{eq:acf_pares_observados_fiuna} hasta \(168\,\mathrm{h}\) en el núcleo 2--11 y la autocorrelación parcial OLS de \(\mathrm{PM}_{2{,}5}\) hasta \(48\,\mathrm{h}\). Sobre niveles brutos de \(\mathrm{PM}_{2{,}5}\), la mediana de la ACF de Pearson desciende de \(0{,}831\) en \(1\,\mathrm{h}\) a \(0{,}229\) en \(6\,\mathrm{h}\) y \(0{,}100\) en \(12\,\mathrm{h}\), reteniendo crestas periódicas cada \(24\,\mathrm{h}\) (\(0{,}220\) en \(24\,\mathrm{h}\), \(0{,}152\) en \(48\,\mathrm{h}\) y \(0{,}124\) en \(168\,\mathrm{h}\)). Al centrar cada serie por fase mediante~\eqref{eq:anomalia_fase_fiuna}, esos armónicos diurnos se atenúan de manera pronunciada: en el núcleo 2--11, la mediana de la ACF sobre anomalías en \(1\), \(3\), \(6\), \(24\) y \(168\,\mathrm{h}\) alcanza \(0{,}830\), \(0{,}523\), \(0{,}266\), \(0{,}128\) y \(0{,}005\) para \(\mathrm{PM}_1\); \(0{,}818\), \(0{,}509\), \(0{,}254\), \(0{,}124\) y \(0{,}004\) para \(\mathrm{PM}_{2{,}5}\); y \(0{,}661\), \(0{,}319\), \(0{,}142\), \(0{,}072\) y \(0{,}007\) para \(\mathrm{PM}_{10}\). La menor persistencia a corto plazo de \(\mathrm{PM}_{10}\) se mantiene al excluir la Estación~4 (\(0{,}826\), \(0{,}815\) y \(0{,}671\) en \(1\,\mathrm{h}\)), y resulta compatible tanto con mayor sedimentación y carácter local de la fracción gruesa como con mayor variabilidad de conteo óptico en los canales gruesos del OPC--N2. En anomalías de \(\mathrm{PM}_{2{,}5}\), la ACF de Spearman supera sistemáticamente a la de Pearson (\(0{,}831\) en \(1\,\mathrm{h}\), \(0{,}390\) en \(6\,\mathrm{h}\), \(0{,}273\) en \(24\,\mathrm{h}\) y \(0{,}074\) en \(168\,\mathrm{h}\)), reflejando el peso de las colas asimétricas sobre la correlación lineal.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{fig_05_fiuna_dependencia_temporal.pdf}
+  \caption{Autocorrelación muestral de Pearson por pares observados en tiempo físico (hasta \(168\,\mathrm{h}\)) para niveles y anomalías centradas por fase (hora UTC y semestre) en el núcleo de diez estaciones (Estaciones~2 a~11, bloque de desarrollo~2A). La línea sólida representa la mediana entre estaciones y la banda sombreada el rango intercuartílico (IQR).}
+  \label{fig:res_fiuna_dependencia_temporal}
+\end{figure}
+
+La autocorrelación parcial OLS de \(\mathrm{PM}_{2{,}5}\), estimada sobre entre \(8\,915\) y \(9\,403\) ventanas contiguas completas por estación del núcleo (\(2\,804\) en la Estación~1), concentra la dependencia lineal condicional en el primer retardo (mediana \(+0{,}818\) en anomalías y \(+0{,}831\) en niveles) y en el segundo (\(-0{,}093\) y \(-0{,}110\)), con una contribución reducida en \(k=3\,\mathrm{h}\) (\(+0{,}028\) y \(+0{,}006\)), un lóbulo diurno modesto entre \(k=19\) y \(24\,\mathrm{h}\) (máximo de \(+0{,}025\) en anomalías y \(+0{,}054\) en niveles hacia \(k=20\,\mathrm{h}\)) y magnitudes \(|\widehat{\phi}_{kk}|<0{,}015\) en anomalías (\(<0{,}033\) en niveles) entre \(28\) y \(48\,\mathrm{h}\).
+
+\begin{table}[htbp]
+  \centering
+  \caption{Dependencia temporal multifracción (ACF y PACF OLS de \(\mathrm{PM}_{2{,}5}\)) y distribución empírica de incrementos multihorizonte de \(\mathrm{PM}_{2{,}5}\) en el bloque de desarrollo~2A.}
+  \label{tab:res_fiuna_dependencia_incrementos}
+  \scriptsize
+  \setlength{\tabcolsep}{3.5pt}
+  \textbf{(a) Mediana entre estaciones del núcleo 2--11 de ACF de anomalías (\(\mathrm{PM}_1\), \(\mathrm{PM}_{2{,}5}\), \(\mathrm{PM}_{10}\)) y PACF OLS de \(\mathrm{PM}_{2{,}5}\)}\\[0.3em]
+  \resizebox{\textwidth}{!}{%
+  \begin{tabular}{lrrrrrrr|lrrrrrr}
+    \toprule
+    Desfase \(\ell\) (h) & 1 & 3 & 6 & 12 & 24 & 48 & 168 & Orden \(k\) (h) & 1 & 2 & 3 & 20 & 24 & 48 \\
+    \midrule
+    ACF anom.\ \(\mathrm{PM}_1\) & 0,830 & 0,523 & 0,266 & 0,110 & 0,128 & 0,036 & 0,005 & PACF nivel \(\mathrm{PM}_{2{,}5}\) & \(+0{,}831\) & \(-0{,}110\) & \(+0{,}006\) & \(+0{,}054\) & \(-0{,}006\) & \(+0{,}010\) \\
+    ACF anom.\ \(\mathrm{PM}_{2{,}5}\) & 0,818 & 0,509 & 0,254 & 0,100 & 0,124 & 0,035 & 0,004 & PACF anom.\ \(\mathrm{PM}_{2{,}5}\) & \(+0{,}818\) & \(-0{,}093\) & \(+0{,}028\) & \(+0{,}025\) & \(-0{,}001\) & \(+0{,}005\) \\
+    ACF anom.\ \(\mathrm{PM}_{10}\) & 0,661 & 0,319 & 0,142 & 0,070 & 0,072 & 0,017 & 0,007 & & & & & & & \\
+    \bottomrule
+  \end{tabular}
+  }
+
+  \vspace{0.6em}
+  \textbf{(b) Distribución empírica de incrementos multihorizonte \(D_{s,t}^{(h)}=c_{s,t+h\Delta t}-c_{s,t}\) de \(\mathrm{PM}_{2{,}5}\) (\texttt{comun\_5h}, \(N=96\,080\) orígenes en 11 estaciones, \(\mu\mathrm{g}\,\mathrm{m}^{-3}\))}\\[0.3em]
+  \resizebox{\textwidth}{!}{%
+  \begin{tabular}{rrrrrrr}
+    \toprule
+    Horizonte \(h\) (h) & MAE \(|D^{(h)}|\) & RMSE \(|D^{(h)}|\) & \(\mathrm{P95}\,|D^{(h)}|\) & \(\mathrm{P99}\,D^{(h)}\) (ascenso) & MAE homólogo \(24\,\mathrm{h}\) & Cociente RMSE/MAE \\
+    \midrule
+    1 & 3,16 & 7,73 & 12,27 & \(+22{,}02\) & 7,12 & 2,44 \\
+    3 & 5,85 & 13,07 & 22,23 & \(+38{,}65\) & 7,12 & 2,23 \\
+    6 & 7,79 & 16,40 & 28,76 & \(+48{,}09\) & 7,13 & 2,11 \\
+    12 & 8,63 & 17,90 & 31,70 & \(+51{,}71\) & 7,17 & 2,07 \\
+    24 & 7,18 & 16,52 & 27,93 & \(+46{,}95\) & 7,18 & 2,30 \\
+    \bottomrule
+  \end{tabular}
+  }
+  \\[0.3em]
+  {\footnotesize Nota: en (b), los orígenes \texttt{comun\_5h} garantizan el mismo conjunto de horas (\(N=96\,080\) en las 11 estaciones; \(93\,209\) en el núcleo 2--11) en los cinco horizontes. El MAE homólogo compara \(c_{s,t+h\Delta t}\) con el valor observado \(24\,\mathrm{h}\) antes.}
+\end{table}
+
+Como caracterización descriptiva de la variabilidad temporal de \(\mathrm{PM}_{2{,}5}\) a distintos intervalos, la Tabla~\ref{tab:res_fiuna_dependencia_incrementos}(b) sintetiza los incrementos~\eqref{eq:incremento_horizonte_fiuna} sobre los \(96\,080\) orígenes comunes a los cinco horizontes (\texttt{comun\_5h}). Las magnitudes absolutas \(|D_{s,t}^{(h)}|\) aumentan desde \(\mathrm{MAE}=3{,}16\,\mu\mathrm{g}\,\mathrm{m}^{-3}\) (\(\mathrm{RMSE}=7{,}73\,\mu\mathrm{g}\,\mathrm{m}^{-3}\)) en \(1\,\mathrm{h}\) hasta un máximo en \(12\,\mathrm{h}\) (\(\mathrm{MAE}=8{,}63\), \(\mathrm{RMSE}=17{,}90\,\mu\mathrm{g}\,\mathrm{m}^{-3}\)), en oposición de fase del ciclo diario, y descienden nuevamente en \(24\,\mathrm{h}\) (\(\mathrm{MAE}=7{,}18\), \(\mathrm{RMSE}=16{,}52\,\mu\mathrm{g}\,\mathrm{m}^{-3}\)). La diferencia frente al valor homólogo de \(24\,\mathrm{h}\) previos mantiene un MAE estable de \(7{,}12\text{--}7{,}18\,\mu\mathrm{g}\,\mathrm{m}^{-3}\) en los cinco horizontes, inferior al incremento directo en \(6\) y \(12\,\mathrm{h}\). Las colas derechas de los incrementos son pronunciadas, con cocientes \(\mathrm{RMSE}/\mathrm{MAE}\) entre \(2{,}07\) y \(2{,}44\) en el conjunto de la red (hasta \(3{,}27\) en Ñu Guasu) y percentiles 99 de ascenso que pasan de \(+22{,}02\,\mu\mathrm{g}\,\mathrm{m}^{-3}\) en \(1\,\mathrm{h}\) a \(+51{,}71\,\mu\mathrm{g}\,\mathrm{m}^{-3}\) en \(12\,\mathrm{h}\) (alcanzando \(+103\,\mu\mathrm{g}\,\mathrm{m}^{-3}\) en \(12\text{--}24\,\mathrm{h}\) en Cerrito).
+
+\subsection{Coherencia espacial, estructura granulométrica y estabilidad instrumental}
+\label{sec:res_fiuna_espacial_granulometria}
+
+La Figura~\ref{fig:res_fiuna_dependencia_espacial} y la Tabla~\ref{tab:res_fiuna_espacial_granulometria}(a) documentan la coherencia espacial simultánea entre los \(55\) pares de estaciones sobre anomalías centradas por fase en la ventana común de 2020. Las medianas de correlación de Spearman (\(\mathrm{PM}_1\), \(\mathrm{PM}_{2{,}5}\) y \(\mathrm{PM}_{10}\)) decrecen de forma ordenada con la separación geográfica y el cambio de entorno: \(0{,}740\), \(0{,}738\) y \(0{,}690\) entre pares tráfico--tráfico (\(36\) pares, \(2{,}20\text{--}14{,}37\,\mathrm{km}\)); \(0{,}657\), \(0{,}664\) y \(0{,}634\) entre fondo urbano y tráfico (\(9\) pares, \(2{,}02\text{--}10{,}66\,\mathrm{km}\)); \(0{,}501\), \(0{,}498\) y \(0{,}468\) entre fondo rural y tráfico (\(9\) pares, \(32{,}45\text{--}43{,}06\,\mathrm{km}\)); y \(0{,}423\), \(0{,}425\) y \(0{,}419\) en el par fondo rural--fondo urbano (\(34{,}47\,\mathrm{km}\)). Todas las correlaciones de Spearman de anomalías en la ventana común son positivas, con un mínimo global de \(0{,}401\) (Estaciones~2 y~11 en \(\mathrm{PM}_{10}\)). En el bloque completo del núcleo 2--11 se observan divergencias apreciables entre Spearman y Pearson sobre anomalías (por ejemplo, mediana de Spearman \(0{,}697\) frente a Pearson \(0{,}503\text{--}0{,}669\) en pares con Ñu Guasu), consistentes con la presencia de picos localizados; excluir los últimos doce días de la Estación~4 modifica las correlaciones en menos de \(0{,}015\).
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{fig_05_fiuna_dependencia_espacial.pdf}
+  \caption{Matrices de correlación de Spearman entre las once estaciones de la red LME--FIUNA sobre anomalías horarias centradas por fase en la ventana común de enero a abril de 2020 (\(55\) pares de estaciones; mínimo global \(0{,}401\) en el par Estación~2--Estación~11 de \(\mathrm{PM}_{10}\)).}
+  \label{fig:res_fiuna_dependencia_espacial}
+\end{figure}
+
+La correlación cruzada de anomalías~\eqref{eq:ccf_anomalias_fiuna} (Tabla~\ref{tab:res_fiuna_espacial_granulometria}(a)) exhibe un máximo simétrico en desfase nulo (\(\ell=0\,\mathrm{h}\)) en los \(45\) pares metropolitanos (\(0{,}713\), \(0{,}700\) y \(0{,}556\) en \(\mathrm{PM}_1\), \(\mathrm{PM}_{2{,}5}\) y \(\mathrm{PM}_{10}\), frente a \(0{,}655\) en \(-1\,\mathrm{h}\) y \(0{,}623\) en \(+1\,\mathrm{h}\) para \(\mathrm{PM}_{2{,}5}\)). En los diez pares que incluyen a Cerrito el perfil es más ancho y plano alrededor de cero (\(0{,}472\) en \(-1\,\mathrm{h}\), \(0{,}458\) en \(0\,\mathrm{h}\) y \(0{,}406\) en \(+1\,\mathrm{h}\) en \(\mathrm{PM}_{2{,}5}\)). Conforme al criterio metodológico de la Sección~\ref{sec:caracterizacion_estadistica_fiuna}, estas correlaciones incondicionales cuantifican coherencia estadística y no demuestran ni descartan dirección física de advección; además, la deriva diferencial de los relojes RTC impone cautela al interpretar desfases de orden horario o subhorario.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Coherencia espacial multifracción (\(55\) pares), correlación cruzada de anomalías (CCF) y transición granulométrica de la Estación~4 en el bloque de desarrollo~2A.}
+  \label{tab:res_fiuna_espacial_granulometria}
+  \scriptsize
+  \setlength{\tabcolsep}{3.2pt}
+  \textbf{(a) Mediana de Spearman en anomalías (ventana común 2020) y CCF de Pearson en \(\ell\in\{-1,0,+1\}\,\mathrm{h}\)}\\[0.3em]
+  \resizebox{\textwidth}{!}{%
+  \begin{tabular}{lrrrrr|lrrrr}
+    \toprule
+    Categoría de pares (ventana común) & Pares & Dist.\ (km) & \(\mathrm{PM}_1\) & \(\mathrm{PM}_{2{,}5}\) & \(\mathrm{PM}_{10}\) & Grupo CCF (desarrollo 2A) & Fracción & \(\ell=-1\,\mathrm{h}\) & \(\ell=0\,\mathrm{h}\) & \(\ell=+1\,\mathrm{h}\) \\
+    \midrule
+    Tráfico / Tráfico & 36 & 2,20--14,37 & 0,740 & 0,738 & 0,690 & Metropolitanos (45 pares) & \(\mathrm{PM}_1\) & 0,668 & 0,713 & 0,634 \\
+    Fondo urbano / Tráfico & 9 & 2,02--10,66 & 0,657 & 0,664 & 0,634 & Metropolitanos (45 pares) & \(\mathrm{PM}_{2{,}5}\) & 0,655 & 0,700 & 0,623 \\
+    Fondo rural / Tráfico & 9 & 32,45--43,06 & 0,501 & 0,498 & 0,468 & Metropolitanos (45 pares) & \(\mathrm{PM}_{10}\) & 0,484 & 0,556 & 0,452 \\
+    Fondo rural / Fondo urbano & 1 & 34,47 & 0,423 & 0,425 & 0,419 & Con Cerrito (10 pares) & \(\mathrm{PM}_1\) & 0,478 & 0,458 & 0,409 \\
+     & & & & & & Con Cerrito (10 pares) & \(\mathrm{PM}_{2{,}5}\) & 0,472 & 0,458 & 0,406 \\
+     & & & & & & Con Cerrito (10 pares) & \(\mathrm{PM}_{10}\) & 0,320 & 0,311 & 0,273 \\
+    \bottomrule
+  \end{tabular}
+  }
+
+  \vspace{0.6em}
+  \textbf{(b) Contraste granulométrico de la Estación~4 antes (12--18 abr.\ 2020) y después (22--28 abr.\ 2020) de la transición del 19--21 abr.\ 2020}\\[0.3em]
+  \resizebox{\textwidth}{!}{%
+  \begin{tabular}{llrrrrrr}
+    \toprule
+    Fracción diferencial & Ventana UTC (7 días) & Pares pos.\ 5 min & Igualdades pos.\ 5 min & \(f_{d_l,d_u}\) (\%) & Horas (\(n\)) & Mediana \(\Delta\) (\(\mu\mathrm{g}\,\mathrm{m}^{-3}\)) & Mediana cociente \\
+    \midrule
+    Fina (\(\mathrm{PM}_1,\ \mathrm{PM}_{2{,}5}\)) & Previa (12--18 abr.) & 2\,016 & 0 & 0,00 & 168 & 1,187 & 0,811 \\
+    Fina (\(\mathrm{PM}_1,\ \mathrm{PM}_{2{,}5}\)) & Posterior (22--28 abr.) & 2\,015 & 182 & 9,03 & 168 & 0,303 & 0,892 \\
+    Gruesa (\(\mathrm{PM}_{2{,}5},\ \mathrm{PM}_{10}\)) & Previa (12--18 abr.) & 2\,016 & 24 & 1,19 & 168 & 1,766 & 0,788 \\
+    Gruesa (\(\mathrm{PM}_{2{,}5},\ \mathrm{PM}_{10}\)) & Posterior (22--28 abr.) & 2\,015 & 1\,182 & 58,66 & 168 & 0,015 & 0,995 \\
+    \bottomrule
+  \end{tabular}
+  }
+  \\[0.3em]
+  {\footnotesize Nota: \(\Delta\) y \(f_{d_l,d_u}\) se definen en las Ecuaciones~\eqref{eq:separacion_granulometrica_fiuna} y~\eqref{eq:igualdad_positiva_fiuna}. En el bloque completo de desarrollo~2A no se registran inversiones granulométricas ni valores negativos.}
+\end{table}
+
+Sobre las \(1\,153\,633\) tripletas subhorarias del bloque de desarrollo~2A no se observa ninguna inversión granulométrica y únicamente cuatro tripletas toman valor cero en las tres fracciones. Las medianas horarias de cocientes sobre marcas emparejadas se sitúan entre \(0{,}715\) y \(0{,}795\) para \(\mathrm{PM}_1/\mathrm{PM}_{2{,}5}\) y entre \(0{,}495\) y \(0{,}735\) para \(\mathrm{PM}_{2{,}5}/\mathrm{PM}_{10}\). Dentro del bloque~2A, la única transición granulométrica abrupta ocurre en la Estación~4 entre el 19 y el 21 de abril de 2020 (Tabla~\ref{tab:res_fiuna_espacial_granulometria}(b)). Al comparar las ventanas de siete días inmediatamente previa (12--18 de abril) y posterior (22--28 de abril), la frecuencia de igualdad positiva~\eqref{eq:igualdad_positiva_fiuna} en marcas de cinco minutos aumenta de 0,00\,\% (\(0/2\,016\)) a 9,03\,\% (\(182/2\,015\)) en \(\mathrm{PM}_1=\mathrm{PM}_{2{,}5}\) y de 1,19\,\% (\(24/2\,016\)) a 58,66\,\% (\(1\,182/2\,015\)) en \(\mathrm{PM}_{2{,}5}=\mathrm{PM}_{10}\), mientras las diferencias horarias medianas~\eqref{eq:separacion_granulometrica_fiuna} caen de \(1{,}187\) a \(0{,}303\,\mu\mathrm{g}\,\mathrm{m}^{-3}\) (\(\Delta_{2{,}5}\)) y de \(1{,}766\) a \(0{,}015\,\mu\mathrm{g}\,\mathrm{m}^{-3}\) (\(\Delta_{10}\)). En el diagnóstico por franjas equivalentes de \(\mathrm{PM}_{10}\) el aumento de igualdad gruesa positiva persiste (de 1,72\,\% a 50,51\,\% en \((1,5]\,\mu\mathrm{g}\,\mathrm{m}^{-3}\) y de 0,08\,\% a 20,96\,\% en \((5,10]\,\mu\mathrm{g}\,\mathrm{m}^{-3}\)), sin un cambio análogo en los demás nodos; no obstante, en ausencia de bitácoras de mantenimiento o intercomparación gravimétrica, este comportamiento no permite diagnosticar de manera concluyente la causa instrumental exacta. La cuantificación de la asociación concurrente entre material particulado y humedad relativa en el bloque de desarrollo~2A (Estaciones~1 a~10, dado que Cerrito carece de sensor de humedad) se remite a la sección dedicada a dispersión, mezcla vertical y remoción para evitar duplicación de métricas entre secciones.
+
+\subsection{Persistencia de concentraciones elevadas y episodios multisitio}
+\label{sec:res_fiuna_episodios_multisitio}
+
+En el núcleo 2--11, el umbral relativo \(Q_{0{,}90,s}\) de \(\mathrm{PM}_{2{,}5}\) varía más del doble entre emplazamientos, desde \(12{,}19\,\mu\mathrm{g}\,\mathrm{m}^{-3}\) en la Estación~7 hasta \(27{,}57\,\mu\mathrm{g}\,\mathrm{m}^{-3}\) en la Estación~3 (\(33{,}79\,\mu\mathrm{g}\,\mathrm{m}^{-3}\) en Campus UNA durante enero--abril de 2020). Un corte fijo instrumental secundario de \(25\,\mu\mathrm{g}\,\mathrm{m}^{-3}\) (sin significado sanitario ni regulatorio) selecciona 11,7\,\% de las horas en la Estación~3 (15,7\,\% en Campus UNA) y 10,1\,\% en Cerrito, frente a solo 2,1\,\% en la Estación~7. Los cuantiles dependen asimismo de la cobertura estacional del intervalo analizado: en la Estación~3, \(Q_{0{,}90}\) varía de \(35{,}65\,\mu\mathrm{g}\,\mathrm{m}^{-3}\) en abril--octubre de 2019 a \(28{,}99\,\mu\mathrm{g}\,\mathrm{m}^{-3}\) en abril de 2019 a febrero de 2020.
+
+La Tabla~\ref{tab:res_fiuna_episodios} y la Figura~\ref{fig:res_fiuna_episodios_multisitio} resumen las rachas locales de excedencia y el catálogo de episodios multisitio (al menos dos estaciones simultáneamente sobre su propio percentil, sin cruzar huecos). Para \(\mathrm{P90}\) sin agrupamiento (\(\tau_{\mathrm{sep}}=0\,\mathrm{h}\)), el núcleo 2--11 acumula \(2\,833\), \(2\,862\) y \(3\,286\) rachas locales verificadas (\(\mathrm{PM}_1\), \(\mathrm{PM}_{2{,}5}\) y \(\mathrm{PM}_{10}\)), con \(14\), \(14\) y \(12\) censuradas, mediana de \(2\,\mathrm{h}\) y máximos de \(30\), \(30\) y \(27\,\mathrm{h}\). En las once estaciones para \(\mathrm{PM}_{2{,}5}\), las \(2\,934\) rachas verificadas (\(\mathrm{P90}\)) se consolidan en \(2\,199\) al permitir separaciones menores de \(6\,\mathrm{h}\) bajo el umbral (\(\tau_{\mathrm{sep}}=6\,\mathrm{h}\), elevando la mediana a \(3\,\mathrm{h}\) y el máximo a \(50\,\mathrm{h}\)), y en \(\mathrm{P95}\) pasan de \(1\,732\) a \(1\,372\) (\(6\) censuradas).
+
+\begin{table}[htbp]
+  \centering
+  \caption{Resumen de rachas locales de excedencia y episodios multisitio (\(\ge 2\) estaciones simultáneamente sobre su percentil local) en el bloque de desarrollo~2A.}
+  \label{tab:res_fiuna_episodios}
+  \scriptsize
+  \setlength{\tabcolsep}{3.0pt}
+  \textbf{(a) Rachas locales de excedencia en el núcleo 2--11 y en las once estaciones (\(\mathrm{PM}_{2{,}5}\))}\\[0.3em]
+  \resizebox{\textwidth}{!}{%
+  \begin{tabular}{llrrrrrrr}
+    \toprule
+    Cohorte & Fracción & Percentil & \(\tau_{\mathrm{sep}}\) (h) & Verificadas & Censuradas & Mediana dur.\ (h) & P90 dur.\ (h) & Máx.\ dur.\ (h) \\
+    \midrule
+    Núcleo 2--11 & \(\mathrm{PM}_1\) & P90 & 0 & 2\,833 & 14 & 2 & 7 & 30 \\
+    Núcleo 2--11 & \(\mathrm{PM}_{2{,}5}\) & P90 & 0 & 2\,862 & 14 & 2 & 7 & 30 \\
+    Núcleo 2--11 & \(\mathrm{PM}_{10}\) & P90 & 0 & 3\,286 & 12 & 2 & 6 & 27 \\
+    Red 11 & \(\mathrm{PM}_{2{,}5}\) & P90 & 0 / 6 & 2\,934 / 2\,199 & 15 / 15 & 2 / 3 & 7 / 12 & 30 / 50 \\
+    Red 11 & \(\mathrm{PM}_{2{,}5}\) & P95 & 0 / 6 & 1\,732 / 1\,372 & 6 / 6 & 2 / 2 & 6 / 10 & 23 / 35 \\
+    \bottomrule
+  \end{tabular}
+  }
+
+  \vspace{0.6em}
+  \textbf{(b) Episodios multisitio confirmados (\(\ge 2\) estaciones simultáneas sobre P90 o P95 local)}\\[0.3em]
+  \resizebox{\textwidth}{!}{%
+  \begin{tabular}{llrrrrrrrrr}
+    \toprule
+    Cohorte & Fracción & Umbral & Confirmados & Censurados & Horas conf. & Horas indet. & Todas sobre umb.\ (h) & Med.\ / máx.\ (h) & Máx.\ conc.\ (\(\mu\mathrm{g}\,\mathrm{m}^{-3}\)) & Dist.\ máx.\ (km) \\
+    \midrule
+    Núcleo 2--11 & \(\mathrm{PM}_1\) & P90 & 343 & 26 & 1\,650 & 211 & 137 & 3 / 24 & 349,18 & 43,06 \\
+    Núcleo 2--11 & \(\mathrm{PM}_{2{,}5}\) & P90 & 341 & 23 & 1\,653 & 205 & 132 & 3 / 29 & 470,30 & 43,06 \\
+    Núcleo 2--11 & \(\mathrm{PM}_{10}\) & P90 & 408 & 27 & 1\,703 & 214 & 90 & 2 / 24 & 2\,507,54 & 43,06 \\
+    Núcleo 2--11 & \(\mathrm{PM}_{2{,}5}\) & P95 & 210 & 24 & 856 & 246 & 48 & 2 / 22 & 470,30 & 43,06 \\
+    Red 11 (ene.--abr.\ 2020) & \(\mathrm{PM}_{2{,}5}\) & P90 & 104 & 3 & 354 & 2 & 10 & 2 / 24 & 263,43 & 43,06 \\
+    \bottomrule
+  \end{tabular}
+  }
+  \\[0.3em]
+  {\footnotesize Nota: en (b), los umbrales de la fila Red~11 corresponden a los percentiles del bloque completo de desarrollo~2A; al recalcular los cuantiles exclusivamente dentro de enero--abril de 2020, las horas multisitio P90 aumentan de \(360 / 354 / 329\) a \(533 / 535 / 539\) (\(\mathrm{PM}_1 / \mathrm{PM}_{2{,}5} / \mathrm{PM}_{10}\)).}
+\end{table}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{fig_05_fiuna_episodios_multisitio.pdf}
+  \caption{Relación entre duración, extensión máxima simultánea e intensidad mediana del pico horario en los episodios multisitio confirmados (\(\mathrm{P90}\) local, \(\ge 2\) estaciones simultáneas) del núcleo de diez estaciones (Estaciones~2 a~11, bloque de desarrollo~2A). El área del marcador representa la frecuencia de cada combinación y el color la mediana de la concentración máxima horaria en escala logarítmica.}
+  \label{fig:res_fiuna_episodios_multisitio}
+\end{figure}
+
+En el catálogo multisitio del núcleo 2--11 sobre \(\mathrm{P90}\) local se confirman \(343\), \(341\) y \(408\) episodios (\(\mathrm{PM}_1\), \(\mathrm{PM}_{2{,}5}\) y \(\mathrm{PM}_{10}\)), con \(1\,650\), \(1\,653\) y \(1\,703\) horas confirmadas (\(211\), \(205\) y \(214\) horas indeterminadas por ausencias), duraciones medianas de \(3\), \(3\) y \(2\,\mathrm{h}\) y máximos de \(24\), \(29\) y \(24\,\mathrm{h}\). Las diez estaciones superan simultáneamente su \(\mathrm{P90}\) en \(137\), \(132\) y \(90\) horas, alcanzando una separación espacial máxima de \(43{,}06\,\mathrm{km}\) (hasta Cerrito). La sensibilidad en la ventana común de once estaciones confirma la dependencia respecto de la población de referencia: al recalcular \(\mathrm{P90}\) dentro de enero--abril de 2020, las horas multisitio pasan de \(360\), \(354\) y \(329\) a \(533\), \(535\) y \(539\) para \(\mathrm{PM}_1\), \(\mathrm{PM}_{2{,}5}\) y \(\mathrm{PM}_{10}\).
+
+Dentro del registro de desarrollo~2A destacan dos casos extremos contrastantes, resumidos aquí en su dimensión estrictamente empírica mientras su interpretación conjunta con la meteorología, las emisiones y las simulaciones se difiere a la síntesis de episodios y al Capítulo de Discusión. El primero corresponde al episodio multisitio del 17 y 18 de junio de 2019, que alcanza la mayor persistencia del bloque en \(\mathrm{PM}_{2{,}5}\) (\(29\,\mathrm{h}\) consecutivas cubriendo las diez estaciones); a las 07~UTC del 18 de junio, \(\mathrm{PM}_{10}\) registra \(2\,507{,}54\,\mu\mathrm{g}\,\mathrm{m}^{-3}\) en la Estación~2 y \(1\,719{,}66\,\mu\mathrm{g}\,\mathrm{m}^{-3}\) en la Estación~4 (mediana de \(447{,}56\,\mu\mathrm{g}\,\mathrm{m}^{-3}\) en las restantes y \(\mathrm{PM}_{2{,}5}\) entre \(29{,}46\) y \(104{,}33\,\mu\mathrm{g}\,\mathrm{m}^{-3}\)), en concurrencia con humedad relativa horaria de 91,22 a 97,66\,\% en las nueve estaciones metropolitanas con sensor de humedad. El segundo corresponde a un extremo altamente localizado registrado el 1 de octubre de 2019 a las 22~UTC en Ñu Guasu (\(349{,}18\,\mu\mathrm{g}\,\mathrm{m}^{-3}\) en \(\mathrm{PM}_1\) y \(470{,}30\,\mu\mathrm{g}\,\mathrm{m}^{-3}\) en \(\mathrm{PM}_{2{,}5}\), con humedad relativa de 33,02\,\%), frente a medianas contemporáneas de \(11{,}20\) y \(14{,}35\,\mu\mathrm{g}\,\mathrm{m}^{-3}\) en los otros nueve nodos. Otras coincidencias extensas de \(24\,\mathrm{h}\) con las diez estaciones sobre \(\mathrm{P90}\) de \(\mathrm{PM}_{2{,}5}\) ocurren el 26 de agosto de 2019 (pico de \(206{,}09\,\mu\mathrm{g}\,\mathrm{m}^{-3}\) a las 11~UTC) y el 29 de abril de 2020 (pico de \(263{,}43\,\mu\mathrm{g}\,\mathrm{m}^{-3}\) a las 16~UTC).
+
+La lectura conjunta de la Sección~\ref{sec:res_fiuna} queda sujeta a cuatro limitaciones transversales: (i)~el alcance temporal acotado a trece meses de desarrollo~2A (con Campus UNA limitada a enero--abril de 2020), que no conforma una climatología plurianual ni incorpora el período reservado de evaluación; (ii)~la representatividad no probabilística de la red, con emplazamientos únicos para fondo urbano y rural y dependencia serial y espacial entre observaciones y pares; (iii)~la naturaleza óptica de las tres fracciones, derivadas de un mismo sensor OPC--N2 sin certificación metrológica continua ni bitácoras individuales recuperadas, lo que impide separar por sí solo el crecimiento higroscópico real del aerosol de la respuesta instrumental o asignar valor regulatorio a los umbrales descriptivos empleados; y (iv)~la deriva subhoraria diferencial no corregida de los relojes internos y la indisponibilidad de marcas de recepción en servidor.
+
+
+\section{Caracterización observacional de la red automática MADES y contraste con FIUNA}
+\label{sec:res_mades}
+
+Esta sección reserva el espacio editorial correspondiente al contraste observacional diario entre las redes LME--FIUNA y MADES durante 2021, conforme al procedimiento definido en la Sección~\ref{sec:contraste_fiuna_mades}, y a la caracterización ampliada de la red automática del MADES para el período 2024--2026 (Sección~\ref{sec:observaciones_mades}). Su incorporación definitiva queda pendiente del cierre del expediente observacional y de la verificación de metadatos correspondientes.
+
+
 \section{Caracterización satelital de incendios y emisiones}
 \label{sec:res_incendios_emisiones}
 
