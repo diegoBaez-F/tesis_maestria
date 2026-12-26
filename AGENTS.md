@@ -51,6 +51,19 @@
 - Corregir los residuos de Markdown en LaTeX y componer adecuadamente los términos especializados. No traducir automáticamente términos consolidados ni nombres de algoritmos, modelos o implementaciones (por ejemplo, hold-out, Seasonal Naive, stacking, Stacking Ridge K-Fold, zero-shot y TimeSeriesSplit).
 - Revisar contextualmente «habilidad», «redes ralas», «reloj de calibración», «reloj de publicación operativa» y «blanco»; considerar formulaciones directas como capacidad o desempeño predictivo, redes de baja densidad espacial y variable objetivo, sin sustituir indiscriminadamente significados técnicos específicos.
 
+### Separación entre trazabilidad interna y prosa del manuscrito (especialmente en Metodología y Resultados)
+
+- **Prohibición de identificadores de código, archivos y columnas internas en el manuscrito:** no arrastrar a títulos, subtítulos, epígrafes, encabezados de tabla ni prosa identificadores propios de scripts, archivos o columnas (por ejemplo, `cubre_6`, `comun_5h`, `nucleo_urbano_9`, `_fem`, `_out`, `lag_opt`, `raw`, `rot. / raw`, nombres de `.tsv`/`.parquet` o etiquetas de commits). Expresarlos en español científico natural, manteniendo intacta la excepción vigente para términos técnicos o de aprendizaje automático consolidados en la literatura (como *hold-out*, *Seasonal Naive*, *averaging kernel* o *TimeSeriesSplit*).
+- **Títulos y epígrafes limpios:** los títulos de secciones, subsecciones, tablas y figuras deben ser sustantivos, breves y directos. Evitar adjetivos de protocolo o auditoría («homogénea», «separada», «deduplicado», «sin cruce con FIUNA», «verificada») y evitar apilar paréntesis con códigos internos o referencias a ecuaciones dentro del título; las definiciones técnicas acotadas pertenecen al cuerpo del texto o a la nota al pie de tabla.
+- **Ausencia de tono defensivo o de bitácora en Resultados:**
+  - Declarar el alcance de campañas y particiones una sola vez con sobriedad; no repetir en cada subsección recordatorios de protocolo («en cumplimiento de la reserva», «manteniendo sellado», «regla verificada en las N fechas»).
+  - No presentar la corrección de errores de análisis preliminares previos (por ejemplo, presión superficial sin reducir frente a presión al nivel del mar) como eje narrativo ni como fila o barra protagonista; relegar esa aclaración, cuando sea estrictamente necesaria por trazabilidad, a una nota breve al pie de tabla o a una oración sobria.
+  - No enumerar en Resultados los datos o productos excluidos por criterio metodológico (corresponde a Metodología).
+  - Evitar cierres formularios repetitivos con listas numeradas idénticas entre secciones («La interpretación conjunta debe atender N limitaciones transversales: (i)...»); integrar el alcance y las limitaciones en prosa natural.
+  - No trasladar a la prosa fórmulas de autocensura procedentes de instrucciones internas («Desde una perspectiva física prudente...», «sin presuponer su eventual aporte en esquemas posteriores...»).
+- **Tablas despejadas:** evitar columnas repetitivas que contengan el mismo texto en casi todas las filas y evitar columnas narrativas de auditoría; trasladar las condiciones constantes a la nota de tabla y asegurar correspondencia exacta entre los casos citados en el texto y los presentados en tabla.
+- **Revisión obligatoria antes de entregar cualquier sección compilada:** antes de reportar una sección lista para revisión, auditar el texto generado comprobando explícitamente que no queden (a) identificadores de código o archivos, (b) etiquetas de protocolo en títulos o epígrafes ni (c) lenguaje defensivo de auditoría interna.
+
 ## Rigor bibliográfico
 
 - Priorizar libros científicos consolidados y publicaciones académicas de referencia para desarrollar los fundamentos teóricos.
