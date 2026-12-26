@@ -94,6 +94,10 @@ Este mapa actualiza los estados históricos de las entradas siguientes. Registro
 
 - El [extracto para revisión](notas/REVISION_5_2_2.pdf) reúne el texto y las Figuras 5.7–5.8 en las páginas impresas 233–235. La cobertura de PM₂,₅ se representa desde el 1 de enero de 2024 hasta el 7 de diciembre de 2026 a las 02:00 UTC. Las series horarias y mensuales conservan sus discontinuidades. La revisión científica y editorial sigue pendiente.
 
+## Incorporación provisional de §5.2.3 · 26 de diciembre de 2026
+
+- El [extracto para revisión](notas/REVISION_5_2_3.pdf) reúne la subsección y la Figura 5.9 en las páginas impresas 236–237. La figura documenta el contraste diario de Parque Guasú y los cocientes granulométricos por régimen, con sus criterios de selección y tamaños muestrales. La revisión científica y editorial sigue pendiente.
+
 ## Estado actual de la redacción
 
 - Portada provisional configurada en `main.tex` (título de trabajo del proyecto, autor, tutor, programa e indicación *Borrador de trabajo*) y soporte matemático `amsmath` incorporado. Compilación con XeLaTeX + Biber operativa en `cluster`, sin errores ni advertencias de LaTeX/Biber; queda registrado más abajo el aviso preexistente de `xdvipdfmx` para una futura revisión técnica de la plantilla.
