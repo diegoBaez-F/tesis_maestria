@@ -351,6 +351,40 @@ Los cocientes registrados permiten caracterizar las relaciones entre las fraccio
   \label{fig:res_mades_concordancia_fracciones}
 \end{figure}
 
+\subsection{Asociaciones con gases y meteorología local}
+\label{sec:res_mades_asociaciones}
+
+Entre los gases medidos por los sensores Oizom, el CO presentó la asociación horaria más consistente con el \(\mathrm{PM}_{2{,}5}\). Antes del cambio de escala del CO, la correlación de Spearman fue positiva en las seis estaciones y mayor de julio a octubre que de noviembre a junio en cada una de ellas. La mediana entre estaciones fue de \(0{,}68\) frente a \(0{,}50\), respectivamente (Figura~\ref{fig:res_mades_asociaciones_pm25}). En septiembre de 2024, los coeficientes estuvieron entre \(0{,}52\) y \(0{,}83\), con una mediana de \(0{,}73\).
+
+El \(\mathrm{SO}_2\) también mostró una asociación positiva en las cinco estaciones Oizom con datos suficientes en septiembre de 2024. En ese mes, los coeficientes oscilaron entre \(0{,}46\) y \(0{,}68\), con una mediana de \(0{,}65\), frente a \(0{,}18\) de julio a octubre y \(0{,}16\) de noviembre a junio. Para el \(\mathrm{NO}_2\), la mediana fue mayor de julio a octubre (\(0{,}37\) frente a \(0{,}17\)), aunque en ambos períodos hubo estaciones con coeficientes negativos.
+
+La temperatura y la presión mostraron signos opuestos en las seis estaciones Oizom durante septiembre de 2024, con medianas de \(0{,}47\) y \(-0{,}56\), respectivamente. La asociación con la presión conservó su signo negativo en todas las estaciones en los dos períodos del año. La rapidez del viento, en cambio, mostró una asociación negativa en las seis estaciones de noviembre a junio (mediana de \(-0{,}25\)) y signos dispares de julio a octubre. Durante septiembre, la humedad relativa también presentó signos dispares pese a su mediana negativa (\(-0{,}27\)).
+
+De noviembre a junio, la asociación con la rapidez del viento fue asimismo negativa en las tres estaciones Kunak (mediana de \(-0{,}37\)). Las asociaciones gaseosas de Kunak corresponden al sensor de Parque Guasú. Allí, los coeficientes del CO fueron similares en los dos períodos (\(0{,}46\) y \(0{,}48\)), mientras que en la estación de referencia fueron menores (\(0{,}20\) y \(0{,}15\)). El alcance espacial de este contraste entre instrumentos se limita a ese emplazamiento.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{figuras/fig_05_mades_asociaciones_pm25.pdf}
+  \caption{Asociaciones horarias del \(\mathrm{PM}_{2{,}5}\) con gases y meteorología local. Para cada estación, variable y régimen se calculó el coeficiente de Spearman (\(\rho\)) a partir de al menos 100 pares correspondientes a la misma hora UTC. Cada celda muestra la mediana de esos coeficientes, con igual peso por estación dentro de la familia instrumental. Para Oizom, septiembre de 2024 se muestra por separado y forma parte del período julio--octubre. El CO de Oizom se evaluó antes del cambio de escala. Las asociaciones con gases de Kunak y las de la estación de referencia corresponden a Parque Guasú. HR indica humedad relativa y la raya indica ausencia de un coeficiente.}
+  \label{fig:res_mades_asociaciones_pm25}
+\end{figure}
+
+\subsection{Contraste observacional entre FIUNA y MADES en 2021}
+\label{sec:res_contraste_fiuna_mades_2021}
+
+El 20 y el 21 de agosto de 2021, las medias diarias de \(\mathrm{PM}_{2{,}5}\) y \(\mathrm{PM}_{10}\) superaron el percentil 90 de su respectiva serie en las once estaciones FIUNA y en el registro de MADES (Figura~\ref{fig:res_contraste_fiuna_mades_2021}a). Fueron las únicas fechas con coincidencia en las once estaciones para cada fracción entre marzo y diciembre. Los percentiles se calcularon por separado para cada serie sobre las fechas comunes de cada comparación. De los 30 días en que MADES superó su umbral para cada fracción, coincidieron entre 4 y 14 por estación en \(\mathrm{PM}_{2{,}5}\) y entre 3 y 15 en \(\mathrm{PM}_{10}\).
+
+Las estaciones 3 y 6 mostraron cambios de nivel distintos de los observados en MADES (Figura~\ref{fig:res_contraste_fiuna_mades_2021}b y c). Entre las dos ventanas de 14 días que rodean el 13 de septiembre, la media de \(\mathrm{PM}_{2{,}5}\) en la estación 3 pasó de \(4{,}18\) a \(0{,}03\), mientras que en MADES aumentó de \(21{,}06\) a \(23{,}00\). Alrededor del 27 de marzo, la media en la estación 6 descendió de \(6{,}52\) a \(0{,}19\) y en MADES, de \(14{,}22\) a \(10{,}79\). En ambas estaciones FIUNA, la diferencia \(\mathrm{PM}_{10}-\mathrm{PM}_{2{,}5}\) quedó cerca de cero después de la transición y se mantuvo positiva en MADES.
+
+El contraste se basa en las fechas registradas por cada red. El huso y el intervalo horario que representa cada marca del registro MADES siguen sin confirmarse, por lo que la coincidencia de agosto se interpreta a escala diaria. Las magnitudes se presentan en su escala original porque la unidad del registro de MADES es inferida y su emplazamiento instrumental exacto no se ha confirmado. Estas incertidumbres limitan la comparación de magnitudes y la atribución del origen de los cambios observados en FIUNA.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{figuras/fig_fiuna_mades_episodios_transiciones_2021.pdf}
+  \caption{Extremos relativos y cambios de nivel en FIUNA y MADES en 2021. (a) Número de estaciones FIUNA por encima de su propio percentil 90 en las fechas de agosto en que MADES superó el suyo. Se compararon 297 fechas comunes por estación en \(\mathrm{PM}_{2{,}5}\) y 299 en \(\mathrm{PM}_{10}\), con al menos 75\,\% de cobertura diaria en ambas series y valores no negativos en MADES. (b, c) Medias diarias de los 14 días anteriores y los 14 posteriores a la fecha de transición, excluido el día 0. La escala vertical es lineal cerca de cero y logarítmica para valores mayores. Cada serie se expresa en su escala original. La unidad de MADES es inferida y la comparación usa las fechas registradas por cada fuente.}
+  \label{fig:res_contraste_fiuna_mades_2021}
+\end{figure}
+
 \section{Caracterización satelital de incendios y emisiones}
 \label{sec:res_incendios_emisiones}
 
