@@ -108,12 +108,19 @@ Este mapa actualiza los estados históricos de las entradas siguientes. Registro
 - **§5.3.1 aprobada y consolidada.** Se incorporaron las Figuras 5.12–5.13 sobre la variabilidad de VIIRS y la distribución de las emisiones de GFAS en septiembre de 2019, 2020 y 2024. Se conservó la Tabla 5.6 con los resultados anuales y se distinguieron las proporciones de celdas y de área. El [extracto de revisión](notas/REVISION_5_3_1.pdf) reúne las páginas impresas 241–243.
 - **Punto exacto de continuación: §5.3.2, «Contraste interinstrumental entre FIRMS/VIIRS y GFAS v1.2», en `capitulos/04_resultados.tex` (`sec:res_contraste_firms_gfas`, p. 243).** Cotejar la Tabla 5.7 y la Figura 5.14 con la Tabla 03 del [expediente de incendios y emisiones](https://github.com/diegoBaez-F/investigacion_tesis/tree/2ed61fc/CARACTERIZACION_DATOS/GFAS/CARACTERIZACION_INCENDIOS_FIRMS_GFAS), para el período 2019–2020. La revisión debe distinguir la concordancia por celda-día, la agregación regional, las anomalías respecto del mes calendario y la comparación con la masa estimada de PM₂,₅. La §5.3.3 conserva su estado previo.
 
+## §5.6: MADES en UTC declarado y mínimo horario · 27 de diciembre de 2026
+
+- **Decisiones del autor aplicadas:** mínimo de seis registros por hora en el PM2,5 y el viento de las series MADES de cinco minutos; la serie horaria de la estación 1 no se filtra; sus marcas se interpretan como hora civil de Paraguay. La Metodología distingue los días 1–22 (comparaciones con MADES) de los días 1–16 (cotejo con el estudio previo) y declara el efecto de exigir nueve registros.
+- **Resultado:** las medias regionales de septiembre de 2024 (1–22) pasan a 406 horas; la subventana 1–16 no cambia. En viento, la única pérdida relevante es la estación 3 (39 de 435 horas). Las cifras de §5.6 sustituyen las compensadas con cinco horas.
+- **Fuentes de los valores:** `investigacion_tesis/CARACTERIZACION_DATOS/CHIMERE/EVALUACION_WRF_CHIMERE/` (tablas 02, 05, 08 y 09; informe).
+- **Pendiente:** revisión del autor de §5.6 ([extracto](notas/REVISION_5_6.pdf)). El viento de la estación 3 se repite dentro de cada hora y queda fechado al final del intervalo; la agregación no se modificó.
+
 ## Capítulo 2 provisional · 27 de diciembre de 2026
 
 - **El capítulo 2 incorporado es provisional y no está aprobado.** Sustituye, por instrucción del autor, al capítulo anterior (§§2.1–2.6 del commit `3fd9502`) por los borradores reestructurados de `investigacion_tesis/MARCO_TEORICO/REESTRUCTURACION_PROPUESTA/BORRADORES/`. Los registros de cambios de cada sección están en esa carpeta. El texto anterior se recupera del historial de Git.
 - Las aprobaciones, validaciones y números de ecuación, figura, tabla y página que las entradas anteriores atribuyen al capítulo 2 corresponden al texto reemplazado y no se trasladan al provisional.
 - Estructura: `capitulos/02_marco_teorico.tex` incluye `02_aerosol_observacion`, `02_meteorologia_transporte`, `02_wrf_chimere`, `02_series_pronostico`, `02_modelos_aprendizaje` y `02_evaluacion_validacion`.
-- **Retrotrayectorias (§2.2.2) y cita de HYSPLIT (§4.4.3):** se apoyan en obras de la biblioteca local; HYSPLIT se cita mediante Li et al. (2020). **Pendiente:** Stein et al. (2015) y Draxler y Hess no están en la biblioteca y no se citan; el esquema numérico propio de HYSPLIT no se describe.
+- **Retrotrayectorias (§2.2.2) y cita de HYSPLIT (§4.4.3):** se apoyan en obras de la biblioteca local; el cálculo de la trayectoria de HYSPLIT se apoya en Stein et al. (2015), incorporado a la biblioteca el 27/12 y citado en la Metodología. El artículo no detalla el paso de tiempo ni la interpolación, que no se describen; Draxler y Hess (1998) no se consultó y no se cita.
 - **Pendientes:** revisión del autor; cotejo de las citas heredadas que los registros marcan como no verificadas; decisión sobre los desarrollos trasladables a anexo; Las figuras del capítulo provisional son de elaboración propia.
 
 ## Estado actual de la redacción
