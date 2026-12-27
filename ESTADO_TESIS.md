@@ -118,6 +118,7 @@ Este mapa actualiza los estados históricos de las entradas siguientes. Registro
 - **Brechas de los pares (días 3–6 y 19):** las series de origen tienen observaciones; faltan valores simulados archivados. La causa no se examinó.
 - **Convención editorial:** no se anotan estados de aprobación en el manuscrito ni en este archivo; todo se considera preliminar hasta la lectura del autor y del tutor.
 - **Extracto de §5.6:** [notas/REVISION_5_6.pdf](notas/REVISION_5_6.pdf). El viento de la estación 3 se repite dentro de cada hora y queda fechado al final del intervalo; la agregación no se modificó.
+- **Resultados y Discusión:** criterio del autor para §5.6: los resultados se comunican sin calificativos ni explicaciones. Se reformularon dos frases de septiembre de 2024 y los dos párrafos finales (mecanismos compatibles y alcance observacional) pasaron a la §6.1, «Evaluación de WRF–CHIMERE». El extracto reúne las pp. impresas 139–147, es decir, §5.6 y §6.1.
 
 ## Capítulo 2 reestructurado · 27 de diciembre de 2026
 
