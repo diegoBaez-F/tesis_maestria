@@ -754,3 +754,52 @@ Con esta convención, el primer horizonte corresponde a la hora inmediatamente p
 La tarea predictiva principal adopta la rejilla de horizontes de 1, 3, 6, 12 y 24 horas. Las configuraciones de entrada se distinguirán por su duración y por el conjunto de variables incorporadas. Las series regionales construidas a partir de varias estaciones de LME--FIUNA constituyen una unidad complementaria de análisis. La unidad primaria de evaluación de esta investigación es la estación--hora por horizonte. Las configuraciones experimentales se identificarán por su receptor, resolución temporal, soporte de la variable objetivo, ventana de entrada y horizonte efectivo.
 
 El pronóstico de una concentración horaria futura se diferencia de la estimación de una concentración correspondiente a una hora en curso o ya concluida cuyo registro todavía no está disponible. Una magnitud distinta es el subíndice de calidad del aire de \(\mathrm{PM}_{2{,}5}\) calculado a partir de concentraciones medias móviles de veinticuatro horas: para un horizonte inferior a un día, su intervalo de referencia puede incluir horas anteriores al origen, de modo que su estimación combina información sobre la parte ya transcurrida de la ventana con la de su parte futura, según la disponibilidad de observaciones al emitir. Su inclusión como tarea complementaria permanece sujeta a decisión experimental.
+
+\subsection{Información de entrada}
+\label{sec:informacion_entrada_prediccion}
+
+Las entradas se organizan en cuatro niveles acumulativos, de modo que cada uno conserva la información del anterior y agrega una fuente.
+
+\begin{itemize}
+  \item \textbf{N1, historia local.} Concentraciones horarias de \(\mathrm{PM}_{2{,}5}\) de la estación hasta el origen, sus medias y variaciones recientes, la identificación de la estación, la hora del día y la época del año. Se comparan ventanas de 24 y 48~h.
+  \item \textbf{N2, meteorología.} A N1 se agregan la rapidez y la dirección del viento, la temperatura, la presión, la humedad relativa urbana y la altura de la capa límite disponibles hasta el origen.
+  \item \textbf{N3, incendios.} A N2 se agrega la suma de la potencia radiativa de las detecciones de FIRMS/VIIRS a menos de 100 y de 1\,000~km de Asunción en las 24~h anteriores.
+  \item \textbf{N4, transporte.} A N3 se agrega la exposición de las retrotrayectorias de 100, 500 y 1\,000~m que arriban en el origen, calculada según la Sección~\ref{sec:metodo_ventilacion_exposicion}.
+\end{itemize}
+
+En N3 y N4 solo intervienen las detecciones observadas al menos 3~h antes del origen, y la comparación se repite con un retraso de 6~h.
+
+\subsection{Referencias y modelos}
+\label{sec:referencias_modelos_prediccion}
+
+Las referencias son la persistencia del último registro disponible, el valor observado a la misma hora del ciclo diario anterior y la mediana de cada estación por hora del día y bloque de meses, calculada con los datos de entrenamiento. Se ajustan dos familias de modelos: una regresión lineal con regularización y árboles de decisión con refuerzo por gradiente. Cada horizonte se ajusta por separado, con un modelo común a las estaciones. La comparación entre ambas familias permite distinguir el aporte de la información del aporte de las relaciones no lineales.
+
+\subsection{Particiones temporales}
+\label{sec:particiones_temporales_prediccion}
+
+El desarrollo comprende desde abril de 2019 hasta abril de 2020 y se evalúa mediante tres particiones con ventana de entrenamiento creciente (Tabla~\ref{tab:particiones_prediccion}). Los límites se expresan en UTC. La primera separación, el 29 de octubre de 2019, mantiene completo en validación el episodio iniciado el día siguiente.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Particiones temporales para el desarrollo y la prueba de los modelos.}
+  \label{tab:particiones_prediccion}
+  \begin{tabular}{lll}
+    \toprule
+    Partición & Entrenamiento & Evaluación \\
+    \midrule
+    1 & 1 abr 2019 -- 28 oct 2019 & 29 oct 2019 -- 31 dic 2019 \\
+    2 & 1 abr 2019 -- 31 dic 2019 & 1 ene 2020 -- 29 feb 2020 \\
+    3 & 1 abr 2019 -- 29 feb 2020 & 1 mar 2020 -- 30 abr 2020 \\
+    Prueba & 1 abr 2019 -- 30 abr 2020 & 1 may 2020 -- 31 dic 2020 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Un caso integra el entrenamiento solo si la hora que predice concluye antes del inicio de la evaluación. Las transformaciones de los datos y la elección de la ventana y de los hiperparámetros se determinan en las tres particiones de desarrollo. Con la configuración así fijada, los modelos se reajustan sobre todo el desarrollo y se evalúan una vez en el período de prueba, que contiene la temporada de incendios de 2020.
+
+\subsection{Evaluación}
+\label{sec:evaluacion_prediccion}
+
+Para cada horizonte se calculan el error absoluto medio, la raíz del error cuadrático medio y la reducción relativa del error respecto de la persistencia. Los modelos y niveles se comparan sobre los mismos casos, mediante diferencias pareadas cuya variabilidad se estima por remuestreo de bloques de siete días. Los resultados se presentan para las diez estaciones con registro desde 2019, para el conjunto de once y por separado para Cerrito.
+
+Un episodio se define, en cada estación, como una secuencia de al menos 6~h con concentraciones superiores al percentil 90 de su serie de entrenamiento. El inicio corresponde a sus primeras 6~h, la permanencia a las horas restantes y la disipación a las 6~h posteriores a su término. En cada fase se calculan los mismos errores. Además, se cuentan las superaciones del umbral anticipadas, las omitidas y las falsas alarmas sobre todas las horas evaluadas.
