@@ -388,24 +388,35 @@ El contraste se basa en las fechas registradas por cada red. El huso y el interv
 \section{Caracterización satelital de incendios y emisiones}
 \label{sec:res_incendios_emisiones}
 
-Siguiendo el procedimiento y el soporte geométrico común definidos en la Sección~\ref{sec:caracterizacion_incendios_emisiones}, la malla continental común de \(0{,}1^{\circ}\) comprende \(64\,841\) celdas continentales (80,57\,\% de las \(80\,478\) celdas completas del dominio común), de las cuales \(30\,707\) (47,36\,\% de la superficie continental común) se ubican en el interior de la huella Lambert real de WRF--CHIMERE.
+Siguiendo el procedimiento y el soporte geométrico común definidos en la Sección~\ref{sec:caracterizacion_incendios_emisiones}, la malla continental común de \(0{,}1^{\circ}\) comprende \(64\,841\) celdas continentales (80,57\,\% de las \(80\,478\) celdas completas del dominio común), de las cuales \(30\,707\) (47,36\,\%) tienen el centro dentro del dominio WRF--CHIMERE. Las celdas continentales representan el 81,47\,\% del área total de la malla. Al ponderar por el área de cada celda, el subconjunto interior representa el 47,07\,\% del área de las celdas continentales.
 
 \subsection{Variabilidad estacional e interanual en FIRMS/VIIRS y GFAS v1.2}
 \label{sec:res_firms_gfas_estacionalidad}
 
-Entre 2019 y 2025 se registraron \(9\,257\,262\) detecciones de incendios de vegetación con potencia radiativa positiva en el dominio continental común sobre \(2\,521\) días válidos; los \(36\) días sin registros (\(15\) en 2022, \(2\) en 2023 y \(19\) en 2024) corresponden a jornadas de cobertura indeterminada sin detecciones disponibles en el catálogo diario y fueron excluidos del denominador de las medias diarias. La Tabla~\ref{tab:res_firms_gfas_anual} y la Figura~\ref{fig:res_firms_gfas_estacionalidad} resumen la distribución temporal y espacial de ambos productos.
+En la serie VIIRS S-NPP, septiembre registró la mayor media mensual de la suma diaria de potencia radiativa en seis de los siete años (Figura~\ref{fig:res_firms_gfas_estacionalidad}a). La excepción fue 2023, cuando esa media alcanzó \(87{,}7\,\mathrm{GW}\) en noviembre frente a \(74{,}7\,\mathrm{GW}\) en septiembre. El máximo mensual de la serie correspondió a septiembre de 2024, con \(312{,}7\,\mathrm{GW}\). En escala anual, las medias más altas se registraron en 2024 y 2020 (\(68{,}1\) y \(62{,}5\,\mathrm{GW}\)), frente a \(20{,}6\,\mathrm{GW}\) en 2025 (Figura~\ref{fig:res_firms_gfas_estacionalidad}b).
 
-\begin{table}[htbp]
+\begin{figure}[H]
   \centering
-  \caption{Detecciones y potencia radiativa de FIRMS/VIIRS (2019--2025) y emisiones y alturas de inyección (AGL) de GFAS v1.2 (2019--2020) en el dominio continental común y en el interior de WRF--CHIMERE.}
+  \includegraphics[width=\textwidth]{figuras/fig_05_viirs_variabilidad_2019_2025.pdf}
+  \caption{Variabilidad mensual e interanual de la potencia radiativa observada por VIIRS S-NPP entre 2019 y 2025. (a)~Media mensual de las sumas diarias de potencia radiativa de las detecciones de incendios de vegetación en el área continental. El recuadro identifica septiembre y los círculos señalan los meses con algún día sin registros. (b)~Media anual de las mismas sumas diarias en el área continental y en el interior de WRF--CHIMERE. Las medias se calcularon sobre los días con registros.}
+  \label{fig:res_firms_gfas_estacionalidad}
+\end{figure}
+
+En el conjunto de 2019--2025 se registraron \(9\,257\,262\) detecciones de incendios de vegetación con potencia radiativa positiva a lo largo de \(2\,521\) días con registros. La media se calculó sobre esos días y excluyó los 36 de cobertura indeterminada. Las celdas interiores a WRF--CHIMERE reunieron el 55,7\,\% de las detecciones y el 55,1\,\% de la suma diaria media de potencia radiativa. Al restringir el conjunto a las detecciones de confianza nominal y alta se conservaron el 91,8\,\% de las detecciones y el 85,5\,\% de la potencia radiativa agregada (Tabla~\ref{tab:res_firms_gfas_anual}a).
+
+GFAS estimó una emisión continental de \(1\,976{,}0\,\mathrm{kt}\) de \(\mathrm{PM}_{2{,}5}\) en 2019 y \(2\,318{,}7\,\mathrm{kt}\) en 2020, un aumento del 17,3\,\%. En el bienio, las emisiones acumuladas de \(\mathrm{PM}_{2{,}5}\) y CO alcanzaron \(4\,294{,}7\) y \(49\,813{,}6\,\mathrm{kt}\), respectivamente. El 56,5\,\% de la masa de \(\mathrm{PM}_{2{,}5}\) correspondió a celdas interiores a WRF--CHIMERE. En las celdas-día con emisión y altura positivas, las medias de las alturas de inyección ponderadas por masa de \(\mathrm{PM}_{2{,}5}\) fueron mayores que las medianas sin ponderar en ambos ámbitos. En el área continental, la altura de máxima inyección tuvo una mediana de \(1\,139\,\mathrm{m}\) sobre el terreno y una media ponderada de \(1\,732\,\mathrm{m}\) (Tabla~\ref{tab:res_firms_gfas_anual}b).
+
+\begin{table}[H]
+  \centering
+  \caption{Potencia radiativa y detecciones de VIIRS, y estimaciones anuales de emisiones e inyección de GFAS.}
   \label{tab:res_firms_gfas_anual}
   \scriptsize
   \setlength{\tabcolsep}{3.5pt}
-  \textbf{(a) FIRMS/VIIRS S-NPP (incendios de vegetación con \(\mathrm{FRP}>0\))}\\[0.3em]
+  \textbf{(a) VIIRS S-NPP, 2019--2025}\\[0.3em]
   \resizebox{\textwidth}{!}{%
 \begin{tabular}{lcccccc}
     \toprule
-    Período & Días vál.\ (indet.) & Detecciones cont. & FRP med.\ / P90 (MW) & \(S_V\) cont.\ (MW) & \% det.\ WRF--CHIM. & \(S_V\) WRF--CHIM.\ (MW) \\
+    Período & Días con y sin registros & Detecciones cont. & FRP med.\ / P90 (MW) & \(S_V\) continental (MW) & \% det.\ WRF--CHIM. & \(S_V\) WRF--CHIM.\ (MW) \\
     \midrule
     2019 & 365 (0) & 1\,288\,624 & 5,66 / 25,18 & 43\,141,2 & 57,4\,\% & 24\,852,2 \\
     2020 & 366 (0) & 1\,790\,517 & 6,03 / 27,39 & 62\,521,2 & 63,2\,\% & 39\,213,0 \\
@@ -422,15 +433,15 @@ Entre 2019 y 2025 se registraron \(9\,257\,262\) detecciones de incendios de veg
   }
 
   \vspace{0.8em}
-  \textbf{(b) GFAS v1.2 (colección base, integración esférica exacta)}\\[0.3em]
+  \textbf{(b) GFAS v1.2, 2019--2020}\\[0.3em]
   \resizebox{\textwidth}{!}{%
 \begin{tabular}{lrrrrrrrrr}
     \toprule
-    Dominio (período) & \(\mathrm{PM}_{2{,}5}\) (kt) & CO (kt) & BC (kt) & OC (kt) & \(\mathrm{NO}_x\) (kt) & \(P_G\) (MW) & CO/\(\mathrm{PM}_{2{,}5}\) / BC/OC & Máx.\ iny.\ (m) & Tope pluma (m) \\
+    Dominio y año & \(\mathrm{PM}_{2{,}5}\) (kt) & CO (kt) & BC (kt) & OC (kt) & \(\mathrm{NO}_x\) (kt) & \(P_G\) (MW) & CO/\(\mathrm{PM}_{2{,}5}\) / BC/OC & Máx. inyección (m) & Tope de pluma (m) \\
     \midrule
-    Cont.\ común (2019) & 1\,976,0 & 23\,048,3 & 153,9 & 1\,153,0 & 686,1 & 12\,388,9 & 11,66 / 0,134 & 1\,273 / 1\,852 & 2\,054 / 2\,846 \\
-    Cont.\ común (2020) & 2\,318,7 & 26\,765,3 & 179,7 & 1\,386,7 & 814,0 & 14\,822,1 & 11,54 / 0,130 & 1\,000 / 1\,621 & 1\,727 / 2\,416 \\
-    \textbf{Cont.\ común (2019--2020)} & \textbf{4\,294,7} & \textbf{49\,813,6} & \textbf{333,6} & \textbf{2\,539,8} & \textbf{1\,500,1} & \textbf{13\,607,2} & 11,60 / 0,131 & 1\,139 / 1\,732 & 1\,900 / 2\,622 \\
+    Continental (2019) & 1\,976,0 & 23\,048,3 & 153,9 & 1\,153,0 & 686,1 & 12\,388,9 & 11,66 / 0,134 & 1\,273 / 1\,852 & 2\,054 / 2\,846 \\
+    Continental (2020) & 2\,318,7 & 26\,765,3 & 179,7 & 1\,386,7 & 814,0 & 14\,822,1 & 11,54 / 0,130 & 1\,000 / 1\,621 & 1\,727 / 2\,416 \\
+    \textbf{Continental (2019--2020)} & \textbf{4\,294,7} & \textbf{49\,813,6} & \textbf{333,6} & \textbf{2\,539,8} & \textbf{1\,500,1} & \textbf{13\,607,2} & 11,60 / 0,131 & 1\,139 / 1\,732 & 1\,900 / 2\,622 \\
     \midrule
     WRF--CHIMERE (2019) & 1\,065,9 & 12\,457,3 & 86,0 & 655,0 & 393,3 & 7\,345,7 & 11,69 / 0,131 & 946 / 1\,622 & 1\,793 / 2\,777 \\
     WRF--CHIMERE (2020) & 1\,360,1 & 15\,880,2 & 110,8 & 851,3 & 511,5 & 9\,592,3 & 11,68 / 0,130 & 864 / 1\,491 & 1\,636 / 2\,297 \\
@@ -439,21 +450,19 @@ Entre 2019 y 2025 se registraron \(9\,257\,262\) detecciones de incendios de veg
   \end{tabular}
   }
   \\[0.3em]
-  {\footnotesize Nota: en (b), la altura media de máxima inyección y el tope de pluma se reportan como mediana por celda / media ponderada por masa de \(\mathrm{PM}_{2{,}5}\) (m AGL), sobre celdas-día con emisión y altura positivas (cobertura condicional del 29,6\,\% en el dominio continental común y del 25,9\,\% en WRF--CHIMERE).}
+  {\footnotesize En (a), los días sin registros figuran entre paréntesis. \(S_V\) es la media de las sumas diarias de potencia radiativa de las detecciones de incendios de vegetación con potencia positiva. En (b), \(P_G\) es la potencia radiativa diaria media estimada por GFAS. Las alturas sobre el terreno se expresan como mediana sin ponderar y media ponderada por masa de \(\mathrm{PM}_{2{,}5}\), en ese orden. Se calcularon en las celdas-día con emisión y altura positivas, que representan el 29,6\,\% de las celdas-día con emisión en el área continental y el 25,9\,\% en WRF--CHIMERE.}
 \end{table}
 
-\begin{figure}[htbp]
+Los tres mapas de septiembre muestran la redistribución espacial de la emisión de \(\mathrm{PM}_{2{,}5}\) para meses de igual duración (Figura~\ref{fig:res_gfas_emisiones_septiembre}). Entre septiembre de 2019 y septiembre de 2020, la masa continental estimada por GFAS descendió de \(773{,}9\) a \(640{,}2\,\mathrm{kt}\) (17,3\,\%). La participación de Brasil aumentó del 52,5\,\% al 69,3\,\%, mientras que la emisión estimada en las celdas de Bolivia disminuyó de \(209{,}9\) a \(63{,}1\,\mathrm{kt}\). En esos mismos meses, VIIRS registró un aumento del 14,3\,\% en la media de la suma diaria de potencia radiativa, de \(207{,}2\) a \(236{,}8\,\mathrm{GW}\). VIIRS resume la potencia radiativa de las detecciones satelitales y GFAS estima la masa emitida durante el mes.
+
+En septiembre de 2024, la emisión continental alcanzó \(1\,403{,}4\,\mathrm{kt}\), más del doble que en septiembre de 2020. Bolivia y Brasil reunieron el 50,1\,\% y el 40,1\,\% de la masa representada, respectivamente. Los máximos más intensos se ubicaron en el oriente de Bolivia, cerca del borde norte del dominio de simulación. En el interior de WRF--CHIMERE, la masa aumentó a \(606{,}3\,\mathrm{kt}\). Su participación en el total continental disminuyó al 43,2\,\%. Para ese mes, GFAS cubrió los 30 días y la media de VIIRS se calculó sobre 29 días con registros. Los porcentajes nacionales se refieren a las celdas de la extensión representada, asignadas al país que contiene su centro.
+
+\begin{figure}[H]
   \centering
-  \includegraphics[width=\textwidth]{fig_05_firms_gfas_estacionalidad_y_mapa.pdf}
-  \caption{Estacionalidad mensual y distribución espacial de incendios y emisiones: (a)~suma diaria media de FRP (\(S_V\)) de VIIRS S-NPP entre 2019 y 2025, indicando en gris los meses con días sin registros; (b)~emisiones mensuales de \(\mathrm{PM}_{2{,}5}\) y CO de GFAS v1.2 en 2019--2020; (c)~mapa de emisión acumulada de \(\mathrm{PM}_{2{,}5}\) en 2019--2020 con el contorno Lambert real de WRF--CHIMERE.}
-  \label{fig:res_firms_gfas_estacionalidad}
+  \includegraphics[width=\textwidth]{figuras/fig_05_gfas_emisiones_septiembre.pdf}
+  \caption{Emisiones acumuladas de \(\mathrm{PM}_{2{,}5}\) estimadas por GFAS v1.2 del 1 al 30 de septiembre de 2019, 2020 y 2024. Los tres paneles comparten extensión, malla de \(0{,}1^{\circ}\) y escala logarítmica. El extremo inferior de la escala representa emisiones positivas menores de \(0{,}01\,\mathrm{t}\,\mathrm{km}^{-2}\). El contorno discontinuo delimita el dominio WRF--CHIMERE y la estrella indica Asunción.}
+  \label{fig:res_gfas_emisiones_septiembre}
 \end{figure}
-
-La serie VIIRS exhibe un ciclo anual marcado, con máximos recurrentes entre agosto y octubre, y una fuerte variabilidad interanual: los años 2024 (\(S_V = 68\,141{,}1\,\mathrm{MW}\)) y 2020 (\(62\,521{,}2\,\mathrm{MW}\)) triplican el mínimo de 2025 (\(20\,615{,}5\,\mathrm{MW}\)). El interior de WRF--CHIMERE concentra el 55,7\,\% de las detecciones y el 55,1\,\% de \(S_V\). Restringir el catálogo a las categorías de confianza nominal y alta conserva el 91,8\,\% de las detecciones y el 85,5\,\% de \(S_V\), sin modificar de forma sustantiva la mediana ni el percentil 90 de FRP.
-
-En GFAS v1.2 (2019--2020), la emisión acumulada en el dominio continental común asciende a \(4\,294{,}7\,\mathrm{kt}\) de \(\mathrm{PM}_{2{,}5}\) y \(49\,813{,}6\,\mathrm{kt}\) de CO, con \(2020\) superando a \(2019\) en un 17,3\,\% en masa total de \(\mathrm{PM}_{2{,}5}\). El subdominio WRF--CHIMERE alberga el 56,5\,\% de la emisión de \(\mathrm{PM}_{2{,}5}\) (\(2\,426{,}0\,\mathrm{kt}\)), lo que implica que el 43,5\,\% restante se emite fuera de la malla simulada y solo puede influir sobre el dominio interior mediante condiciones de contorno y transporte regional. Los cocientes globales de especies son estables entre años y dominios (\(\mathrm{CO}/\mathrm{PM}_{2{,}5}\approx 11{,}60\text{--}11{,}68\); \(\mathrm{BC}/\mathrm{OC}\approx 0{,}131\)), en coherencia con la parametrización de factores de emisión del inventario.
-
-Respecto de la inyección vertical, las alturas AGL presentan una cobertura condicional del 29,6\,\% en el dominio continental común (25,9\,\% en WRF--CHIMERE). Un rasgo sistemático es el incremento de aproximadamente \(550\text{--}800\,\mathrm{m}\) al pasar de la mediana por celda a la media ponderada por masa de \(\mathrm{PM}_{2{,}5}\): en 2019--2020, la altura media de máxima inyección aumenta de \(1\,139\) a \(1\,732\,\mathrm{m}\) AGL (\(900\) a \(1\,550\,\mathrm{m}\) en WRF--CHIMERE) y el tope de pluma de \(1\,900\) a \(2\,622\,\mathrm{m}\) AGL (\(1\,700\) a \(2\,514\,\mathrm{m}\)). Este desplazamiento indica que la mayor fracción de la masa particulada se emite en incendios intensos asociados a plumas más elevadas.
 
 \subsection[Contraste interinstrumental entre FIRMS/VIIRS y GFAS v1.2]{Contraste interinstrumental entre FIRMS/VIIRS\\y GFAS v1.2}
 \label{sec:res_contraste_firms_gfas}
