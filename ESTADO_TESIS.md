@@ -37,7 +37,7 @@ Este mapa actualiza los estados históricos de las entradas siguientes. Registro
 
 | Bloque | Incorporación | Validación y continuidad |
 |---|---|---|
-| Capítulo 2 | **Provisional** desde el 27/12: reestructuración en §§2.1–2.6 incorporada | Revisión y aprobación del autor pendientes. Ver «Capítulo 2 provisional · 27 de diciembre de 2026». |
+| Capítulo 2 | Reestructuración en §§2.1–2.6 incorporada el 27/12 | Cotejo de citas heredadas pendiente. Ver «Capítulo 2 reestructurado · 27 de diciembre de 2026». |
 | Capítulo 3, §§3.1–3.5 | Incorporado, revisado y sintetizado | U01–U07 con cierres documentados; preservar sus alcances y la síntesis aprobada de brechas. |
 | 4.1 | Diseño e H1–H3 incorporados | Dictamen sobre formulaciones ampliadas preservado; desarrollo experimental pendiente. |
 | 4.2.1 | FIUNA incorporada con aprobación preliminar | Dictamen independiente documentado; cotejos de metadatos y bitácoras diferidos. |
@@ -113,15 +113,19 @@ Este mapa actualiza los estados históricos de las entradas siguientes. Registro
 - **Decisiones del autor aplicadas:** mínimo de seis registros por hora en el PM2,5 y el viento de las series MADES de cinco minutos; la serie horaria de la estación 1 no se filtra; sus marcas se interpretan como hora civil de Paraguay. La Metodología distingue los días 1–22 (comparaciones con MADES) de los días 1–16 (cotejo con el estudio previo) y declara el efecto de exigir nueve registros.
 - **Resultado:** las medias regionales de septiembre de 2024 (1–22) pasan a 406 horas; la subventana 1–16 no cambia. En viento, la única pérdida relevante es la estación 3 (39 de 435 horas). Las cifras de §5.6 sustituyen las compensadas con cinco horas.
 - **Fuentes de los valores:** `investigacion_tesis/CARACTERIZACION_DATOS/CHIMERE/EVALUACION_WRF_CHIMERE/` (tablas 02, 05, 08 y 09; informe).
-- **Pendiente:** revisión del autor de §5.6 ([extracto](notas/REVISION_5_6.pdf)). El viento de la estación 3 se repite dentro de cada hora y queda fechado al final del intervalo; la agregación no se modificó.
+- **Viento de la estación 3:** la Metodología declara que su resolución efectiva es horaria; el mínimo de seis se mantiene.
+- **Diferencia con el estudio de ARGENCON (1–16):** con las series anteriores se reproducen las cifras publicadas. Con las mismas horas y los mismos valores simulados, las observaciones de origen marcadas una hora más tarde en las estaciones 2–7 dan exactamente esas series. El desfase explica toda la diferencia y §5.6 lo declara.
+- **Brechas de los pares (días 3–6 y 19):** las series de origen tienen observaciones; faltan valores simulados archivados. La causa no se examinó.
+- **Convención editorial:** no se anotan estados de aprobación en el manuscrito ni en este archivo; todo se considera preliminar hasta la lectura del autor y del tutor.
+- **Extracto de §5.6:** [notas/REVISION_5_6.pdf](notas/REVISION_5_6.pdf). El viento de la estación 3 se repite dentro de cada hora y queda fechado al final del intervalo; la agregación no se modificó.
 
-## Capítulo 2 provisional · 27 de diciembre de 2026
+## Capítulo 2 reestructurado · 27 de diciembre de 2026
 
-- **El capítulo 2 incorporado es provisional y no está aprobado.** Sustituye, por instrucción del autor, al capítulo anterior (§§2.1–2.6 del commit `3fd9502`) por los borradores reestructurados de `investigacion_tesis/MARCO_TEORICO/REESTRUCTURACION_PROPUESTA/BORRADORES/`. Los registros de cambios de cada sección están en esa carpeta. El texto anterior se recupera del historial de Git.
-- Las aprobaciones, validaciones y números de ecuación, figura, tabla y página que las entradas anteriores atribuyen al capítulo 2 corresponden al texto reemplazado y no se trasladan al provisional.
+- El capítulo 2 sustituye, por instrucción del autor, al capítulo anterior (§§2.1–2.6 del commit `3fd9502`) por los borradores reestructurados de `investigacion_tesis/MARCO_TEORICO/REESTRUCTURACION_PROPUESTA/BORRADORES/`. Los registros de cambios de cada sección están en esa carpeta. El texto anterior se recupera del historial de Git.
+- Las validaciones y números de ecuación, figura, tabla y página que las entradas anteriores atribuyen al capítulo 2 corresponden al texto reemplazado y no se trasladan al texto actual.
 - Estructura: `capitulos/02_marco_teorico.tex` incluye `02_aerosol_observacion`, `02_meteorologia_transporte`, `02_wrf_chimere`, `02_series_pronostico`, `02_modelos_aprendizaje` y `02_evaluacion_validacion`.
 - **Retrotrayectorias (§2.2.2) y cita de HYSPLIT (§4.4.3):** se apoyan en obras de la biblioteca local; el cálculo de la trayectoria de HYSPLIT se apoya en Stein et al. (2015), incorporado a la biblioteca el 27/12 y citado en la Metodología. El artículo no detalla el paso de tiempo ni la interpolación, que no se describen; Draxler y Hess (1998) no se consultó y no se cita.
-- **Pendientes:** revisión del autor; cotejo de las citas heredadas que los registros marcan como no verificadas; decisión sobre los desarrollos trasladables a anexo; Las figuras del capítulo provisional son de elaboración propia.
+- **Pendientes:** cotejo de las citas heredadas que los registros marcan como no verificadas; decisión sobre los desarrollos trasladables a anexo; Las figuras del capítulo son de elaboración propia.
 
 ## Estado actual de la redacción
 
