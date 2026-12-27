@@ -772,7 +772,40 @@ En N3 y N4 solo intervienen las detecciones observadas al menos 3~h antes del or
 \subsection{Referencias y modelos}
 \label{sec:referencias_modelos_prediccion}
 
-Las referencias son la persistencia del último registro disponible, el valor observado a la misma hora del ciclo diario anterior y la mediana de cada estación por hora del día y bloque de meses, calculada con los datos de entrenamiento. Se ajustan dos familias de modelos: una regresión lineal con regularización y árboles de decisión con refuerzo por gradiente. Cada horizonte se ajusta por separado, con un modelo común a las estaciones. La comparación entre ambas familias permite distinguir el aporte de la información del aporte de las relaciones no lineales.
+Las referencias son la persistencia del último registro disponible, el valor observado a la misma hora del ciclo diario anterior y la mediana de cada estación por hora del día y bloque de meses, calculada con los datos de entrenamiento. Cuando un bloque de meses carece de datos de entrenamiento, se utiliza la mediana de la estación por hora con todos los meses disponibles. Se ajustan dos familias de modelos: una regresión lineal con regularización y árboles de decisión con refuerzo por gradiente. Cada horizonte se ajusta por separado, con un modelo común a las estaciones. La comparación entre ambas familias permite distinguir el aporte de la información del aporte de las relaciones no lineales.
+
+\subsection{Información disponible, complejidad y expectativas}
+\label{sec:informacion_complejidad_expectativas}
+
+Las estaciones registran señales comunes y las horas consecutivas dependen entre sí, de modo que el número de registros supera ampliamente la cantidad de información independiente. Antes de ajustar los modelos se estimó el tamaño efectivo del desarrollo a partir del error absoluto de la persistencia, considerando la correlación entre estaciones y la dependencia temporal hasta 168~h. Las 96\,132 estaciones--hora evaluables equivalen aproximadamente a 1\,500 casos independientes a 1~h y a entre 700 y 1\,000 a plazos de 3 a 24~h. En cada período de validación de las tres particiones, la equivalencia se reduce a entre 80 y 380 casos.
+
+La complejidad admitida se ajusta a esta disponibilidad. En la regresión con penalización de cresta se expresa mediante los grados de libertad efectivos \cite{hastie2009c3},
+\begin{equation}
+  \mathrm{gl}(\lambda)=1+\sum_i \frac{d_i}{d_i+\lambda},
+  \label{eq:grados_libertad_cresta}
+\end{equation}
+donde \(d_i\) son los autovalores de \(X^{\top}X/n\), \(X\) es la matriz de entradas estandarizadas y el primer término corresponde al intercepto. Con la ventana de 48~h y el conjunto N4 a 1~h, los grados de libertad son 75 sin penalización y 27 para \(\lambda=1\). En los árboles con refuerzo por gradiente se limitan de antemano la profundidad y el tamaño mínimo de las hojas, y el número de árboles se determina en las particiones de desarrollo.
+
+Las expectativas derivadas de H2 y de la caracterización atmosférica se presentan en la Tabla~\ref{tab:expectativas_prediccion}. Los meses de julio a octubre se consideran la temporada de quemas.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Expectativas por horizonte y observaciones contrarias a cada una.}
+  \label{tab:expectativas_prediccion}
+  \small
+  \begin{tabular}{p{3.2cm} p{5.3cm} p{5.3cm}}
+    \toprule
+    Situación & Expectativa & Observación contraria \\
+    \midrule
+    1~h & La persistencia se supera por un margen pequeño. & Una ganancia amplia, que obliga a revisar la disponibilidad de las entradas. \\
+    3 a 12~h & La meteorología aporta información a la historia local. & N2 no reduce el error de N1. \\
+    6 a 24~h en la temporada de quemas & Los incendios y el transporte aportan información a la meteorología. & N4 no reduce el error de N2 durante los episodios. \\
+    6 a 24~h fuera de la temporada de quemas & Los incendios y el transporte no aportan de forma apreciable. & N4 reduce el error de N2, lo que sugiere que sus variables representan la época del año. \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Se considera que un nivel aporta información cuando reduce el error respecto del anterior en las tres validaciones y el intervalo del 95\,\% de la diferencia pareada conjunta, obtenido por remuestreo de bloques de siete días, excluye el cero. Una validación complementaria, entrenada de abril a agosto de 2019 y evaluada en septiembre y octubre, permite examinar los niveles N3 y N4 durante la temporada de quemas. El alcance de la comparación corresponde a las temporadas observadas.
 
 \subsection{Particiones temporales}
 \label{sec:particiones_temporales_prediccion}
@@ -802,4 +835,4 @@ Un caso integra el entrenamiento solo si la hora que predice concluye antes del 
 
 Para cada horizonte se calculan el error absoluto medio, la raíz del error cuadrático medio y la reducción relativa del error respecto de la persistencia. Los modelos y niveles se comparan sobre los mismos casos, mediante diferencias pareadas cuya variabilidad se estima por remuestreo de bloques de siete días. Los resultados se presentan para las diez estaciones con registro desde 2019, para el conjunto de once y por separado para Cerrito.
 
-Un episodio se define, en cada estación, como una secuencia de al menos 6~h con concentraciones superiores al percentil 90 de su serie de entrenamiento. El inicio corresponde a sus primeras 6~h, la permanencia a las horas restantes y la disipación a las 6~h posteriores a su término. En cada fase se calculan los mismos errores. Además, se cuentan las superaciones del umbral anticipadas, las omitidas y las falsas alarmas sobre todas las horas evaluadas.
+Un episodio de estación es una secuencia de al menos 6~h con concentraciones superiores al percentil 90 de su serie de entrenamiento. Los episodios que se solapan forman un evento, que se considera regional cuando al menos tres estaciones superan simultáneamente su umbral. El análisis principal corresponde a los eventos regionales y los de menor extensión se presentan por separado. El inicio corresponde a las primeras 6~h de cada episodio, la permanencia a las horas restantes y la disipación a las 6~h posteriores a su término. Por el número de casos, las fases se describen sobre el conjunto del desarrollo y sobre la prueba. En cada fase se calculan los mismos errores. Campus UNA no interviene en los episodios de la segunda partición, por carecer de registros de entrenamiento para fijar su umbral. Además, se cuentan las superaciones del umbral anticipadas, las omitidas y las falsas alarmas sobre todas las horas evaluadas.
