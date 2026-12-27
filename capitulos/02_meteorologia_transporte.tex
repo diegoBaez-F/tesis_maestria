@@ -1,0 +1,147 @@
+\section{Meteorología, incendios y transporte regional}
+\label{sec:meteorologia_transporte}
+
+\subsection{Estabilidad, turbulencia, ciclo diurno y mezcla}
+\label{subsec:estabilidad_turbulencia_mezcla}
+
+La concentración superficial depende de cuánto aerosol se incorpora al aire próximo al suelo, de la profundidad sobre la cual se mezcla y del intercambio con las capas situadas por encima. La estratificación térmica condiciona este intercambio. Una parcela poco desplazada en altura tiende a recuperar su nivel inicial si se vuelve más densa que el entorno al ascender y menos densa al descender. Para comparar densidades a la misma presión se utiliza la temperatura virtual \(T_v\), que incorpora el efecto del vapor de agua sobre la densidad del aire gaseoso. En desplazamientos verticales pequeños, adiabáticos y no saturados, sin condensado y con composición conservada en la parcela, la aproximación con exponente adiabático seco conduce a
+\begin{equation}
+  \theta_v=T_v\left(\frac{p_{\mathrm{ref}}}{p}\right)^{R_d/c_{p,d}},
+  \qquad
+  N_v^2\simeq\frac{g}{\theta_v}\frac{\partial\theta_v}{\partial z}.
+  \label{eq:estabilidad_gradiente_theta_virtual}
+\end{equation}
+\(R_d\) y \(c_{p,d}\) son la constante de gas y el calor específico del aire seco y \(g\) es la aceleración gravitatoria. El gradiente se evalúa en el ambiente. \(N_v^2>0\) indica una respuesta restauradora, \(N_v^2<0\) favorece el crecimiento de la perturbación y un valor cercano a cero exige considerar la incertidumbre del diagnóstico. Una inversión térmica suele favorecer la estabilidad. El diagnóstico de parcelas saturadas requiere incluir cambios de fase y, si permanece en suspensión, el condensado \cite{wallacehobbs2006,stull1988}.
+
+La flotabilidad y la cizalladura pueden generar turbulencia. De día, el calentamiento superficial favorece corrientes ascendentes y mezcla a lo largo de una capa convectiva. La inversión superior modera su crecimiento. Las corrientes que penetran en esa transición pueden incorporar aire exterior a la región mezclada. Por la noche, el enfriamiento junto al suelo suele producir una capa estable poco profunda, con turbulencia que puede ser intermitente si hay cizalladura. Parte del aerosol distribuido durante la tarde puede persistir en una capa residual y volver a incorporarse al crecer la mezcla. Nubes, viento, advección y propiedades de la superficie modifican esta evolución. La Figura~\ref{fig:ciclo_capa_limite} representa un ciclo continental idealizado \cites[pp.~9--17, fig.~1.7]{stull1988}[pp.~398--399, fig.~9.21]{wallacehobbs2006}.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.97\textwidth]{figuras/fig_02_ciclo_capa_limite.pdf}
+  \caption{Ciclo diurno idealizado de la capa límite continental. Se distinguen la capa convectiva, la zona de incorporación en su tope, la capa residual y la capa estable nocturna. Horas y alturas ilustrativas. Elaboración propia basada en Stull y Wallace y Hobbs \cite{stull1988,wallacehobbs2006}.}
+  \label{fig:ciclo_capa_limite}
+\end{figure}
+
+Una parte del transporte turbulento ocurre a escalas menores que la malla. Para una fracción cuyo movimiento sigue al aire en las escalas de mezcla consideradas, un cierre local frecuente relaciona su flujo con el gradiente de la razón másica media \(\widetilde q_f\), ponderada por densidad,
+\begin{equation}
+  J_{f,z}^{\mathrm{turb}}\simeq
+     -\overline{\varrho}_{\mathrm a}K_f\,\partial_z\widetilde q_f,
+  \qquad
+  \widetilde q_f=
+     \frac{\overline{\varrho_{\mathrm a}q_f}}
+          {\overline{\varrho}_{\mathrm a}}.
+  \label{eq:cierre_local_gradiente}
+\end{equation}
+Con \(K_f>0\), en \(\mathrm{m^2\,s^{-1}}\), el flujo se opone al gradiente. La aproximación es más plausible cuando los desplazamientos efectivos son pequeños frente a la escala de variación del gradiente. Una térmica que transporta una anomalía desde la superficie hasta el tope puede requerir una representación no local. La altura de capa límite y los flujos de superficie de WRF caracterizan parte del estado que recibe CHIMERE. La difusión de los trazadores depende además de cómo el modelo químico calcula su propia mezcla. La resolución horizontal limita qué circulaciones y gradientes próximos a una estación pueden representarse \cite{stull1988,menut2021c7,menut2024}.
+
+El efecto de la incorporación puede examinarse en una caja de profundidad \(h>0\), sobre suelo plano, con concentración \(C_m\) uniforme y densidad de aire aproximadamente constante. Si el tope es horizontal y el aire lleva velocidad vertical \(w_i\) en su traza interior, la rapidez relativa del tope es \(e_h=\mathrm dh/\mathrm dt-w_i\). Supóngase que el intercambio lateral compensatorio lleva la concentración \(C_m\), que la salida por el tope lleva también \(C_m\) y que el aire incorporado tiene concentración \(C_e\). Con flujo interfacial no advectivo adicional despreciable y fuentes \(E_f\), pérdida superficial \(D_f\) y fuente interna neta integrada \(\mathcal S_f\), todas por unidad de área, se obtiene
+\begin{equation}
+   h\,\frac{\mathrm dC_m}{\mathrm dt}
+     = E_f-D_f+\mathcal S_f+\max(e_h,0)(C_e-C_m).
+   \label{eq:caja_aerosol_incorporacion_relativa}
+\end{equation}
+La incorporación reduce la concentración cuando el aire exterior contiene menos aerosol y la eleva si contiene más. La subsidencia puede reducir la profundidad de la caja mientras continúa la incorporación relativa. Estas relaciones permiten interpretar el crecimiento de la capa límite junto con la estructura vertical del aerosol. Una concentración derivada de la caja supone mezcla uniforme y flujos conocidos, condiciones que deben verificarse al interpretar una simulación o un episodio \cite[pp.~1016--1017, ecs.~(25.10)--(25.14)]{seinfeld2016}.
+
+\subsection{Circulación regional, chorro de niveles bajos, frentes y trayectorias}
+\label{subsec:circulacion_trayectorias}
+
+Al este de los Andes, el chorro sudamericano de niveles bajos organiza parte del intercambio entre latitudes tropicales y subtropicales. Su posición, intensidad y perfil vertical cambian con el campo de presión, el relieve y la situación sinóptica. Las observaciones de SALLJEX documentan la estructura regional del corredor y la variabilidad de los perfiles. Un flujo de componente norte puede conectar regiones emisoras con el entorno de Paraguay cuando el corredor, la duración del tránsito y la altura del aerosol son compatibles \cite{vera2006salljex,wangfu2004sallj,insel2010andes}.
+
+La cizalladura permite que capas próximas lleven aire de procedencias diferentes. Los frentes pueden producir un giro del viento, modificar la ventilación, elevar aire y alterar la estabilidad y la precipitación durante el episodio. El efecto en superficie depende de qué masa de aire llega, de su carga previa y del intercambio vertical. Un cambio de viento observado junto a un cambio de concentración orienta la interpretación cuando se contrasta con información de trayectoria, lluvia, estructura de capa y coherencia entre estaciones. En particular, la rapidez a diez metros caracteriza ventilación próxima al suelo, mientras que el transporte regional durante muchas horas puede depender del viento en niveles superiores \cite{wallacehobbs2006,vera2006salljex}.
+
+En coordenadas de altura se utiliza \(w=\mathrm Dz/\mathrm Dt\). En coordenadas de presión, la velocidad vertical se expresa como \(\omega=\mathrm Dp/\mathrm Dt\). Para un campo \(p(x,y,z,t)\) diferenciable, la relación cinemática es
+\begin{equation}
+ \omega=\partial_t p+\mathbf u_h\cdot\nabla_h p+w\,\partial_z p.
+ \label{eq:conversion_omega_w}
+\end{equation}
+Aquí \(\nabla_h p\) se evalúa a altura fija. Bajo equilibrio hidrostático, \(\partial_z p\simeq-\varrho_{\mathrm a}g\). La aproximación \(\omega\simeq-\varrho_{\mathrm a}g w\) requiere además que las tendencias de presión a altura fija sean pequeñas frente al término vertical. La elección de coordenada y la altura de llegada son particularmente importantes al comparar perfiles de viento y trayectorias \cite{holton2004}.
+
+En una descripción cinemática, la posición \(\mathbf X(t)\) de una parcela satisface \(\mathrm d\mathbf X/\mathrm dt=\mathbf u(\mathbf X(t),t)\). Una retrotrayectoria parte de la posición de llegada \(\mathbf X_a\), en la hora \(t_a\), y se integra hacia atrás,
+\begin{equation}
+ \mathbf X(t)=\mathbf X_a-\int_t^{t_a}\mathbf u\bigl(\mathbf X(s),s\bigr)\,\mathrm ds,
+ \qquad t<t_a
+ \label{eq:retrotrayectoria_integral}
+\end{equation}
+\cite[Sección~25.4, ecs.~(25.39)--(25.41)]{seinfeld2016}. El campo meteorológico proporciona el viento en puntos y horas discretos. La integración avanza por pasos y requiere estimar la velocidad en la posición que ocupa la parcela, que en general no coincide con un nodo. El recorrido resultante difiere de las líneas de corriente de un instante, con las que coincide sólo si el viento es estacionario \cite[Sección~3.3]{holton2004}. El modelo HYSPLIT efectúa este cálculo en un marco lagrangiano que permite obtener trayectorias y simular además dispersión y deposición. El movimiento vertical puede tomarse de la velocidad vertical del modelo meteorológico, diagnosticarse a partir de la divergencia del viento o ajustarse a la pendiente del terreno. En una simulación del humo del incendio \emph{Camp Fire} de 2018, el cambio de esta opción modificó la altura de la pluma a sotavento más que el cambio del esquema de ascenso o de los datos meteorológicos \cite{li2020eacampfire}.
+
+La incertidumbre de una retrotrayectoria procede del método numérico y de los campos meteorológicos de entrada \cite{mulena2024eapilar}. La resolución de estos campos limita las circulaciones representadas, y el transporte vertical por la convección que no resuelven debe parametrizarse o queda omitido \cite[Sección~8.1.4]{wallacehobbs2006}. La duración, la altura de llegada y el tratamiento vertical determinan además qué flujo se sigue, y un error de posición hace que los pasos siguientes evalúen el viento en otro lugar. Un conjunto de trayectorias calculado con desplazamientos del campo meteorológico muestra la sensibilidad del origen a esas diferencias \cite{mulena2024eapilar}, aunque los errores comunes a todos sus miembros permanecen. En la relación entre fuentes y receptor, el paso de una trayectoria por una región con incendios indica conectividad cinemática potencial. Muchas trayectorias pueden resumirse según el tiempo que permanecen en cada celda, como en la función de contribución potencial de fuentes, que compara las que llegan con concentraciones elevadas con el conjunto \cite[Sección~26.4.1]{seinfeld2016}. Los modelos lagrangianos de partículas ejecutados hacia atrás representan además la turbulencia y estiman la sensibilidad del receptor a las emisiones a partir del tiempo de residencia de las partículas \cite{pisso2019flexpart}. Un cálculo de dispersión describe así la extensión de la nube alrededor del recorrido y puede incluir deposición y transformación \cite{hanna1982dispersion}. Atribuir parte de la concentración de una estación a una fuente exige, además de la conectividad, coincidencia temporal con la emisión y vertical con la pluma, supervivencia durante el tránsito y acoplamiento con el aire muestreado. Estos requisitos delimitan la lectura de las trayectorias frente a la de los campos de concentración de un modelo euleriano.
+
+\subsection{Actividad del fuego, potencia radiativa e inventarios de emisión}
+\label{subsec:actividad_fuego_frp_inventarios}
+
+La detección de fuego activo por VIIRS se basa en el contraste térmico del píxel respecto de su entorno y en pruebas que utilizan el contexto de observación. Un píxel puede contener una parte de un incendio y un incendio puede ocupar varios píxeles o aparecer en varios pasos. La nubosidad, la geometría, el tamaño y la intensidad del foco influyen en la probabilidad de detección. Los recuentos y sus variaciones se interpretan dentro de esa cobertura y de la disponibilidad de los sensores \cite{schroeder2014,nasafirmsviirs,nasafirmsviirsatributos}.
+
+La Tabla~\ref{tab:magnitudes_fuego_emision} reúne las magnitudes y sus soportes.
+\begin{table}[htbp]
+ \centering
+ \small
+ \caption{Magnitudes de actividad del fuego y de emisión particulada.}
+ \label{tab:magnitudes_fuego_emision}
+ \begin{tabular}{@{}p{0.27\textwidth}p{0.26\textwidth}p{0.39\textwidth}@{}}
+ \toprule
+ \raggedright Magnitud & \raggedright Unidad y soporte & \raggedright Interpretación \tabularnewline
+ \midrule
+ \raggedright Detecciones VIIRS & \raggedright Recuento de píxeles detectados por paso o conjunto de pasos. & \raggedright Presencia de anomalías térmicas bajo las condiciones de observación. \tabularnewline
+ \raggedright Potencia radiativa del fuego (FRP) & \raggedright MW por recuperación o densidad de potencia por área si está agregada de esa forma. & \raggedright Tasa estimada de liberación de energía radiativa en el momento observado. \tabularnewline
+ \raggedright Emisión de \(\mathrm{PM}_{2{,}5}\) de GFAS & \raggedright \(\mathrm{kg\,m^{-2}\,s^{-1}}\) en una celda y un intervalo del inventario. & \raggedright Flujo estimado mediante radiancia de fuego, equivalentes de combustión y factores de emisión. \tabularnewline
+ \bottomrule
+ \end{tabular}
+\end{table}
+
+La potencia tiene dimensión de energía por tiempo. Su integración temporal produce energía radiativa, siempre que el esquema de integración represente la evolución entre observaciones. Sumar valores de FRP de varios pasos produce un total de potencias observadas bajo ese muestreo. GFAS utiliza observaciones de FRP, correcciones de cobertura, conversiones a tasa de combustión y factores por tipo de combustible para estimar el flujo de emisión de cada especie. El fundamento del inventario y el producto específico se documentan en Kaiser et al.\ y CAMS \cite{kaiser2012,cams2022gfas}. Por tanto, se pueden contrastar patrones espaciales, diarios o estacionales entre actividad observada y emisiones estimadas, especificando dominio, ventana y malla comunes.
+
+Si \(e_{j,d}\) es el flujo medio diario de emisión en la celda \(j\) y el día \(d\), la masa de un dominio que cubre un área \(A_j\) dentro de cada celda se aproxima por
+\begin{equation}
+   M_{\mathrm{emitida}}=\sum_{j,d} e_{j,d}\,A_j\,\Delta t_d.
+   \label{eq:integracion_masa_emision_gfas}
+\end{equation}
+La expresión requiere \(A_j\) en \(\mathrm{m^2}\), \(\Delta t_d\) en segundos, días comparables y una regla explícita para celdas parciales. Una proporción de celdas resume frecuencia sobre la malla. La proporción de área pondera por la superficie geográfica representada. La diferencia importa en una malla angular y al recortar dominios. Un mapa de masa emitida describe dónde se introdujo aerosol en el modelo o inventario. El vínculo con un receptor depende del transporte posterior.
+
+\subsection{Inyección, transporte por altura y remoción}
+\label{subsec:inyeccion_transporte_remocion}
+
+La flotabilidad de una pluma de incendio y el ambiente estratificado condicionan el ascenso del humo. La fuente debe distribuirse verticalmente para calcular su transporte. El tope de pluma, la altura de máxima inyección y una altura media son descriptores con definiciones distintas. Una altura media ponderada por emisión resume una distribución de alturas. Una fracción de masa por encima de un nivel requiere integrar un perfil de emisión. Las estimaciones de altura de GFAS y los perfiles que aplica CHIMERE deben identificarse por separado \cite{freitas2007plumerise,remy2017,menut2021c7}.
+
+Si una parte del flujo se introduce en superficie, \(E_{f,\mathrm{sup}}\), y otra se reparte en volumen, \(E_{f,\mathrm{vol}}\), la normalización del perfil \(g_f(z)\) garantiza el balance de la fuente,
+\begin{equation}
+ E_{f,\mathrm{tot}}=E_{f,\mathrm{sup}}+E_{f,\mathrm{vol}},
+ \qquad
+ s_{\mathrm{iny},f}(z)=E_{f,\mathrm{vol}}g_f(z),
+ \qquad
+ g_f\geq0,\quad \int_{J_{\mathrm{iny}}}g_f(z)\,\mathrm dz=1 .
+ \label{eq:particion_emision_aerosol}
+\end{equation}
+Las tasas \(E\) se expresan en \(\mathrm{kg\,m^{-2}\,s^{-1}}\) y \(g_f\) en \(\mathrm{m^{-1}}\). Su producto da una fuente volumétrica en \(\mathrm{kg\,m^{-3}\,s^{-1}}\). La fracción de la emisión volumétrica situada por encima de un nivel se obtiene integrando \(g_f\) sobre esa parte del intervalo de inyección. Después de la emisión, la distribución de masa evoluciona por transporte, mezcla, transformación y pérdidas.
+
+Para un estrato \(\mathcal Z=[z_1,z_2]\) y una sección de normal horizontal \(\mathbf n\), el contenido de aerosol por unidad de superficie y el flujo advectivo normal por unidad de anchura se expresan como
+\begin{equation}
+ I_{f,\mathcal Z}=\int_{z_1}^{z_2}\overline\rho_f\,\mathrm dz,\qquad
+ G_{f,\mathcal Z,n}^{\mathrm{adv}}=
+ \int_{z_1}^{z_2}\overline\rho_f\,\widetilde{\mathbf u}_h\cdot\mathbf n\,\mathrm dz.
+ \label{eq:contenido_flujo_aerosol_estrato}
+\end{equation}
+El flujo depende del solapamiento vertical de masa y viento. Su signo puede cambiar con el perfil de aerosol aun si la masa total y el perfil de viento se mantienen. Si hay transporte en sentidos opuestos, puede integrarse por separado la parte positiva y la negativa antes de calcular el flujo neto. Un flujo neto pequeño admite flujos brutos apreciables. La Figura~\ref{fig:solapamiento_vertical_aerosol} ilustra estas posibilidades para un receptor hipotético. En la simulación, la distancia al suelo, la mezcla y la estructura de la capa receptora condicionan si una pluma elevada afecta la concentración superficial.
+
+\begin{figure}[htbp]
+ \centering
+ \includegraphics[width=0.97\textwidth]{figuras/fig_02_solapamiento_vertical.pdf}
+ \caption{Solapamiento vertical entre viento y aerosol. Los tres casos conservan el perfil de viento y la carga de aerosol de la columna. La redistribución vertical de esta carga modifica el flujo advectivo normal, cuyo sentido positivo apunta hacia un receptor hipotético. Elaboración propia.}
+ \label{fig:solapamiento_vertical_aerosol}
+\end{figure}
+
+La deposición seca transfiere partículas a superficies mediante difusión, intercepción, impactación, sedimentación y retención al contacto. La velocidad de deposición efectiva depende del tamaño, de las propiedades de la superficie y de las condiciones de transferencia. Con suelo fijo y eje vertical ascendente, una condición de frontera que separa emisión y deposición es
+\begin{equation}
+ F_{f,z}(0^+)=E_{f,\mathrm{sup}}-D_f,\qquad
+ D_f=v_{d,f}C_{f,\mathrm{ref}}\geq0 ,
+ \label{eq:frontera_deposicion_seca}
+\end{equation}
+donde la concentración de referencia se evalúa a una altura especificada. La sedimentación es una velocidad relativa al aire dentro del volumen. La velocidad \(v_{d,f}\) relaciona un flujo hacia la superficie con una concentración de referencia. En la remoción húmeda, el aerosol puede incorporarse a los hidrometeoros dentro o debajo de la nube. Parte puede volver al aire al evaporarse los hidrometeoros. La deposición terminal depende de cuánto material captado alcanza la superficie \cite{seinfeld2016}.
+
+Para una masa etiquetada sin aportes posteriores, con selección conservada o con sus cambios contabilizados, una tasa efectiva de pérdidas terminales \(\lambda_f(t)\) no negativa e integrable produce la supervivencia
+\begin{equation}
+ \frac{m_f(t)}{m_f(t_0)}
+  =\exp\!\left[-\int_{t_0}^t\lambda_f(r)\,\mathrm dr\right],
+ \qquad m_f(t_0)>0 .
+ \label{eq:supervivencia_masa_aerosol}
+\end{equation}
+La intensidad de la remoción depende del trayecto y del tiempo de exposición. Las tasas se pueden sumar cuando representan vías terminales distintas para la misma masa. Si diferentes partes de la pluma siguen trayectorias distintas, su supervivencia conjunta se calcula promediando los factores de supervivencia ponderados por la masa inicial. Esta descripción permite interpretar la lluvia en ruta y los diagnósticos de deposición junto con los perfiles de viento y aerosol. Una concentración superficial resulta del balance entre esos procesos, las condiciones de contorno y el intercambio con el aire de la capa receptora.

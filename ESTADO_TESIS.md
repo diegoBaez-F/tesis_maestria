@@ -37,7 +37,7 @@ Este mapa actualiza los estados históricos de las entradas siguientes. Registro
 
 | Bloque | Incorporación | Validación y continuidad |
 |---|---|---|
-| Capítulo 2 | Fundamentos atmosféricos y matemático-computacionales incorporados | Aprobaciones y validaciones específicas según registros. Validación externa integral C4–C7 diferida; pendientes editoriales/técnicos generales vigentes. |
+| Capítulo 2 | **Provisional** desde el 27/12: reestructuración en §§2.1–2.6 incorporada | Revisión y aprobación del autor pendientes. Ver «Capítulo 2 provisional · 27 de diciembre de 2026». |
 | Capítulo 3, §§3.1–3.5 | Incorporado, revisado y sintetizado | U01–U07 con cierres documentados; preservar sus alcances y la síntesis aprobada de brechas. |
 | 4.1 | Diseño e H1–H3 incorporados | Dictamen sobre formulaciones ampliadas preservado; desarrollo experimental pendiente. |
 | 4.2.1 | FIUNA incorporada con aprobación preliminar | Dictamen independiente documentado; cotejos de metadatos y bitácoras diferidos. |
@@ -107,6 +107,14 @@ Este mapa actualiza los estados históricos de las entradas siguientes. Registro
 
 - **§5.3.1 aprobada y consolidada.** Se incorporaron las Figuras 5.12–5.13 sobre la variabilidad de VIIRS y la distribución de las emisiones de GFAS en septiembre de 2019, 2020 y 2024. Se conservó la Tabla 5.6 con los resultados anuales y se distinguieron las proporciones de celdas y de área. El [extracto de revisión](notas/REVISION_5_3_1.pdf) reúne las páginas impresas 241–243.
 - **Punto exacto de continuación: §5.3.2, «Contraste interinstrumental entre FIRMS/VIIRS y GFAS v1.2», en `capitulos/04_resultados.tex` (`sec:res_contraste_firms_gfas`, p. 243).** Cotejar la Tabla 5.7 y la Figura 5.14 con la Tabla 03 del [expediente de incendios y emisiones](https://github.com/diegoBaez-F/investigacion_tesis/tree/2ed61fc/CARACTERIZACION_DATOS/GFAS/CARACTERIZACION_INCENDIOS_FIRMS_GFAS), para el período 2019–2020. La revisión debe distinguir la concordancia por celda-día, la agregación regional, las anomalías respecto del mes calendario y la comparación con la masa estimada de PM₂,₅. La §5.3.3 conserva su estado previo.
+
+## Capítulo 2 provisional · 27 de diciembre de 2026
+
+- **El capítulo 2 incorporado es provisional y no está aprobado.** Sustituye, por instrucción del autor, al capítulo anterior (§§2.1–2.6 del commit `3fd9502`) por los borradores reestructurados de `investigacion_tesis/MARCO_TEORICO/REESTRUCTURACION_PROPUESTA/BORRADORES/`. Los registros de cambios de cada sección están en esa carpeta. El texto anterior se recupera del historial de Git.
+- Las aprobaciones, validaciones y números de ecuación, figura, tabla y página que las entradas anteriores atribuyen al capítulo 2 corresponden al texto reemplazado y no se trasladan al provisional.
+- Estructura: `capitulos/02_marco_teorico.tex` incluye `02_aerosol_observacion`, `02_meteorologia_transporte`, `02_wrf_chimere`, `02_series_pronostico`, `02_modelos_aprendizaje` y `02_evaluacion_validacion`.
+- **Retrotrayectorias (§2.2.2) y cita de HYSPLIT (§4.4.3):** se apoyan en obras de la biblioteca local; HYSPLIT se cita mediante Li et al. (2020). **Pendiente:** Stein et al. (2015) y Draxler y Hess no están en la biblioteca y no se citan; el esquema numérico propio de HYSPLIT no se describe.
+- **Pendientes:** revisión del autor; cotejo de las citas heredadas que los registros marcan como no verificadas; decisión sobre los desarrollos trasladables a anexo; Las figuras del capítulo provisional son de elaboración propia.
 
 ## Estado actual de la redacción
 

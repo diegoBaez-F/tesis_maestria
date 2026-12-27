@@ -1,0 +1,162 @@
+\section{Series temporales y formulación del pronóstico}
+\label{sec:fundamentos_pronostico}
+
+La tarea predictiva de la tesis es estimar por estación la concentración superficial media de \(\mathrm{PM}_{2{,}5}\) en una hora futura. Las concentraciones se representan en una retícula horaria UTC y se expresan en \(\mu\mathrm{g}\,\mathrm{m}^{-3}\). Cada comparación corresponde a un origen, un horizonte y un intervalo de verificación. Las regularidades de la serie orientan qué información conviene examinar, mientras que el momento en que dicha información se vuelve accesible determina si puede utilizarse para un pronóstico. Bajo estas condiciones, la contribución predictiva de una covariable se evalúa frente a una referencia que dispone de la historia de las concentraciones. La formulación se aplica por horizonte y permite distinguir el pronóstico de la estimación retrospectiva con reconstrucciones atmosféricas.
+
+\subsection{Dependencia, ciclos, regímenes y soporte}
+\label{subsec:dependencia_ciclos_soporte}
+
+Sea \(Y_{s,n}\) el registro horario de la estación \(s\) y \(I_n=[t_n-\Delta t,t_n)\) su soporte nominal, con \(\Delta t=1\,\mathrm h\). La toma de lecturas y su transformación en un dato analizable pueden representarse mediante
+\begin{equation}
+ \mathbf R_{s,n}=\mathsf H_{s,n}(\mathcal X,\mathcal U),
+ \qquad Y_{s,n,v}=\mathsf P_{s,n,v}(\mathbf R_{s,n},\mathcal U).
+ \label{eq:operador_registro_temporal}
+\end{equation}
+\(\mathcal X\) reúne el estado físico pertinente y \(\mathcal U\) las condiciones instrumentales y de procesamiento. \(\mathsf H\) representa la adquisición y \(\mathsf P\) la transformación aplicable a la versión \(v\). Si las entradas se representan como elementos aleatorios, las aplicaciones se suponen medibles. El soporte depende de la integración y de las lecturas que intervienen. Una media de una hora con cobertura incompleta representa en principio el soporte observado bajo la regla de agregación. Las marcas, los tramos válidos y la versión utilizada se conservan como atributos distintos del valor de concentración.
+
+Un proceso estocástico es una familia de variables aleatorias \(\{Y_{s,n}\}_{n\in\mathcal T}\) definidas sobre un mismo espacio de probabilidad \((\Omega,\mathcal F,\mathbb P)\) e indexadas, en este caso, por la retícula horaria \(\mathcal T\). Para un resultado \(\omega\), la sucesión \(n\mapsto Y_{s,n}(\omega)\) es una trayectoria, y el registro disponible es un segmento finito, posiblemente incompleto, de una de ellas \cite{brockwell2016}. El proceso es estrictamente estacionario si sus leyes finito-dimensionales son invariantes ante desplazamientos,
+\begin{equation}
+ (Y_{s,n_1},\ldots,Y_{s,n_k})
+ \overset{d}{=}
+ (Y_{s,n_1+r},\ldots,Y_{s,n_k+r}),
+ \label{eq:c2_estacionariedad_estricta}
+\end{equation}
+para todo \(k\ge1\), todos los índices \(n_1,\ldots,n_k\) y todo desplazamiento \(r\) que los mantenga en \(\mathcal T\). Con segundos momentos finitos, esta propiedad implica la estacionariedad débil. El recíproco no vale en general, aunque sí para procesos gaussianos, cuyas leyes quedan determinadas por las medias y las covarianzas \cite{shumway2011}.
+
+Para un proceso de segundo orden, la dependencia entre dos registros de una estación se describe mediante \(K_s(m,n)=\operatorname{Cov}(Y_{s,m},Y_{s,n})\). La estacionariedad débil exige media constante, segundos momentos finitos y covarianza que dependa sólo del desfase. Bajo esas hipótesis, \(\gamma_s(\ell)=K_s(n+\ell,n)\) y \(r_s(\ell)=\gamma_s(\ell)/\gamma_s(0)\) si \(\gamma_s(0)>0\). Para dos componentes o estaciones, la convención
+\begin{equation}
+  \Gamma_{ij}(\ell)=\operatorname{Cov}(Y_{i,n+\ell},Y_{j,n}),
+  \qquad
+  \Gamma_{ij}(-\ell)=\Gamma_{ji}(\ell)
+  \label{eq:covarianza_correlacion_desfase}
+\end{equation}
+sitúa a \(j\) antes de \(i\) cuando \(\ell>0\). La simetría se aplica al intercambiar componentes y signo del desfase. Un máximo a un desfase caracteriza sincronía lineal bajo el soporte considerado. Para interpretarlo como propagación se necesitan evidencia de transporte y un examen de los forzantes comunes \cite{shumway2011,brockwell2016}.
+
+El ciclo diurno puede producir autocorrelación incluso cuando las desviaciones alrededor de la fase tienen poca persistencia. Si \(d(n)\) denota la fase de hora y régimen estacional, se puede representar \(Y_{s,n}=m_s(d(n))+Z_{s,n}\). Un perfil \(m_s\) calculado en un período de desarrollo permite describir la dependencia en \(Z_{s,n}\) y compararla con la de los niveles. Restar ese perfil no garantiza que la covarianza o la distribución residual sean invariantes. En los resultados de FIUNA se examinan tanto los niveles como las anomalías por fase y los incrementos a varios horizontes. Estas cantidades distinguen recurrencia horaria, persistencia de fondo y transiciones de episodios, que pueden presentar escalas diferentes. Si el perfil se usa como transformación predictiva, su estimación debe respetar el corte de información.
+
+La autocorrelación parcial al desfase \(\ell\) se interpreta, para una serie débilmente estacionaria, como la correlación entre los residuos de proyectar linealmente \(Y_{s,n}\) y \(Y_{s,n+\ell}\) sobre los retardos intermedios y una constante. Su definición requiere varianzas residuales positivas. Separa la asociación lineal entre extremos de la que puede explicarse a través de los retardos intermedios. Para estimarla con ventanas completas en una serie con huecos, se explicita la población de ventanas elegibles. La comparación con la autocorrelación por pares atiende a ese cambio de soporte \cite{shumway2011,brockwell2016}.
+
+La agregación puede introducir dependencia incluso con entradas incorrelacionadas. Sean \(U_j\) registros de media cero y varianza \(\sigma_U^2\) constante, incorrelacionados a desfases distintos de cero. Si \(W_n=M^{-1}\sum_{j=0}^{M-1}U_{nd+j}\) promedia \(M\) posiciones y avanza \(d\) posiciones por registro, el número de términos compartidos determina
+\begin{equation}
+  \operatorname{Cov}(W_n,W_{n+\ell})
+    =\sigma_U^2\,\frac{(M-d|\ell|)_+}{M^2},
+  \qquad (x)_+=\max(x,0).
+  \label{eq:autocovarianza_ventanas_solapadas}
+\end{equation}
+La forma de la covarianza se obtiene al expandir la doble suma. Sólo contribuyen las posiciones coincidentes. El caso ilustra por qué deben distinguirse una serie de horas contiguas y una variable construida con medias móviles. La respuesta instrumental, los intervalos de integración y los faltantes pueden modificar la dependencia observada respecto de ese ejemplo \cite{shumway2011,brockwell2016}.
+
+Sea \(R_{s,n}\) un indicador de disponibilidad de una observación admisible. Una estimación a desfase \(\ell\) por pares usa los índices para los que \(R_{s,n}R_{s,n+\ell}=1\). El número de pares, el período y el régimen de esos índices cambian con \(\ell\). Una covarianza calculada sobre pares observables describe ese soporte. Su extrapolación a todos los pares de la población requiere hipótesis sobre el mecanismo de disponibilidad. En particular, una serie con huecos debe conservar la retícula original para mantener el significado temporal del desfase. La persistencia de concentraciones elevadas, el muestreo concurrente entre estaciones y la comparación entre niveles y anomalías requieren documentar su cobertura.
+
+La convergencia de promedios de una sola trayectoria requiere condiciones adicionales a la estacionariedad de segundo orden. Con media constante y autocovarianza sumable en valor absoluto, la varianza de la media de \(N\) observaciones contiguas es
+\begin{equation}
+ \operatorname{Var}(\bar Y_{s,N})
+ =\frac{1}{N}\left[
+   \gamma_s(0)+2\sum_{\ell=1}^{N-1}\left(1-\frac{\ell}{N}\right)\gamma_s(\ell)\right].
+ \label{eq:media_temporal_varianza}
+\end{equation}
+La varianza tiende a cero bajo esas condiciones. Para la convergencia de una autocovarianza muestral deben poder promediarse también los productos a cada desfase. La estacionariedad estricta, ergodicidad e integrabilidad de las funciones pertinentes constituyen una vía para justificarlo con el teorema ergódico. Al usar soportes incompletos, el límite puede corresponder a una población condicionada por la disponibilidad. Estas propiedades explican por qué una sucesión extensa de horas consecutivas no equivale a una colección del mismo número de episodios independientes \cite{durrett2019,brockwell2016}.
+
+\subsection{Origen, corte, emisión, disponibilidad y procedencia}
+\label{subsec:origen_corte_disponibilidad}
+
+Sea \(t_n\) el cierre nominal de la última hora de referencia, \(u_n\) el corte de información y \(e_n\geq u_n\) el instante de emisión. Para un horizonte entero \(h>0\), el objetivo \(Y_{s,n,h}\) es la versión de verificación del registro de la estación en
+\begin{equation}
+ I_{n,h}=[a_{n,h},b_{n,h})
+        =[t_n+(h-1)\Delta t,\ t_n+h\Delta t).
+ \label{eq:c2_objetivo_relojes}
+\end{equation}
+Los horizontes nominales definidos en la tesis son \(1,3,6,12\) y \(24\) horas respecto de la marca de cierre. La antelación al inicio efectivo del soporte es \(a_{n,h}-e_n\). La antelación a su fin es \(b_{n,h}-e_n\). Un resultado emitido dentro de \(I_{n,h}\) anticipa parte de la hora. Si la emisión se produce una vez concluido el intervalo, se estima una hora pasada, aunque el registro de referencia aún no esté disponible. La Figura~\ref{fig:c2_relojes} ilustra la diferencia entre la validez de un dato y el momento en que se puede usar.
+
+\begin{figure}[htbp]
+ \centering
+ \includegraphics[width=0.98\textwidth]{figuras/fig_02_relojes_pronostico.pdf}
+ \caption{Ejemplo de cronología de un pronóstico. La banda indica la hora objetivo. Una información válida durante la verificación puede haber llegado al corte, mientras que una observación de una hora anterior puede recibirse tras la emisión. Horarios ilustrativos. Elaboración propia.}
+ \label{fig:c2_relojes}
+\end{figure}
+
+Para formalizar esta disponibilidad, considérese un catálogo numerable de mensajes. El mensaje \(i\) tiene contenido \(D_i\) y hora de acceso efectivo \(A_i\), que puede ser \(+\infty\) si queda sin acceso. Cada versión se trata como un mensaje distinto. Con información inicial \(\mathcal K_0\), se define
+\begin{equation}
+ W_i(u)=
+ \begin{cases}
+ (A_i,D_i),& A_i\le u,\\
+ \bot,& A_i>u,
+ \end{cases}
+ \qquad
+ \mathcal G_u^{\mathrm{disp}}
+    =\mathcal K_0\vee\sigma\bigl(W_i(u):i\in\mathcal J\bigr).
+ \label{eq:c2_mensajes_filtracion}
+\end{equation}
+El símbolo \(\bot\) representa ausencia de mensaje. Con marcas y contenidos medibles, las restricciones a los sucesos \(\{A_i\le u\}\) y \(\{A_i>u\}\) hacen medible \(W_i(u)\). Si \(u'\le u\), se recupera \(W_i(u')\) de \(W_i(u)\) mediante una nueva restricción del acceso. En consecuencia, \(\mathcal G_{u'}^{\mathrm{disp}}\subseteq\mathcal G_u^{\mathrm{disp}}\): la información forma una filtración \cite[Secciones~1.3 y~1.7]{durrett2019}\cite{williams1991}.
+
+Para una regla conjuntamente medible \(f_h\), las características \(\Phi_{s,n}\) y el ajuste \(\widehat\theta_n\) deben poder determinarse con la información al corte,
+\begin{equation}
+  \widehat Y_{s,n,h}=f_h(\widehat\theta_n,\Phi_{s,n}),
+  \qquad
+  \sigma(\widehat\theta_n,\Phi_{s,n})\subseteq
+                         \mathcal G_{u_n}^{\mathrm{disp}}.
+  \label{eq:c2_prediccion_medible}
+\end{equation}
+La medibilidad conjunta permite componer las aplicaciones y asegura que el valor emitido pertenece a esa información. La verificación empírica de la admisibilidad requiere además conocer qué versiones se consultaron y cómo se estimaron las transformaciones del ajuste. Una observación, su versión corregida y un reanálisis pueden referirse a la misma hora y haber llegado en momentos distintos. Un campo pronosticado puede tener validez futura y estar disponible al corte, con la inicialización y la anticipación que correspondan. La ausencia de hora verificable de acceso para un producto retrospectivo restringe su interpretación como predictor operativo.
+
+En un pronóstico, tanto la historia de concentraciones como la meteorología y los indicadores de incendios o transporte deben respetar esa procedencia. En una estimación retrospectiva, una reconstrucción puede aportar información sobre las concentraciones de un episodio separado del ajuste. Su evaluación como pronóstico requiere además que el campo y los insumos que lo generaron hubieran estado accesibles al corte. La misma variable puede por ello sustentar un diagnóstico retrospectivo y quedar fuera de una tarea de emisión anticipada.
+
+\subsection{Estimando por horizonte, pérdidas y referencias}
+\label{subsec:estimando_perdidas_referencias}
+
+Para una estación, un horizonte y una población de orígenes elegibles, se busca una acción \(a\) que minimice el riesgo condicional \(\mathbb E[L(Y_{s,n,h},a)\mid\mathcal G_{u_n}^{\mathrm{disp}}]\). La pérdida determina la propiedad de la distribución que se estima. Con segundo momento finito y \(\widehat Y\) cuadrado-integrable y medible al corte, si \(m=\mathbb E[Y_{s,n,h}\mid\mathcal G_{u_n}^{\mathrm{disp}}]\), la propiedad de ortogonalidad de la esperanza condicional da
+\begin{equation}
+ \mathbb E[(Y_{s,n,h}-\widehat Y)^2]
+    =\mathbb E[(Y_{s,n,h}-m)^2]+\mathbb E[(m-\widehat Y)^2].
+ \label{eq:c2_riesgo_cuadratico}
+\end{equation}
+La identidad sigue al expandir el cuadrado. El término cruzado se anula al condicionar, porque \(m-\widehat Y\) es medible y \(\mathbb E[Y_{s,n,h}-m\mid\mathcal G_{u_n}^{\mathrm{disp}}]=0\). La media condicional minimiza el riesgo cuadrático. En pérdida absoluta, una mediana condicional minimiza el riesgo si el primer momento es finito. Para la pérdida cuantílica \(\rho_\tau(r)=r(\tau-\mathbf 1_{\{r<0\}})\) con \(r=Y-a\) y \(0<\tau<1\), un minimizador satisface
+\begin{equation}
+ F_{Y\mid\mathcal G}(a^-)\leq\tau\leq F_{Y\mid\mathcal G}(a).
+ \label{eq:c2_pinball_cuantiles}
+\end{equation}
+Las desigualdades contemplan átomos y posibles intervalos de minimizadores. Estos objetivos son alternativas matemáticas. La pertinencia de cada pérdida depende de si el experimento estima un nivel central, un cuantil o una probabilidad de excedencia \cite{williams1991,gneiting2010point,gneitingraftery2007}.
+
+Cambiar el soporte o la escala de \(Y\) cambia en general el estimando. Una media de horas consecutivas puede reconstruirse con medias de bloques alineados y completos. Su ley condicional depende de la distribución conjunta de las horas. En particular, sea \(Z=\log(Y+b)\), con \(Y+b>0\) y momento exponencial condicional finito. La media en escala original es \(\mathbb E[\exp Z\mid\mathcal G]-b\), en general diferente de \(\exp(\mathbb E[Z\mid\mathcal G])-b\). El efecto se sigue de la convexidad de la exponencial. La elección entre modelar directamente la escala física o transformar requiere conservar el estimando y evaluar en la escala declarada. Un promedio móvil de veinticuatro horas para un horizonte corto puede contener horas pasadas conocidas. Su dificultad predictiva y su soporte difieren de los de la hora futura que constituye la tarea principal.
+
+Si \(\mathcal G_0\subseteq\mathcal G_1\) representan, respectivamente, la historia admisible y esa historia ampliada con variables exógenas, la propiedad de torre y la descomposición cuadrática dan
+\begin{equation}
+  R_0^*-R_1^*=
+   \mathbb E\!\left[
+    \bigl(\mathbb E[Y\mid\mathcal G_1]
+         -\mathbb E[Y\mid\mathcal G_0]\bigr)^2\right]\ge0 .
+  \label{eq:valor_informacion_pronostico}
+\end{equation}
+\(R_j^*\) es el riesgo cuadrático ideal sobre una misma población y variable objetivo. La igualdad indica que la información adicional no cambia la media condicional en esa población. Una regla ajustada puede perder precisión al añadir covariables debido al tamaño de muestra, al ajuste, a datos faltantes o a cambios de régimen. El aporte observado se contrasta por diferencias de pérdidas en comparaciones controladas y por horizonte. La identidad ideal aporta la definición de valor informativo y no identifica el desempeño de un algoritmo particular \cite{williams1991,hastie2009c3}.
+
+La identidad anterior describe capacidad predictiva en una población, con una pérdida, un horizonte y una información de partida determinados. Que una covariable reduzca el error no implica que modificarla cambiaría la concentración. La mejora puede provenir de un forzante meteorológico común, de una asociación propia del período o de que la covariable resume otra no observada. A la inversa, la ausencia de mejora no descarta un efecto físico, cuya señal puede estar ya contenida en la historia o quedar oculta por el error de estimación. Una interpretación causal requiere supuestos adicionales sobre el mecanismo y un diseño que permita separar explicaciones alternativas.
+
+La referencia de persistencia utiliza el último registro horario comparable disponible al corte. Si la observación del origen \(Y_{s,n}\) está disponible, su error al horizonte \(h\) es el incremento \(Y_{s,n+h}-Y_{s,n}\). En un modelo débilmente estacionario centrado, con observación inmediata y \(\gamma_s(0)>0\), la pérdida cuadrática esperada de esta referencia es
+\begin{equation}
+  \mathbb E[(Y_{s,n+h}-Y_{s,n})^2]
+    =2\gamma_s(0)\,[1-r_s(h)] .
+  \label{eq:riesgo_persistencia_estacionaria}
+\end{equation}
+Su cálculo real se hace sobre los orígenes y versiones admisibles. Una referencia de fase diaria usa el último registro comparable de la misma fase disponible al corte. Para una retícula completa de ciclo \(p_d\) y disponibilidad inmediata, el último índice homólogo que no excede \(n\) es
+\begin{equation}
+  n+h-p_d\left\lceil h/p_d\right\rceil .
+  \label{eq:c3_homologo}
+\end{equation}
+En una serie horaria con ciclo diario, \(p_d=24\). Si hay retrasos o ausencias, la búsqueda se restringe a homólogos válidos recibidos al corte y su cobertura se registra. Los modelos autorregresivos proporcionan referencias de complejidad intermedia. Un modelo AR\((p)\) para una estación escribe
+\begin{equation}
+ Y_{s,n+1}=c_s+\sum_{i=1}^{p}\phi_{s,i}\,Y_{s,n+1-i}+\varepsilon_{s,n+1},
+ \label{eq:c2_ar}
+\end{equation}
+donde la innovación tiene media nula condicionada a la historia \(\sigma(Y_{s,m}:m\le n)\) y varianza finita y constante. Bajo estos supuestos, la suma que precede a \(\varepsilon_{s,n+1}\) es la media condicional a un paso. Si las raíces de \(1-\sum_{i=1}^{p}\phi_{s,i}z^i\) tienen módulo mayor que uno, existe una solución débilmente estacionaria que depende sólo de las innovaciones presentes y pasadas. Si las innovaciones son además independientes e idénticamente distribuidas, esa solución es estrictamente estacionaria \cite{brockwell2016,shumway2011}.
+
+Un modelo ARX\((p,q)\) añade un vector de covariables \(\mathbf X_{s,m}\) con \(q\) retardos,
+\begin{equation}
+ Y_{s,n+1}=c_s+\sum_{i=1}^{p}\phi_{s,i}\,Y_{s,n+1-i}
+   +\sum_{j=1}^{q}\boldsymbol\beta_{s,j}^{\mathsf T}\mathbf X_{s,n+1-j}
+   +\varepsilon_{s,n+1}.
+ \label{eq:c2_arx}
+\end{equation}
+Supone una relación lineal en los parámetros, coeficientes estables en el período de ajuste y aplicación, momentos de segundo orden finitos e innovación de media nula condicionada a la historia conjunta \(\sigma(Y_{s,m},\mathbf X_{s,m}:m\le n)\). Esta condición es secuencial y no exige exogeneidad estricta respecto de las covariables futuras. La identificación de los coeficientes requiere además regresores sin dependencia lineal exacta. La estabilidad del polinomio autorregresivo no basta para la estacionariedad de \(Y\), que depende también del comportamiento de las covariables. Los retardos escritos suponen que sus valores ya se recibieron al corte. En caso contrario, la regla debe formularse con los últimos registros disponibles. Los coeficientes \(\boldsymbol\beta_{s,j}\) describen asociaciones condicionales y no constituyen por sí solos efectos causales.
+
+A varios pasos, la aplicación recursiva de estos modelos requiere que las covariables futuras procedan de predicciones admisibles o se integren respecto de su distribución condicional. El ajuste directo por horizonte estima una regla distinta con la información del origen. Las observaciones realizadas después del corte forman parte de la verificación, según su función definida \cite{wilks2006,brockwell2016}.
+
+En una comparación a horizonte fijo, ambas reglas se evalúan sobre pares estación--origen con emisión y objetivo verificable para las dos, dejando constancia de la cobertura de cada una. Pérdidas pareadas sobre ese soporte permiten interpretar una diferencia sin mezclar horas de distinta dificultad. La generalización a otros orígenes, estaciones o episodios depende de la población efectivamente representada. El diseño cronológico y la incertidumbre de las diferencias de desempeño corresponden al bloque de validación.

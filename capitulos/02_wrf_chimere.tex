@@ -1,0 +1,235 @@
+\section{Modelización WRF--CHIMERE y observables}
+\label{sec:modelizacion_wrf_chimere}
+
+El sistema considerado combina el núcleo meteorológico ARW de WRF 4.3.3 con el modelo de transporte químico CHIMERE v2023r3. WRF calcula la evolución de la atmósfera, incluidas las variables que gobiernan el movimiento del aerosol y sus intercambios con la superficie. CHIMERE usa esos campos para integrar las concentraciones de gases y partículas junto con las emisiones y las condiciones químicas de contorno. La configuración del dominio, los inventarios y la sucesión de bloques de simulación corresponden a Metodología. Aquí se desarrolla la relación entre los balances físicos, su integración numérica y las magnitudes que se comparan con las observaciones \cite{wrfguia43,chimere2023r3manual}.
+
+\subsection{WRF--ARW, estado meteorológico y procesos de submalla}
+\label{subsec:fundamentos_wrf_arw}
+
+\paragraph{Termodinámica y coordenada de masa.}
+La atmósfera se representa como un fluido compresible en rotación. La relación \(\theta=T(p_0/p)^{R_d/c_{p,d}}\) define la temperatura potencial seca a partir de la presión total gaseosa \(p\). Esta variable elimina el cambio de temperatura por compresión o expansión adiabática seca. En aire húmedo, el vapor modifica la densidad del gas, y el condensado añade carga a la parcela. La temperatura potencial virtual usada para diagnosticar flotabilidad en la sección anterior y la variable termodinámica de la ecuación de estado de ARW responden a definiciones distintas. Si \(r_v\) es la masa de vapor por unidad de masa de aire seco, ARW emplea \(\theta_m=\theta(1+R_vr_v/R_d)\) en la formulación húmeda. Esta elección permite escribir la ecuación de estado del gas a partir del volumen específico del aire seco \(\alpha_d=1/\varrho_d\). Con \(\varrho_d\) densidad de aire seco y \(\gamma_d=c_{p,d}/c_{v,d}\),
+\begin{equation}
+ p=\varrho_d R_d T(1+R_v r_v/R_d)
+   =p_0\left(\frac{R_d\theta_m}{p_0\alpha_d}\right)^{\gamma_d}.
+ \label{eq:wrf_estado_termodinamico}
+\end{equation}
+La segunda igualdad se obtiene al sustituir \(T=\theta(p/p_0)^{R_d/c_{p,d}}\) y usar \(c_{p,d}-c_{v,d}=R_d\) con calores específicos secos constantes. Para el momento se usa el volumen específico de la parcela \(\alpha=\alpha_d/(1+r_v+\sum_\ell r_\ell)\), donde \(r_\ell\) son las razones másicas de agua condensada. Así se incorpora la carga del condensado en la inercia, mientras que su presión parcial queda fuera de la ecuación de estado gaseosa \cite[Secciones~2.1--2.2, ecs.~(2.7), (2.16)]{skamarock2019}.
+
+En aire seco con \(c_{p,d}\) constante, la primera ley da \(c_{p,d}\,\mathrm DT/\mathrm Dt=\dot Q_d+\alpha_d\,\mathrm Dp/\mathrm Dt\), donde \(\dot Q_d\) es el calentamiento por unidad de masa. Al diferenciar \(\theta\) y usar \(p\alpha_d=R_dT\), se obtiene
+\begin{equation}
+  \Pi=\left(\frac{p}{p_0}\right)^{R_d/c_{p,d}},
+  \qquad T=\Pi\theta,\qquad
+  c_{p,d}\Pi\,\frac{\mathrm D\theta}{\mathrm Dt}=\dot Q_d .
+  \label{eq:wrf_exner_primera_ley}
+\end{equation}
+La temperatura potencial elimina así la tendencia de temperatura resultante de una compresión adiabática seca. En aire húmedo sin condensado, \(T_v=T(1+r_v/\epsilon)/(1+r_v)\), con \(\epsilon=R_d/R_v\), reproduce la densidad gaseosa mediante \(\varrho_g=p/(R_d T_v)\). El denominador incorpora la masa de vapor en la densidad gaseosa. En \(\theta_m\) de ARW el factor de vapor acompaña en cambio a la densidad \emph{seca} de la ecuación de estado. La flotabilidad compara la densidad de una parcela con la de su entorno a presión común, y la carga suspendida aumenta la densidad total de la parcela respecto de la calculada con \(T_v\) gaseosa. Las tendencias de calor latente y de agua se acoplan en la termodinámica húmeda. La última igualdad de la ec.~\eqref{eq:wrf_exner_primera_ley} delimita el caso seco \cite{wallacehobbs2006}\cite[Sección~2.2]{skamarock2019}.
+
+La coordenada vertical \(\eta\) se construye con la presión hidrostática de aire seco \(p_{h,d}\), que satisface \(\partial_z p_{h,d}=-g\varrho_d\). Su valor es \(\eta=1\) en la superficie y \(\eta=0\) en el techo. Si \(p_s^d\) y \(p_t^d\) son las presiones hidrostáticas secas en ambos extremos, la definición híbrida y su métrica son
+\begin{align}
+ p_{h,d}(\eta)
+   &=p_t^d+B(\eta)(p_s^d-p_t^d)+[\eta-B(\eta)](p_0-p_t^d),
+   \label{eq:wrf_coordenada_hibrida}\\
+ \mu_d=\partial_\eta p_{h,d}
+   &=B'(\eta)(p_s^d-p_t^d)+[1-B'(\eta)](p_0-p_t^d).
+   \label{eq:wrf_metrica_masa}
+\end{align}
+Al tomar \(B=\eta\) se obtiene la coordenada sigma que sigue el terreno. En el tramo de \(B=0\), las superficies de coordenada tienen presión hidrostática seca fija. Con \(\mu_d>0\), la masa seca de una capa por unidad de superficie es \(\Delta p_{h,d}/g\), con la diferencia de presión tomada del tope a la base. El geopotencial \(\phi=gz\) satisface \(\partial_\eta\phi=-\alpha_d\mu_d\). Esta identidad define la geometría de la coordenada. La aceleración vertical sigue determinada por la ecuación de momento y depende de la presión total \(p\) \cite[Secciones~2.1--2.2, ecs.~(2.1)--(2.7), (2.15)]{skamarock2019}.
+
+\paragraph{Ecuaciones de movimiento y continuidad.}
+Sea \(\dot\eta=\mathrm D\eta/\mathrm Dt\) la velocidad en la coordenada de masa. Se distingue de \(w=\mathrm Dz/\mathrm Dt\) y de \(\omega=\mathrm Dp/\mathrm Dt\). Para mostrar la estructura de los balances, considérese la forma cartesiana de las ecuaciones de ARW. Las variables de momento son \((U,V,W)=\mu_d(u,v,w)\). El flujo de masa seca en el espacio de coordenadas se representa por \(\boldsymbol{\mathcal V}=(U,V,\mu_d\dot\eta)\). Para un escalar \(a\), \(\mathcal D_\eta(a)=\boldsymbol{\nabla}_\eta\cdot(\boldsymbol{\mathcal V}a)\), con \(\boldsymbol{\nabla}_\eta=(\partial_x,\partial_y,\partial_\eta)\) y las derivadas horizontales tomadas a \(\eta\) fija. El núcleo de las ecuaciones de ARW se escribe
+\begin{align}
+ \partial_t U+\mathcal D_\eta(u)
+    +\mu_d\alpha\,\partial_x p
+    +\frac{\alpha}{\alpha_d}\,\partial_\eta p\,\partial_x\phi
+       &=F_U,\nonumber\\
+ \partial_t V+\mathcal D_\eta(v)
+    +\mu_d\alpha\,\partial_y p
+    +\frac{\alpha}{\alpha_d}\,\partial_\eta p\,\partial_y\phi
+       &=F_V,\nonumber\\
+ \partial_t W+\mathcal D_\eta(w)
+    -g\left(\frac{\alpha}{\alpha_d}\partial_\eta p-\mu_d\right)
+       &=F_W,\label{eq:wrf_momento_flujo}\\
+ \partial_t\mu_d+\mathcal D_\eta(1)&=0,\nonumber\\
+ \partial_t\phi+\mu_d^{-1}
+       \boldsymbol{\mathcal V}\cdot\boldsymbol{\nabla}_\eta\phi
+       &=gw. \label{eq:wrf_continuidad_geopotencial}
+\end{align}
+Las correcciones con \(\partial_x\phi\) y \(\partial_y\phi\) convierten el gradiente de presión evaluado sobre una superficie de coordenada inclinada en el gradiente a altura fija. En la ecuación vertical, el término de presión y el peso se compensarían exactamente si se impusiera equilibrio hidrostático total. En ARW esa compensación forma parte de la solución dinámica. Los términos \(F_U,F_V,F_W\) incluyen fuerzas de rotación y tendencias de la física parametrizada. En la malla proyectada, la forma cartesiana se transforma mediante los factores métricos de mapa y los términos de curvatura. Los factores convierten distancias, áreas y flujos en coordenadas computacionales a sus equivalentes sobre la Tierra \cite[Secciones~2.2--2.4, ecs.~(2.8)--(2.32)]{skamarock2019}.
+
+La ecuación termodinámica y el transporte del agua se escriben para \(\Theta_m=\mu_d\theta_m\) y \(Q_\ell=\mu_d r_\ell\), con el índice \(\ell\) extendido al vapor y a cada categoría de hidrometeoro,
+\begin{equation}
+ \partial_t\Theta_m+\mathcal D_\eta(\theta_m)=F_{\Theta_m},
+ \qquad
+ \partial_t Q_\ell+\mathcal D_\eta(r_\ell)=F_{Q_\ell}.
+ \label{eq:wrf_termodinamica_agua}
+\end{equation}
+Las fuentes representan, según la variable, calentamiento radiativo, cambios de fase, flujos turbulentos y transferencias entre categorías de agua. La microfísica hace compatibles los cambios de fase y el calentamiento latente con el presupuesto de agua que describe su parametrización. La formulación numérica separa además un estado base hidrostático y perturbaciones para los términos de presión y geopotencial del paso acústico \cite[Secciones~2.2, 2.4 y~4]{skamarock2019}.
+
+\paragraph{Malla e integración temporal.}
+En la malla C de Arakawa, los escalares se sitúan en los centros horizontales de masa y las componentes horizontales normales de la velocidad en sus caras respectivas. El viento vertical y el geopotencial se sitúan en interfaces verticales. La divergencia discreta se construye con diferencias de flujos de cara. Un mismo flujo interno, con signos opuestos para las celdas adyacentes, permite representar el intercambio sin alterar el total del dominio cerrado por ese término. La advección se aproxima por diferencias finitas de orden seleccionable y dispone de tratamientos de positividad y preservación de forma para escalares. Estas propiedades son distintas de la conservación global \cite[Sección~3.2]{skamarock2019}.
+
+La integración temporal separa modos meteorológicos relativamente lentos de modos acústicos rápidos. El esquema de tres etapas para la tendencia lenta \(\mathcal R\) de un estado \(\Psi\) tiene la forma
+\begin{align}
+ \Psi^{(1)}&=\Psi^n+\tfrac{\Delta t}{3}\mathcal R(\Psi^n),&
+ \Psi^{(2)}&=\Psi^n+\tfrac{\Delta t}{2}\mathcal R(\Psi^{(1)}),\nonumber\\
+ \Psi^{n+1}&=\Psi^n+\Delta t\,\mathcal R(\Psi^{(2)}).
+ \label{eq:wrf_rk3}
+\end{align}
+Dentro de cada etapa, los subpasos acústicos horizontales se integran explícitamente y los modos verticales admiten un tratamiento implícito para aliviar la restricción asociada al pequeño espesor de las capas. Las perturbaciones de masa, momento y termodinámica intervienen en esas correcciones. El orden de la fórmula para tendencias lineales y el de la integración de un sistema no lineal son diferentes. El paso dinámico y los subpasos acústicos pertenecen a la integración interna. La frecuencia de archivo determina qué evolución queda disponible para forzar el transporte químico \cite[Secciones~3.1.1--3.1.2, ecs.~(3.1)--(3.3), fig.~3.1]{skamarock2019}\cite{skamarockklemp2008}.
+
+\paragraph{Parametrizaciones y condiciones de frontera.}
+Las ecuaciones resuelven las escalas admitidas por la malla. Los intercambios por remolinos menores, la microfísica y la convección submalla se representan mediante tendencias parametrizadas. La microfísica de tipo Thompson distingue categorías de agua y sus conversiones, incluido el crecimiento y la caída de hidrometeoros. El esquema de Tiedtke representa el transporte por nubes convectivas mediante flujos de masa, incorporación y salida de aire y efectos de la convección sobre calor, humedad y precipitación. RRTMG calcula la transferencia de radiación de onda corta y larga y sus tasas de calentamiento. En superficie, Noah representa el balance de energía y agua del suelo y de la vegetación. La formulación de capa superficial establece los intercambios de momento, calor y humedad entre el suelo y el primer nivel. El cierre de Mellor--Yamada--Janjić usa energía cinética turbulenta para representar mezcla vertical en la capa límite. Las versiones y la asignación concreta de los esquemas a las simulaciones se documentan en Metodología \cite{wrfguia43}\cite[Sección~4]{skamarock2019}.
+
+\paragraph{Cierre de capa límite MYJ.}
+El nivel 2.5 de Mellor--Yamada--Janjić predice la energía cinética turbulenta por unidad de masa \(e=\tfrac12\overline{u_i'u_i'}\). La variable \(q=\sqrt{2e}\) tiene dimensión de velocidad. Un presupuesto local representativo, en aproximación de capa delgada y con la divergencia turbulenta horizontal de \(e\) despreciada, es
+\begin{equation}
+ \frac{\mathrm De}{\mathrm Dt}
+ \simeq K_m\!\left[(\partial_z\overline u)^2+(\partial_z\overline v)^2\right]
+      +\frac{g}{\theta_{v,0}}\,\overline{w'\theta_v'}
+      -\varepsilon
+      +\frac{1}{\overline\varrho_{\mathrm a}}
+        \partial_z\!\left(\overline\varrho_{\mathrm a}K_e\,\partial_z e\right).
+ \label{eq:myj_presupuesto_turbulencia}
+\end{equation}
+Las barras denotan medias en el cierre y \(\theta_{v,0}\) es un estado de referencia local. La cizalladura alimenta \(e\) para \(K_m>0\). El flujo de flotabilidad puede producir o consumir energía turbulenta según la estratificación y el flujo térmico. En la formulación de cierre, la disipación se escala como \(q^3/(B_1\ell)\) y las difusividades de momento y de escalares se escriben como \(K_m=\ell q S_m\) y \(K_h=\ell q S_h\). La longitud de mezcla \(\ell\) y las funciones adimensionales de estabilidad \(S_m,S_h\) dependen del estado. El cierre estima sus efectos locales a partir de gradientes de viento y flotabilidad y de condiciones cerca de la superficie. Esta ecuación expresa el presupuesto físico, mientras que la implementación integra términos de producción, disipación y difusión vertical con discretización y límites propios. MYJ diagnostica la profundidad de capa límite mediante variables turbulentas del perfil. La altura diagnosticada y el \(K_z\) que usa CHIMERE cumplen funciones distintas \cite{janjic2002myj,wrfguia43}.
+
+Estos cierres inciden en magnitudes de interés para el aerosol. La rugosidad y la estabilidad modifican los flujos de superficie, la mezcla condiciona el acceso del aerosol al nivel del receptor y la producción de precipitación modifica su remoción húmeda. Los campos de forzamiento a gran escala proveen condiciones iniciales y laterales meteorológicas. El preprocesamiento geográfico y meteorológico interpola los campos de entrada al dominio. La inicialización adapta el estado y sus fronteras a la malla vertical del integrador. Las escalas de esos campos y la evolución resuelta dentro del dominio condicionan la comparación con una estación \cite[Sección~5]{skamarock2019}\cite{wrfguia43}.
+
+\subsection{CHIMERE, transporte reactivo y aerosoles seccionales}
+\label{subsec:fundamentos_chimere}
+
+\paragraph{Balance euleriano de una especie.}
+CHIMERE integra la composición en volúmenes de control dentro de un dominio regional. La evolución de la meteorología se prescribe. Para una especie \(s\), sea \(C_s\) la masa por unidad de volumen de aire en coordenadas físicas y \(q_s=C_s/\varrho_{\mathrm a}\) su razón másica. La forma de conservación recupera el balance atmosférico de la Sección~\ref{sec:calidad_aire_contaminacion}. En coordenadas físicas se conserva localmente la masa de la fracción según
+\begin{equation}
+ \partial_t C_s+
+ \boldsymbol{\nabla}\cdot(C_s\mathbf u+\mathbf j_s^{\mathrm{rel}})=S_s ,
+ \label{eq:transporte_fraccion_conservativo}
+\end{equation}
+donde \(\mathbf j_s^{\mathrm{rel}}\) es el flujo respecto del aire y \(S_s\) la fuente neta. Si el portador satisface \(\partial_t\varrho_{\mathrm a}+\boldsymbol{\nabla}\cdot(\varrho_{\mathrm a}\mathbf u)=S_{\mathrm a}\), la regla del producto da
+\begin{equation}
+ \varrho_{\mathrm a}\frac{\mathrm Dq_s}{\mathrm Dt}
+     =S_s-\boldsymbol{\nabla}\cdot\mathbf j_s^{\mathrm{rel}}-q_s S_{\mathrm a}.
+ \label{eq:transporte_razon_fuente_portador}
+\end{equation}
+Así, la expansión de una parcela modifica \(C_s\) por dilución aun cuando la razón másica se conserve siguiendo el aire. La conservación de \(q_s\) requiere un portador sin fuente neta y un balance de la especie sin intercambio relativo ni fuentes netas en la parcela, o que los términos de la derecha se compensen. Esta identidad es la base del diagnóstico de consistencia entre flujos de aire y de trazadores \cite{jacobson2005}. Para CHIMERE, una escritura que separa los mecanismos es
+\begin{equation}
+ \partial_t C_s+
+ \boldsymbol{\nabla}\cdot
+ \left(C_s\mathbf u+\mathbf J_s^{\mathrm{turb}}
+                     +\mathbf J_s^{\mathrm{sed}}\right)
+ = E_s+P_s-L_s-W_s+\mathcal C_s.
+ \label{eq:chimere_balance_mecanismos}
+\end{equation}
+\(E_s\) es la fuente volumétrica, \(P_s-L_s\) la producción neta de la especie, \(W_s\) la remoción húmeda efectiva y \(\mathcal C_s\) la redistribución por convección submalla. Sus unidades son masa por volumen y tiempo. La notación másica es equivalente a una formulación en concentraciones numéricas para cada especie si se convierten masa molecular, caudales y tasas de forma coherente. La deposición seca se incorpora como un flujo de superficie, contabilizado una sola vez, con la convención de la ec.~\eqref{eq:frontera_deposicion_seca}. El flujo de sedimentación de una clase es descendente respecto del aire y su magnitud depende del tamaño. Cuando el cierre de mezcla es difusivo, la componente vertical se aproxima como \(-\varrho_{\mathrm a}K_{z,s}\partial_z q_s\), de acuerdo con el principio de la ec.~\eqref{eq:cierre_local_gradiente} \cite{menut2013,menut2021c7,menut2024}.
+
+CHIMERE estima \(K_z\) a partir del estado de la capa límite y de escalas de turbulencia próximas a la superficie. Una forma de perfil dentro de una capa de profundidad \(h\) es proporcional a \(\kappa u_*h\,\zeta(1-\zeta)^2\), con \(\zeta=z/h\) y \(\kappa\) la constante de von Kármán. Se aplican límites y tratamientos de transición dependientes de la formulación. Así, el diagnóstico meteorológico de \(h\) y el cálculo de la difusividad química desempeñan funciones distintas. La convección profunda puede intercambiar masa de trazador entre niveles mediante flujos de masa, entrainment y detrainment. El lavado enlaza el campo de nubes y precipitación con las tasas de remoción en nube y bajo nube. Esos términos tienen una interpretación distinta de la mezcla turbulenta y de la deposición en la superficie \cite{menut2021c7}\cite[Sección~5.5]{menut2024}.
+
+En coordenadas de capa, si el volumen \(V_i(t)\) de una celda \(i\) cambia, el balance discreto se plantea sobre su contenido \(M_{s,i}\), con flujos integrados en las caras \(\mathcal F_{s,if}\) orientados hacia afuera y tasas internas \(S_{s,i}\),
+\begin{equation}
+  M_{s,i}\simeq V_i C_{s,i},
+  \qquad
+  \frac{\mathrm d M_{s,i}}{\mathrm dt}
+  =-\sum_{f\in\partial i}\mathcal F_{s,if}+V_i S_{s,i}.
+  \label{eq:chimere_balance_celda}
+\end{equation}
+El transporte en una interfaz móvil debe expresarse respecto de ella. Cuando las caras internas comparten flujos, su contribución se cancela al sumar celdas. La permanencia de una razón de mezcla uniforme para un trazador pasivo exige además consistencia entre el transporte de la especie y el balance de aire portador. Con concentraciones iniciales y entradas de frontera prescritas, una celda puede contener aerosol transportado desde fuera del dominio o heredado de la inicialización. Las condiciones laterales, de techo y de superficie forman parte del problema físico \cite{menut2013,mailler2017,lachatre2020}.
+
+\paragraph{Química gaseosa y partición del aerosol.}
+El mecanismo reducido MELCHIOR2 agrupa vías de oxidación relevantes para la composición troposférica y el cálculo de oxidantes y precursores. Para concentraciones molares \(n_s\), una notación general de las tendencias químicas es \(\left.\dot n_s\right|_{\mathrm{quim}}=\sum_j\nu_{sj}R_j\), con \(\nu_{sj}\) coeficientes estequiométricos netos. Las reacciones bimoleculares en fase gaseosa dependen de las concentraciones de los reactantes y de coeficientes que varían con la temperatura. Las fotólisis dependen del flujo actínico y de las propiedades de absorción y disociación. La radiación, la nubosidad y las concentraciones iniciales influyen así en la rapidez con que se producen oxidantes y especies condensables. Las escalas de reacción difieren entre especies y originan rigidez en el sistema de integración \cite{menut2013,menut2021c7,menut2024}.
+
+La fase particulada se representa mediante intervalos de tamaño, con masas por componente en cada intervalo. Si \(c_{s,k}\) es la concentración másica del componente \(s\) en la sección \(k\), los procesos microfísicos pueden escribirse esquemáticamente como
+\begin{equation}
+ \left.\partial_t c_{s,k}\right|_{\mathrm{micro}}
+   =G_{s,k}^{g\leftrightarrow p}
+    +T_{s,k}^{\mathrm{crec}}
+    +T_{s,k}^{\mathrm{coag}}
+    +P_{s,k}^{\mathrm{part}}-L_{s,k}^{\mathrm{part}} .
+ \label{eq:chimere_momentos_seccionales}
+\end{equation}
+\(G_{s,k}^{g\leftrightarrow p}\) representa el intercambio neto de materia con el gas. \(T_{s,k}^{\mathrm{crec}}\) redistribuye materia entre intervalos al crecer o reducirse las partículas. \(T_{s,k}^{\mathrm{coag}}\) mueve la masa al tamaño del agregado tras una colisión. Si el intervalo cubre todo el dominio de tamaños y no hay fuga por sus bordes, la coagulación conserva la masa del componente bajo una redistribución conservativa y reduce el número de partículas. El intercambio con el gas cambia la masa particulada y debe contabilizarse con el signo opuesto en el gas correspondiente. Las reacciones en fase condensada pueden cambiar la identidad química del componente. La conservación de materia se examina por elemento o familia apropiada en el sistema completo \cite[capítulos~12--13]{seinfeld2016}\cite{menut2013,menut2021c7}.
+
+La composición inorgánica y el agua asociada dependen de la temperatura, la humedad y la disponibilidad de precursores, entre ellos amoníaco y ácidos inorgánicos. ISORROPIA~II calcula estados de equilibrio para sistemas inorgánicos multicomponente. En CHIMERE ese equilibrio puede utilizarse para estimar la partición y el agua, con tratamiento cinético cuando el ajuste de la fase condensada requiere un tiempo finito. Para el aerosol orgánico secundario se representa la formación de productos de oxidación y su reparto entre gas y partícula según la volatilidad y el módulo químico. La masa primaria emitida, la masa secundaria formada y el agua retenida son contribuciones distintas. El agua modifica el tamaño de las partículas que interviene en su evolución y en la respuesta instrumental \cite{fountoukisnenes2007,menut2021c7,menut2024}.
+
+La formación secundaria requiere producir especies condensables y transferirlas al aerosol. El sulfato puede formarse por oxidación de compuestos de azufre en fase gaseosa o acuosa. Para el sistema nitrato--amonio, la partición entre \(\mathrm{NH_3}\), \(\mathrm{HNO_3}\) y la fase particulada depende de la temperatura, la composición iónica y el agua, con competencia por el amoníaco disponible. En el aerosol orgánico, la oxidación de compuestos volátiles puede generar productos menos volátiles. Si un producto \(i\) se reparte idealmente en equilibrio entre el gas y una fase orgánica absorbente bien mezclada, para una concentración \(C_{\mathrm{OA}}>0\) de esa fase su fracción particulada tiene la forma
+\begin{equation}
+  f_{p,i}=\frac{C_{\mathrm{OA}}}{C_{\mathrm{OA}}+C_i^*},
+  \qquad C_i^*\ge 0 ,
+  \label{eq:particion_organica_equilibrio}
+\end{equation}
+donde \(C_i^*\) es la concentración efectiva de saturación en la misma unidad que \(C_{\mathrm{OA}}\). La igualdad resulta de \(C_{g,i}/C_{p,i}=C_i^*/C_{\mathrm{OA}}\) cuando \(C_{p,i}>0\). Una pluma puede ganar masa orgánica por oxidación durante el tránsito y perder parte de la masa semivolátil al diluirse. La expresión muestra la dependencia de la partición respecto de volatilidad y masa absorbente. Su aplicación requiere que el ajuste sea rápido en la escala de transporte o que la cinética quede representada explícitamente. Las especies sustitutas, rendimientos y tratamiento de cada módulo se identifican en Metodología \cite{pankow1994soa,couvidat2018,menut2021c7}.
+
+\paragraph{Advección, difusión e integración de producción y pérdida.}
+La advección se calcula a partir de estados reconstruidos en las caras. En un esquema de primer orden se toma la concentración de la celda de procedencia según el signo del flujo. La reconstrucción de Van Leer incorpora una estimación limitada de pendiente. El limitador reduce su magnitud donde el perfil no permite una reconstrucción monótona. Así se controla la aparición de extremos numéricos a la vez que se reduce la difusión respecto del esquema de primer orden en regiones suaves. La compresión o ensanchamiento de un penacho depende del esquema, de la resolución, de la dirección del transporte respecto de la malla y del paso temporal. La mezcla numérica puede modificar también la química al cambiar las concentraciones locales de reactantes \cite{vanleer1977}\cite[Sección~3.1]{menut2024}.
+
+La restricción de Courant relaciona el desplazamiento durante un paso con el tamaño de la celda. En una dimensión uniforme, el número correspondiente es \(\lvert u\rvert\,\delta t/\Delta x\). En el modelo intervienen la geometría, el transporte horizontal y vertical y las opciones de integración. Las actualizaciones físicas y químicas usan pasos distintos de la separación entre campos meteorológicos archivados. En la rama integrada TWOSTEP, el transporte, las emisiones, la química y las pérdidas se reúnen en tasas de producción y pérdida. Para paso constante, la aproximación BDF2 a la ecuación \(\dot C_s=P_s-\ell_s C_s\), con \(\ell_s\) en \(\mathrm{s^{-1}}\), da
+\begin{align}
+  \frac{3C_s^{n+1}-4C_s^n+C_s^{n-1}}{2\delta t}
+      &=P_s^{n+1}-\ell_s^{n+1} C_s^{n+1},\nonumber\\
+  C_s^{n+1}
+      &=\frac{(4C_s^n-C_s^{n-1})/3+(2\delta t/3)P_s^{n+1}}
+              {1+(2\delta t/3)\ell_s^{n+1}} .
+  \label{eq:chimere_twostep}
+\end{align}
+La segunda expresión muestra la actualización cuando las tasas se evalúan con la estimación disponible de las especies. La iteración de Gauss--Seidel utiliza sucesivamente los valores actualizados. Esta estructura acomoda pérdidas rápidas sin tratarlas íntegramente de forma explícita. El criterio de Courant, la extrapolación inicial, los límites de concentración y el número de iteraciones forman parte de la realización numérica. La integración conjunta evita el error asociado al orden de una separación secuencial de procesos. Subsisten los errores de discretización e iteración y la dependencia de los campos de entrada \cite[Secciones~10.1--10.2]{menut2021c7}\cite{verwer1994}.
+
+\subsection{Interfaz fuera de línea, discretización y propagación de discrepancias}
+\label{subsec:interfaz_fuera_linea}
+
+\paragraph{Enlace unidireccional y transferencia meteorológica.}
+En el enlace fuera de línea, WRF se integra primero y sus campos se archivan. CHIMERE extrae estados sucesivos de viento, temperatura, presión, humedad, hidrometeoros y variables de superficie. Esos insumos determinan la advección, los coeficientes de mezcla, el lavado y las condiciones de reacción. Las concentraciones y propiedades radiativas del aerosol calculadas por CHIMERE quedan fuera de la evolución de WRF en esta modalidad. Un enlace interactivo puede incorporar ese retorno si se configura un intercambio durante la integración \cite{chimere2023r3manual,briant2017}.
+
+La Figura~\ref{fig:acoplamiento_fisico_numerico} resume esta secuencia desde las condiciones meteorológicas iniciales hasta las magnitudes observables.
+
+\begin{figure}[htbp]
+ \centering
+ \includegraphics[width=0.98\textwidth]{figuras/fig_02_acoplamiento_fisico_numerico.pdf}
+ \caption{Acoplamiento fuera de línea de WRF y CHIMERE. Los estados meteorológicos archivados se transfieren al integrador químico. Las emisiones y el estado químico inicial y de contorno completan el problema de transporte y composición. Elaboración propia.}
+ \label{fig:acoplamiento_fisico_numerico}
+\end{figure}
+
+Las componentes del viento de WRF están escalonadas y referidas a los ejes de su malla proyectada. Para generar los campos que usa el CTM se corresponden sus posiciones y se rotan las componentes cuando el cálculo requiere coordenadas geográficas, preservando la orientación del vector. En vertical se reconstruyen presiones y alturas antes de asociar centros e interfaces. La temperatura del aire se obtiene de la temperatura potencial con la presión termodinámica correspondiente, de acuerdo con la ecuación de estado. La humedad, las tasas y las cantidades integradas se convierten a unidades coherentes. Si \(A(t)\) es una precipitación acumulada con un mismo origen entre \(t_n\) y \(t_{n+1}\), su incremento es \(A(t_{n+1})-A(t_n)\). Un reinicio o un cambio de origen requiere reconstruir el incremento sobre una base común antes de interpretarlo como precipitación del intervalo \cite{chimere2023r3manual}.
+
+La cadena física puede representarse como \(\mathsf U=\mathcal W(D_{\mathrm{met}})\), \(\mathsf C=\mathcal C(\mathcal T\mathsf U,E,B_{\mathrm{quim}},C_0)\). Aquí \(\mathcal W\) es la simulación meteorológica, \(\mathcal T\) la transferencia de forzantes y \(\mathcal C\) la integración química, con emisiones \(E\), condiciones de contorno \(B_{\mathrm{quim}}\) y estado inicial \(C_0\). Esta composición permite distinguir las condiciones de entrada de la extracción de un observable a partir de \(\mathsf C\).
+
+\paragraph{Coordenadas y operadores de transferencia.}
+La coordenada híbrida de WRF se define por masa seca. La malla vertical química puede describir la presión de sus interfaces mediante coeficientes \(A_k,B_k\) y la presión de superficie que usa la interfaz,
+\begin{equation}
+  p^{\mathrm{CH}}_{k+1/2}=A_{k+1/2}p_{\mathrm{ref}}
+                         +B_{k+1/2}p_s.
+  \label{eq:chimere_interfaces_presion}
+\end{equation}
+La pertenencia de un nivel a una capa requiere reconstruir la geometría de cada columna. La presión hidrostática seca de coordenada, la presión total y la presión de superficie tienen papeles diferentes. Igualar un índice vertical entre archivos carece de significado físico sin esa correspondencia. En la interfaz de WRF, perfiles de altura y velocidad vertical se interpolan en presión para obtener valores en interfaces químicas. La transferencia de campos de capa puede construir una media ponderada por el espesor geométrico de los estratos que intersecta la capa de destino. Si \(X(z)\) representa un perfil reconstruido y \(Z_k\) el intervalo de alturas cubierto, la media geométrica es \(\int_{Z_k}X(z)\,\mathrm dz/\lvert Z_k\rvert\). Para una razón másica, conservar su contenido exige ponderar por masa de aire y usar volúmenes y densidades compatibles. La coincidencia de malla horizontal reduce una transformación. La interpolación vertical y la de tiempos intermedios siguen siendo necesarias para definir los estados que usa el integrador \cite{chimere2023r3manual,menut2024}.
+
+En la Figura~\ref{fig:correspondencia_mallas}, el escalonamiento horizontal y la correspondencia vertical se representan por separado. Los bordes horizontales y niveles verticales son esquemáticos.
+
+\begin{figure}[htbp]
+ \centering
+ \includegraphics[width=0.98\textwidth]{figuras/fig_02_correspondencia_mallas.pdf}
+ \caption{Correspondencia entre mallas meteorológica y química. (a) Centros de masa y componentes del viento escalonadas en las caras. (b) Interfaces de la columna química y solapamiento geométrico con los niveles meteorológicos. La interpolación de las interfaces se hace en presión. Elaboración propia.}
+ \label{fig:correspondencia_mallas}
+\end{figure}
+
+El viento vertical puede importarse del forzante o diagnosticarse a partir de la continuidad y los flujos horizontales, según el modelo y la opción elegida. El primero conserva información del movimiento vertical de WRF. Diagnosticarlo en la malla de CHIMERE puede mejorar el cierre de masa del aire en esa malla. La representación de las velocidades, la densidad y los flujos a través de las caras condiciona la constancia de una razón de mezcla uniforme. Diferencias de alineación horizontal o vertical también afectan el solapamiento entre aerosol y viento, el contacto con nubes y el intercambio con la capa mezclada. Por ello, una discrepancia de concentración integra incertidumbres de forzamiento, interfaz, emisiones, procesos químicos y remoción. Para atribuirla a un mecanismo concreto se requiere evidencia que lo distinga de los demás \cite{lachatre2020,menut2021c7,menut2024}.
+
+\subsection{Operadores de observación y comparación}
+\label{subsec:operadores_wrf_chimere}
+
+Una comparación entre modelo y observación requiere que ambos representen la misma magnitud y un soporte compatible. Esta relación puede escribirse como \(y_i=\mathcal H_i[X]+\varepsilon_i\), con \(X\) el estado físico, \(\mathcal H_i\) el operador de observación y \(\varepsilon_i\) el error asociado a la medida y a su representación. Aplicar un operador análogo al estado simulado permite comparar valores de igual definición. Para meteorología superficial importa distinguir la altura de la variable, el tipo de presión y la referencia de las componentes de viento. Para concentraciones, un sensor próximo al suelo y una primera capa de espesor finito representan exposiciones diferentes cuando hay gradientes intensos o fuentes cercanas. La equivalencia temporal requiere distinguir un estado archivado en \(t_k\) de la media sobre un intervalo \(I_k\), definida en la ec.~\eqref{eq:promedio_temporal_continuo}.
+
+El diagnóstico de \(\mathrm{PM}_{2{,}5}\) se construye sumando las concentraciones másicas por componente seco y sección. Con \(\mathcal S_{\mathrm{seca}}\) el conjunto de especies particuladas del diagnóstico excluido el componente de agua, se obtiene
+\begin{equation}
+  C_{\mathrm{PM}_{2{,}5}}^{\mathrm{mod}}
+  =\sum_{s\in\mathcal S_{\mathrm{seca}}}\sum_k a_{2{,}5,k}c_{s,k}.
+  \label{eq:chimere_diagnostico_pm25}
+\end{equation}
+Si el corte coincide con un límite de sección, la familia incluye las clases comprendidas hasta ese límite, con \(a_{2{,}5,k}=1\) en ellas y cero en las restantes. Los coeficientes son de selección numérica y tienen un significado diferente de la curva de penetración de un cabezal aerodinámico. La misma malla y familia de componentes permiten comparar internamente \(\mathrm{PM}_{2{,}5}\) y \(\mathrm{PM}_{10}\) mediante sumas anidadas. El agua interviene en la evolución del tamaño y la química aunque se excluya de la suma diagnóstica. Para comparar con un contador óptico se deben cotejar la cantidad de agua incluida, la respuesta efectiva y el volumen de referencia de la medición descritos en la Sección~\ref{subsec:medicion_soporte_representatividad} \cite{chimere2023r3manual,crilley2018eaopc}.
+
+En una comparación satelital, la magnitud observada depende de un perfil vertical, del píxel y de la hora del paso. Si \(\boldsymbol x\) representa el perfil de columnas parciales y \(\boldsymbol x_a\) un perfil a priori, una representación linealizada del operador de columna es
+\begin{equation}
+   \widehat y(X)=y_a+\mathbf a^{\mathsf T}(\boldsymbol x-\boldsymbol x_a),
+   \label{eq:operador_columna_wrf_chimere}
+\end{equation}
+donde \(\mathbf a\) es el núcleo de sensibilidad para la representación y unidades utilizadas y \(y_a\) su valor de referencia. El perfil modelado se convierte a las unidades y capas pertinentes y se trata de acuerdo con la máscara y el núcleo del producto. Para CO se considera una columna total. Para el producto troposférico de \(\mathrm{NO}_2\) se respeta su separación vertical y la definición de la sensibilidad troposférica. La parte de columna fuera del dominio del CTM requiere una condición explícita para completar el operador, si corresponde. La concordancia de una columna gaseosa informa sobre esa especie en el soporte satelital. La evaluación de una concentración superficial de aerosol requiere su propio operador y su propia observación \cite{rodgersconnor2003,landgraf2016,vangeffen2022}.
+
+
+Para construir las columnas parciales, una concentración molar \(n_s(z)\) se integra en altura sobre cada estrato, \(x_{s,k}=\int_{z_k}^{z_{k+1}}n_s(z)\,\mathrm dz\), en \(\mathrm{mol\,m^{-2}}\). Si la salida expresa fracción molar respecto de aire seco, hay que convertirla con la columna de aire seco de la capa. El mapeo al perfil de recuperación debe conservar la columna al redistribuirla verticalmente y tratar el píxel y la hora del paso. En CO, el núcleo de columna total puede ponderar de forma diferente una pluma próxima al suelo y otra elevada, en particular cuando cambian nubosidad y sensibilidad vertical. En \(\mathrm{NO}_2\), el factor de masa de aire troposférico convierte la columna oblicua troposférica en vertical. Cuando el producto entrega un núcleo de columna total y factores de masa de aire compatibles, el núcleo troposférico se obtiene multiplicando por \(M_{\mathrm{total}}/M_{\mathrm{trop}}\) en los niveles troposféricos y anulándolo por encima de su límite. Deben respetarse la convención de tropopausa y el perfil a priori de esa recuperación. Cambiar el perfil con el que se calcula la sensibilidad requiere rehacer el operador de manera consistente, pues aplicar un núcleo y modificar por separado la columna con el mismo efecto duplicaría la corrección \cites{landgraf2016}{vangeffen2022}[Sección~8.8]{tropomino2pum}.

@@ -1,0 +1,81 @@
+\section{Evaluación y validación de pronósticos}
+\label{sec:evaluacion_validacion}
+
+Comparar dos reglas de predicción exige reproducir en cada origen las condiciones de emisión y estimar cuánto podría cambiar la diferencia observada con otra muestra de orígenes. Las horas sucesivas, las estaciones próximas y los registros de un mismo episodio comparten condiciones atmosféricas. Por ello, el número de pares evaluados describe de manera incompleta la información disponible para la segunda cuestión.
+
+\subsection{Diseño cronológico y comparadores}
+\label{subsec:diseno_cronologico_comparadores}
+
+Cada caso de evaluación identifica una estación \(s\), un origen \(n\), un horizonte \(h\), el corte \(u_n\), la variable objetivo \(Y_{s,n,h}\) en su versión de verificación y la pérdida. La regla que se aplica en ese origen se ajusta con un corte \(a_n\le u_n\). Si \(A^{Y}_{s,i,h}\) es el instante en que se recibe la variable objetivo del caso histórico \((s,i)\), los casos elegibles para el ajuste son
+\begin{equation}
+  \mathcal D_{n,h}=\bigl\{(s,i):\ u_i\in W(a_n),\ A^{Y}_{s,i,h}\le a_n\bigr\},
+  \label{eq:c7_elegibilidad}
+\end{equation}
+donde \(W(a_n)\) delimita el período histórico utilizado. La condición se aplica al momento de recepción, de modo que una hora ya concluida puede quedar fuera del ajuste si su registro aún no había llegado. Las entradas de cada caso se reconstruyen con la información de su propio corte, y las transformaciones y selecciones se estiman sólo con los casos de \(\mathcal D_{n,h}\).
+
+La evaluación con origen móvil recorre cortes sucesivos. La regla puede mantenerse fija o volver a estimarse, con una ventana de inicio fijo que se amplía o con una ventana de longitud constante que se desplaza. Una única separación entre ajuste y prueba es un caso particular. Recalibrar a lo largo del recorrido y evaluar en varios períodos permite examinar el desempeño bajo condiciones más diversas \cite{tashman2000c7}. Los datos con los que se eligen variables, hiperparámetros, familias o umbrales cumplen una función distinta de los que estiman el desempeño final. Una decisión tomada después de examinar un período incorpora ese período al desarrollo, y sus resultados dejan de constituir una evaluación independiente.
+
+Dos orígenes consecutivos pueden compartir historia recibida antes de ambos cortes, como ocurriría en una emisión real. Los objetivos solapados pueden además inducir dependencia entre las pérdidas sin que se infrinja ningún corte. La exclusión de casos cercanos a la frontera entre ajuste y prueba responde a una infracción de la información admisible o a una pregunta de generalización determinada, y su longitud no se deduce del horizonte. La validación cruzada tiene justificación para modelos autorregresivos puros con errores incorrelacionados \cite{bergmeir2018c7}. En ese caso estima el riesgo de la regla bajo un régimen estable, una cuestión distinta de reproducir una secuencia histórica de emisiones con revisiones y registros tardíos.
+
+Los comparadores determinan el significado de una ganancia. La persistencia y el homólogo diario de~\eqref{eq:c3_homologo} indican el desempeño que se alcanza con el registro reciente y la recurrencia de la fase horaria, sin parámetros ajustados. Una referencia autorregresiva como~\eqref{eq:c2_ar} aprovecha la dependencia lineal de la historia. Para aislar el aporte de la información externa, la referencia pertinente dispone de la historia de concentraciones \(\mathcal G_0\) y comparte la familia y el procedimiento de ajuste de la regla que recibe la información ampliada \(\mathcal G_1\). Todos los comparadores se evalúan con el mismo horizonte, corte, versiones y soporte, y con oportunidades de selección equiparables.
+
+El desempeño de una regla ajustada se mide por su riesgo \(R(\widehat f)\) en casos ajenos al ajuste, ya que la pérdida media sobre los datos de ajuste tiende a ser optimista. Sean \(\widehat R_{\mathcal D}(f)\) esa media sobre los datos de ajuste \(\mathcal D\), \(\widetilde f\) un minimizador exacto de ella en una familia \(\mathcal F\), con pares de ajuste que comparten la ley del caso nuevo, y \(R^*_{\mathcal F}\) el ínfimo del riesgo en la familia. Si el caso nuevo es independiente del ajuste, entonces
+\begin{equation}
+  \mathbb E\bigl[\widehat R_{\mathcal D}(\widetilde f)\bigr]
+  \le R^*_{\mathcal F}
+  \le \mathbb E\bigl[R(\widetilde f)\bigr],
+  \label{eq:c3_optimismo_ajuste}
+\end{equation}
+porque \(\widetilde f\) no puede tener en los datos de ajuste una pérdida mayor que ningún competidor fijo de \(\mathcal F\). La regularización modifica ese ajuste al penalizar la magnitud de los coeficientes o la complejidad de la regla. En la regresión de cresta (\emph{ridge}) se añade \(\lambda\|b\|^2\) a la suma de cuadrados, con lo que las direcciones peor determinadas por los predictores se contraen más. La penalización reduce la variación entre ajustes y puede aumentar el sesgo \cite[Sección~3.4.1]{hastie2009c3}. El balance es relevante cuando los retardos y las covariables meteorológicas aportan información redundante y los episodios son pocos.
+
+\subsection{Dependencia de las pérdidas, incertidumbre y ablación}
+\label{subsec:dependencia_incertidumbre_ablacion}
+
+Sean \(\widehat Y^{(0)}\) la referencia y \(\widehat Y^{(1)}\) la regla ampliada. Sobre \(N\) pares estación--origen en los que ambas emiten y existe verificación, a un horizonte fijo, las diferencias pareadas y su promedio son
+\begin{equation}
+  \Delta_i=L\bigl(Y_i,\widehat Y^{(0)}_i\bigr)-L\bigl(Y_i,\widehat Y^{(1)}_i\bigr),
+  \qquad
+  \bar\Delta=\frac1N\sum_{i=1}^{N}\Delta_i ,
+  \label{eq:c7_diferencia_pareada}
+\end{equation}
+con valores positivos favorables a la regla ampliada. El emparejamiento evita atribuir a una regla la menor dificultad de sus horas. El promedio se refiere, sin embargo, al soporte común. Las horas en que una regla se abstiene o carece de insumos pueden concentrarse en ciertas condiciones, por lo que la cobertura de cada una forma parte del resultado.
+
+La varianza del promedio reúne las covarianzas entre todos los pares,
+\begin{equation}
+  \operatorname{Var}(\bar\Delta)=\frac1{N^2}\sum_{i=1}^{N}\sum_{j=1}^{N}
+      \operatorname{Cov}(\Delta_i,\Delta_j).
+  \label{eq:c7_varianza_pareada}
+\end{equation}
+Para una estación y horas contiguas, si las diferencias son débilmente estacionarias, adopta la forma de~\eqref{eq:media_temporal_varianza} con las autocovarianzas de \(\Delta\). Éstas no se deducen de las de la concentración ni de las de los errores. Con errores centrados conjuntamente gaussianos, \(\operatorname{Cov}(e_n^2,e_{n+\ell}^2)=2\operatorname{Cov}(e_n,e_{n+\ell})^2\), de manera que incluso una autocorrelación negativa de los errores produce pérdidas cuadráticas positivamente correlacionadas. El solapamiento de horizontes y la meteorología o el humo compartidos entre estaciones añaden dependencia. Si las diferencias de una misma hora en \(m\) estaciones tienen varianza \(\sigma^2\) y correlación común \(\rho\ge0\), la varianza de su promedio es \(\sigma^2[1+(m-1)\rho]/m\) y tiende a \(\rho\sigma^2\) al crecer \(m\). Un tamaño muestral efectivo se refiere siempre a la media de un observable determinado. El calculado para la concentración no se traslada a la diferencia de pérdidas \cite{wilks2006}.
+
+El contraste de Diebold y Mariano plantea la igualdad de pérdida esperada, \(\mathbb E\Delta=0\), y emplea la normalidad asintótica de \(\bar\Delta\) con una varianza de largo plazo que suma las autocovarianzas de la diferencia \cite{dieboldmariano1995c7}. Esa aproximación requiere dependencia de corto alcance y estabilidad en el período evaluado. Además, cuando la regla ampliada contiene a la referencia y ambas se estiman, la estimación de parámetros superfluos añade ruido a la primera. Bajo la igualdad poblacional de las dos, la comparación de errores cuadráticos tiende así a favorecer a la referencia, y el contraste requiere una corrección \cite{clarkwest2005c7}.
+
+En los episodios de concentración elevada, muchas horas comparten fuentes, circulación y condiciones de mezcla. Para ilustrar el efecto sobre la incertidumbre, sea \(\Delta_{ki}=\mu+a_k+\varepsilon_{ki}\) la diferencia en el par \(i\) del episodio \(k\), con \(K\) episodios de \(n_k\) pares. Los efectos \(a_k\) tienen media cero y varianza \(\tau^2\), y están incorrelacionados entre sí y con los términos \(\varepsilon_{ki}\), de media cero. Entonces
+\begin{equation}
+  \operatorname{Var}(\bar\Delta)
+   =\tau^2\sum_{k=1}^{K}\frac{n_k^2}{N^2}
+    +\operatorname{Var}(\bar\varepsilon)
+   \ge\frac{\tau^2}{K},
+  \label{eq:c7_varianza_episodios}
+\end{equation}
+donde la desigualdad se sigue de \(\sum_k n_k^2\ge N^2/K\). Registrar más horas de los mismos episodios no reduce la varianza por debajo de \(\tau^2/K\). El promedio por pares pondera además cada episodio según su duración, mientras que la media de los promedios por episodio les asigna igual peso. Ambos responden a preguntas distintas y pueden diferir cuando un episodio prolongado domina la muestra. Con \(K\) pequeño, \(\tau^2\) queda mal determinada y una aproximación normal tiene poco sustento. Las diferencias de cada episodio, con su signo y magnitud, muestran entonces de qué casos depende el agregado. Todo procedimiento de inferencia debe tratar como repetición una unidad que conserve en su interior la dependencia temporal y espacial. La variación asociada a la aleatoriedad del ajuste constituye otra componente, que repetir el entrenamiento permite examinar sin añadir episodios.
+
+El aporte puede cambiar con el horizonte y con la fase de un episodio, como el inicio, el máximo o la disipación. Los estratos definidos con información disponible al corte conservan el sentido de una comparación predictiva. Los definidos a partir del valor observado describen dónde se concentran los errores, pero alteran la puntuación. Sea \(B\) un indicador de excedencia con probabilidad \(p\) y \(q\) la probabilidad emitida. El error cuadrático esperado, \(p(1-p)+(q-p)^2\), se minimiza con \(q=p\). Si sólo se conservan los casos en que la excedencia ocurrió, la pérdida \((q-1)^2\) premia anunciarla siempre \cite{lerch2017c7}. Cuando la salida es una probabilidad o una distribución, la evaluación emplea además reglas de puntuación propias, cuya pérdida esperada se minimiza al emitir la ley verdadera, como la puntuación de Brier o el CRPS \cite{gneitingraftery2007}, junto con el examen de la calibración y la concentración de las distribuciones emitidas \cite{thorarinschuhen2018c7}.
+
+La ablación examina cuánto aporta un grupo de variables respecto de una información de partida. Sea \(G(S)=R_{\varnothing}-R_S\) la reducción del riesgo al añadir los grupos \(S\) a la base. Para dos grupos \(A\) y \(B\),
+\begin{equation}
+  J(A,B)=G(A\cup B)-G(A)-G(B)
+  \label{eq:c7_interaccion_ablacion}
+\end{equation}
+es negativa cuando son redundantes, nula cuando sus aportes se suman y positiva cuando se complementan. Con pérdida cuadrática, base constante y signos simétricos e independientes \(X\) y \(Z\), dos grupos que copian \(X\) para predecir \(Y=X\) ganan cada uno una unidad y juntos también una. Si contienen \(X\) y \(Z\) con \(Y=X+Z\), las ganancias son uno, uno y dos. Con \(Y=XZ\) son cero, cero y uno. El resultado de retirar o incorporar un grupo depende, por tanto, de los que ya están presentes y del orden en que se añaden.
+
+Retirar un grupo y volver a ajustar compara dos procedimientos de aprendizaje, por lo que ambos requieren un presupuesto de ajuste equiparable. Perturbar o permutar sus valores en una regla ya ajustada mide la sensibilidad de esa regla. Con predictores correlacionados, una permutación marginal rompe también la relación de la variable con las restantes, y la importancia obtenida mezcla ambas asociaciones. Permutar de forma condicionada a las demás variables preserva aproximadamente esa relación \cite{strobl2008c7}. En ambos casos el resultado expresa una contribución predictiva. Atribuir una concentración a los incendios o a un forzante meteorológico requiere evidencia adicional sobre el mecanismo \cite{shmueli2010c7}.
+
+\subsection{Alcance inferencial y generalización}
+\label{subsec:alcance_inferencial}
+
+La diferencia estimada corresponde a una pérdida, un horizonte, una información, un procedimiento de ajuste y una población de estaciones y orígenes. Extenderla a otras condiciones requiere argumentar que éstas se asemejan a las representadas. Predecir horas nuevas en estaciones conocidas, episodios ausentes del ajuste, receptores sin historia previa o años con otro régimen de emisiones son tareas diferentes. Cada una se examina manteniendo separada del ajuste la dimensión que se quiere generalizar. Reservar horas de un episodio ya visto informa poco sobre el comportamiento en otro episodio, y reservar una estación mientras sus vecinas aportan la misma hora no reproduce la llegada de condiciones desconocidas.
+
+La selección de los casos delimita también la población. Los episodios escogidos por su intensidad representan las situaciones definidas por ese criterio, mientras un promedio sobre todas las horas queda dominado por las condiciones más frecuentes. Los cambios de fuentes, de instrumentos o de la versión de un producto pueden alterar la relación entre las entradas y la concentración. Una adaptación posterior constituye una regla nueva, que se evalúa en casos ulteriores a los datos usados para adaptarla. En la estimación retrospectiva, la generalización se refiere además a reconstrucciones obtenidas con la misma cadena numérica y los mismos tipos de insumos.
+
+La magnitud de la diferencia, expresada en unidades de la pérdida y en relación con la referencia, informa su relevancia práctica. La incertidumbre indica con qué precisión la muestra la determina. Con pocos episodios, un intervalo que incluya el cero puede ser compatible tanto con la ausencia de aporte como con una mejora que los datos no alcanzan a resolver. La población de evaluación, las particiones, las medidas de desempeño y el tratamiento de la incertidumbre corresponden a la Metodología y deben quedar definidos antes de examinar los resultados de la evaluación final.

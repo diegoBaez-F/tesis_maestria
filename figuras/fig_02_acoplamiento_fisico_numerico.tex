@@ -1,0 +1,28 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage{fontspec}
+\usepackage{amsmath}
+\usetikzlibrary{arrows.meta,positioning}
+\definecolor{azul}{HTML}{204B68}
+\definecolor{verde}{HTML}{28625A}
+\definecolor{ocre}{HTML}{855834}
+\tikzset{box/.style={draw=#1,fill=#1!6,rounded corners=2pt,align=center,text width=3.75cm,minimum height=15mm,inner sep=3pt},
+ vector/.style={-{Stealth[length=2.2mm]},line width=.8pt,draw=#1}}
+\begin{document}
+\begin{tikzpicture}[font=\small]
+\node[box=azul] (ini) at (0,1.75) {Análisis meteorológico\\y superficie};
+\node[box=azul] (wrf) at (4.6,1.75) {\textbf{WRF--ARW}\\Dinámica, agua y energía};
+\node[box=azul] (wrfout) at (9.2,1.75) {Estados meteorológicos\\archivados};
+\node[box=verde] (int) at (9.2,-.65) {\textbf{Interfaz fuera de línea}\\Espacio, niveles y tiempo};
+\node[box=verde] (ctm) at (4.6,-.65) {\textbf{CHIMERE}\\Transporte y química\\de gases y aerosol};
+\node[box=ocre] (src) at (0,-.65) {Emisiones\\Estado inicial y fronteras};
+\node[box=verde] (diag) at (4.6,-2.65) {Concentraciones y flujos\\por celda y capa};
+\node[box=ocre] (obs) at (9.2,-2.65) {Operadores de comparación\\Estación, capa y columna};
+\draw[vector=azul] (ini)--(wrf);
+\draw[vector=azul] (wrf)--(wrfout);
+\draw[vector=azul] (wrfout)--(int);
+\draw[vector=verde] (int)--(ctm);
+\draw[vector=ocre] (src)--(ctm);
+\draw[vector=verde] (ctm)--(diag);
+\draw[vector=verde] (diag)--(obs);
+\end{tikzpicture}
+\end{document}

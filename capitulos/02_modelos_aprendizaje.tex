@@ -1,0 +1,159 @@
+\section[Aprendizaje automático e información física]{Aprendizaje automático, modelos temporales\\ e información física}
+\label{sec:modelos_aprendizaje_fisica}
+
+La formulación de la Sección~\ref{sec:fundamentos_pronostico} fija la variable objetivo, el corte de información y la pérdida. Falta describir cómo una regla ajustada puede aproximar la relación entre la información admisible y el registro futuro. Las familias consideradas difieren en la representación de la historia, en el origen de sus parámetros y en el significado estadístico de su salida. Esas diferencias condicionan qué comparaciones permiten examinar el aporte de la información atmosférica.
+
+\subsection{Ventanas temporales, árboles y ensambles}
+\label{subsec:ventanas_arboles_ensambles}
+
+Para cada estación, origen y horizonte, una regla supervisada recibe un vector \(\Phi_{s,n}\) determinado por la información disponible al corte, conforme a~\eqref{eq:c2_prediccion_medible}. Puede contener registros retardados, diferencias entre observaciones, estadísticos móviles y productos con validez futura que ya hayan llegado. Si \(Z_i\) es una entrada de una ventana \(W\), \(R_i\in\{0,1\}\) indica su disponibilidad y \(a_i\ge0\) son pesos, una media sobre posiciones observadas es
+\begin{equation}
+  \bar Z_W=\frac{\sum_{i\in W}R_i a_i Z_i}{\sum_{i\in W}R_i a_i},
+  \label{eq:media_ventana_disponibilidad}
+\end{equation}
+definida cuando el denominador es positivo. Las ventanas vacías requieren una convención explícita, por ejemplo un valor fijado acompañado de un indicador de ausencia. Todo resumen reduce información. Sustituir una ventana por su media elimina el orden de las observaciones y con él la distinción entre una concentración en ascenso y otra en descenso.
+
+El ajuste usa orígenes históricos cuyas entradas se reconstruyen con la información que correspondía a cada uno, y sólo incorpora los casos cuya variable objetivo ya se había recibido al corte de ajuste. Las transformaciones estimadas, como la normalización, la imputación o la selección de variables, quedan sujetas al mismo límite. Para varios horizontes puede ajustarse una regla por horizonte o una transición de un paso aplicada de manera recursiva. La segunda reutiliza sus propias salidas como entradas, requiere valores de las covariables futuras y, con transiciones no lineales, propagar una media no reproduce en general la media de la distribución propagada \cite{lim2020tft}.
+
+Un árbol de regresión divide el espacio de entradas en regiones \(R_j\) y asigna a cada una una constante,
+\begin{equation}
+  T(x)=\sum_{j=1}^{J}c_j\,\mathbf 1_{\{x\in R_j\}},
+  \qquad
+  c_j\in\operatorname*{arg\,min}_{c}\sum_{i:x_i\in R_j}w_iL(y_i,c),
+  \label{eq:arbol_riesgo_hoja}
+\end{equation}
+con pesos \(w_i\ge0\) de suma positiva en cada hoja. La constante óptima es la media ponderada bajo pérdida cuadrática, una mediana bajo pérdida absoluta y un cuantil empírico bajo la pérdida cuantílica. La división sucesiva permite que el efecto de un predictor dependa del valor de otros, como puede ocurrir entre el viento y la presencia de focos de incendio. La búsqueda habitual de cortes es voraz y no garantiza el árbol óptimo para una complejidad dada \cite[Sección~9.2]{hastie2009c3}.
+
+El \emph{bagging} promedia árboles ajustados sobre remuestras, y los bosques aleatorios añaden un sorteo de predictores candidatos en cada división \cite{breiman2001rf}. Sea \(\overline T_B\) el promedio de \(B\) árboles generados, dada la muestra \(\mathcal D\), con aleatorizaciones independientes de igual ley, y sean \(\mu_{\mathcal D}(x)\) y \(v_{\mathcal D}(x)\) la media y la varianza condicionales de un árbol. La ley de la varianza total da
+\begin{equation}
+  \operatorname{Var}\bigl(\overline T_B(x)\bigr)
+   =\frac{\mathbb E[v_{\mathcal D}(x)]}{B}
+    +\operatorname{Var}\bigl(\mu_{\mathcal D}(x)\bigr).
+  \label{eq:varianza_bosque}
+\end{equation}
+Aumentar \(B\) reduce la contribución del sorteo y conserva la variabilidad asociada a la muestra de ajuste. La reducción depende, por tanto, de la diversidad entre los árboles \cite[Sección~15.2]{hastie2009c3}. En series temporales, además, la evaluación fuera de bolsa no sustituye a la validación cronológica. Un árbol que omite una fila puede haberse ajustado con otras posteriores a ella, o con filas que usan su variable objetivo como retardo.
+
+La potenciación por gradiente, o \emph{gradient boosting}, construye una suma de árboles en etapas. Con pérdida diferenciable respecto de la predicción y ajuste inicial \(F_0\), una iteración puede escribirse como \cite{friedman2001gbm}
+\begin{equation}
+\begin{aligned}
+  r_{im}&=-\left.\partial_a L(y_i,a)\right|_{a=F_{m-1}(x_i)},\\
+  T_m&\in\operatorname*{arg\,min}_{T}\sum_i\bigl(r_{im}-T(x_i)\bigr)^2,\\
+  F_m&=F_{m-1}+\nu\,\eta_m T_m,\qquad 0<\nu\le1,
+\end{aligned}
+  \label{eq:boosting_funcional}
+\end{equation}
+donde \(\eta_m\) minimiza la pérdida original en la dirección ajustada y \(\nu\) modera el incremento. Con pérdida cuadrática, los pseudorresiduos son los residuos vigentes. Con la pérdida cuantílica de nivel \(\tau\) toman el valor \(\tau\) o \(\tau-1\) según el signo del residuo, de modo que la misma construcción puede estimar cuantiles.
+
+XGBoost aproxima una pérdida convexa mediante su desarrollo de segundo orden y penaliza la complejidad del árbol. Si \(G_j\) y \(H_j\) son las sumas de las derivadas primera y segunda en la hoja \(j\), y \(\lambda,\gamma\ge0\) son penalizaciones, el objetivo de una etapa y sus incrementos óptimos son, salvo constantes,
+\begin{equation}
+  Q(w)=\sum_{j=1}^{J}\Bigl[G_jw_j+\tfrac12(H_j+\lambda)w_j^2\Bigr]+\gamma J,
+  \qquad
+  w_j^\star=-\frac{G_j}{H_j+\lambda},\quad H_j+\lambda>0
+  \label{eq:xgboost_segundo_orden}
+\end{equation}
+\cite{chen2016xgboost}. La expansión es exacta para la pérdida cuadrática. La pérdida cuantílica tiene segunda derivada nula fuera de su quiebre, por lo que esta aproximación no se le traslada directamente.
+
+Las hojas constantes delimitan el comportamiento fuera del dominio de ajuste. Más allá de todos los umbrales aprendidos para una entrada, la predicción de una suma finita de árboles permanece constante al variar esa entrada. Las correcciones aditivas de la potenciación pueden superar el rango de las respuestas observadas, como muestra la Figura~\ref{fig:c4_arbol_potenciacion}, pero ello no equivale a prolongar una tendencia. Esta propiedad es pertinente para episodios de concentración más intensos que los disponibles en el ajuste.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{figuras/fig_c4_arbol_potenciacion.pdf}
+  \caption[Árboles con hojas constantes]{Dos ejemplos sintéticos de árboles con hojas constantes. (a) Dos observaciones en \(x=0\) y \(x=2\) admiten cortes por puntos medios distintos en las escalas \(x\) y \(e^x\), que coinciden en la muestra y difieren en un caso nuevo. (b) Dos etapas de potenciación con pérdida cuadrática, profundidad uno y contracción unitaria. La franja gris marca el rango de las respuestas, superado por una predicción. Elaboración propia.}
+  \label{fig:c4_arbol_potenciacion}
+\end{figure}
+
+\subsection{Modelos secuenciales y preentrenados}
+\label{subsec:modelos_secuenciales_preentrenados}
+
+Una alternativa a resumir la historia en coordenadas prefijadas es conservar su organización temporal en una matriz \(X_n\in\mathbb R^{L\times C}\), con \(L\) posiciones y \(C\) características, y aprender la representación junto con la salida. Sus parámetros se ajustan por descenso de gradiente sobre lotes, con derivadas obtenidas por retropropagación \cite{prince2023c5,goodfellow2016c5}. Las arquitecturas se diferencian por la forma en que acceden a esa historia. La recurrencia la resume en un estado \(h_t=f_\theta(h_{t-1},x_t)\), que sirve al criterio de ajuste sin que deba identificarse con un estado físico de la atmósfera. El aprendizaje de dependencias largas está limitado por el producto de jacobianos entre pasos, que puede atenuar o amplificar los gradientes. Las unidades con compuertas regulan la información que se conserva. La unidad LSTM incorpora para ello una celda de memoria \(c_t\), distinta del estado \(h_t\),
+\begin{equation}
+ \begin{aligned}
+   (i_t,f_t,o_t)&=\sigma(Wx_t+Uh_{t-1}+b),&
+   g_t&=\tanh(W_gx_t+U_gh_{t-1}+b_g),\\
+   c_t&=f_t\odot c_{t-1}+i_t\odot g_t,&
+   h_t&=o_t\odot\tanh(c_t),
+ \end{aligned}
+ \label{eq:c5_lstm}
+\end{equation}
+donde \(i_t\), \(f_t\) y \(o_t\) son las compuertas de entrada, olvido y salida, \(g_t\) es el contenido candidato, \(\sigma\) es la función sigmoide y \(\odot\) denota el producto por componentes. La primera expresión agrupa tres transformaciones afines distintas. La actualización aditiva de \(c_t\) favorece la persistencia de información cuando \(f_t\) se aproxima a uno \cite{hochreiter1997c5}. La compuerta de olvido corresponde a una formulación posterior al trabajo original \cite[Sección~10.10]{goodfellow2016c5}. La unidad GRU persigue un propósito semejante con un solo estado y dos compuertas \cite{cho2014c5}.
+
+Las redes convolucionales causales combinan posiciones pasadas mediante núcleos de tamaño \(k_\ell\), dilatación \(d_\ell\) y paso \(s_\ell\). En \(m\) capas compuestas, la amplitud de la historia estructuralmente accesible, incluida la posición actual, es
+\begin{equation}
+ R=1+\sum_{\ell=1}^{m}(k_\ell-1)\,d_\ell\prod_{j<\ell}s_j .
+ \label{eq:c5_campo_receptivo}
+\end{equation}
+Este campo receptivo describe conexiones posibles y puede presentar posiciones omitidas dentro de su amplitud. A diferencia de la recurrencia, las posiciones de una capa pueden evaluarse en paralelo \cite{bai2018c5}.
+
+La atención construye para cada consulta un promedio de valores, con pesos que dependen de su semejanza con las claves \cite{bahdanau2015c5}. En su forma de producto escalar, con consultas \(Q\), claves \(K\), valores \(V\) y ancho de clave \(d_k\),
+\begin{equation}
+ A(Q,K,V;M)=\operatorname{softmax}_{\mathrm{filas}}
+       \Bigl(\frac{QK^{\mathsf T}}{\sqrt{d_k}}+M\Bigr)V,
+ \label{eq:c5_atencion}
+\end{equation}
+donde la máscara \(M\) vale cero en las claves admisibles y \(-\infty\) en las excluidas, con al menos una clave admisible por fila. El Transformer aplica varias de estas operaciones en paralelo y las combina con redes por posición, conexiones residuales y normalización por capa \cite{vaswani2017c5,ba2016c5}. La ubicación de la normalización respecto de la conexión residual modifica los jacobianos del bloque y con ello la optimización \cite{xiong2020c5}. La información sobre el orden debe introducirse mediante codificaciones posicionales o máscaras. Una máscara causal impone un orden de consulta, pero no corrige entradas que no estaban disponibles al corte. La restricción de procedencia alcanza a consultas, claves, valores y conexiones residuales.
+
+Las variantes difieren además en el elemento que relaciona la atención, ya sea un instante, un tramo de registros consecutivos o la historia completa de una variable \cite{nie2023c5,liu2024c5}, y en la distinción entre atributos estáticos, series observadas e insumos futuros conocidos \cite{lim2020tft}. Otras prescinden de la recurrencia y la atención y proyectan directamente la ventana mediante operaciones lineales o bloques densos \cite{zeng2023c5,oreshkin2020c5,challu2023c5}. Los pesos de atención describen operaciones internas de una regla ajustada y no establecen por sí solos una relación causal física. Una mayor complejidad tampoco asegura un mejor desempeño, que debe comprobarse en la tarea considerada.
+
+Los cambios de nivel y escala entre ventanas, frecuentes entre condiciones de fondo y episodios, pueden tratarse mediante normalización reversible. Con la media \(\mu\) y la varianza \(v\) de una ventana por variable, \(\epsilon>0\) y parámetros aprendidos \(\gamma\ne0\) y \(\beta\),
+\begin{equation}
+ z=\gamma\,\frac{x-\mu}{\sqrt{v+\epsilon}}+\beta,\qquad
+ x=\mu+\sqrt{v+\epsilon}\;\frac{z-\beta}{\gamma}
+ \label{eq:c5_revin}
+\end{equation}
+\cite{kim2022c5}. Los momentos se calculan con posiciones admisibles y la inversión debe respetar el significado de la salida. Si \(\gamma<0\), la transformación es decreciente e intercambia el orden de los cuantiles.
+
+Las representaciones pueden además aprenderse sobre series externas. El preentrenamiento estima parámetros en un corpus fuente y la transferencia los reutiliza en la tarea objetivo, cuyo dominio o ley condicional pueden diferir \cite{PanYang2010}. Un ejemplo elemental muestra el riesgo de ese cambio. Si \(X\) es equiprobable en \(\{-1,1\}\), con \(Y=X\) en la fuente e \(Y=-X\) en el objetivo, la regla óptima de la fuente tiene error cuadrático cuatro en el objetivo, mientras la constante cero tiene error uno. El modelo puede emplearse con parámetros congelados o adaptarse con datos objetivo mediante
+\begin{equation}
+ \widehat\theta\in\arg\min_{\theta\in\mathcal A}
+ \Bigl\{\widehat{\mathcal R}_{\mathrm{obj}}(\theta)
+        +\lambda\,\Omega(\theta,\theta_{\mathrm{pre}})\Bigr\},
+ \qquad\lambda\ge0,
+ \label{eq:c6_adaptacion}
+\end{equation}
+donde \(\mathcal A\) define los parámetros que pueden cambiar. Según su elección, se ajusta sólo un cabezal de salida, una parte de las capas o todo el modelo. LoRA restringe la corrección de una matriz preentrenada \(W_0\) a la forma \(W=W_0+(\alpha/r)BA\), de rango no superior a \(r\) \cite{Hu2022LoRA}. Ninguna de estas modalidades garantiza mejorar la inferencia sin adaptación, en particular cuando los datos objetivo son escasos.
+
+Los modelos preentrenados para series temporales, denominados con frecuencia fundacionales, se diferencian por decisiones que afectan su comparación. La entrada puede discretizarse en un vocabulario finito, lo que satura los valores fuera de su intervalo y exige examen ante extremos, o representarse mediante parches continuos. El preentrenamiento puede consistir en pronosticar valores futuros o en reconstruir tramos ocultos. La segunda opción admite información posterior al tramo, por lo que la causalidad temporal debe imponerse al pronosticar. También varían la arquitectura, con o sin atención, el tratamiento de otras variables y covariables futuras, y la salida, que puede ser puntual, cuantílica, una distribución paramétrica o trayectorias muestreadas \cite{Ansari2024Chronos,Ansari2025Chronos2,Das2024TimesFM,Woo2024Moirai,Goswami2024MOMENT,Ekambaram2024TTM}. Estas propiedades dependen de la versión y de la ruta de inferencia, que deben identificarse.
+
+La salida determina qué puede afirmarse. Los cuantiles marginales por horizonte no especifican la dependencia entre horas, necesaria para probabilidades como la de al menos una excedencia en una ventana. Una distribución con soporte en toda la recta puede asignar masa a concentraciones negativas, y recortarla en cero modifica sus funcionales. La procedencia forma además parte de la regla. La selección del modelo, la revisión de sus parámetros, el corpus de preentrenamiento, los datos de adaptación y las transformaciones deben identificarse junto con la fecha en que podían utilizarse. En una evaluación retrospectiva, un modelo publicado después del período estudiado no reproduce una emisión histórica. Si el corpus no puede auditarse por completo, la posible presencia de datos del dominio objetivo queda indeterminada y se declara como tal.
+
+\subsection{Corrección estadística e información física}
+\label{subsec:correccion_informacion_fisica}
+
+La información física puede incorporarse de varias formas compatibles entre sí \cite{reichstein2019c7,willard2023c7}. Una regla puede recibir diagnósticos \(\Psi(\Xi_n)\), como viento, altura de mezcla o indicadores de incendios, calculados a partir de insumos \(\Xi_n\), o campos resueltos por un modelo numérico. Con la cadena de la Sección~\ref{sec:modelizacion_wrf_chimere}, sean \(\mathcal W\) la integración meteorológica de WRF, \(\mathcal C\) la integración química de CHIMERE, \(D\) los insumos meteorológicos, \(E\) las emisiones, \(B\) las condiciones iniciales y de contorno y \(\mathcal E_{s,I}\) la extracción en el receptor \(s\) sobre el intervalo \(I\),
+\begin{equation}
+ \begin{aligned}
+ U&=\mathcal W(D),\qquad C=\mathcal C(U,E,B),\\
+ M_{s,n,h}&=\mathcal E_{s,I_{n,h}}C,\qquad
+ \widehat Y_{s,n,h}=f_h\bigl(\mathcal H_{s,n},M_{s,n,h},\Psi(\Xi_n)\bigr),
+ \end{aligned}
+ \label{eq:c7_cadena_fisica}
+\end{equation}
+donde \(\mathcal H_{s,n}\) representa la historia de concentraciones admisible. El enlace entre ambos modelos es fuera de línea \cite{menut2021c7}. El operador de extracción sigue las consideraciones de la Sección~\ref{subsec:operadores_wrf_chimere}. La discrepancia entre \(M_{s,n,h}\) y el registro reúne diferencias de representatividad y medición junto con errores de emisiones, transporte, química y remoción.
+
+El posprocesamiento estadístico ajusta las salidas numéricas a las observaciones. Es el principio de las estadísticas de salida del modelo, o \emph{Model Output Statistics} \cite{glahnlowry1972c7}. Para \(Y,M\in L^2\), residuo \(\delta=Y-M\) e información \(\mathcal I\) respecto de la cual \(M\) es medible,
+\begin{equation}
+ \mathbb E[Y\mid\mathcal I]=M+\mathbb E[\delta\mid\mathcal I].
+ \label{eq:c7_residuo}
+\end{equation}
+Aprender el residuo o la concentración conduce entonces al mismo óptimo poblacional. Con familias restringidas, regularización o muestras finitas, las dos formulaciones pueden producir reglas distintas, porque el término \(M\) impone una estructura que la otra debe aprender. Las correcciones multiplicativas cambian además la ponderación de los errores y quedan indefinidas cuando la salida simulada es nula.
+
+Otras formas de integración sustituyen o restringen componentes. Un emulador aproxima el simulador o una de sus partes, y su discrepancia con éste se añade, con cualquier signo, a la que ya existía frente a las observaciones. Las redes informadas por física penalizan el residuo de una ecuación diferencial junto con el desajuste a los datos y a las condiciones de contorno \cite{raissi2019c7}. Esa penalización es una restricción blanda y no asegura por sí sola conservación ni identificabilidad. Fuentes netas no observadas pueden hacer compatibles estados distintos con las mismas mediciones.
+
+La restricción de la familia de reglas afecta también al valor que puede extraerse de una misma información. Si \(m=\mathbb E[Y\mid\sigma(\mathbf X)]\) y \(p^\star\) es la proyección de \(Y\) sobre las funciones afines de \(\mathbf X\), la ortogonalidad de~\eqref{eq:c2_riesgo_cuadratico} implica
+\begin{equation}
+ \mathbb E[(Y-p^\star)^2]-\mathbb E[(Y-m)^2]
+   =\mathbb E[(m-p^\star)^2]\ge0 .
+ \label{eq:brecha_predictor_afin}
+\end{equation}
+Con \(Y=X^2+Z\), y \(X,Z\) normales estándar independientes, el mejor predictor afín es constante y su riesgo es tres, frente a uno para la media condicional \cite[Sección~2.7]{brockwell1987}. Una correlación lineal nula no descarta, por tanto, una contribución predictiva no lineal.
+
+En sentido inverso, la identidad~\eqref{eq:valor_informacion_pronostico} asegura que ampliar la información no aumenta el riesgo ideal, pero no ordena el riesgo de reglas ajustadas. Sea \(Y=bX+\varepsilon\), con \(X\) y \(\varepsilon\) signos simétricos independientes, y dos casos de ajuste en \(x=-1\) y \(x=1\). Una regla de sólo intercepto tiene, en un caso nuevo y promediando sobre los ajustes, riesgo \(3/2+b^2\). La recta que incorpora \(X\) tiene riesgo \(2\). La información adicional empeora el resultado medio si \(|b|<1/\sqrt2\), aun cuando reduce el riesgo ideal para todo \(b\ne0\) (Figura~\ref{fig:c7_riesgos_informacion}). Con pocos episodios y muchas covariables correlacionadas, el costo de estimación puede por ello ocultar una señal existente.
+
+\begin{figure}[htbp]
+ \centering
+ \includegraphics[width=0.95\textwidth]{figuras/fig_c7_riesgos_informacion.pdf}
+ \caption[Riesgo óptimo y riesgo del modelo ajustado]{Riesgo cuadrático en el ejemplo \(Y=bX+\varepsilon\). (a) Riesgo óptimo sin y con el predictor. (b) Riesgo esperado de las reglas ajustadas con dos casos. Los símbolos indican \(b=1/2\) y el cruce del panel (b) ocurre en \(b=1/\sqrt2\). Elaboración propia.}
+ \label{fig:c7_riesgos_informacion}
+\end{figure}
+
+Estas distinciones delimitan las comparaciones posibles. En un pronóstico, el aporte de la información meteorológica, de incendios y de transporte disponible al emitir se examina comparando reglas con y sin ella, con los mismos orígenes, variable objetivo, corte y procedimiento de ajuste en la medida en que la familia lo permita. El resultado se refiere a las reglas ajustadas y no mide directamente la diferencia entre riesgos ideales. La estimación retrospectiva de concentraciones a partir de reconstrucciones atmosféricas, evaluada en episodios separados del ajuste, constituye una tarea distinta. Las reconstrucciones pueden usar información no disponible al emitir, por lo que un buen desempeño no acredita capacidad de pronóstico operativo. Una corrección aprendida en ciertos episodios puede recoger sesgos propios de su régimen, y su validez en otros constituye una cuestión empírica. Ninguna mejora predictiva identifica por sí misma el proceso físico que la origina. El diseño cronológico, la dependencia entre pérdidas y la incertidumbre de estas comparaciones se desarrollan en la sección siguiente.

@@ -1,0 +1,229 @@
+\section{Aerosol, concentración y observación}
+\label{sec:calidad_aire_contaminacion}
+
+\subsection{Fuentes, composición y balance}
+\label{subsec:fuentes_composicion_balance}
+
+Las partículas suspendidas en el aire difieren en tamaño, forma, composición y estado de fase. El aerosol atmosférico comprende esas partículas, sólidas o líquidas, y el aire que las transporta. En el estudio de la contaminación, el material particulado designa la fase condensada de esta población, incluido el agua asociada a las partículas higroscópicas. Las gotas de nube, niebla y lluvia y los cristales de hielo se tratan como hidrometeoros. Su interacción con el aerosol interviene en la remoción atmosférica \cite[Secciones~2.1 y~10.2, pp.~19--22 y~409--410]{seinfeld2016}.
+
+Las partículas primarias se emiten directamente por combustión, por procesos mecánicos como la resuspensión de polvo y por otras fuentes naturales o antropogénicas. Los componentes secundarios se incorporan a la fase particulada después de la emisión de gases precursores. En una masa de aire pueden coexistir emisiones primarias con sulfatos, nitratos y materia orgánica formados durante el transporte. El carbono negro y una parte de la materia orgánica proceden de la combustión, incluida la quema de biomasa. Esta última también emite precursores de aerosol secundario. Como la masa medida reúne componentes de distinta procedencia, una variación de la concentración puede responder tanto a cambios en las emisiones como a la transformación y el transporte del aerosol \cite[pp.~51--54, 352--356 y~573--575]{seinfeld2016}.
+
+Para expresar estos procesos en términos de conservación, considérese un dominio atmosférico \(\Omega(t)\) de volumen \(V(t)>0\), con frontera suficientemente regular. Si \(\rho_i(\mathbf{x},t)\) denota la concentración másica del constituyente \(i\), en \(\mathrm{kg\,m^{-3}}\), la masa contenida en el dominio y su concentración media espacial se definen mediante
+\begin{equation}
+  Q_i(t)=\int_{\Omega(t)}\rho_i(\mathbf{x},t)\,\mathrm{d}V,
+  \qquad
+  \bar\rho_i(t)=\frac{Q_i(t)}{V(t)}.
+  \label{eq:masa_total_dominio}
+\end{equation}
+En el dominio abierto de la Figura~\ref{fig:conservacion_masa}, la masa varía por intercambio a través de las fronteras, emisión, transformación química y deposición \cite[Sección~2.1, pp.~19--22]{seinfeld2016}. Tomando entradas, salidas y pérdidas como magnitudes no negativas, el balance se expresa como
+\begin{equation}
+  \frac{\mathrm{d}Q_i}{\mathrm{d}t}
+  = (F_{i,\mathrm{ent}}-F_{i,\mathrm{sal}})+E_i
+    +(P_{i,\mathrm{q}}-R_{i,\mathrm{q}})
+    -(D_{i,\mathrm{s}}+D_{i,\mathrm{h}}).
+  \label{eq:balance_masa_desagregado}
+\end{equation}
+Cada término se expresa en \(\mathrm{kg\,s^{-1}}\). Los flujos \(F_{i,\mathrm{ent}}\) y \(F_{i,\mathrm{sal}}\) se evalúan respecto de la frontera móvil. En las caras permeables, la contribución advectiva al flujo saliente por unidad de área es \(\rho_i(\mathbf{u}-\mathbf{u}_b)\cdot\mathbf{n}\), donde \(\mathbf{u}\) es la velocidad del aire, \(\mathbf{u}_b\) la de la frontera y \(\mathbf{n}\) la normal exterior. El transporte relativo al aire se añade donde corresponda. Las emisiones \(E_i\) y la deposición seca y húmeda, \(D_{i,\mathrm{s}}\) y \(D_{i,\mathrm{h}}\), se contabilizan una sola vez. \(P_{i,\mathrm{q}}\) y \(R_{i,\mathrm{q}}\) representan producción y pérdida químicas dentro del dominio.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.98\textwidth]{figuras/fig_02_conservacion_masa.pdf}
+  \caption{Balance de masa de un constituyente \(i\) en un dominio atmosférico \(\Omega(t)\) sobre la superficie terrestre. Elaboración propia a partir de Seinfeld y Pandis \cite[Sección~2.1, pp.~19--22]{seinfeld2016}.}
+  \label{fig:conservacion_masa}
+\end{figure}
+
+Para \(Q_i\) y \(V\) diferenciables, la relación entre masa y concentración da
+\begin{equation}
+  \frac{\mathrm{d}\bar\rho_i}{\mathrm{d}t}
+  =\frac{1}{V}\frac{\mathrm{d}Q_i}{\mathrm{d}t}
+   -\frac{\bar\rho_i}{V}\frac{\mathrm{d}V}{\mathrm{d}t}.
+  \label{eq:derivada_concentracion_media}
+\end{equation}
+Con masa constante, una expansión disminuye la concentración media de un constituyente presente. Cuando crece la capa de mezcla, el volumen y la masa pueden cambiar simultáneamente por incorporación del aire situado encima. El signo de la variación de concentración depende entonces del balance completo. En una parcela que conserva tanto la masa del constituyente como la del aire portador, el cambio de volumen se cancela en la razón másica. Para una fracción de aerosol \(f\), se expresa como \(q_f=\rho_f/\varrho_{\mathrm{a}}\) en kilogramos de aerosol seleccionado por kilogramo de aire portador, de densidad \(\varrho_{\mathrm{a}}\). La conservación de \(q_f\) exige también que el efecto neto de los cambios de selección sea nulo \cite[Sección~3.3, ecs.~(3.24)--(3.32)]{jacobson2005}.
+
+La exportación puede acortar la permanencia de un constituyente dentro del área urbana. Si \(R_i=R_{i,\mathrm{q}}+D_{i,\mathrm{s}}+D_{i,\mathrm{h}}\), el cociente \(Q_i/(R_i+F_{i,\mathrm{sal}})\) da una escala instantánea de extracción cuando el denominador es positivo. En un régimen de renovación estacionaria, con tasas totales positivas y constantes, entradas y pérdidas compensadas y una distribución de permanencias invariable en el tiempo, se interpreta como el tiempo medio de residencia dado por
+\begin{equation}
+  \tau_i = \frac{Q_i}{R_i+F_{i,\mathrm{sal}}}
+         = \frac{Q_i}{E_i+P_{i,\mathrm{q}}+F_{i,\mathrm{ent}}}.
+  \label{eq:tiempo_residencia}
+\end{equation}
+El balance instantáneo de flujos por sí solo es insuficiente para establecer ese régimen \cite[Sección~2.1, pp.~19--20]{seinfeld2016}. Si el tiempo de mezcla es corto respecto de la permanencia, tiende a reducir los contrastes espaciales, aunque las fuentes próximas pueden sostener gradientes pronunciados. En el área metropolitana de Asunción importa distinguir la dispersión próxima a una vía, la dilución en una capa de mezcla de altura variable y el transporte regional de masas de aire que han atravesado áreas emisoras. Estas escalas describen mecanismos físicos. La duración de la ventana de observación determina cuánto de su variabilidad queda representado en cada dato \cites[Sección~1.8, pp.~14--17]{seinfeld2016}[pp.~539--540]{vallero2008}.
+
+\subsection{Tamaño aerodinámico y fracciones}
+\label{sec:material_particulado}
+
+Una distribución por tamaño indica cuántas partículas hay y cuánto contribuyen a la masa. Si \(N(D_{\mathrm p})\) es la concentración numérica acumulada hasta el diámetro geométrico \(D_{\mathrm p}\), \(n_N=\mathrm{d}N/\mathrm{d}D_{\mathrm p}\) es su densidad por unidad de diámetro. Para partículas esféricas cuya densidad \(\varrho_{\mathrm p}\) puede depender del tamaño, las distribuciones diferenciales de superficie, volumen y masa son
+\begin{equation}
+  \begin{aligned}
+    n_S(D_{\mathrm p})&=\pi D_{\mathrm p}^2 n_N(D_{\mathrm p}),&
+    n_V(D_{\mathrm p})&=\frac{\pi}{6}D_{\mathrm p}^3 n_N(D_{\mathrm p}),\\
+    n_M(D_{\mathrm p})&=\varrho_{\mathrm p}(D_{\mathrm p})\,n_V(D_{\mathrm p}).
+  \end{aligned}
+  \label{eq:distribuciones_superficie_volumen_masa}
+\end{equation}
+Si coexisten densidades distintas en un mismo tamaño, \(\varrho_{\mathrm p}(D_{\mathrm p})\) representa su media numérica a ese tamaño. El peso cúbico permite que una población abundante de partículas pequeñas aporte menos masa que una población menos numerosa de partículas mayores. En el modo de acumulación suelen coincidir partículas primarias de combustión y materia secundaria. Las partículas gruesas incluyen contribuciones de polvo mineral y de otros procesos mecánicos. Las posiciones y amplitudes de los modos varían entre ambientes y durante la evolución del aerosol \cite[Secciones~8.1--8.3, pp.~328--336 y~342--356]{seinfeld2016}.
+
+Si el tamaño se representa en escala logarítmica, la distribución por intervalo logarítmico requiere el jacobiano del cambio de variable. Para \(X\) igual al número, superficie, volumen o masa por volumen de aire, con distribución diferencial \(n_X(D_{\mathrm p})\), resulta
+\begin{equation}
+  \frac{\mathrm d X}{\mathrm d\log_{10}(D_{\mathrm p}/D_*)}
+   =(\ln 10)D_{\mathrm p}\,n_X(D_{\mathrm p}),\qquad D_*>0 .
+  \label{eq:cambio_variable_logaritmico}
+\end{equation}
+\(D_*\) es un diámetro de referencia fijo. El área bajo esta distribución en el eje logarítmico recupera \(X\) en el intervalo correspondiente. Un máximo en número puede situarse a un diámetro distinto de un máximo en masa, aun cuando ambos describan la misma población \cite[Secciones~8.1.2--8.1.3 y~8.2]{seinfeld2016}.
+
+El diámetro aerodinámico \(D_{\mathrm{ca}}\) es el diámetro de una esfera de densidad de referencia \(\varrho_0=1\,\mathrm{g\,cm^{-3}}\) con la misma velocidad terminal de sedimentación que la partícula, bajo las mismas condiciones del gas. Para una partícula de masa \(m\), sean \(D_{\mathrm{ve}}\) el diámetro de la esfera de volumen equivalente \(V_{\mathrm p}\), \(\varrho_{\mathrm p}=m/V_{\mathrm p}\) y \(\chi\) el factor dinámico de forma en la sedimentación considerada. En el régimen de arrastre lineal a bajo Reynolds de partícula, la igualdad de velocidades terminales, incluido el empuje, conduce a
+\begin{equation}
+  \begin{aligned}
+    (\varrho_0-\varrho_{\mathrm a})D_{\mathrm{ca}}^2 C_{\mathrm c}(D_{\mathrm{ca}})
+      &= \frac{\varrho_{\mathrm p}-\varrho_{\mathrm a}}{\chi}\,
+          D_{\mathrm{ve}}^2 C_{\mathrm c}(D_{\mathrm{ve}}),\\
+    D_{\mathrm{ca}}
+      &\approx D_{\mathrm{ve}}
+         \left(\frac{\varrho_{\mathrm p}}{\chi\varrho_0}\right)^{1/2}
+         \left[\frac{C_{\mathrm c}(D_{\mathrm{ve}})}{C_{\mathrm c}(D_{\mathrm{ca}})}\right]^{1/2}
+         \quad(\varrho_{\mathrm p},\varrho_0\gg\varrho_{\mathrm a}).
+  \end{aligned}
+  \label{eq:diametro_aerodinamico}
+\end{equation}
+\(C_{\mathrm c}\) es el factor de corrección por deslizamiento, evaluado a la temperatura y presión del gas. \(\chi\) se refiere al arrastre de la partícula respecto del de la esfera de igual volumen a la misma velocidad relativa. En el límite continuo, \(C_{\mathrm c}\) se aproxima a la unidad y quedan explícitos los efectos de forma y densidad. Partículas del mismo tamaño geométrico pueden pertenecer a fracciones aerodinámicas diferentes \cite[pp.~371--375 y~387--393]{seinfeld2016}.
+
+Para una esfera rígida más densa que el aire, en un gas en reposo y con arrastre de Stokes corregido por deslizamiento, el balance entre fuerza gravitatoria neta y arrastre da la rapidez terminal descendente
+\begin{equation}
+  v_{\mathrm t}=
+    \frac{(\varrho_{\mathrm p}-\varrho_{\mathrm a})gD_{\mathrm p}^2
+          C_{\mathrm c}(D_{\mathrm p})}{18\mu},
+  \qquad
+  C_{\mathrm c}(D_{\mathrm p})=
+  1+\frac{2\lambda_{\mathrm a}}{D_{\mathrm p}}
+  \left[1{,}257+0{,}4\exp\!\left(-\frac{1{,}1D_{\mathrm p}}{2\lambda_{\mathrm a}}\right)\right].
+  \label{eq:sedimentacion_deslizamiento}
+\end{equation}
+\(\mu\) es la viscosidad dinámica, \(g\) la aceleración gravitatoria y \(\lambda_{\mathrm a}\) el recorrido libre medio del gas. El régimen de bajo Reynolds de partícula se comprueba con la velocidad relativa al aire. Al disminuir \(D_{\mathrm p}\) respecto de \(\lambda_{\mathrm a}\), el deslizamiento reduce la resistencia respecto del caso continuo sin deslizamiento y aumenta \(v_{\mathrm t}\) para una partícula dada. Aun con esta corrección, el tamaño pequeño favorece una caída lenta en el intervalo de validez de la expresión. La rapidez terminal es relativa al aire y en la atmósfera actúa junto a los movimientos verticales y la mezcla turbulenta \cite[pp.~362--365 y~371--375]{seinfeld2016}.
+
+Sea \(n_M(D_{\mathrm{ca}},\mathbf{x},t)\) la distribución diferencial de masa por diámetro aerodinámico, obtenida al sumar las masas clasificadas en esa coordenada. Su definición admite partículas de distinta masa individual con el mismo \(D_{\mathrm{ca}}\). Para una función de selección \(0\leq w_f(D_{\mathrm{ca}})\leq1\), la concentración y la masa de la fracción \(f\) son
+\begin{equation}
+  \rho_f(\mathbf{x},t)=\int_0^\infty w_f(D_{\mathrm{ca}})
+    n_M(D_{\mathrm{ca}},\mathbf{x},t)\,\mathrm{d}D_{\mathrm{ca}},
+  \qquad
+  Q_f(t)=\int_{\Omega(t)}\rho_f(\mathbf{x},t)\,\mathrm{d}V.
+  \label{eq:masa_fraccion_seleccionada}
+\end{equation}
+En el SI, \(n_M\) se expresa en \(\mathrm{kg\,m^{-4}}\) cuando los diámetros se expresan en metros. Los cortes ideales de \(1\), \(2{,}5\) y \(10\,\mu\mathrm{m}\) incluyen toda la masa hasta el umbral respectivo. En un selector de entrada real, \(w_f\) representa la eficiencia de penetración bajo condiciones de operación definidas. El diámetro \(D_{50}\) identifica el tamaño transmitido con una eficiencia del 50~\%. Como ejemplo de una definición operacional, el método de referencia estadounidense de \(\mathrm{PM}_{2{,}5}\) se vincula con un punto nominal de corte superior de \(2{,}5\,\mu\mathrm{m}\) de diámetro aerodinámico al 50~\% de penetración \cite[Sección~II.C.1, nota~23, p.~58014]{usepa2016fr}. La Figura~\ref{fig:seleccion_granulometrica} contrasta el corte ideal con la curva ilustrativa
+\begin{equation}
+  \eta(D_{\mathrm{ca}})=\frac{1}{1+(D_{\mathrm{ca}}/D_{50})^{k}},
+  \qquad k>0,\qquad \eta(D_{50})=\frac{1}{2}.
+  \label{eq:penetracion_ilustrativa}
+\end{equation}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.88\textwidth]{figuras/fig_02_seleccion_granulometrica.pdf}
+  \caption{Corte ideal a \(2{,}5\,\mu\mathrm{m}\) y ejemplo conceptual de una transición gradual, con \(D_{50}=2{,}5\,\mu\mathrm{m}\) y \(k=8\) en la ecuación~\eqref{eq:penetracion_ilustrativa}. Elaboración propia.}
+  \label{fig:seleccion_granulometrica}
+\end{figure}
+
+La selección permite examinar por separado el intercambio de materia entre gas y partículas y la redistribución de masa por tamaño. Si una partícula condensa un vapor, pueden cambiar tanto su masa como su pertenencia a una fracción. Dos partículas que coagulan pueden conservar su masa combinada y cambiar de fracción. Con una clasificación de referencia fija, momentos y tasas finitos y transiciones conservativas, el balance de la fracción toma la forma
+\begin{equation}
+  \frac{\mathrm{d}Q_f}{\mathrm{d}t}
+  = (F_{f,\mathrm{ent}}-F_{f,\mathrm{sal}})+E_f+G_f+J_f
+    -(D_{f,\mathrm{s}}+D_{f,\mathrm{h}}).
+  \label{eq:balance_masa_fraccion}
+\end{equation}
+\(G_f\) expresa la transferencia neta de masa entre el gas y la fase particulada, ponderada dentro de la fracción. \(J_f\) reúne el efecto de los cambios de selección, también para procesos en los que cambia a la vez la masa de la partícula. Los dos términos se toman positivos cuando aportan masa a la fracción. Al sumar una selección y su complemento \(w_{f^{\complement}}=1-w_f\) se obtiene
+\begin{equation}
+  Q_f+Q_{f^{\complement}}=Q_{\mathrm{PM}},\qquad
+  J_f+J_{f^{\complement}}=0,\qquad
+  G_f+G_{f^{\complement}}=G_{\mathrm{PM}}.
+  \label{eq:complementariedad_fracciones}
+\end{equation}
+Así, la redistribución por tamaño se cancela en el balance total, mientras que el intercambio con el gas permanece. La expresión supone que el almacenamiento y la devolución de aerosol por hidrometeoros quedan fuera del balance explícito. El efecto terminal de su remoción entra en \(D_{f,\mathrm{h}}\) \cite[pp.~538 y~553--560]{seinfeld2016}.
+
+La masa seca \(m_{\mathrm{seca}}\) se define para un estado de referencia especificado, y \(m_{\mathrm{agua}}\) es la masa de agua asociada que se añade respecto de ese estado. Cuando el cambio se limita al intercambio de agua, la masa de la partícula es \(m_{\mathrm{seca}}+m_{\mathrm{agua}}\). Si el acondicionamiento también altera compuestos semivolátiles, la diferencia entre dos determinaciones puede incluir cambios de materia distintos del agua. El crecimiento hídrico modifica volumen, densidad y, en algunos casos, forma y fase. Su efecto sobre \(D_{\mathrm{ca}}\) depende de estas propiedades y de la historia de humedad \cite[Sección~10.2, pp.~409--410]{seinfeld2016}\cite{wmo2016aerosol}.
+
+Para la misma población, un mismo estado de acondicionamiento y una misma base de volumen, las fracciones acumuladas cumplen \(0\leq\rho_{1}\leq\rho_{2{,}5}\leq\rho_{10}\) cuando sus pesos están ordenados en cada diámetro. Esto incluye los cortes ideales anidados. Bajo esas condiciones, \(\rho_{10}-\rho_{2{,}5}\) es la masa por volumen que corresponde al peso diferencial de ambos canales, y coincide con la masa entre los umbrales en el caso ideal. Si \(\rho_{10}>0\), \(\rho_{2{,}5}/\rho_{10}\) expresa la contribución relativa de la fracción fina en ese soporte. La misma desigualdad se conserva al promediar con pesos no negativos comunes. Inversiones persistentes entre canales justifican revisar unidad, sincronización, selección y respuesta instrumental. El orden esperado por sí solo aporta una comprobación interna. La exactitud requiere una referencia independiente. La identificación de fuentes requiere además evidencia de composición, emisiones y transporte.
+
+\subsection{Medición, unidad, soporte y representatividad}
+\label{subsec:medicion_soporte_representatividad}
+
+La concentración informada por un equipo depende de la aspiración, la selección, el acondicionamiento y el principio de detección. La representatividad de la muestra aspirada depende del viento y del diseño del cabezal. La selección y el paso por el conducto pueden modificar la distribución de partículas que llega al filtro o al sensor. Durante el tránsito, la impacción y la sedimentación retiran parte de las partículas de mayor inercia, mientras que la difusión browniana favorece la pérdida de partículas ultrafinas hacia las paredes. El acondicionamiento modifica el agua y puede alterar los componentes semivolátiles. Su posición respecto del selector y del detector depende del diseño del equipo. La Tabla~\ref{tab:principios_medicion_pm} resume las diferencias relevantes \cites[pp.~463--466 y~487--490]{vallero2008}[pp.~612--613]{finlaysonpitts2000}[pp.~9--10 y~27--28]{wmo2016aerosol}[Sección~2.3]{crilley2018eaopc}.
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \caption{Principios de medición de la concentración másica de material particulado.}
+  \label{tab:principios_medicion_pm}
+  \begin{tabular}{@{}p{0.21\textwidth}p{0.36\textwidth}p{0.34\textwidth}@{}}
+    \toprule
+    \raggedright Método & \raggedright Señal y estimación de masa & \raggedright Dependencia relevante \tabularnewline
+    \midrule
+    \raggedright Gravimetría & \raggedright Diferencia de masa de un filtro antes y después de la captación, dividida por el volumen de aire. & \raggedright Selección, acondicionamiento del filtro y referencia del volumen muestreado. \tabularnewline
+    \addlinespace[0.2em]
+    \raggedright Atenuación beta & \raggedright Cambio de la intensidad beta transmitida por el filtro. Una calibración lo relaciona con la masa depositada por área. & \raggedright Respuesta del soporte, propiedades y distribución del depósito y agua retenida. \tabularnewline
+    \addlinespace[0.2em]
+    \raggedright Microbalanza oscilante (TEOM) & \raggedright Cambio de frecuencia de un elemento que sostiene el filtro. El cambio de frecuencia se convierte en masa captada. & \raggedright Calibración de la constante instrumental y posible pérdida de masa semivolátil por calentamiento. \tabularnewline
+    \addlinespace[0.2em]
+    \raggedright Contador óptico & \raggedright Pulsos de luz dispersada por partículas individuales. El tamaño estimado y los recuentos se convierten a masa. & \raggedright Respuesta óptica según tamaño, forma y composición, densidad asumida y humedad de la muestra. \tabularnewline
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\paragraph{Masa recolectada y volumen de aire.}
+En la determinación gravimétrica, la diferencia \(m_{\mathrm{post}}-m_{\mathrm{pre}}\) se divide por el volumen de aire muestreado. En el intervalo \(I_k=[t_{k-1},t_k)\), con caudal \(q_a(t)\) referido a la temperatura y presión reales de muestreo, la magnitud informada es
+\begin{equation}
+  V_a=\int_{I_k}q_a(t)\,\mathrm{d}t>0,
+  \qquad
+  \widehat\rho_{\mathrm{grav},k}
+  =\frac{m_{\mathrm{post}}-m_{\mathrm{pre}}}{V_a}.
+  \label{eq:concentracion_gravimetrica}
+\end{equation}
+El método de referencia de la EPA para \(\mathrm{PM}_{2{,}5}\) constituye un ejemplo de selección, filtrado, acondicionamiento y pesaje con condiciones especificadas \cite[apartados~2.1--2.2 y~8.2]{usepa2025appL}. Si la muestra es representativa del receptor, la selección está caracterizada, se capta toda la masa transmitida y se conservan la masa y la referencia volumétrica entre captación y determinación, el incremento de masa corresponde a la integral del flujo captado. Con caudal no negativo, volumen finito y \(\rho_f^{\mathrm{sel}} q_a\) integrable, resulta
+\begin{align}
+  m_{\mathrm{post}}-m_{\mathrm{pre}}
+     &=\int_{I_k}q_a(t)\,\rho_f^{\mathrm{sel}}(\mathbf{x}_0,t)\,\mathrm{d}t,
+       \label{eq:masa_captada_ideal}\\
+  \widehat\rho_{\mathrm{grav},k}
+     &=\frac{\displaystyle\int_{I_k}q_a(t)\,\rho_f^{\mathrm{sel}}(\mathbf{x}_0,t)\,\mathrm{d}t}
+             {\displaystyle\int_{I_k}q_a(t)\,\mathrm{d}t}.
+       \label{eq:promedio_ponderado_caudal}
+\end{align}
+El supuesto de conservación excluye pérdidas adicionales en transmisión, cambios durante el acondicionamiento y aportes ajenos al aerosol en esta equivalencia ideal. Si la selección depende del caudal, esa dependencia pertenece a \(\rho_f^{\mathrm{sel}}\). Para \(q_a=q_0>0\) constante y \(\Delta t=t_k-t_{k-1}\), el promedio ponderado coincide con la media temporal de la concentración seleccionada, dada por
+\begin{equation}
+  \widehat\rho_{\mathrm{grav},k}
+  =\frac{1}{\Delta t}\int_{I_k}\rho_f^{\mathrm{sel}}(\mathbf{x}_0,t)\,\mathrm{d}t.
+  \label{eq:gravimetria_caudal_constante}
+\end{equation}
+Las unidades usuales de la concentración son \(\mu\mathrm{g\,m^{-3}}\). La coincidencia de unidades requiere además comprobar si el volumen corresponde a las condiciones ambientales o a otras condiciones especificadas. El agua retenida y las pérdidas semivolátiles durante la medición también pueden modificar la masa obtenida \cites[pp.~487--490]{vallero2008}[pp.~27--28]{wmo2016aerosol}.
+
+\paragraph{Dispersión de luz y estimación del tamaño.}
+En un contador óptico, las partículas atraviesan una región iluminada por un láser y el detector recoge una parte de la luz dispersada. Dentro del intervalo de detección y con partículas suficientemente separadas, cada pulso puede contarse y clasificarse según su amplitud. Para una esfera homogénea, la teoría de Mie describe la dispersión mediante el parámetro de tamaño \(x=\pi D/\lambda\), con diámetro \(D\) y longitud de onda \(\lambda\) en el medio, y el índice de refracción complejo relativo al aire. La amplitud registrada depende también de los ángulos de colección y de la respuesta del detector. Para partículas irregulares, la forma y la orientación pueden alterar la señal. El diámetro óptico es un diámetro equivalente en la calibración utilizada. Su correspondencia con el diámetro de volumen equivalente y con el aerodinámico depende de la composición y de la forma \cites[Sección~15.1, pp.~633--640]{seinfeld2016}[Secciones~2.1.1 y~2.3, pp.~710--712]{crilley2018eaopc}.
+
+Si \(N_j\) es el número de detecciones asignadas a la clase \(j\) y \(V_{\mathrm{m}}\) el volumen de aire que ha pasado por la zona de detección, un modelo idealizado de la conversión a masa es
+\begin{equation}
+  \widehat\rho_{f,\mathrm{opt}}
+   = \frac{\pi}{6}\sum_j a_{f,j}\,
+          \varrho_j^{*}\bigl(D_{\mathrm{ve},j}^{*}\bigr)^3\,
+          \frac{N_j}{V_{\mathrm{m}}}.
+  \label{eq:conversion_optica_masa}
+\end{equation}
+\(V_{\mathrm{m}}>0\), \(D_{\mathrm{ve},j}^{*}\) es el diámetro de volumen equivalente estimado para la clase, \(\varrho_j^{*}\) la densidad supuesta y \(a_{f,j}\in[0,1]\) el peso con que esa clase contribuye a la fracción informada. La expresión supone una esfera representativa por clase, una detección por partícula contada y una calibración que aproxima el volumen de partícula a partir de la respuesta óptica. Con \(D_{\mathrm{ve},j}^{*}\) y \(V_{\mathrm{m}}\) en unidades SI se obtiene una concentración en \(\mathrm{kg\,m^{-3}}\). El caudal que transporta aire por la carcasa del equipo puede ser distinto del caudal que interviene en \(V_{\mathrm{m}}\). Un desplazamiento de clase altera el volumen estimado en razón cúbica y puede cambiar el peso \(a_{f,j}\) cerca del corte. Las partículas fuera del intervalo de detección quedan sin contar y las coincidencias a alta concentración requieren caracterizar la respuesta del equipo. Los pesos y tamaños de la ecuación dependen del instrumento y de sus algoritmos \cite[Secciones~2.1.1 y~2.3, pp.~710--712]{crilley2018eaopc}. Un nefelómetro recoge la dispersión integrada del conjunto de partículas en un volumen iluminado. En ese caso, la conversión a masa se calibra para la respuesta óptica conjunta de la población \cite[Secciones~15.1 y~15.3]{seinfeld2016}.
+
+El crecimiento higroscópico modifica simultáneamente el tamaño y el índice de refracción de la partícula. Puede aumentar la masa atribuida por un contador sin secado respecto de la determinada por un método con acondicionamiento. La magnitud del efecto depende de la composición y de la humedad en el punto de medición. Las comparaciones de OPC--N2 con instrumentos de referencia muestran diferencias entre emplazamientos y regímenes higrométricos \cites[Secciones~3.2--3.3]{crilley2018eaopc}[Secciones~3.2--3.4]{crilley2020eaopc}. Una asociación entre concentración registrada y humedad puede reunir cambios reales del aerosol, condiciones meteorológicas de acumulación o dispersión y cambios en la respuesta del instrumento. Aplicar una corrección cuantitativa requiere establecer su pertinencia para el aerosol local, el equipo y la referencia de comparación.
+
+Las estaciones del Laboratorio de Mecánica y Energía de la FIUNA emplearon contadores Alphasense OPC--N2. La documentación de la campaña consigna una densidad asumida de \(1{,}65\,\mathrm{g\,cm^{-3}}\) en la conversión de recuentos a masa para \(\mathrm{PM}_1\), \(\mathrm{PM}_{2{,}5}\) y \(\mathrm{PM}_{10}\) \cite[Sección~7.2, p.~7]{recalde2026eadatos}. Este valor caracteriza un supuesto instrumental. Las tres fracciones comparten la cadena de detección y, por ello, su coherencia puede examinarse como una propiedad interna del registro. La red del MADES comprende estaciones indicativas de las familias Oizom y Kunak AirPro y una estación de referencia en Parque Guasú \cite{madespnuma2023,madesportal2026}. Para interpretar sus canales de partículas se necesita identificar el método, la unidad, el acondicionamiento y el intervalo de integración de cada equipo y período. La asociación de los libros históricos de 2021--2023 con Parque Guasú es provisional. En las comparaciones con FIUNA, una coincidencia de variaciones entre series comparables en el tiempo aporta evidencia de coherencia temporal. La equivalencia de sus niveles absolutos requiere, además, una referencia metrológica y condiciones de exposición comparables.
+
+\paragraph{Soporte temporal y espacial.}
+El soporte de la medida se define por el intervalo durante el que se integra la señal. La separación entre marcas sucesivas, la duración de la integración y la convención usada para etiquetar el inicio o el fin de la ventana son propiedades distintas. Para una trayectoria integrable \(\rho(t)\), la media temporal uniforme del intervalo \(I_k\) de duración \(\Delta t>0\) se escribe
+\begin{equation}
+  \langle\rho\rangle_{\Delta t,k}
+    =\frac{1}{\Delta t}\int_{I_k}\rho(t)\,\mathrm{d}t.
+  \label{eq:promedio_temporal_continuo}
+\end{equation}
+Si \(I_k\) está cubierto completamente por \(N\) subintervalos contiguos y disjuntos de igual duración \(\delta t=\Delta t/N\), sus medias se agregan exactamente como
+\begin{equation}
+  \langle\rho\rangle_{\Delta t,k}
+    =\frac{1}{N}\sum_{j=1}^{N}\langle\rho\rangle_{\delta t,k,j}.
+  \label{eq:promedio_temporal_discreto}
+\end{equation}
+Para subintervalos de distinta duración, se pondera cada media por la longitud que representa. Cuando la cobertura es parcial, esa ponderación puede definir una media del soporte observado, \(\lvert A_k\rvert^{-1}\int_{A_k}\rho(t)\,\mathrm{d}t\), para \(A_k\subset I_k\) de duración positiva. Su representatividad para toda la ventana depende de cómo se distribuyan los tramos sin observación. Una media de lecturas puntuales requiere que la cadencia efectiva y la variabilidad de la señal justifiquen su uso como aproximación. Un promedio horario puede suavizar extremos de corta duración y ocultar el orden de las variaciones dentro de la hora \cite[capítulo~8, Fig.~8.3]{vallero2008}.
+
+La disponibilidad indica si se cuenta con registros para el intervalo examinado. La estabilidad instrumental concierne a la continuidad de la respuesta bajo condiciones comparables. La calibración establece la relación entre señal y magnitud con respecto a una referencia. Una serie completa puede presentar cambios de respuesta, y un tramo incompleto puede contener mediciones válidas. La comparación exige considerar también el emplazamiento, la altura de la toma y la cercanía de fuentes. Una estación próxima a una vía puede captar incrementos que se atenúan al promediar sobre una celda atmosférica. La unidad, el soporte y la exposición de cada receptor delimitan la interpretación de diferencias entre estaciones y entre concentraciones observadas y simuladas.
