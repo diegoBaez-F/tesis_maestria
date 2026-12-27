@@ -774,6 +774,8 @@ En N3 y N4 solo intervienen las detecciones observadas al menos 3~h antes del or
 
 Las referencias son la persistencia del último registro disponible, el valor observado a la misma hora del ciclo diario anterior y la mediana de cada estación por hora del día y bloque de meses, calculada con los datos de entrenamiento. Cuando un bloque de meses carece de datos de entrenamiento, se utiliza la mediana de la estación por hora con todos los meses disponibles. Se ajustan dos familias de modelos: una regresión lineal con regularización y árboles de decisión con refuerzo por gradiente. Cada horizonte se ajusta por separado, con un modelo común a las estaciones. La comparación entre ambas familias permite distinguir el aporte de la información del aporte de las relaciones no lineales.
 
+Se exige que al menos el 75\,\% de las horas de la ventana local tengan observaciones. Los valores ausentes de las entradas se completan con la mediana de cada variable en el entrenamiento. Para cresta se consideran nueve penalizaciones en escala logarítmica entre 0,01 y 100. Los árboles se ajustan con profundidad máxima de cuatro, un mínimo de 200 casos por hoja y tasa de aprendizaje de 0,05, hasta un máximo de 2\,000 árboles. Por horizonte y nivel se eligen la ventana y la penalización o un único número de árboles mediante el promedio del error absoluto medio de las tres validaciones. La selección con tres horas de retraso de las detecciones se conserva al evaluar seis horas de retraso y en la validación complementaria. Se fijan la semilla 2833 para los árboles y la 9137 para el remuestreo.
+
 \subsection{Información disponible, complejidad y expectativas}
 \label{sec:informacion_complejidad_expectativas}
 

@@ -127,6 +127,10 @@ Este mapa actualiza los estados históricos de las entradas siguientes. Registro
 - **Diferencias para la revisión.** La entrada a predicción alude a contar focos, pero el contraste presentado suma potencia radiativa. Los grupos de exposición intensa muestran diferencias descriptivas de ventilación y altura de capa límite. En H1, la mayor diferencia diaria de Spearman al incluir Campus UNA es 0,0147 para los focos en un radio de 100 km (0,1451 frente a 0,1598). En Cerrito, a escala horaria, la exposición total de la trayectoria de 1.000 m alcanza un coeficiente de 0,2928 y la de 500 m, de 0,2878.
 - **Compilación.** XeLaTeX y Biber generaron 169 páginas y resolvieron las citas y referencias cruzadas. La metodología figura en las páginas impresas 100–101, el enlace desde la entrada a la predicción en la p. 109 y los resultados en las pp. 141–143.
 
+## Configuración de la predicción horaria · 27 de diciembre de 2026
+
+- La §4.6 fija antes del ajuste la cobertura mínima de las ventanas, la imputación, la rejilla de cresta, los límites de los árboles y la selección conjunta en las tres divisiones. La ejecución autorizada comprende el desarrollo y la validación complementaria. La configuración técnica y las semillas se registran en `EXPERIMENTOS/PREDICCION_HORARIA/` de `investigacion_tesis`.
+
 ## Capítulo 2 reestructurado · 27 de diciembre de 2026
 
 - El capítulo 2 sustituye, por instrucción del autor, al capítulo anterior (§§2.1–2.6 del commit `3fd9502`) por los borradores reestructurados de `investigacion_tesis/MARCO_TEORICO/REESTRUCTURACION_PROPUESTA/BORRADORES/`. Los registros de cambios de cada sección están en esa carpeta. El texto anterior se recupera del historial de Git.
