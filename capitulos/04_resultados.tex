@@ -1089,3 +1089,24 @@ En las horas comparadas, la estación meteorológica de Asunción registró más
   \caption{Máximos de \(\mathrm{PM}_{2{,}5}\) del 16 de octubre de 2020 en Asunción. De arriba abajo se muestran las concentraciones horarias del núcleo urbano y Cerrito, el viento y la temperatura en el aeropuerto Silvio Pettirossi, la humedad relativa del núcleo y la altura de la capa límite según WRF y ERA5. La banda de humedad abarca el mínimo y el máximo de las medias horarias por estación y la línea muestra su mediana. Las flechas indican el sentido del flujo.}
   \label{fig:res_e14_detalle}
 \end{figure}
+
+\clearpage
+\subsection{Contraste entre simulación y observaciones en superficie}
+\label{sec:res_episodios_diferencias}
+
+Los episodios de agosto (E12) y de septiembre a octubre de 2020 (E13) muestran diferencias entre las concentraciones horarias simuladas por CHIMERE y las registradas por los sensores. Las horas se expresan en hora local e indican el inicio del intervalo de observación.
+
+CHIMERE alcanzó su máximo horario en el núcleo urbano a las 14~h del 30 de agosto de 2020, con \(560{,}13\,\mu\mathrm{g}\,\mathrm{m}^{-3}\). En esa hora, el núcleo registró \(9{,}23\,\mu\mathrm{g}\,\mathrm{m}^{-3}\) y Cerrito \(18{,}52\,\mu\mathrm{g}\,\mathrm{m}^{-3}\). El máximo simulado en Cerrito se produjo a las 15~h y fue de \(605{,}63\,\mu\mathrm{g}\,\mathrm{m}^{-3}\), frente a una concentración observada de \(12{,}29\,\mu\mathrm{g}\,\mathrm{m}^{-3}\) (Figura~\ref{fig:res_e12_maximo}).
+
+En la simulación, el máximo se origina en incendios de un bloque de ocho celdas situado entre 45 y 66~km al sur-sudeste de Asunción, cuyo humo el viento sur condujo en un penacho angosto hacia la ciudad. Dentro de un radio de 30~km alrededor del centro de ese bloque, la tasa media diaria de emisión de \(\mathrm{PM}_{2{,}5}\) de GFAS pasó de \(9{,}16\) a \(82{,}05\,\mathrm{t}\,\mathrm{h}^{-1}\) entre los días 29 y 30 de agosto en UTC. Durante la noche del 29 al 30 hubo detecciones intensas en esas celdas, con una potencia radiativa individual de hasta \(1\,580\,\mathrm{MW}\) en la pasada de MODIS a bordo de Terra a las 22~h~56~min locales del día 29 y registros nocturnos hasta la 1~h~28~min del día 30. A las 0~h del día 30, tras el giro del viento al sur, las concentraciones observada y simulada en el núcleo urbano alcanzaron valores próximos, de \(48{,}02\) y \(37{,}39\,\mu\mathrm{g}\,\mathrm{m}^{-3}\), respectivamente. En las pasadas diurnas del día 30 no hubo detecciones en esas celdas, mientras que el perfil horario aplicado concentró la emisión preprocesada del bloque al comienzo de la tarde, con su máximo a las 13~h locales. La imagen diurna de VIIRS y los partes de cielo cubierto en el aeropuerto muestran nubosidad extensa sobre el sector ese día, que pudo impedir la detección, de modo que las observaciones satelitales no permiten establecer la magnitud del máximo de emisión.
+
+El 2 de octubre de 2020, a las 16~h, el máximo horario de CHIMERE para el núcleo urbano fue de \(179{,}32\,\mu\mathrm{g}\,\mathrm{m}^{-3}\). En esa hora el núcleo registró \(16{,}98\,\mu\mathrm{g}\,\mathrm{m}^{-3}\) y Cerrito \(22{,}96\,\mu\mathrm{g}\,\mathrm{m}^{-3}\).
+
+El 18 de septiembre, el núcleo registró \(184{,}05\,\mu\mathrm{g}\,\mathrm{m}^{-3}\) a las 5~h y Cerrito \(346{,}37\,\mu\mathrm{g}\,\mathrm{m}^{-3}\) a las 2~h. En esas horas CHIMERE simuló \(14{,}37\) y \(2{,}94\,\mu\mathrm{g}\,\mathrm{m}^{-3}\), respectivamente. El aeropuerto informó calma y niebla a ambas horas y el índice de humo fue inferior a \(0{,}02\) para las dos llegadas. Todas las lecturas de humedad relativa del núcleo emparejadas con \(\mathrm{PM}_{2{,}5}\) indicaron 100\,\% en ambas horas. El crecimiento higroscópico pudo contribuir a las concentraciones estimadas por los sensores ópticos del núcleo \cite{crilley2018eaopc}. La magnitud de esa contribución queda indeterminada. En Cerrito faltan registros válidos de humedad para evaluar el efecto.
+
+\begin{figure}[!p]
+  \centering
+  \includegraphics[width=\textwidth]{figuras/fig_05_E12_maximo.pdf}
+  \caption{Concentraciones horarias de \(\mathrm{PM}_{2{,}5}\) observadas por LME--FIUNA y simuladas por CHIMERE en el núcleo urbano y Cerrito entre el 29 y el 30 de agosto de 2020. La escala de concentración es logarítmica. La línea de puntos marca la primera salida de WRF con viento del sector sur en Asunción durante el giro de la noche del 29 de agosto.}
+  \label{fig:res_e12_maximo}
+\end{figure}
