@@ -545,7 +545,7 @@ La emisión diaria de \(\mathrm{PM}_{2{,}5}\) de cada píxel de GFAS (\(0{,}1^{\
 donde \(W_{d,k,ij}\) es la masa emitida por hora en la celda y capa durante el día UTC \(d\). El cálculo no incluye depósito ni producción secundaria y no se calibró con observaciones, por lo que \(I\) no se interpreta como concentración y se usa únicamente su orden. Su capacidad para distinguir las horas con humo en los partes del aeropuerto, y las horas con visibilidad menor de 8~km sin precipitación, tormenta, niebla ni polvo y con humedad menor de 70\,\%, se midió con el área bajo la curva ROC. Su relación con la profundidad óptica se midió con la correlación de Spearman.
 
 \paragraph{Incertidumbre y alcance.}
-Los intervalos del 95\,\% se obtuvieron remuestreando bloques de cinco días consecutivos (2\,000 repeticiones). Se repitió el análisis variando los umbrales de horas y de detecciones, sin separar por viento, restringiendo el \(\mathrm{PM}_{2{,}5}\) al horario de 12 a 17~h locales y con bloques de diez días. Los resultados se presentan por separado para abril de 2019 a abril de 2020 y para mayo a diciembre de 2020. La configuración de la predicción horaria se fijó antes de caracterizar el \(\mathrm{PM}_{2{,}5}\) de este segundo período. El análisis establece asociaciones. No demuestra causa ni estima qué fracción del \(\mathrm{PM}_{2{,}5}\) corresponde al humo. La resolución de GDAS1 no permite representar circulaciones locales y los campos de emisión disponibles no cubren toda la región de procedencia.
+Los intervalos del 95\,\% se obtuvieron remuestreando bloques de cinco días consecutivos (2\,000 repeticiones). Se repitió el análisis variando los umbrales de horas y de detecciones, sin separar por viento, restringiendo el \(\mathrm{PM}_{2{,}5}\) al horario de 12 a 17~h locales y con bloques de diez días. Los resultados se presentan por separado para abril de 2019 a abril de 2020 y para mayo a diciembre de 2020. El análisis establece asociaciones. No demuestra causa ni estima qué fracción del \(\mathrm{PM}_{2{,}5}\) corresponde al humo. La resolución de GDAS1 no permite representar circulaciones locales y los campos de emisión disponibles no cubren toda la región de procedencia.
 
 \subsection{Ventilación y exposición a focos de incendio}
 \label{sec:metodo_ventilacion_exposicion}
@@ -750,7 +750,7 @@ La evaluación satelital comprendió la comparación espacial de las columnas de
 
 Los resultados de estas comparaciones se presentan en el capítulo de Resultados.
 
-\section[Predicción horaria mediante aprendizaje automático]{Predicción horaria mediante\\aprendizaje automático}
+\section[Predicción mediante aprendizaje automático]{Predicción mediante\\aprendizaje automático}
 \label{sec:prediccion_horaria_aprendizaje}
 
 El pronóstico de partículas en Asunción cuenta con un antecedente directo. Con observaciones de la red FIUNA, Carlés y colaboradores desarrollaron modelos de aprendizaje automático para anticipar el índice de calidad del aire asociado al \(\mathrm{PM}_{2{,}5}\), primero con horizontes de 6, 12 y 24 horas \cite{carles2023eaclei} y después, incorporando variables meteorológicas en modelos comunes a las estaciones, de 6 y 12 horas \cite{carles2024eaamaru}. Sus resultados muestran que el pronóstico a partir de esta red es factible, y los autores señalaron la información sobre incendios como una vía para abordar los episodios de contaminación elevada.
@@ -759,11 +759,11 @@ A partir de ese antecedente, la presente investigación considera la concentraci
 
 La incorporación de información física tiene precedentes. En el valle de Aburrá se utilizó un indicador de actividad ígnea construido sobre retrotrayectorias previstas para pronosticar la media diaria de \(\mathrm{PM}_{2{,}5}\) \cite{perezcarrasquilla2023eaprediccion}. En Buenos Aires, la contribución de la meteorología y de otros contaminantes a la predicción horaria de \(\mathrm{NO}_2\) se estimó agregando una fuente por vez bajo un mismo protocolo de evaluación \cite{aira2026eabuenosaires}. Ambos aspectos, la representación del transporte de humo y la comparación por incorporación sucesiva de información, orientan el diseño aquí adoptado.
 
-La caracterización de los episodios, cuyos resultados se presentan en la Sección~\ref{sec:res_dispersion_mezcla_remocion}, orienta la elección de esa información. La ventilación local, descrita por el viento y la altura de la capa límite, acompaña las variaciones de concentración, con una asociación que, al descontar el ciclo diario, es mayor en las estaciones urbanas. Los focos activos se asocian más con las concentraciones cuando se consideran los recorridos de las masas de aire que cuando solo se suman los focos del entorno del receptor. Con exposición intensa, los máximos en superficie se presentan con capas límite más bajas. Sobre esta base se plantea la segunda hipótesis de la investigación (H2): la meteorología y los indicadores de incendios y transporte disponibles al emitir el pronóstico aportan información adicional a la historia de las concentraciones, con una contribución que depende del horizonte y de las condiciones atmosféricas.
+La caracterización de los episodios, cuyos resultados se presentan en la Sección~\ref{sec:res_dispersion_mezcla_remocion}, orienta la elección de esa información. La ventilación local, descrita por el viento y la altura de la capa límite, acompaña las variaciones de concentración, con una asociación que, al descontar el ciclo diario, es mayor en las estaciones urbanas. Los focos activos se asocian más con las concentraciones cuando se consideran los recorridos de las masas de aire que cuando solo se suman los focos del entorno del receptor. Con exposición intensa, los máximos en superficie se presentan con capas límite más bajas. Sobre esta base se plantea la segunda hipótesis de la investigación (H2), según la cual la meteorología y los indicadores de incendios y transporte disponibles al emitir el pronóstico aportan información adicional a la historia de las concentraciones, con una contribución que depende del horizonte y de las condiciones atmosféricas.
 
-Para examinarla, los modelos se comparan según la información que reciben. Las referencias son la persistencia y el ciclo horario habitual. Sobre ellas se evalúa un modelo que utiliza la historia local, al que se incorporan sucesivamente la meteorología, la actividad de incendios en el entorno regional y la exposición de las trayectorias a esos focos. Esta última se obtiene al cruzar las retrotrayectorias calculadas con HYSPLIT, que terminan en el instante considerado, con los focos detectados hasta ese momento. El aporte de cada incorporación se examina por horizonte y según la fase de los episodios.
+Para examinarla, los modelos se comparan según la información que reciben. Las referencias son la persistencia y el ciclo horario habitual. Sobre ellas se evalúa un modelo que utiliza la historia local, al que se incorporan sucesivamente la meteorología, la actividad de incendios en el entorno regional y el transporte de humo, representado por el índice de la Sección~\ref{sec:metodo_humo_prediccion}. El aporte de cada incorporación se examina por horizonte y según la fase de los episodios. Además de la concentración horaria, se estima la probabilidad de que el núcleo urbano pase a una concentración elevada en las 24~h siguientes.
 
-Las detecciones satelitales se incorporan descontando el retraso con que están disponibles. La meteorología de reanálisis y las retrotrayectorias calculadas con ella representan las condiciones atmosféricas reconstruidas.
+Las detecciones satelitales y las emisiones se incorporan descontando el retraso con que están disponibles. La meteorología de reanálisis y las retrotrayectorias calculadas con ella representan las condiciones atmosféricas reconstruidas.
 
 \subsection{Definición de tarea, orígenes y horizontes}
 \label{sec:definicion_tarea_horizontes}
@@ -792,17 +792,23 @@ Las entradas se organizan en cuatro niveles acumulativos, de modo que cada uno c
   \item \textbf{N1, historia local.} Concentraciones horarias de \(\mathrm{PM}_{2{,}5}\) de la estación hasta el origen, sus medias y variaciones recientes, la identificación de la estación, la hora del día y la época del año. Se comparan ventanas de 24 y 48~h.
   \item \textbf{N2, meteorología.} A N1 se agregan la rapidez y la dirección del viento, la temperatura, la presión, la humedad relativa urbana y la altura de la capa límite disponibles hasta el origen.
   \item \textbf{N3, incendios.} A N2 se agrega la suma de la potencia radiativa de las detecciones de FIRMS/VIIRS a menos de 100 y de 1\,000~km de Asunción en las 24~h anteriores.
-  \item \textbf{N4, transporte.} A N3 se agrega la exposición de las retrotrayectorias de 100, 500 y 1\,000~m que arriban en el origen, calculada según la Sección~\ref{sec:metodo_ventilacion_exposicion}.
+  \item \textbf{N4, transporte.} A N3 se agrega el índice de humo de las trayectorias que arriban en el origen.
 \end{itemize}
 
-En N3 y N4 solo intervienen las detecciones observadas al menos 3~h antes del origen, y la comparación se repite con un retraso de 6~h.
+En N3 solo intervienen las detecciones observadas al menos 3~h antes del origen, y la comparación se repite con un retraso de 6~h.
+
+\paragraph{Índice de humo para la predicción.}
+\label{sec:metodo_humo_prediccion}
+El índice de la ecuación~\eqref{eq:indice_humo} usa la emisión del mismo día de cada hora de la trayectoria, que no está completa al emitir un pronóstico. En la predicción, la emisión \(W_{d(h)}\) se reemplaza por \(W_{\min\{d(h),\,d(t)-1\}}\), donde \(t\) es el origen. Las horas del día en curso reciben así la emisión del último día UTC completo.
 
 \subsection{Referencias y modelos}
 \label{sec:referencias_modelos_prediccion}
 
-Las referencias son la persistencia del último registro disponible, el valor observado a la misma hora del ciclo diario anterior y la media de cada estación por hora del día y bloque de meses, calculada con los datos de entrenamiento. Cuando un bloque de meses carece de datos de entrenamiento, se utiliza la media de la estación por hora con todos los meses disponibles. Se ajustan dos familias de modelos: una regresión lineal con regularización y árboles de decisión con refuerzo por gradiente. Cada horizonte se ajusta por separado, con un modelo común a las estaciones y pérdida cuadrática, de modo que los modelos y la referencia horaria estiman una media condicional (Sección~\ref{subsec:estimando_perdidas_referencias}). La comparación entre ambas familias permite distinguir el aporte de la información del aporte de las relaciones no lineales.
+En la predicción de la concentración horaria, las referencias son la persistencia del último registro disponible, el valor observado a la misma hora del ciclo diario anterior y la media de cada estación por hora del día y bloque de meses, calculada con los datos de entrenamiento. Cuando un bloque de meses carece de datos de entrenamiento, se utiliza la media de la estación por hora con todos los meses disponibles. Se ajustan cinco familias de modelos. Son una regresión lineal con regularización, árboles de decisión con refuerzo por gradiente, una red recurrente LSTM \cite{hochreiter1997c5}, una red convolucional causal \cite{bai2018c5} y un codificador de tipo Transformer \cite{vaswani2017c5}. Cada horizonte se ajusta por separado, con un modelo común a las estaciones y pérdida cuadrática, de modo que los modelos y la referencia horaria estiman una media condicional (Sección~\ref{subsec:estimando_perdidas_referencias}). La comparación entre familias permite distinguir el aporte de la información del aporte de las relaciones no lineales y del orden temporal de la historia.
 
-Se exige que al menos el 75\,\% de las horas de la ventana local tengan observaciones. Los valores ausentes de las entradas se completan con la mediana de cada variable en el entrenamiento. Para cresta se consideran nueve penalizaciones en escala logarítmica entre 0,01 y 100. Los árboles se ajustan con profundidad máxima de cuatro, un mínimo de 200 casos por hoja y tasa de aprendizaje de 0,05, hasta un máximo de 2\,000 árboles. Por horizonte y nivel se eligen la ventana y la penalización o un único número de árboles mediante el promedio de la raíz del error cuadrático medio de las tres validaciones. La selección con tres horas de retraso de las detecciones se conserva al evaluar seis horas de retraso y en la validación complementaria. Se fijan la semilla 2833 para los árboles y la 9137 para el remuestreo.
+Se exige que al menos el 75\,\% de las horas de la ventana local tengan observaciones. Los valores ausentes de las entradas se completan con la mediana de cada variable en el entrenamiento. Para cresta se consideran nueve penalizaciones en escala logarítmica entre 0,01 y 100. Los árboles se ajustan con profundidad máxima de cuatro, un mínimo de 200 casos por hoja y tasa de aprendizaje de 0,05, hasta un máximo de 2\,000 árboles. Por horizonte y nivel se eligen la ventana y la penalización o un único número de árboles mediante el promedio de la raíz del error cuadrático medio de las cuatro validaciones. La selección con tres horas de retraso de las detecciones se conserva al evaluar seis horas de retraso y en la validación complementaria. Se fijan la semilla 2833 para los árboles y la 9137 para el remuestreo.
+
+Las redes reciben la secuencia horaria de las variables de cada nivel. Su búsqueda se declara antes de ajustar y comprende ventanas de 24, 48 y 72~h, una o dos capas, 32, 64 o 128 unidades por capa, abandono de 0 o 0,2 y tasa de aprendizaje de 0,001 o 0,0003. Por familia, nivel y horizonte se evalúan como máximo 40 configuraciones sorteadas de esa rejilla, con detención temprana. La configuración elegida se repite con cinco semillas y se informa la media y la dispersión entre ellas. Ninguna configuración se agrega después de examinar el período de prueba.
 
 \subsection{Información disponible, complejidad y expectativas}
 \label{sec:informacion_complejidad_expectativas}
@@ -814,7 +820,9 @@ La complejidad admitida se ajusta a esta disponibilidad. En la regresión con pe
   \mathrm{gl}(\lambda)=1+\sum_i \frac{d_i}{d_i+\lambda},
   \label{eq:grados_libertad_cresta}
 \end{equation}
-donde \(d_i\) son los autovalores de \(X^{\top}X/n\), \(X\) es la matriz de entradas estandarizadas y el primer término corresponde al intercepto. Con la ventana de 48~h y el conjunto N4 a 1~h, los grados de libertad son 75 sin penalización y 27 para \(\lambda=1\). En los árboles con refuerzo por gradiente se limitan de antemano la profundidad y el tamaño mínimo de las hojas, y el número de árboles se determina en las particiones de desarrollo.
+donde \(d_i\) son los autovalores de \(X^{\top}X/n\), \(X\) es la matriz de entradas estandarizadas y el primer término corresponde al intercepto. Con la ventana de 48~h y el conjunto N4 a 1~h, los grados de libertad son 75 sin penalización y 27 para \(\lambda=1\).
+% Pendiente recalcular tamaño efectivo y grados de libertad con las nuevas particiones y entradas.
+En los árboles con refuerzo por gradiente se limitan de antemano la profundidad y el tamaño mínimo de las hojas, y el número de árboles se determina en las particiones de desarrollo.
 
 Las expectativas derivadas de H2 y de la caracterización atmosférica se presentan en la Tabla~\ref{tab:expectativas_prediccion}. Los meses de julio a octubre se consideran la temporada de quemas.
 
@@ -835,12 +843,12 @@ Las expectativas derivadas de H2 y de la caracterización atmosférica se presen
   \end{tabular}
 \end{table}
 
-Se considera que un nivel aporta información cuando reduce la raíz del error cuadrático medio respecto del anterior en las tres validaciones y el intervalo del 95\,\% de la diferencia pareada conjunta, obtenido por remuestreo de bloques de siete días, excluye el cero. El nivel N1 se compara con la referencia de menor error en cada horizonte. Una validación complementaria, entrenada de abril a agosto de 2019 y evaluada en septiembre y octubre, permite examinar los niveles N3 y N4 durante la temporada de quemas. El alcance de la comparación corresponde a las temporadas observadas.
+Se considera que un nivel aporta información cuando reduce la raíz del error cuadrático medio respecto del anterior en las cuatro validaciones y el intervalo del 95\,\% de la diferencia pareada conjunta, obtenido por remuestreo de bloques de siete días, excluye el cero. El nivel N1 se compara con la referencia de menor error en cada horizonte. Los resultados de los cuatro niveles se informan en todos los horizontes y familias, cualquiera sea su signo. El alcance de la comparación corresponde a las temporadas observadas.
 
 \subsection{Particiones temporales}
 \label{sec:particiones_temporales_prediccion}
 
-El desarrollo comprende desde abril de 2019 hasta abril de 2020 y se evalúa mediante tres particiones con ventana de entrenamiento creciente (Tabla~\ref{tab:particiones_prediccion}). Los límites se expresan en UTC. La primera separación, el 29 de octubre de 2019, mantiene completo en validación el episodio iniciado el día siguiente.
+El desarrollo comprende desde abril de 2019 hasta abril de 2020 y se evalúa mediante cuatro particiones con ventana de entrenamiento creciente (Tabla~\ref{tab:particiones_prediccion}). Los límites se expresan en UTC. La primera partición evalúa septiembre y octubre de 2019, de modo que la temporada de quemas interviene en la validación sin que ningún modelo se ajuste con datos posteriores a los que predice. La separación del 29 de octubre de 2019 mantiene completo en una sola partición el episodio iniciado el día siguiente.
 
 \begin{table}[htbp]
   \centering
@@ -850,19 +858,33 @@ El desarrollo comprende desde abril de 2019 hasta abril de 2020 y se evalúa med
     \toprule
     Partición & Entrenamiento & Evaluación \\
     \midrule
-    1 & 1 abr 2019 -- 28 oct 2019 & 29 oct 2019 -- 31 dic 2019 \\
-    2 & 1 abr 2019 -- 31 dic 2019 & 1 ene 2020 -- 29 feb 2020 \\
-    3 & 1 abr 2019 -- 29 feb 2020 & 1 mar 2020 -- 30 abr 2020 \\
+    1 & 1 abr 2019 -- 31 ago 2019 & 1 sep 2019 -- 28 oct 2019 \\
+    2 & 1 abr 2019 -- 28 oct 2019 & 29 oct 2019 -- 31 dic 2019 \\
+    3 & 1 abr 2019 -- 31 dic 2019 & 1 ene 2020 -- 29 feb 2020 \\
+    4 & 1 abr 2019 -- 29 feb 2020 & 1 mar 2020 -- 30 abr 2020 \\
     Prueba & 1 abr 2019 -- 30 abr 2020 & 1 may 2020 -- 31 dic 2020 \\
     \bottomrule
   \end{tabular}
 \end{table}
 
-Un caso integra el entrenamiento solo si la hora que predice concluye antes del inicio de la evaluación. Las transformaciones de los datos y la elección de la ventana y de los hiperparámetros se determinan en las tres particiones de desarrollo. Con la configuración así fijada, los modelos se reajustan sobre todo el desarrollo y se evalúan una vez en el período de prueba, que contiene la temporada de incendios de 2020.
+Un caso integra el entrenamiento solo si la hora que predice concluye antes del inicio de la evaluación. Las transformaciones de los datos y la elección de la ventana y de los hiperparámetros se determinan en las cuatro particiones de desarrollo. Con la configuración así fijada, los modelos se reajustan sobre todo el desarrollo y se evalúan una vez en el período de prueba, que contiene la temporada de incendios de 2020. El ajuste y la elección de los modelos se realizan únicamente con el período de desarrollo. El período de prueba incluye episodios examinados en la caracterización atmosférica.
 
 \subsection{Evaluación}
 \label{sec:evaluacion_prediccion}
 
-Para cada horizonte, la métrica principal es la raíz del error cuadrático medio, que pondera en mayor medida los errores grandes, asociados a las concentraciones elevadas. Se calculan además el error absoluto medio y la reducción relativa del error respecto de la persistencia. Como análisis complementario, los árboles se ajustan con pérdida absoluta y se comparan mediante el error absoluto medio con la mediana por hora y bloque de meses, que corresponde al mismo objetivo. Los modelos y niveles se comparan sobre los mismos casos, mediante diferencias pareadas cuya variabilidad se estima por remuestreo de bloques de siete días. Los resultados se presentan para las diez estaciones con registro desde 2019, para el conjunto de once y por separado para Cerrito.
+Para la concentración horaria y en cada horizonte, la métrica principal es la raíz del error cuadrático medio, que pondera en mayor medida los errores grandes, asociados a las concentraciones elevadas. Se calculan además el error absoluto medio y la reducción relativa del error respecto de la persistencia. Como análisis complementario, los árboles se ajustan con pérdida absoluta y se comparan mediante el error absoluto medio con la mediana por hora y bloque de meses, que corresponde al mismo objetivo. Los modelos y niveles se comparan sobre los mismos casos, mediante diferencias pareadas cuya variabilidad se estima por remuestreo de bloques de siete días. Los resultados se presentan para las diez estaciones con registro desde 2019, para el conjunto de once y por separado para Cerrito.
 
-Un episodio de estación es una secuencia de al menos 6~h con concentraciones superiores al percentil 90 de su serie de entrenamiento. Los episodios que se solapan forman un evento, que se considera regional cuando al menos tres estaciones superan simultáneamente su umbral. El análisis principal corresponde a los eventos regionales y los de menor extensión se presentan por separado. El inicio corresponde a las primeras 6~h de cada episodio, la permanencia a las horas restantes y la disipación a las 6~h posteriores a su término. Por el número de casos, las fases se describen sobre el conjunto del desarrollo y sobre la prueba. En cada fase se calculan los mismos errores. Campus UNA no interviene en los episodios de la segunda partición, por carecer de registros de entrenamiento para fijar su umbral. Además, se cuentan las superaciones del umbral anticipadas, las omitidas y las falsas alarmas sobre todas las horas evaluadas.
+Un episodio de estación es una secuencia de al menos 6~h con concentraciones superiores al percentil 90 de su serie de entrenamiento. Los episodios que se solapan forman un evento, que se considera regional cuando al menos tres estaciones superan simultáneamente su umbral. El análisis principal corresponde a los eventos regionales y los de menor extensión se presentan por separado. El inicio corresponde a las primeras 6~h de cada episodio, la permanencia a las horas restantes y la disipación a las 6~h posteriores a su término. Por el número de casos, las fases se describen sobre el conjunto del desarrollo y sobre la prueba. En cada fase se calculan los mismos errores. Campus UNA no interviene en los episodios de la tercera partición, por carecer de registros de entrenamiento para fijar su umbral. Además, se cuentan las superaciones del umbral anticipadas, las omitidas y las falsas alarmas sobre todas las horas evaluadas.
+
+\subsection{Probabilidad de concentración elevada}
+\label{sec:probabilidad_concentracion_elevada}
+
+La segunda tarea se refiere al núcleo urbano, cuya serie es la mediana horaria de las estaciones 2 a 10. Se considera concentración elevada la superior a \(16{,}2\,\mu\mathrm{g}\,\mathrm{m}^{-3}\), percentil 90 de esa serie en el período de desarrollo. El valor define el suceso, se aplica igual durante todo el año y no tiene interpretación sanitaria.
+
+Se emite un pronóstico en cada hora en que el núcleo no supere ese valor. El suceso ocurre cuando en las 24~h siguientes hay al menos seis horas consecutivas por encima de él. Se evalúan los orígenes con observaciones en al menos el 75\,\% de esas 24~h.
+
+La referencia es una regresión logística con la historia local, la hora del día y la época del año. El modelo ampliado agrega el índice de humo, la rapidez y la dirección del viento y la altura de la capa límite. Se informa además la frecuencia del suceso por hora del día y bloque de meses en los datos de entrenamiento.
+
+La métrica es la puntuación de Brier, una regla propia \cite{gneitingraftery2007}. La comparación principal es la diferencia pareada entre la referencia y el modelo ampliado en el período de prueba. Se considera que la información agregada aporta cuando la diferencia favorece al modelo ampliado y su intervalo del 95\,\%, obtenido por remuestreo de bloques de siete días, excluye el cero. Las horas consecutivas comparten el mismo episodio, por lo que no se tratan como casos independientes.
+
+Cada entrada se agrega y se retira por separado, y todos los resultados se informan. La comparación principal se repite sin las rachas que coinciden con niebla informada en el aeropuerto o con humedad relativa de 95\,\% o más, condiciones en las que los contadores ópticos pueden sobrestimar la concentración. La sensibilidad al umbral se examina con los percentiles 75, 80 y 85.
