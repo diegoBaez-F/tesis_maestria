@@ -149,6 +149,13 @@ Este mapa actualiza los estados históricos de las entradas siguientes. Registro
 - El texto parte de `~/procedencia.patch` con cuatro ajustes del autor y sin dos puntos en la prosa nueva: descripción en una oración del AOD de MODIS con `nasamodis04l2`, cita de los partes METAR (`iemmetarsgas`, `awcmetar`) con ventana de 45 min y criterio seco de visibilidad, piso de 0,5 µg m⁻³ en el logaritmo, mínimos por estrato, clases de viento y sensibilidad vespertina de 12 a 17 h locales, reformulación de la oración del control y unidades SI del capítulo.
 - Compilación XeLaTeX y Biber mediante `latexmk`: 175 páginas, 0 errores, citas y referencias resueltas (`§4.4.4` en pp. impresas 101–103, ecuaciones 4.20–4.21 en p. 102, `§4.4.5` en p. 103) y sin nuevos avisos `Overfull` en el capítulo 4; páginas impresas 101–103 inspeccionadas visualmente.
 
+## Paso por zonas con fuego e índice de humo (§5.5.4) · 1 de enero de 2027
+
+- Se incorporó el borrador del autor después de «Concentraciones elevadas según exposición y ventilación». La comparación con los fuegos del otro año se interpreta como una asociación compatible con la influencia de la ruta y de la época del año.
+- Codex cotejó las cifras con `salidas/A_paso_por_fuegos.csv`, `salidas/B_indice_humo.csv`, `salidas/base_horaria.csv` y el registro de `salidas/03_aod.log` del expediente `~/procedencia_aire_hysplit_2019_2020_20261231/`. Se conservaron las cifras del borrador. El límite inferior de 0,054 para la diferencia de AOD del primer período coincide con el registro de ejecución, mientras que el CSV guarda 0,0545. Los recuentos de visibilidad inferior a 8 km corresponden al análisis general (107 y 202 horas). En el análisis por estratos contribuyeron 105 y 186 horas.
+- Las Figuras 5.19 y 5.20 se generaron con las estimaciones e intervalos guardados y sin recalcular HYSPLIT. Se ubicaron después de la Tabla 5.12 y del párrafo de correlaciones con MODIS, respectivamente.
+- La compilación con XeLaTeX mediante `latexmk` produjo 177 páginas y resolvió las referencias. Codex inspeccionó las páginas impresas 149–151 (PDF 150–152) y revisó la prosa, los títulos y los pies. Se mantienen los avisos preexistentes de composición y de `xdvipdfmx`. Pendiente de revisión del investigador.
+
 ## Estado actual de la redacción
 
 - Portada provisional configurada en `main.tex` (título de trabajo del proyecto, autor, tutor, programa e indicación *Borrador de trabajo*) y soporte matemático `amsmath` incorporado. Compilación con XeLaTeX + Biber operativa en `cluster`, sin errores ni advertencias de LaTeX/Biber; queda registrado más abajo el aviso preexistente de `xdvipdfmx` para una futura revisión técnica de la plantilla.

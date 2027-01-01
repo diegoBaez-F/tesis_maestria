@@ -718,6 +718,73 @@ El percentil 90 de \(\mathrm{PM}_{2{,}5}\) fue de \(16{,}22\,\mu\mathrm{g}\,\mat
 Entre las horas de exposición intensa, definida por el percentil 90 del indicador en ruta, la concentración se mantuvo por debajo de su percentil 75 en \(517\) horas del núcleo urbano (55,29\,\%) y \(523\) de Cerrito (56,85\,\%). Dentro de ese mismo conjunto de exposición intensa, la altura mediana de la capa límite fue de \(601{,}5\,\mathrm{m}\) en las horas de menor concentración y de \(231{,}2\,\mathrm{m}\) en las horas con concentraciones iguales o superiores al percentil 90 del núcleo urbano. En Cerrito, las medianas correspondientes fueron de \(646{,}4\) y \(301{,}6\,\mathrm{m}\). Para esos mismos grupos, el viento a 10~m presentó medianas de \(3{,}99\) y \(2{,}76\,\mathrm{m\,s^{-1}}\) en el núcleo urbano y de \(3{,}59\) y \(3{,}26\,\mathrm{m\,s^{-1}}\) en Cerrito.
 
 
+\subsection{Paso por zonas con fuego e índice de humo}
+\label{sec:res_paso_fuegos_indice}
+
+El \(\mathrm{PM}_{2{,}5}\) del núcleo urbano fue mayor en las horas con paso por zonas con fuego, al comparar horas del mismo mes, bloque horario y clase de viento. El cociente fue de \(1{,}85\) entre abril de 2019 y abril de 2020 y de \(1{,}82\) entre mayo y diciembre de 2020 (Tabla~\ref{tab:res_paso_fuegos}). El cociente obtenido con los fuegos del otro año también superó la unidad. Esta asociación es compatible con la influencia de la ruta y de la época del año. Frente a ese control, el cociente fue de \(1{,}59\) en el primer período, con un intervalo que excluye la unidad, y de \(1{,}38\) en el segundo, con un intervalo que la incluye. Al repetir esta comparación con las cinco variantes del análisis, el intervalo excluyó la unidad en todas para el primer período y en tres para el segundo.
+
+La profundidad óptica de aerosoles (AOD) de MODIS fue mayor cuando el aire había pasado por zonas con fuego. La diferencia entre los dos grupos de pasadas satelitales fue de \(0{,}150\) en el primer período y de \(0{,}117\) en el segundo. En ninguno de los dos períodos la diferencia respecto del control excluyó el cero en el análisis principal. La Figura~\ref{fig:res_paso_por_fuegos} muestra las estimaciones con los fuegos de la fecha y con los del otro año.
+
+\begin{table}[H]
+  \centering
+  \caption{\(\mathrm{PM}_{2{,}5}\) y profundidad óptica de aerosoles según el paso por zonas con fuego, con intervalos del 95\,\%.}
+  \label{tab:res_paso_fuegos}
+  \small
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular}{@{}lccc@{}}
+    \toprule
+    Período & Fuegos de la fecha & Fuegos del otro año & Frente al control \\
+    \midrule
+    \multicolumn{4}{@{}l}{\(\mathrm{PM}_{2{,}5}\), cociente con paso y sin paso} \\
+    Abr. 2019 a abr. 2020 & \(1{,}85\) (\(1{,}51\) a \(2{,}22\)) & \(1{,}17\) (\(1{,}00\) a \(1{,}36\)) & \(1{,}59\) (\(1{,}24\) a \(2{,}01\)) \\
+    May. a dic. 2020      & \(1{,}82\) (\(1{,}41\) a \(2{,}30\)) & \(1{,}32\) (\(0{,}97\) a \(1{,}81\)) & \(1{,}38\) (\(0{,}996\) a \(1{,}88\)) \\
+    \midrule
+    \multicolumn{4}{@{}l}{Profundidad óptica de aerosoles, diferencia con paso y sin paso} \\
+    Abr. 2019 a abr. 2020 & \(0{,}150\) (\(0{,}054\) a \(0{,}253\)) & \(0{,}049\) (\(-0{,}003\) a \(0{,}133\)) & \(0{,}101\) (\(-0{,}021\) a \(0{,}208\)) \\
+    May. a dic. 2020      & \(0{,}117\) (\(0{,}032\) a \(0{,}262\)) & \(0{,}067\) (\(-0{,}048\) a \(0{,}189\)) & \(0{,}049\) (\(-0{,}056\) a \(0{,}222\)) \\
+    \bottomrule
+  \end{tabular}\par\smallskip
+  \parbox{0.96\textwidth}{\footnotesize La última columna presenta el cociente entre ambas estimaciones para el \(\mathrm{PM}_{2{,}5}\) y su diferencia para la profundidad óptica. Con los fuegos de la fecha, el primer período aportó 1\,319 horas con paso y 1\,154 sin paso, y el segundo, 871 y 518, respectivamente. Las pasadas satelitales fueron 65 con paso y 31 sin paso en el primer período, y 61 y 22 en el segundo.}
+\end{table}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{figuras/fig_paso_por_fuegos.pdf}
+  \caption{Contraste entre llegadas con y sin paso por zonas con fuego. El panel izquierdo muestra el cociente de \(\mathrm{PM}_{2{,}5}\) y el derecho la diferencia de profundidad óptica de aerosoles. Los puntos indican las estimaciones y las barras, sus intervalos del 95\,\%.}
+  \label{fig:res_paso_por_fuegos}
+\end{figure}
+
+El índice de humo distinguió las horas con humo informado en el aeropuerto y las de visibilidad reducida, incluso al comparar horas del mismo mes, bloque horario y clase de viento (Tabla~\ref{tab:res_indice_humo}). Los días con humo informado fueron pocos. De las 37 horas del primer período, 22 corresponden a marzo de 2020, y de las 121 del segundo, 76 corresponden a septiembre de 2020.
+
+\begin{table}[H]
+  \centering
+  \caption{Área bajo la curva ROC del índice de humo frente a las observaciones del aeropuerto, con intervalos del 95\,\%.}
+  \label{tab:res_indice_humo}
+  \small
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular}{@{}llccc@{}}
+    \toprule
+    Período & Observación & General & Por estratos & Horas y días \\
+    \midrule
+    Abr. 2019 a abr. 2020 & Humo              & \(0{,}86\) (\(0{,}72\) a \(0{,}93\)) & \(0{,}87\) (\(0{,}69\) a \(0{,}96\)) & 37 y 15 \\
+                          & Visibilidad \(<8\) km & \(0{,}80\) (\(0{,}72\) a \(0{,}86\)) & \(0{,}82\) (\(0{,}70\) a \(0{,}90\)) & 107 y 48 \\
+    May. a dic. 2020      & Humo              & \(0{,}95\) (\(0{,}90\) a \(0{,}98\)) & \(0{,}91\) (\(0{,}79\) a \(0{,}97\)) & 121 y 18 \\
+                          & Visibilidad \(<8\) km & \(0{,}94\) (\(0{,}88\) a \(0{,}97\)) & \(0{,}94\) (\(0{,}86\) a \(0{,}97\)) & 202 y 35 \\
+    \bottomrule
+  \end{tabular}
+  \par\smallskip
+  \parbox{0.96\textwidth}{\footnotesize Se indican las horas y los días en que se registró cada observación en el análisis general.}
+\end{table}
+
+El índice también se asoció con la profundidad óptica. Con rangos dentro de cada mes, la correlación de Spearman fue de \(0{,}56\) (\(0{,}45\) a \(0{,}65\)) en el primer período, sobre 339 pasadas, y de \(0{,}43\) (\(0{,}29\) a \(0{,}55\)) en el segundo, sobre 243. Las horas equivalentes de paso por zonas con fuego mostraron correlaciones de \(0{,}43\) y \(0{,}32\), frente a \(0{,}21\) y \(0{,}17\) cuando se usaron los fuegos del otro año. La Figura~\ref{fig:res_indice_y_humo_observado} reúne los resultados del índice frente a las observaciones del aeropuerto y de MODIS.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{figuras/fig_indice_y_humo_observado.pdf}
+  \caption{Índice de humo frente a las observaciones del aeropuerto y de MODIS. De izquierda a derecha se presentan el área bajo la curva ROC (AUC) para humo informado y visibilidad inferior a 8~km, y la correlación de Spearman con la profundidad óptica de aerosoles. El análisis por grupos compara horas del mismo mes, bloque horario y clase de viento para el AUC y usa rangos dentro de cada mes para la correlación. Las barras indican intervalos del 95\,\%.}
+  \label{fig:res_indice_y_humo_observado}
+\end{figure}
+
 \section[Evaluación de las simulaciones atmosféricas WRF--CHIMERE]{Evaluación de las simulaciones atmosféricas\\WRF--CHIMERE}
 \label{sec:res_wrf_chimere}
 
