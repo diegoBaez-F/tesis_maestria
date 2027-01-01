@@ -813,15 +813,14 @@ Las redes reciben la secuencia horaria de las variables de cada nivel. La búsqu
 \subsection{Información disponible, complejidad y expectativas}
 \label{sec:informacion_complejidad_expectativas}
 
-Las estaciones registran señales comunes y las horas consecutivas dependen entre sí, de modo que el número de registros supera ampliamente la cantidad de información independiente. Antes de ajustar los modelos se estimó el tamaño efectivo del desarrollo a partir del error absoluto de la persistencia, considerando la correlación entre estaciones y la dependencia temporal hasta 168~h. Las 96\,132 estaciones--hora evaluables equivalen aproximadamente a 1\,500 casos independientes a 1~h y a entre 700 y 1\,000 a plazos de 3 a 24~h. En cada período de validación de las tres particiones, la equivalencia se reduce a entre 80 y 380 casos.
+Las estaciones registran señales comunes y las horas consecutivas dependen entre sí, de modo que el número de registros supera ampliamente la cantidad de información independiente. Antes de ajustar los modelos se estimó el tamaño efectivo del desarrollo a partir del error absoluto de la persistencia, considerando la correlación entre estaciones y la dependencia temporal hasta 168~h. Las 96\,132 estaciones--hora evaluables equivalen aproximadamente a 1\,500 casos independientes a 1~h y a entre 700 y 1\,000 a plazos de 3 a 24~h. En los períodos de validación de las cuatro particiones, la equivalencia se reduce a entre 80 y 520 casos.
 
 La complejidad admitida se ajusta a esta disponibilidad. En la regresión con penalización de cresta se expresa mediante los grados de libertad efectivos \cite{hastie2009c3},
 \begin{equation}
   \mathrm{gl}(\lambda)=1+\sum_i \frac{d_i}{d_i+\lambda},
   \label{eq:grados_libertad_cresta}
 \end{equation}
-donde \(d_i\) son los autovalores de \(X^{\top}X/n\), \(X\) es la matriz de entradas estandarizadas y el primer término corresponde al intercepto. Con la ventana de 48~h y el conjunto N4 a 1~h, los grados de libertad son 75 sin penalización y 27 para \(\lambda=1\).
-% Pendiente recalcular tamaño efectivo y grados de libertad con las nuevas particiones y entradas.
+donde \(d_i\) son los autovalores de \(X^{\top}X/n\), \(X\) es la matriz de entradas estandarizadas y el primer término corresponde al intercepto. Con ventanas completas de 48~h y el conjunto N4 a 1~h, los grados de libertad son 73 sin penalización y 27 para \(\lambda=1\).
 En los árboles con refuerzo por gradiente se limitan de antemano la profundidad y el tamaño mínimo de las hojas, y el número de árboles se determina en las particiones de desarrollo.
 
 Las expectativas derivadas de H2 y de la caracterización atmosférica se presentan en la Tabla~\ref{tab:expectativas_prediccion}. Los meses de julio a octubre se consideran la temporada de quemas.

@@ -135,6 +135,10 @@ Este mapa actualiza los estados históricos de las entradas siguientes. Registro
 
 - La primera corrida de desarrollo ajustó con pérdida cuadrática y decidió con error absoluto. Tras ver esos resultados, el investigador aprobó que la §4.6 use la raíz del error cuadrático medio como criterio principal, la media horaria como referencia y la comparación de N1 con la mejor referencia; el error absoluto queda como análisis complementario con objetivo coherente. El período de prueba no se ha abierto. La repetición está pendiente.
 
+## Información disponible con cuatro particiones · 1 de enero de 2027
+
+- El tamaño efectivo y los grados de libertad de la §4.6.4 se recalcularon con las cuatro particiones y con el índice de humo en N4, solo con datos de desarrollo. El intervalo de las validaciones pasa de 80–380 a 80–520 casos y los grados de libertad sin penalización, de 75 a 73. Las cifras del desarrollo completo y las de λ = 1 no cambian. Programas, tablas e informe en `CARACTERIZACION_DATOS/INFORMACION_DISPONIBLE/cuatro_particiones/` de `investigacion_tesis`.
+
 ## Capítulo 2 reestructurado · 27 de diciembre de 2026
 
 - El capítulo 2 sustituye, por instrucción del autor, al capítulo anterior (§§2.1–2.6 del commit `3fd9502`) por los borradores reestructurados de `investigacion_tesis/MARCO_TEORICO/REESTRUCTURACION_PROPUESTA/BORRADORES/`. Los registros de cambios de cada sección están en esa carpeta. El texto anterior se recupera del historial de Git.
