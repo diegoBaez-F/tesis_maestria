@@ -151,9 +151,9 @@ Este mapa actualiza los estados históricos de las entradas siguientes. Registro
 
 ## Paso por zonas con fuego e índice de humo (§5.5.4) · 1 de enero de 2027
 
-- Se incorporó el borrador del autor después de «Concentraciones elevadas según exposición y ventilación». La comparación con los fuegos del otro año se interpreta como una asociación compatible con la influencia de la ruta y de la época del año.
+- Se incorporó el borrador del autor después de «Concentraciones elevadas según exposición y ventilación». Al interpretar el contraste con los fuegos del otro año, el texto atribuye parte de la diferencia a la ruta y a la época del año, según la formulación indicada por el autor.
 - Codex cotejó las cifras con `salidas/A_paso_por_fuegos.csv`, `salidas/B_indice_humo.csv`, `salidas/base_horaria.csv` y el registro de `salidas/03_aod.log` del expediente `~/procedencia_aire_hysplit_2019_2020_20261231/`. Se conservaron las cifras del borrador. El límite inferior de 0,054 para la diferencia de AOD del primer período coincide con el registro de ejecución, mientras que el CSV guarda 0,0545. Los recuentos de visibilidad inferior a 8 km corresponden al análisis general (107 y 202 horas). En el análisis por estratos contribuyeron 105 y 186 horas.
-- Las Figuras 5.19 y 5.20 se generaron con las estimaciones e intervalos guardados y sin recalcular HYSPLIT. Se ubicaron después de la Tabla 5.12 y del párrafo de correlaciones con MODIS, respectivamente.
+- Las Figuras 5.19 y 5.20 se generaron con las estimaciones e intervalos guardados y sin recalcular HYSPLIT. Se ubicaron después de la Tabla 5.12 y del párrafo de correlaciones con MODIS, respectivamente. La Tabla 5.13, la leyenda de la Figura 5.20 y su pie emplean «por estratos».
 - La compilación con XeLaTeX mediante `latexmk` produjo 177 páginas y resolvió las referencias. Codex inspeccionó las páginas impresas 149–151 (PDF 150–152) y revisó la prosa, los títulos y los pies. Se mantienen los avisos preexistentes de composición y de `xdvipdfmx`. Pendiente de revisión del investigador.
 
 ## Estado actual de la redacción
