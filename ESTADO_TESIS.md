@@ -137,7 +137,7 @@ Este mapa actualiza los estados históricos de las entradas siguientes. Registro
 
 ## Información disponible con cuatro particiones · 1 de enero de 2027
 
-- El tamaño efectivo y los grados de libertad de la §4.6.4 se recalcularon con las cuatro particiones y con el índice de humo en N4, solo con datos de desarrollo. El intervalo de las validaciones pasa de 80–380 a 80–520 casos y los grados de libertad sin penalización, de 75 a 73. Las cifras del desarrollo completo y las de λ = 1 no cambian. Programas, tablas e informe en `CARACTERIZACION_DATOS/INFORMACION_DISPONIBLE/cuatro_particiones/` de `investigacion_tesis`.
+- El tamaño efectivo y los grados de libertad de la §4.6.4 se recalcularon con las cuatro particiones y con el índice de humo en N4, solo con datos de desarrollo. El intervalo de las validaciones pasa de 80–380 a 80–520 casos y los grados de libertad sin penalización, de 75 a 73. Las cifras del desarrollo completo y las de λ = 1 no cambian. En el índice de humo, la emisión de GFAS de un día UTC se usa desde las 07 UTC del día siguiente; las cifras corresponden a esa regla. Falta la lectura directa de la documentación de GFAS v1.2 que fija esa hora y su cita. Programas, tablas e informe en `CARACTERIZACION_DATOS/INFORMACION_DISPONIBLE/cuatro_particiones/` de `investigacion_tesis`.
 
 ## Capítulo 2 reestructurado · 27 de diciembre de 2026
 

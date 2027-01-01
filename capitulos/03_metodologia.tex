@@ -799,7 +799,7 @@ En N3 solo intervienen las detecciones observadas al menos 3~h antes del origen,
 
 \paragraph{Índice de humo para la predicción.}
 \label{sec:metodo_humo_prediccion}
-El índice de la ecuación~\eqref{eq:indice_humo} usa la emisión del mismo día de cada hora de la suma, que no está completa al emitir un pronóstico. En la predicción, la emisión \(W_{d(h),k,ij}\) se reemplaza por \(W_{\min\{d(h),\,d(t)-1\},k,ij}\), donde \(t\) es el origen. Las horas del día en curso reciben así la emisión del último día UTC completo.
+El índice de la ecuación~\eqref{eq:indice_humo} usa la emisión del mismo día de cada hora de la suma, que no está completa al emitir un pronóstico. En la predicción, la emisión \(W_{d(h),k,ij}\) se reemplaza por \(W_{\min\{d(h),\,\delta(t)\},k,ij}\), donde \(t\) es el origen y \(\delta(t)\) el último día disponible. La emisión de un día UTC se considera disponible desde las 07~UTC del día siguiente, de modo que antes de esa hora se usa la de dos días atrás. Las horas posteriores reciben así la emisión del último día disponible.
 
 \subsection{Referencias y modelos}
 \label{sec:referencias_modelos_prediccion}
