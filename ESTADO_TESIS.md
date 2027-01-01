@@ -143,6 +143,12 @@ Este mapa actualiza los estados históricos de las entradas siguientes. Registro
 - **Retrotrayectorias (§2.2.2) y cita de HYSPLIT (§4.4.3):** se apoyan en obras de la biblioteca local; el cálculo de la trayectoria de HYSPLIT se apoya en Stein et al. (2015), incorporado a la biblioteca el 27/12 y citado en la Metodología. El artículo no detalla el paso de tiempo ni la interpolación, que no se describen; Draxler y Hess (1998) no se consultó y no se cita.
 - **Pendientes:** cotejo de las citas heredadas que los registros marcan como no verificadas; decisión sobre los desarrollos trasladables a anexo; Las figuras del capítulo son de elaboración propia.
 
+## Dispersión retrospectiva y paso por zonas con fuego (§4.4.4) · 1 de enero de 2027
+
+- Se incorporó en `capitulos/03_metodologia.tex` la subsección §4.4.4 («Dispersión retrospectiva y paso por zonas con fuego», `sec:dispersion_paso_fuegos`, ecuaciones 4.20 y 4.21) detrás de §4.4.3, renumerando automáticamente «Ventilación y exposición a focos de incendio» (`sec:metodo_ventilacion_exposicion`) como §4.4.5.
+- El texto parte de `~/procedencia.patch` con cuatro ajustes del autor y sin dos puntos en la prosa nueva: descripción en una oración del AOD de MODIS con `nasamodis04l2`, cita de los partes METAR (`iemmetarsgas`, `awcmetar`) con ventana de 45 min y criterio seco de visibilidad, piso de 0,5 µg m⁻³ en el logaritmo, mínimos por estrato, clases de viento y sensibilidad vespertina de 12 a 17 h locales, reformulación de la oración del control y unidades SI del capítulo.
+- Compilación XeLaTeX y Biber mediante `latexmk`: 175 páginas, 0 errores, citas y referencias resueltas (`§4.4.4` en pp. impresas 101–103, ecuaciones 4.20–4.21 en p. 102, `§4.4.5` en p. 103) y sin nuevos avisos `Overfull` en el capítulo 4; páginas impresas 101–103 inspeccionadas visualmente.
+
 ## Estado actual de la redacción
 
 - Portada provisional configurada en `main.tex` (título de trabajo del proyecto, autor, tutor, programa e indicación *Borrador de trabajo*) y soporte matemático `amsmath` incorporado. Compilación con XeLaTeX + Biber operativa en `cluster`, sin errores ni advertencias de LaTeX/Biber; queda registrado más abajo el aviso preexistente de `xdvipdfmx` para una futura revisión técnica de la plantilla.

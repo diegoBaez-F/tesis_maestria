@@ -519,6 +519,34 @@ Sobre cada retrotrayectoria se calcularon indicadores cinemáticos y verticales:
 
 El análisis lagrangiano cumple un alcance descriptivo y diagnóstico de conectividad horizontal entre regiones emisoras y el receptor: una trayectoria que atraviesa áreas con incendios indica potencial de transporte en ruta, pero no garantiza por sí sola un aumento de las concentraciones superficiales, cuya ocurrencia depende además de la altura de inyección, la profundidad de la capa de mezcla y la ventilación local. Su interpretación está acotada por las características del receptor y del forzamiento meteorológico: un único punto de arribo representa el transporte sinóptico hacia Asunción sin resolver gradientes intraurbanos; GDAS1 es un análisis retrospectivo de resolución gruesa (\(\approx 110\,\mathrm{km}\)), no un pronóstico ni un campo apto para circulaciones locales; la configuración empleada no registra precipitación a lo largo de la ruta, lo que impide diagnosticar remoción húmeda en tránsito; y las brechas del archivo GDAS1 en 2022, entre enero y septiembre de 2023 y en los días 1 y 2 de enero de 2019 acotan el análisis plurianual disponible a 2019--2021 y 2024--2025, con cobertura horaria íntegra en los episodios E01--E15 y en septiembre de 2024.
 
+\subsection{Dispersión retrospectiva y paso por zonas con fuego}
+\label{sec:dispersion_paso_fuegos}
+
+Las trayectorias de 48~h describen una ruta media a cada altura de arribo. Para representar además la dispersión turbulenta y un transporte de varios días se calculó, para cada hora de abril de 2019 a diciembre de 2020, una dispersión hacia atrás con HYSPLIT y GDAS1. En cada caso se liberaron 1\,200 partículas durante una hora en Asunción, a 10~m sobre el terreno, y se siguieron durante 120~h. El resultado son campos horarios promedio en una malla de \(0{,}5^{\circ}\) y en seis capas con topes en 100, 500, 1\,000, 2\,000, 3\,000 y 5\,000~m sobre el terreno. Con una liberación unitaria, la concentración \(c_{h,k,ij}\) multiplicada por el volumen \(V_{k,i}\) de la celda es la fracción media de partículas presente en la hora \(h\), la capa \(k\) y la celda \((i,j)\).
+
+El paso por fuegos de la llegada \(t\) suma esas fracciones y se expresa en horas equivalentes,
+\begin{equation}
+  H(t) = \sum_{h=t-120}^{t-1} \; \sum_{k \in \mathcal K} \; \sum_{(i,j) \in \mathcal F_h} c_{h,k,ij}\, V_{k,i},
+  \label{eq:horas_paso_fuegos}
+\end{equation}
+donde \(\mathcal K\) reúne las cuatro capas por debajo de 2\,000~m y \(\mathcal F_h\) las celdas a más de 100~km de Asunción con al menos cinco detecciones de fuego entre \(h-12\) y \(h+12\)~h. Se usaron las detecciones de vegetación de VIIRS (Suomi-NPP, confianza nominal o alta) y MODIS (confianza de al menos 30), asignadas a la celda más próxima. Se consideraron llegadas \emph{con paso} las que tienen \(H \geq 6\)~h y \emph{sin paso} las que tienen \(H < 2\)~h; las intermedias no intervienen en la comparación.
+
+\paragraph{Comparación en condiciones semejantes.}
+La mediana urbana de \(\mathrm{PM}_{2{,}5}\) se comparó entre llegadas con y sin paso dentro de estratos definidos por año y mes, bloque de 3~h y clase de viento en los partes del aeropuerto Silvio Pettirossi \cite{iemmetarsgas,awcmetar}, tomando el parte más próximo a la mitad de la hora dentro de 45~min (calma hasta \(1{,}5\,\mathrm{m\,s^{-1}}\) o viento variable; norte de \(270^{\circ}\) a \(90^{\circ}\), débil o fuerte; sur de \(90^{\circ}\) a \(270^{\circ}\), débil o fuerte, con \(4\,\mathrm{m\,s^{-1}}\) como separación). Cada llegada \(t\) se emparejó con la hora de observación que comienza en \(t-1\)~h. La diferencia de las medias del logaritmo de la concentración, acotada inferiormente en \(0{,}5\,\mu\mathrm{g\,m^{-3}}\), se promedió entre estratos con al menos 2 horas por grupo y con peso \(n_1 n_0/(n_1+n_0)\), donde \(n_1\) y \(n_0\) son las horas con y sin paso, y se expresa como cociente. La profundidad óptica de aerosoles de MODIS se resumió mediante la mediana por pasada de los píxeles de calidad 3 en un radio menor de 50~km, exigiendo al menos 10 píxeles válidos \cite{nasamodis04l2}. Esta magnitud se comparó como diferencia, con estratos de año, mes y dirección del viento que cuenten con al menos 1 pasada por grupo.
+
+Una trayectoria que cruza zonas con fuego también indica una ruta y una época del año. Para separar ese efecto, el cálculo se repitió como control con los fuegos de la misma fecha del otro año. La diferencia respecto del control indica cuánto de la asociación depende de los fuegos de esos días.
+
+\paragraph{Índice de humo.}
+La emisión diaria de \(\mathrm{PM}_{2{,}5}\) de cada píxel de GFAS (\(0{,}1^{\circ}\)) se repartió uniformemente entre el suelo y la altura del tope de pluma del inventario, acotada entre 500 y 5\,000~m y fijada en 500~m cuando falta, y se agregó a la malla y las capas de la dispersión. El índice es
+\begin{equation}
+  I(t) = \sum_{h=t-120}^{t-1} \; \sum_{k} \; \sum_{i,j} W_{d(h),k,ij}\, c_{h,k,ij},
+  \label{eq:indice_humo}
+\end{equation}
+donde \(W_{d,k,ij}\) es la masa emitida por hora en la celda y capa durante el día UTC \(d\). El cálculo no incluye depósito ni producción secundaria y no se calibró con observaciones, por lo que \(I\) no se interpreta como concentración y se usa únicamente su orden. Su capacidad para distinguir las horas con humo en los partes del aeropuerto, y las horas con visibilidad menor de 8~km sin precipitación, tormenta, niebla ni polvo y con humedad menor de 70\,\%, se midió con el área bajo la curva ROC. Su relación con la profundidad óptica se midió con la correlación de Spearman.
+
+\paragraph{Incertidumbre y alcance.}
+Los intervalos del 95\,\% se obtuvieron remuestreando bloques de cinco días consecutivos (2\,000 repeticiones). Se repitió el análisis variando los umbrales de horas y de detecciones, sin separar por viento, restringiendo el \(\mathrm{PM}_{2{,}5}\) al horario de 12 a 17~h locales y con bloques de diez días. Los resultados se presentan por separado para abril de 2019 a abril de 2020 y para mayo a diciembre de 2020. La configuración de la predicción horaria se fijó antes de caracterizar el \(\mathrm{PM}_{2{,}5}\) de este segundo período. El análisis establece asociaciones. No demuestra causa ni estima qué fracción del \(\mathrm{PM}_{2{,}5}\) corresponde al humo. La resolución de GDAS1 no permite representar circulaciones locales y los campos de emisión disponibles no cubren toda la región de procedencia.
+
 \subsection{Ventilación y exposición a focos de incendio}
 \label{sec:metodo_ventilacion_exposicion}
 
