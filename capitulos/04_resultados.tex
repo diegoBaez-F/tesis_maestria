@@ -1068,3 +1068,24 @@ CMORPH estimó precipitación nula en la celda de Asunción durante el giro del 
   \caption{Giro del viento del 31 de octubre de 2019 en Asunción. De arriba abajo se muestran el \(\mathrm{PM}_{2{,}5}\) horario del núcleo urbano y Cerrito, el viento, la temperatura y el QNH del aeropuerto Silvio Pettirossi, y la lluvia estimada por CMORPH. Las flechas indican el sentido del flujo.}
   \label{fig:res_e06_giro}
 \end{figure}
+
+\clearpage
+\subsection{Noches con viento débil}
+\label{sec:res_episodios_calma}
+
+Los máximos del núcleo urbano durante los episodios de diciembre de 2019 (E08), julio de 2020 (E11) y octubre de 2020 (E14) se registraron de noche o al anochecer, con calma o viento débil en el aeropuerto Silvio Pettirossi. Las horas se expresan en hora local e indican el inicio del intervalo para las concentraciones horarias.
+
+El 31 de diciembre de 2019, a las 4~h, el núcleo urbano registró \(41{,}77\,\mu\mathrm{g}\,\mathrm{m}^{-3}\) y Cerrito \(6{,}70\,\mu\mathrm{g}\,\mathrm{m}^{-3}\). El aeropuerto informó calma y neblina. Para esa llegada, el paso previo del aire por zonas con fuego fue de \(0{,}49\) horas equivalentes. Dos días antes, a las 2~h, Cerrito había registrado \(215{,}52\,\mu\mathrm{g}\,\mathrm{m}^{-3}\) y el núcleo \(11{,}05\,\mu\mathrm{g}\,\mathrm{m}^{-3}\), con viento del este de \(2{,}1\,\mathrm{m}\,\mathrm{s}^{-1}\) en el aeropuerto.
+
+El 30 de julio de 2020, el núcleo alcanzó \(27{,}63\,\mu\mathrm{g}\,\mathrm{m}^{-3}\) a las 19~h, con viento de \(1{,}0\,\mathrm{m}\,\mathrm{s}^{-1}\) en el aeropuerto. El sondeo de esa mañana mostró una inversión cerca de la superficie. El 16 de octubre de 2020, el núcleo registró \(43{,}84\,\mu\mathrm{g}\,\mathrm{m}^{-3}\) a las 2~h y Cerrito \(113{,}21\,\mu\mathrm{g}\,\mathrm{m}^{-3}\) a las 5~h. El aeropuerto informó calma a ambas horas y el paso del aire por zonas con fuego fue de \(14{,}03\) y \(12{,}83\) horas equivalentes, respectivamente (Figura~\ref{fig:res_e14_detalle}). CMORPH estimó precipitación nula en la celda de Asunción entre las 16~h del 15 y las 16~h del 16 de octubre.
+
+La humedad elevada puede aumentar las concentraciones estimadas por los contadores ópticos OPC--N2 debido al crecimiento higroscópico de las partículas \cite{crilley2018eaopc}. A las 2~h del 16 de octubre, la mediana de la humedad relativa horaria de las estaciones del núcleo fue del 100\,\% y todas las lecturas subhorarias emparejadas con \(\mathrm{PM}_{2{,}5}\) superaron el 85\,\%. Una contribución de la humedad a ese máximo es plausible, aunque su magnitud queda indeterminada. El 31 de diciembre, la mediana fue del 76,2\,\%. Al restringir el cálculo a las lecturas con humedad de hasta el 85\,\%, las ocho estaciones elegibles dieron una mediana de \(40{,}39\,\mu\mathrm{g}\,\mathrm{m}^{-3}\). El 30 de julio, la mediana de humedad fue del 42,7\,\% y ninguna lectura emparejada del máximo superó el 80\,\%. La falta de registros válidos de humedad en Cerrito impide evaluar este efecto en sus máximos.
+
+En las horas comparadas, la estación meteorológica de Asunción registró más tiempo por debajo de \(1{,}5\,\mathrm{m}\,\mathrm{s}^{-1}\) que WRF. El promedio diario fue de \(5{,}6\) frente a \(2{,}0\)~h en E08, \(5{,}0\) frente a \(1{,}1\)~h en E11 y \(3{,}5\) frente a \(1{,}6\)~h en E14. En las series horarias emparejadas, CHIMERE presentó máximos de \(\mathrm{PM}_{2{,}5}\) menores que los observados en Cerrito en los tres episodios. En el núcleo, el máximo simulado fue menor en E08 y E14 y mayor en E11.
+
+\begin{figure}[!p]
+  \centering
+  \includegraphics[width=\textwidth]{figuras/fig_05_E14_detalle.pdf}
+  \caption{Máximos de \(\mathrm{PM}_{2{,}5}\) del 16 de octubre de 2020 en Asunción. De arriba abajo se muestran las concentraciones horarias del núcleo urbano y Cerrito, el viento y la temperatura en el aeropuerto Silvio Pettirossi, la humedad relativa del núcleo y la altura de la capa límite según WRF y ERA5. La banda de humedad abarca el mínimo y el máximo de las medias horarias por estación y la línea muestra su mediana. Las flechas indican el sentido del flujo.}
+  \label{fig:res_e14_detalle}
+\end{figure}
