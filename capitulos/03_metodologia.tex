@@ -799,7 +799,7 @@ En N3 solo intervienen las detecciones observadas al menos 3~h antes del origen,
 
 \paragraph{Índice de humo para la predicción.}
 \label{sec:metodo_humo_prediccion}
-El índice de la ecuación~\eqref{eq:indice_humo} usa la emisión del mismo día de cada hora de la trayectoria, que no está completa al emitir un pronóstico. En la predicción, la emisión \(W_{d(h),k,ij}\) se reemplaza por \(W_{\min\{d(h),\,d(t)-1\},k,ij}\), donde \(t\) es el origen. Las horas del día en curso reciben así la emisión del último día UTC completo.
+El índice de la ecuación~\eqref{eq:indice_humo} usa la emisión del mismo día de cada hora de la suma, que no está completa al emitir un pronóstico. En la predicción, la emisión \(W_{d(h),k,ij}\) se reemplaza por \(W_{\min\{d(h),\,d(t)-1\},k,ij}\), donde \(t\) es el origen. Las horas del día en curso reciben así la emisión del último día UTC completo.
 
 \subsection{Referencias y modelos}
 \label{sec:referencias_modelos_prediccion}
@@ -808,7 +808,7 @@ En la predicción de la concentración horaria, las referencias son la persisten
 
 Se exige que al menos el 75\,\% de las horas de la ventana local tengan observaciones. Los valores ausentes de las entradas se completan con la mediana de cada variable en el entrenamiento. Para cresta se consideran nueve penalizaciones en escala logarítmica entre 0,01 y 100. Los árboles se ajustan con profundidad máxima de cuatro, un mínimo de 200 casos por hoja y tasa de aprendizaje de 0,05, hasta un máximo de 2\,000 árboles. Por horizonte y nivel se eligen la ventana y la penalización o un único número de árboles mediante el promedio de la raíz del error cuadrático medio de las cuatro validaciones. La selección con tres horas de retraso de las detecciones se conserva al evaluar seis horas de retraso. Se fijan la semilla 2833 para los árboles y la 9137 para el remuestreo.
 
-Las redes reciben la secuencia horaria de las variables de cada nivel. Su búsqueda se declara antes de ajustar y comprende ventanas de 24, 48 y 72~h, una o dos capas, 32, 64 o 128 unidades por capa, abandono de 0 o 0,2 y tasa de aprendizaje de 0,001 o 0,0003. Por familia, nivel y horizonte se evalúan como máximo 40 configuraciones sorteadas de esa rejilla, con detención temprana. La configuración elegida se repite con cinco semillas y se informa la media y la dispersión entre ellas. Ninguna configuración se agrega después de examinar el período de prueba.
+Las redes reciben la secuencia horaria de las variables de cada nivel. La búsqueda de hiperparámetros comprende ventanas de 24, 48 y 72~h, una o dos capas, 32, 64 o 128 unidades por capa, abandono de 0 o 0,2 y tasa de aprendizaje de 0,001 o 0,0003. Por familia, nivel y horizonte se evalúan como máximo 40 configuraciones sorteadas de esa rejilla, con detención temprana. La configuración elegida se repite con cinco semillas y se informa la media y la dispersión entre ellas.
 
 \subsection{Información disponible, complejidad y expectativas}
 \label{sec:informacion_complejidad_expectativas}
@@ -843,7 +843,7 @@ Las expectativas derivadas de H2 y de la caracterización atmosférica se presen
   \end{tabular}
 \end{table}
 
-Se considera que un nivel aporta información cuando reduce la raíz del error cuadrático medio respecto del anterior en las cuatro validaciones y el intervalo del 95\,\% de la diferencia pareada conjunta, obtenido por remuestreo de bloques de siete días, excluye el cero. El nivel N1 se compara con la referencia de menor error en cada horizonte. Los resultados de los cuatro niveles se informan en todos los horizontes y familias, cualquiera sea su signo. El alcance de la comparación corresponde a las temporadas observadas.
+Se considera que un nivel aporta información cuando reduce la raíz del error cuadrático medio respecto del anterior en las cuatro validaciones y el intervalo del 95\,\% de la diferencia pareada conjunta, obtenido por remuestreo de bloques de siete días, excluye el cero. El nivel N1 se compara con la referencia de menor error en cada horizonte. Los resultados de los cuatro niveles se informan en todos los horizontes y familias. El alcance de la comparación corresponde a las temporadas observadas.
 
 \subsection{Particiones temporales}
 \label{sec:particiones_temporales_prediccion}
@@ -887,4 +887,4 @@ La referencia es una regresión logística con la historia local, la hora del d�
 
 La métrica es la puntuación de Brier, una regla propia \cite{gneitingraftery2007}. La comparación principal es la diferencia pareada entre la referencia y el modelo ampliado en el período de prueba. Se considera que la información agregada aporta cuando la diferencia favorece al modelo ampliado y su intervalo del 95\,\%, obtenido por remuestreo de bloques de siete días, excluye el cero. Las horas consecutivas comparten el mismo episodio, por lo que no se tratan como casos independientes.
 
-Cada entrada se agrega y se retira por separado, y todos los resultados se informan. La comparación principal se repite sin las rachas que coinciden con niebla informada en el aeropuerto o con humedad relativa de 95\,\% o más, condiciones en las que los contadores ópticos pueden sobrestimar la concentración. La sensibilidad al umbral se examina con los percentiles 75, 80 y 85.
+Cada entrada se agrega y se retira por separado. La comparación principal se repite sin las rachas que coinciden con niebla informada en el aeropuerto o con humedad relativa de 95\,\% o más, condiciones en las que los contadores ópticos pueden sobrestimar la concentración. La sensibilidad al umbral se examina con los percentiles 75, 80 y 85.
